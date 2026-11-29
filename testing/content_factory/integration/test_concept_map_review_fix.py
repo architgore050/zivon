@@ -143,6 +143,10 @@ def _seed(
 
 
 class ConceptMapReviewFixIntegration(unittest.TestCase):
+    # overridden per-test to aim the tracked-map WRITE at a failure point;
+    # None (the setUp default) means the normal tracked_out target
+    tracked_path: Path | None = None
+
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp())
         self.cfg, _ = make_cfg(self.tmp)
@@ -476,7 +480,7 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         status = json.loads((self.run_ctx.dir / "status.json").read_text())
         self.assertEqual(status["stages"]["09-review"]["state"], "failed")
         # the mount is repaired (tracked path writable again) and re-triggered
-        self.tracked_path = None
+        self.tracked_path = None  # _run falls back to tracked_out
         llm2 = MockLLM({"analysis": "noop", "files": {}})
         self._run(llm2)
         # ZERO model calls: no fresh facts/design review, no fixer round -
