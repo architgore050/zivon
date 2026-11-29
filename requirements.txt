@@ -26,7 +26,7 @@ psycopg[binary]>=3.2
 
 # --- content factory --------------------------------------------------------
 requests>=2.34.2
-pdfplumber>=0.11.10
+pdfplumber>=0.11.11
 jsonschema>=4.26.0
 sentence-transformers>=6.3.0
 playwright>=1.65.2
