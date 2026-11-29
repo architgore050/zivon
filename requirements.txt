@@ -10,7 +10,7 @@
 # needs fastapi to test the service node (TestClient); uvicorn is only the
 # node's server runner and ships solely in the node image (its own
 # requirements file, Dockerfile.llm-manager).
-langchain-openai==1.7.4
+langchain-openai==1.8.5
 langchain-core==1.7.6
 openai==3.46.0
 httpx==0.28.1
