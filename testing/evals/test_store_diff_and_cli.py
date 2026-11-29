@@ -20,7 +20,12 @@ from evals.diff import compute_run_diff
 mig_0001 = importlib.import_module("evals.migrations.versions.0001_eval_result_store")
 from evals.models import load_all_cards
 from evals.runner import run_eval_suite
-from evals.store import EvalStore, generate_uuid7, validate_kid_session_dpdp
+from evals.store import (
+    EvalStore,
+    eval_run_report_from_dict,
+    generate_uuid7,
+    validate_kid_session_dpdp,
+)
 
 
 class _RecordingOp:
@@ -43,6 +48,13 @@ class TestStoreDiffAndCli(unittest.TestCase):
                 "ZIVON_EVAL_MOCK": "1",
             }
         )
+
+    def test_missing_factory_image_tag_is_unknown_not_fabricated(self) -> None:
+        report = run_eval_suite(self.cfg, suite="calibrate")
+        payload = dataclasses.asdict(report)
+        del payload["factory_image_tag"]
+        restored = eval_run_report_from_dict(payload)
+        self.assertEqual(restored.factory_image_tag, "unknown")
 
     def test_uuidv7_is_monotonic_and_rfc9562_version_7(self) -> None:
         u1 = generate_uuid7(1700000000000)
