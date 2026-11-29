@@ -343,6 +343,11 @@ REVIEW_CATEGORIES = [
     "other",
 ]
 
+# Merged 09 reports also carry deterministic code-rule findings. Keep the
+# model-facing REVIEW_CALL_REPORT enum closed, but let the harness report name
+# the code-side classes that actually occur in production.
+HARNESS_REVIEW_CATEGORIES = REVIEW_CATEGORIES + ["content", "numeric", "glossary"]
+
 CHECK_REPORT = {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
@@ -461,12 +466,14 @@ REVIEW_REPORT = {
                 "properties": {
                     "block_id": {"type": "string"},
                     "severity": {"enum": ["fatal", "major", "minor"]},
-                    "category": {"enum": REVIEW_CATEGORIES},
+                    "category": {"enum": HARNESS_REVIEW_CATEGORIES},
+                    "rule": {"type": "string"},
                     "message": {"type": "string", "minLength": 10},
                 },
             },
         },
         "concept_map": _CONCEPT_MAP_FIELD,
+        "concept_map_chapter_id": {"type": "string", "minLength": 1},
     },
 }
 

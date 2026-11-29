@@ -313,9 +313,15 @@ def _body_from_blocks(
     by_block: dict[str, str] = {}
     current = section_ids[0]
     for block in blocks["blocks"]:
-        declared = str(block.get("section_id") or "") or str(
-            (block_map.get(str(block["id"])) or {}).get("section_id") or ""
-        )
+        declared = str(block.get("section_id") or "")
+        if declared not in section_ids:
+            # An invalid explicit id must not override the renderer's resolved
+            # ownership. Prefer the refreshed manifest's block map, then fall
+            # back to reader order exactly as the renderer does.
+            mapped = str(
+                (block_map.get(str(block["id"])) or {}).get("section_id") or ""
+            )
+            declared = mapped if mapped in section_ids else ""
         if declared in section_ids:
             current = declared
         by_block[str(block["id"])] = current

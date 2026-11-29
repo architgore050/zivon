@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -47,21 +48,57 @@ def _syllabus_path(cfg: Config) -> Path:
     return cfg.repo_path(str(DEFAULT_SYLLABUS_REL))
 
 
+_SAFE_CHAPTER_ID = re.compile(r"^class-[0-9]{1,2}-[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
 def _valid_syllabus(data: Any) -> bool:
-    """Structural validation for the tracked syllabus shape we consume."""
+    """Structural validation for every field this module and A1 consume."""
     if not isinstance(data, dict) or not isinstance(data.get("classes"), list):
         return False
     for entry in data["classes"]:
         if not isinstance(entry, dict) or not isinstance(entry.get("chapters"), list):
             return False
+        entry_class = entry.get("class")
+        if not isinstance(entry_class, int) or not 9 <= entry_class <= 12:
+            return False
         for chapter in entry["chapters"]:
-            if not isinstance(chapter, dict) or not chapter.get("chapter_id"):
+            if not isinstance(chapter, dict):
+                return False
+            chapter_id = chapter.get("chapter_id")
+            title = chapter.get("title")
+            if (
+                not isinstance(chapter_id, str)
+                or not _SAFE_CHAPTER_ID.fullmatch(chapter_id)
+                or not isinstance(title, str)
+                or len(title.strip()) < 3
+                or chapter.get("class") != entry_class
+            ):
+                return False
+            aliases = chapter.get("aliases", [])
+            if (
+                not isinstance(aliases, list)
+                or any(
+                    not isinstance(alias, str) or not alias.strip() for alias in aliases
+                )
+                or len(set(aliases)) != len(aliases)
+            ):
                 return False
             concepts = chapter.get("concepts", [])
             if not isinstance(concepts, list):
                 return False
             for concept in concepts:
-                if not isinstance(concept, dict) or not concept.get("concept_id"):
+                if not isinstance(concept, dict):
+                    return False
+                concept_id = concept.get("concept_id")
+                concept_title = concept.get("title")
+                description = concept.get("description", "")
+                if (
+                    not isinstance(concept_id, str)
+                    or not concept_id.strip()
+                    or not isinstance(concept_title, str)
+                    or not concept_title.strip()
+                    or not isinstance(description, str)
+                ):
                     return False
     return True
 
@@ -228,6 +265,46 @@ def tracked_map_payload(
     }
 
 
+def valid_tracked_map_payload(
+    payload: Any,
+    *,
+    chapter_id: str | None = None,
+    lesson_topic_slug: str | None = None,
+    lesson_manifest: str | None = None,
+) -> bool:
+    """Validate a durable/tracked map payload before any fallback write."""
+    if not isinstance(payload, dict):
+        return False
+    for field in (
+        "chapter_id",
+        "lesson_topic_slug",
+        "lesson_manifest",
+        "notes",
+    ):
+        if not isinstance(payload.get(field), str):
+            return False
+    if not _SAFE_CHAPTER_ID.fullmatch(payload["chapter_id"]):
+        return False
+    mapping = payload.get("section_concept_map")
+    if not isinstance(mapping, dict) or not mapping:
+        return False
+    if any(
+        not isinstance(key, str) or not key or not isinstance(value, str) or not value
+        for key, value in mapping.items()
+    ):
+        return False
+    if chapter_id is not None and payload["chapter_id"] != chapter_id:
+        return False
+    if (
+        lesson_topic_slug is not None
+        and payload["lesson_topic_slug"] != lesson_topic_slug
+    ):
+        return False
+    return not (
+        lesson_manifest is not None and payload["lesson_manifest"] != lesson_manifest
+    )
+
+
 def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
     """Write JSON atomically (issue #118): a killed process must never leave a
     half-written tracked map (or durable artifact) behind - the temp file is
@@ -392,6 +469,7 @@ __all__ = [
     "tracked_map_path",
     "tracked_map_payload",
     "tracked_map_payload_for_run",
+    "valid_tracked_map_payload",
     "write_concept_map",
     "write_run_artifact",
     "write_tracked_map",

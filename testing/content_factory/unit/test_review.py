@@ -7,6 +7,7 @@ mechanics tests added in the visual-review refactor stay here (harness behaviour
 not prompt calibration).
 """
 
+import copy
 import dataclasses
 import json
 import sys
@@ -16,14 +17,17 @@ from pathlib import Path
 from typing import Any, cast
 from unittest import mock
 
+import jsonschema
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 
 from factory import review, reviewfix
 from factory.artifacts import RunContext
-from factory.errors import ModelCallError
+from factory.errors import ModelCallError, StageError
 from factory.llm import LLMClient
 from factory.render import run as render_run
+from factory.schemas import REVIEW_REPORT
 from testing.content_factory.unit.test_render import make_cfg, minimal_inputs
 
 FIXTURES = REPO_ROOT / "testing" / "content_factory" / "mocks" / "fixtures"
@@ -112,6 +116,11 @@ class TestReviewCalls(unittest.TestCase):
         )
         source_pack, lesson, blocks, interactive = minimal_inputs()
         self.blocks = blocks
+        self.run_ctx.save_stage_output(
+            "02-generate",
+            {"lesson": lesson, "blocks": blocks, "ground_truth": load("gt.json")},
+        )
+        self.run_ctx.save_stage_output("01-locate", source_pack)
         self.render_out = render_run(
             self.cfg,
             self.run_ctx,
@@ -141,6 +150,30 @@ class TestReviewCalls(unittest.TestCase):
             load("gt.json"),
             concept_map=concept_map,
         )
+
+    def test_missing_content_rule_inputs_fail_before_model_calls(self) -> None:
+        empty_ctx = RunContext(self.tmp / "isolated-runs", "t-review-missing-inputs")
+        stub = StubLLM()
+        with self.assertRaises(StageError):
+            review.run(
+                self.cfg,
+                empty_ctx,
+                cast(LLMClient, stub),
+                self.blocks,
+                self.render_out,
+                load("gt.json"),
+            )
+        self.assertEqual(stub.calls, [])
+
+    def test_real_rule_findings_validate_the_merged_report_schema(self) -> None:
+        bad_blocks = copy.deepcopy(self.blocks)
+        text_block = next(b for b in bad_blocks["blocks"] if b["type"] == "text")
+        text_block["citations"] = []
+        findings = review._content_rule_findings(
+            self.run_ctx, bad_blocks, load("gt.json")
+        )
+        self.assertTrue(findings)
+        jsonschema.validate({"verdict": "fail", "issues": findings}, REVIEW_REPORT)
 
     # ------------------------------------------------------ the context split
     def test_two_calls_with_own_stage_tags_and_schema(self):

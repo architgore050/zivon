@@ -41,6 +41,7 @@ import hashlib
 import json
 import os
 import time
+from pathlib import Path
 from typing import Any
 
 from logging_manager import ErrorClass, Severity, bind_context, log_event
@@ -324,13 +325,28 @@ def _retry_map_persistence(cfg: Config, run_ctx: RunContext) -> None:
             artifacts_dir=str(run_ctx.stage_dir("09-review")),
         )
 
+    manifest = render_out.get("manifest") or {}
+    expected_slug = str(manifest.get("topic_slug") or "")
+    expected_manifest_path = str(
+        Path(cfg.paths["frontend"])
+        / "courses"
+        / str(manifest.get("course_id"))
+        / expected_slug
+        / "manifest.json"
+    )
+    expected_chapter_id = report.get("concept_map_chapter_id")
     artifact = syllabus.concept_map_artifact_path(run_ctx)
     artifact_payload: dict[str, Any] | None = None
     if artifact.exists():
         try:
             candidate = json.loads(artifact.read_text(encoding="utf-8"))
             if (
-                isinstance(candidate, dict)
+                syllabus.valid_tracked_map_payload(
+                    candidate,
+                    chapter_id=expected_chapter_id,
+                    lesson_topic_slug=expected_slug,
+                    lesson_manifest=expected_manifest_path,
+                )
                 and candidate.get("section_concept_map") == concept_map
             ):
                 artifact_payload = candidate
@@ -959,6 +975,28 @@ def run_pipeline(
                     ]
                 if render_out is None:
                     render_out = run_ctx.load_stage_output("06-render")
+                # A filtered resume can pair corrected blocks with an older
+                # 06-render manifest. Re-derive the manifest from the exact
+                # adopted draft before any concept check, and persist the
+                # coherent render artifact for the next resume.
+                if blocks is not None:
+                    try:
+                        review_lesson = run_ctx.load_stage_output("02-generate")[
+                            "lesson"
+                        ]
+                    except Exception:  # noqa: BLE001 - partial-run fallback
+                        review_lesson = None
+                    refreshed = render.refresh_manifest(
+                        render_out, blocks, review_lesson
+                    )
+                    if refreshed != render_out.get("manifest"):
+                        render_out["manifest"] = refreshed
+                        run_ctx.save_stage_output("06-render", render_out)
+                        topic_manifest = Path(render_out["topic_dir"]) / "manifest.json"
+                        topic_manifest.write_text(
+                            json.dumps(refreshed, indent=2, ensure_ascii=False) + "\n",
+                            encoding="utf-8",
+                        )
                 # Effective concept map (section -> curated concept): the map the
                 # last 10-reviewfix round corrected, else the map the last review
                 # judged, else 02-generate's emitted map - so a resume never

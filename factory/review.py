@@ -50,7 +50,7 @@ from . import checks, concept_map_verify, shots, syllabus
 from .artifacts import RunContext
 from .config import Config
 from .design import design_context
-from .errors import LintError, ModelCallError
+from .errors import LintError, ModelCallError, StageError
 from .ledger import issue_entry
 from .lint import lint_file
 from .llm import LLMClient
@@ -229,6 +229,10 @@ def run(
             artifacts_dir=str(run_ctx.stage_dir(STAGE_ID)),
         )
 
+    # Final-gate inputs are mandatory. Fail before spending model calls if the
+    # adopted draft cannot be checked against the lesson/source artifacts.
+    content_issues = _content_rule_findings(run_ctx, blocks, ground_truth)
+
     files_text = "\n\n".join(
         f"=== {name} ===\n{(topic_dir / name).read_text(encoding='utf-8')}"
         for name in REVIEWABLE
@@ -368,7 +372,6 @@ def run(
         for issue in _static_review_findings(topic_dir)
     ]
     rule_issues = list(static_issues)
-    content_issues = _content_rule_findings(run_ctx, blocks, ground_truth)
     rule_issues.extend(content_issues)
     # Harness guarantee, not reviewer prose: concept coverage is re-derived
     # every round from the CURRENT blocks + effective map. A missing concept
@@ -406,6 +409,8 @@ def run(
         # review follow-up, minor): REVIEW_REPORT types the field as an
         # object, so a null violates the report's own schema.
         report["concept_map"] = concept_map
+        if ch is not None:
+            report["concept_map_chapter_id"] = ch["chapter_id"]
     run_ctx.save_stage_output(STAGE_ID, report)
     if round_tag:
         run_ctx.write_json(
@@ -565,12 +570,13 @@ def _content_rule_findings(
     try:
         lesson = run_ctx.load_stage_output("02-generate")["lesson"]
         source_pack = run_ctx.load_stage_output("01-locate")
-    except Exception:  # noqa: BLE001 - partial review runs may lack artifacts
-        print(
-            "[09-review] partial run without lesson/source pack: deterministic "
-            "content rules skipped (the full pipeline always has both)"
-        )
-        return []
+    except Exception as exc:
+        raise StageError(
+            STAGE_ID,
+            "final deterministic content-rule inputs are unavailable "
+            f"(02-generate.lesson / 01-locate): {exc}",
+            artifacts_dir=str(run_ctx.stage_dir(STAGE_ID)),
+        ) from exc
     report = checks.run_all_rules(blocks["blocks"], lesson, ground_truth, source_pack)
     findings: list[dict[str, Any]] = []
     for issue in report["rule_issues"]:
@@ -581,6 +587,8 @@ def _content_rule_findings(
             "category": issue["category"],
             "message": issue["message"],
         }
+        if issue.get("rule"):
+            finding["rule"] = issue["rule"]
         if issue.get("block_id"):
             finding["block_id"] = issue["block_id"]
         findings.append(finding)

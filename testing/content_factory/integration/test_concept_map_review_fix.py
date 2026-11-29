@@ -41,6 +41,7 @@ KNOWN = ["k1"]  # one curated concept the synthetic syllabus reports
 # runs for REAL against this data instead of being mocked out (issue #118).
 SYNTH_CHAPTER = {
     "chapter_id": "class-9-motion",
+    "class": 9,
     "title": "Motion",
     "concepts": [
         {
@@ -637,6 +638,32 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         self.assertEqual(durable, tracked)
         self.assertEqual(durable["section_concept_map"], corrected)
 
+    def test_resume_rejects_durable_artifact_with_wrong_chapter_identity(self) -> None:
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        llm = MockLLM(
+            {
+                "analysis": "map every section to the one curated concept",
+                "files": {},
+                "concept_map": corrected,
+            }
+        )
+        self._run(llm)
+        self.tracked_out.unlink()
+        artifact = self.run_ctx.stage_dir("09-review") / "concept-map.json"
+        payload = json.loads(artifact.read_text())
+        payload["chapter_id"] = "class-9-other"
+        artifact.write_text(json.dumps(payload), encoding="utf-8")
+        self.syllabus_path.unlink()
+        llm2 = MockLLM({"analysis": "noop", "files": {}})
+        with self.assertRaises(StageError):
+            self._run(llm2)
+        self.assertEqual(llm2.calls, [])
+        self.assertFalse(self.tracked_out.exists())
+        status = json.loads((self.run_ctx.dir / "status.json").read_text())
+        self.assertEqual(status["stages"]["09-review"]["state"], "failed")
+
     def test_resume_rechecks_a_rule_broken_fixer_draft(self) -> None:
         # A fixer page saved with unresolved deterministic rule hits must not
         # become a clean resume shortcut: final 09 re-runs the content rules on
@@ -838,6 +865,9 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
                 / "manifest.json"
             ).read_text()
         )
+        self.assertEqual(
+            self.run_ctx.load_stage_output("06-render")["manifest"], manifest
+        )
         # the appended block sits in its DECLARED section, not the last one
         self.assertIn("b-09", manifest["blocks"])
         self.assertEqual(manifest["blocks"]["b-09"]["section_id"], first)
@@ -867,6 +897,46 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         )
         self.assertEqual(review_out["verdict"], "pass")
 
+    def test_unknown_fixer_section_id_costs_the_round(self) -> None:
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        base_block = {
+            "id": "b-09",
+            "type": "text",
+            "spec": {"paragraphs": ["The commutator reverses the current."]},
+            "citations": [
+                {"claim_id": "claim-01", "source_id": "ncert", "locator": "page 97"}
+            ],
+        }
+        bad = {
+            "analysis": "declare a section that does not exist",
+            "files": {},
+            "blocks": [{**base_block, "section_id": "sec-99"}],
+            "concept_map": corrected,
+        }
+        good = {
+            "analysis": "declare the real first section",
+            "files": {},
+            "blocks": [{**base_block, "section_id": sections[0]}],
+            "concept_map": corrected,
+        }
+        self._run(TwoPlanLLM(bad, good))
+        history = json.loads(
+            (self.run_ctx.stage_dir("10-reviewfix") / "history.json").read_text()
+        )
+        self.assertTrue(
+            any("section_id" in hit for hit in history[0]["lint_hits"]),
+            history[0]["lint_hits"],
+        )
+        render_out = self.run_ctx.load_stage_output("06-render")
+        manifest = render_out["manifest"]
+        self.assertEqual(manifest["blocks"]["b-09"]["section_id"], sections[0])
+        from factory.hooks import hook_issues
+
+        html = (Path(render_out["topic_dir"]) / "index.html").read_text()
+        self.assertEqual(hook_issues(html, manifest), [])
+
     # ------------------------------- section-scoped keyword coverage (#118)
     def test_remap_without_teaching_is_flagged_by_the_scoped_gate(self) -> None:
         # seeded "remap without teaching" defect: k1's keyword (commutator)
@@ -875,6 +945,7 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         # pass - that was the pre-#118 behavior).
         two_concepts = {
             "chapter_id": "class-9-motion",
+            "class": 9,
             "title": "Motion",
             "concepts": [
                 {

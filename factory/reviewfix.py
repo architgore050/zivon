@@ -203,6 +203,10 @@ def run(
             encoding="utf-8",
         )
         render_out["manifest"] = refreshed
+        # Keep the resumable render artifact coherent with the corrected
+        # draft. A filtered 09/10 resume otherwise loads this stale manifest
+        # while _preferred_blocks loads the corrected page.
+        run_ctx.save_stage_output("06-render", render_out)
     _rebuild_html_if_needed(cfg, render_out, topic_dir, blocks)
     if merged_blocks is not None:
         # Hook check AFTER the rebuild: every block of the merged draft must be
@@ -218,6 +222,9 @@ def run(
                 f"{missing_hooks} - the manifest and the page disagree; re-emit "
                 "the body from your corrected specs"
             )
+        from .hooks import hook_issues
+
+        lint_hits.extend(hook_issues(html_after, render_out["manifest"]))
         # Full deterministic rule suite on the MERGED draft (issue #118
         # review follow-up, major): the fixer's corrections are page content
         # like any other - an uncited teaching block or a broken answer key

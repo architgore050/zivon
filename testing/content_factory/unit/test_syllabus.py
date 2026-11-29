@@ -9,6 +9,7 @@ the durable/atomic tracked-map persistence contract.
 
 from __future__ import annotations
 
+import copy
 import dataclasses
 import json
 import os
@@ -47,7 +48,19 @@ def _tmp_cfg(chapters: list[dict], *, corrupt: bool = False) -> Config:
         path.write_text("{not json", encoding="utf-8")
     else:
         path.write_text(
-            json.dumps({"classes": [{"class": 9, "chapters": chapters}]}),
+            json.dumps(
+                {
+                    "classes": [
+                        {
+                            "class": 9,
+                            "chapters": [
+                                {**chapter, "class": chapter.get("class", 9)}
+                                for chapter in chapters
+                            ],
+                        }
+                    ]
+                }
+            ),
             encoding="utf-8",
         )
     return cfg
@@ -163,6 +176,8 @@ class TestSyllabusStates(unittest.TestCase):
             {"classes": None},
             {"classes": [{"class": 9, "chapters": None}]},
             {"classes": [{"class": 9, "chapters": [{"title": "No id"}]}]},
+            {"classes": [{"chapters": []}]},
+            {"classes": [{"class": "9", "chapters": []}]},
             {
                 "classes": [
                     {
@@ -171,7 +186,84 @@ class TestSyllabusStates(unittest.TestCase):
                             {
                                 "chapter_id": "class-9-bad",
                                 "title": "Bad",
-                                "concepts": ["not-a-record"],
+                                "concepts": [],
+                            }
+                        ],
+                    }
+                ]
+            },
+            {
+                "classes": [
+                    {
+                        "class": 9,
+                        "chapters": [
+                            {
+                                "chapter_id": "class-9-bad",
+                                "class": 10,
+                                "title": "Bad",
+                                "concepts": [],
+                            }
+                        ],
+                    }
+                ]
+            },
+            {
+                "classes": [
+                    {
+                        "class": 9,
+                        "chapters": [
+                            {
+                                "chapter_id": "class-9-bad",
+                                "class": 9,
+                                "title": 7,
+                                "concepts": [],
+                            }
+                        ],
+                    }
+                ]
+            },
+            {
+                "classes": [
+                    {
+                        "class": 9,
+                        "chapters": [
+                            {
+                                "chapter_id": "class-9-bad",
+                                "class": 9,
+                                "title": "Bad",
+                                "aliases": 7,
+                                "concepts": [],
+                            }
+                        ],
+                    }
+                ]
+            },
+            {
+                "classes": [
+                    {
+                        "class": 9,
+                        "chapters": [
+                            {
+                                "chapter_id": "class-9-bad",
+                                "class": 9,
+                                "title": "Bad",
+                                "aliases": ["same", "same"],
+                                "concepts": [],
+                            }
+                        ],
+                    }
+                ]
+            },
+            {
+                "classes": [
+                    {
+                        "class": 9,
+                        "chapters": [
+                            {
+                                "chapter_id": "class-9-bad",
+                                "class": 9,
+                                "title": "Bad",
+                                "concepts": [{"concept_id": 7, "title": "Bad concept"}],
                             }
                         ],
                     }
@@ -287,6 +379,33 @@ class TestTrackedMapPersistence(unittest.TestCase):
             syllabus.write_tracked_map(
                 cfg, run_ctx, self._render_out(), {"sec-01": "k1"}
             )
+
+    def test_durable_payload_validation_rejects_wrong_identity_and_shapes(self):
+        cfg = self._cfg_with_chapter()
+        run_ctx = self._run_ctx(cfg)
+        payload = syllabus.tracked_map_payload_for_run(
+            cfg, run_ctx, self._render_out(), {"sec-01": "k1"}
+        )
+        self.assertTrue(syllabus.valid_tracked_map_payload(payload))
+        expected = {
+            "chapter_id": payload["chapter_id"],
+            "lesson_topic_slug": payload["lesson_topic_slug"],
+            "lesson_manifest": payload["lesson_manifest"],
+        }
+        for mutate in (
+            lambda p: p.pop("chapter_id"),
+            lambda p: p.update(chapter_id="class-9-other"),
+            lambda p: p.update(chapter_id="../escape"),
+            lambda p: p.update(lesson_topic_slug="other-topic"),
+            lambda p: p.update(section_concept_map=[]),
+            lambda p: p.update(notes=7),
+        ):
+            with self.subTest(mutate=mutate):
+                candidate = copy.deepcopy(payload)
+                mutate(candidate)
+                self.assertFalse(
+                    syllabus.valid_tracked_map_payload(candidate, **expected)
+                )
 
     def test_durable_run_artifact_round_trips_the_payload(self):
         cfg = self._cfg_with_chapter()
