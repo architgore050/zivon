@@ -155,6 +155,34 @@ class TestSyllabusStates(unittest.TestCase):
         self.assertEqual(syllabus.syllabus_state(cfg), "corrupt")
         self.assertIsNone(syllabus.load_syllabus(cfg))
 
+    def test_structurally_corrupt_syllabus_is_corrupt_not_ok(self):
+        cfg = _tmp_cfg([])
+        path = cfg.root / "sources" / "syllabus" / "syllabus.json"
+        for payload in (
+            [1],
+            {"classes": None},
+            {"classes": [{"class": 9, "chapters": None}]},
+            {"classes": [{"class": 9, "chapters": [{"title": "No id"}]}]},
+            {
+                "classes": [
+                    {
+                        "class": 9,
+                        "chapters": [
+                            {
+                                "chapter_id": "class-9-bad",
+                                "title": "Bad",
+                                "concepts": ["not-a-record"],
+                            }
+                        ],
+                    }
+                ]
+            },
+        ):
+            with self.subTest(payload=payload):
+                path.write_text(json.dumps(payload), encoding="utf-8")
+                self.assertEqual(syllabus.syllabus_state(cfg), "corrupt")
+                self.assertIsNone(syllabus.load_syllabus(cfg))
+
 
 class TestCuratedConceptRecords(unittest.TestCase):
     def test_records_carry_title_and_description(self):

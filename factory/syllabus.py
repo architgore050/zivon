@@ -47,14 +47,34 @@ def _syllabus_path(cfg: Config) -> Path:
     return cfg.repo_path(str(DEFAULT_SYLLABUS_REL))
 
 
+def _valid_syllabus(data: Any) -> bool:
+    """Structural validation for the tracked syllabus shape we consume."""
+    if not isinstance(data, dict) or not isinstance(data.get("classes"), list):
+        return False
+    for entry in data["classes"]:
+        if not isinstance(entry, dict) or not isinstance(entry.get("chapters"), list):
+            return False
+        for chapter in entry["chapters"]:
+            if not isinstance(chapter, dict) or not chapter.get("chapter_id"):
+                return False
+            concepts = chapter.get("concepts", [])
+            if not isinstance(concepts, list):
+                return False
+            for concept in concepts:
+                if not isinstance(concept, dict) or not concept.get("concept_id"):
+                    return False
+    return True
+
+
 def load_syllabus(cfg: Config) -> dict[str, Any] | None:
     path = _syllabus_path(cfg)
     if not path.is_file():
         return None
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
     except json.JSONDecodeError:
         return None
+    return data if _valid_syllabus(data) else None
 
 
 def syllabus_state(cfg: Config) -> str:
@@ -65,11 +85,7 @@ def syllabus_state(cfg: Config) -> str:
     path = _syllabus_path(cfg)
     if not path.is_file():
         return "missing"
-    try:
-        json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError:
-        return "corrupt"
-    return "ok"
+    return "ok" if load_syllabus(cfg) is not None else "corrupt"
 
 
 def _iter_chapters(cfg: Config) -> list[tuple[str | None, dict[str, Any]]]:
