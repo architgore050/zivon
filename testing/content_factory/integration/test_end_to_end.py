@@ -337,11 +337,17 @@ class TestEndToEnd(unittest.TestCase):
             )
         )
         for stage in ("00-ingest", "01-locate", "02-generate", "03-check", "09-review"):
-            self.assertEqual(
-                status["stages"][stage]["detail"],
-                "resumed from previous attempt",
-                stage,
-            )
+            self.assertEqual(status["stages"][stage]["state"], "ok", stage)
+            if stage == "09-review":
+                self.assertIn(
+                    "deterministic gate passed", status["stages"][stage]["detail"]
+                )
+            else:
+                self.assertEqual(
+                    status["stages"][stage]["detail"],
+                    "resumed from previous attempt",
+                    stage,
+                )
         report = json.loads(
             (self.tmp / "runs" / "e2e-resume" / "run_report.json").read_text(
                 encoding="utf-8"

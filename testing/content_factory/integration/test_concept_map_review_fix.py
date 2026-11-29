@@ -875,6 +875,42 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
             ]
         )
 
+    def test_saved_pass_resume_revalidates_deterministic_rules(self) -> None:
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        block = {
+            "id": "b-09",
+            "type": "text",
+            "spec": {"paragraphs": ["The commutator reverses the current."]},
+            "citations": [
+                {"claim_id": "claim-01", "source_id": "ncert", "locator": "page 97"}
+            ],
+            "section_id": sections[0],
+        }
+        plan = {
+            "analysis": "add cited teaching content",
+            "files": {},
+            "blocks": [block],
+            "concept_map": corrected,
+        }
+        self._run(MockLLM(plan))
+        # Simulate a legacy/tampered already-ok run whose adopted draft violates
+        # the deterministic citation rule. Resume must not trust status alone.
+        fix_path = self.run_ctx.stage_dir("10-reviewfix") / "output.json"
+        fix_out = json.loads(fix_path.read_text())
+        next(b for b in fix_out["page"]["blocks"] if b["id"] == "b-09")[
+            "citations"
+        ] = []
+        fix_path.write_text(json.dumps(fix_out), encoding="utf-8")
+        llm = MockLLM(plan)
+        self._run(llm)
+        self.assertIn("10-reviewfix", llm.calls)
+        review_out = json.loads(
+            (self.run_ctx.stage_dir("09-review") / "output.json").read_text()
+        )
+        self.assertEqual(review_out["verdict"], "pass")
+
     # ------------------------- full rule suite on fixer corrections (#118)
     def test_uncited_fixer_block_costs_the_round_and_feeds_back(self) -> None:
         # issue #118 review follow-up (major): a fixer correction that

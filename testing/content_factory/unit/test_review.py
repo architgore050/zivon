@@ -151,6 +151,15 @@ class TestReviewCalls(unittest.TestCase):
             concept_map=concept_map,
         )
 
+    def test_corrupt_syllabus_fails_before_review_model_calls(self) -> None:
+        stub = StubLLM()
+        with (
+            mock.patch("factory.syllabus.syllabus_state", return_value="corrupt"),
+            self.assertRaises(StageError),
+        ):
+            self._review(stub)
+        self.assertEqual(stub.calls, [])
+
     def test_missing_content_rule_inputs_fail_before_model_calls(self) -> None:
         empty_ctx = RunContext(self.tmp / "isolated-runs", "t-review-missing-inputs")
         stub = StubLLM()
@@ -173,7 +182,14 @@ class TestReviewCalls(unittest.TestCase):
             self.run_ctx, bad_blocks, load("gt.json")
         )
         self.assertTrue(findings)
-        jsonschema.validate({"verdict": "fail", "issues": findings}, REVIEW_REPORT)
+        jsonschema.validate(
+            {
+                "review_contract_version": "2",
+                "verdict": "fail",
+                "issues": findings,
+            },
+            REVIEW_REPORT,
+        )
 
     # ------------------------------------------------------ the context split
     def test_two_calls_with_own_stage_tags_and_schema(self):

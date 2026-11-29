@@ -57,6 +57,7 @@ from .llm import LLMClient
 from .schemas import REVIEW_CALL_REPORT
 
 STAGE_ID = "09-review"
+REVIEW_CONTRACT_VERSION = "2"
 
 REVIEWABLE = ("index.html", "page.js", "page.css")
 
@@ -245,26 +246,24 @@ def run(
     # the facts reviewer's concept context and for the deterministic gate.
     manifest = render_out.get("manifest") or {}
     chapter_title = str((manifest.get("chapter") or {}).get("title") or "")
+    state = syllabus.syllabus_state(cfg)
+    if state != "ok":
+        raise StageError(
+            STAGE_ID,
+            f"tracked syllabus is {state} ({syllabus.DEFAULT_SYLLABUS_REL}); "
+            "refusing final review without a reliable concept vocabulary",
+            artifacts_dir=str(run_ctx.stage_dir(STAGE_ID)),
+        )
     ch = syllabus.resolve_chapter(cfg, chapter_title, manifest.get("class"))
     curated_records = syllabus.curated_concepts(cfg, ch["chapter_id"]) if ch else []
     curated = [c["concept_id"] for c in curated_records]
     concept_context = _concept_context_text(concept_map, curated_records)
     if ch is None:
-        # Distinct degraded states, never conflated (issue #118): an unreadable
-        # syllabus is NOT the same as a chapter the syllabus does not curate.
-        state = syllabus.syllabus_state(cfg)
-        if state != "ok":
-            print(
-                f"[{STAGE_ID}] concept coverage: tracked syllabus is {state} "
-                f"({syllabus.DEFAULT_SYLLABUS_REL}); nothing to verify the map "
-                "against - fix the tracked sources and re-trigger"
-            )
-        else:
-            print(
-                f"[{STAGE_ID}] concept coverage: chapter '{chapter_title}' is not "
-                "in the tracked syllabus; an emitted map is still verified, but "
-                "no curated vocabulary is enforced"
-            )
+        print(
+            f"[{STAGE_ID}] concept coverage: chapter '{chapter_title}' is not "
+            "in the tracked syllabus; an emitted map is still verified, but "
+            "no curated vocabulary is enforced"
+        )
 
     # Attempt artifacts namespace per call: attempts/facts/attempt-NN,
     # attempts/design/attempt-NN (re-reviews: attempts/round-01-facts/...).
@@ -396,6 +395,7 @@ def run(
     # model-found); majors are advisory.
     has_fatal = any(i["severity"] == "fatal" for i in issues)
     report: dict[str, Any] = {
+        "review_contract_version": REVIEW_CONTRACT_VERSION,
         "verdict": "fail" if rule_issues or has_fatal else "pass",
         "issues": rule_issues + issues,
     }
@@ -593,6 +593,69 @@ def _content_rule_findings(
             finding["block_id"] = issue["block_id"]
         findings.append(finding)
     return findings
+
+
+def deterministic_report(
+    cfg: Config,
+    run_ctx: RunContext,
+    blocks: dict[str, Any],
+    render_out: dict[str, Any],
+    ground_truth: dict[str, Any],
+    concept_map: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Final 09 deterministic gate, without model calls.
+
+    Accepted saved-pass resumes run this before honoring the previous verdict;
+    any failure enters the same bounded 10-reviewfix loop as a fresh review.
+    """
+    topic_dir = Path(render_out["topic_dir"])
+    all_hits: list[str] = []
+    for name in REVIEWABLE:
+        path = topic_dir / name
+        if path.exists():
+            all_hits += lint_file(path)
+    if all_hits:
+        raise LintError(
+            STAGE_ID,
+            "final files violate hard lints:\n" + "\n".join(all_hits),
+            artifacts_dir=str(run_ctx.stage_dir(STAGE_ID)),
+        )
+    static_issues = [
+        {"severity": "fatal", "category": "other", "message": issue}
+        for issue in _static_review_findings(topic_dir)
+    ]
+    content_issues = _content_rule_findings(run_ctx, blocks, ground_truth)
+    manifest = render_out.get("manifest") or {}
+    chapter_title = str((manifest.get("chapter") or {}).get("title") or "")
+    state = syllabus.syllabus_state(cfg)
+    if state != "ok":
+        raise StageError(
+            STAGE_ID,
+            f"tracked syllabus is {state} ({syllabus.DEFAULT_SYLLABUS_REL})",
+            artifacts_dir=str(run_ctx.stage_dir(STAGE_ID)),
+        )
+    ch = syllabus.resolve_chapter(cfg, chapter_title, manifest.get("class"))
+    curated = syllabus.curated_concept_ids(cfg, ch["chapter_id"]) if ch else []
+    concept_issues = [
+        {"severity": "fatal", "category": "concept_map", "message": problem}
+        for problem in concept_map_verify.concept_coverage_problems(
+            manifest=manifest,
+            blocks=blocks,
+            concept_map=concept_map,
+            curated_concepts=curated,
+        )
+    ]
+    issues = static_issues + content_issues + concept_issues
+    report: dict[str, Any] = {
+        "review_contract_version": REVIEW_CONTRACT_VERSION,
+        "verdict": "fail" if issues else "pass",
+        "issues": issues,
+    }
+    if concept_map is not None:
+        report["concept_map"] = concept_map
+        if ch is not None:
+            report["concept_map_chapter_id"] = ch["chapter_id"]
+    return report
 
 
 def _system(tag: str, role: str) -> str:

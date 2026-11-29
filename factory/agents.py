@@ -24,6 +24,7 @@ from . import checks, syllabus
 from .artifacts import RunContext
 from .config import Config
 from .design import design_context, palette_text
+from .errors import StageError
 from .ledger import issue_entry
 from .llm import LLMClient
 from .schemas import CHECK_REPORT, GENERATED, REPAIR
@@ -81,6 +82,13 @@ def _concept_map_block(cfg: Config, chapter: dict[str, Any]) -> str:
     construction. The contract is branched (issue #118): a chapter the tracked
     syllabus does not cover - or covers with zero curated concepts - is told
     the empty map is VALID; only a curated chapter owes a full map."""
+    state = syllabus.syllabus_state(cfg)
+    if state != "ok":
+        raise StageError(
+            "02-generate",
+            f"tracked syllabus is {state} ({syllabus.DEFAULT_SYLLABUS_REL}); "
+            "refusing to generate without a reliable concept vocabulary",
+        )
     ch = syllabus.resolve_chapter(
         cfg, str(chapter.get("title") or ""), chapter.get("class")
     )

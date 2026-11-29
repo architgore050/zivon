@@ -453,9 +453,10 @@ FIX_PLAN = {
 REVIEW_REPORT = {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
-    "required": ["verdict", "issues"],
+    "required": ["review_contract_version", "verdict", "issues"],
     "additionalProperties": False,
     "properties": {
+        "review_contract_version": {"const": "2"},
         "verdict": {"enum": ["pass", "fail"]},
         "issues": {
             "type": "array",

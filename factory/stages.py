@@ -110,11 +110,11 @@ from .schemas import REVIEW_REPORT
 # (numeric-check answer = bare number; diagram CONTENT law; axis-follows-data
 # and graph-content review; in-figure-label legibility). Version-8 pages were
 # titled and slugged by the model's headline - re-trigger with --fresh.
-# (2026-11-25, pipeline-produced section -> curated-concept map): 02-generate
-# now emits GENERATED.concept_map and 09-review verifies it; the write of the
-# tracked sources/syllabus/chapters/<chapter_id>.concept-map.json happens in
-# stages.py on a passing review. The new key is optional - existing v9 run
-# dirs and pages stay valid, so no bump here.
+# (2026-11-29, issue #118 review hardening): deterministic final-gate checks
+# now run on accepted saved-pass resumes, syllabus data fails closed, map writes
+# are race-safe, and A2 resolves long-title canonical identities. The pipeline
+# artifact shape stays v9; reports carry REVIEW_CONTRACT_VERSION=2 and legacy
+# reports without it fail closed.
 PIPELINE_VERSION = "9"
 
 STAGE_ORDER = [
@@ -429,20 +429,13 @@ def _retry_map_persistence(cfg: Config, run_ctx: RunContext) -> None:
             syllabus.write_run_artifact(run_ctx, payload)
         path = syllabus.tracked_map_path(cfg, payload["chapter_id"])
         try:
-            current = (
+            before = (
                 json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
             )
         except json.JSONDecodeError:
-            current = None
-        if current != payload:
-            syllabus.write_concept_map(
-                cfg,
-                chapter_id=payload["chapter_id"],
-                section_concept_map=payload["section_concept_map"],
-                lesson_topic_slug=payload.get("lesson_topic_slug"),
-                lesson_manifest=payload.get("lesson_manifest"),
-                notes=payload.get("notes") or "",
-            )
+            before = None
+        syllabus.sync_tracked_map(cfg, payload)
+        if before != payload:
             print(
                 "[09-review] resume: re-persisted the verified concept map from "
                 "the saved passing report"
@@ -618,6 +611,37 @@ def run_pipeline(
             ground_truth = generated["ground_truth"]
             lesson = generated["lesson"]
             blocks = _preferred_blocks(run_ctx, generated["blocks"])
+
+    def prepare_review_state() -> dict[str, str]:
+        """Make blocks, manifest and HTML coherent before any final review."""
+        nonlocal render_out
+        load_preferred_review_inputs()
+        if render_out is None:
+            render_out = run_ctx.load_stage_output("06-render")
+        assert blocks is not None and lesson is not None
+        refreshed = render.refresh_manifest(render_out, blocks, lesson)
+        if refreshed != render_out.get("manifest"):
+            render_out["manifest"] = refreshed
+            run_ctx.save_stage_output("06-render", render_out)
+            topic_manifest = Path(render_out["topic_dir"]) / "manifest.json"
+            topic_manifest.write_text(
+                json.dumps(refreshed, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+        topic_dir = Path(render_out["topic_dir"])
+        fixloop._rebuild_html_if_needed(cfg, render_out, topic_dir, blocks)
+        hook_problems = hooks.hook_issues(
+            (topic_dir / "index.html").read_text(encoding="utf-8"),
+            render_out["manifest"],
+        )
+        if hook_problems:
+            raise StageError(
+                "09-review",
+                "resume: rebuilt page and manifest disagree: "
+                + "; ".join(hook_problems),
+                artifacts_dir=str(run_ctx.stage_dir("09-review")),
+            )
+        return _effective_concept_map(run_ctx)
 
     try:
         if wanted("00-ingest") and not resumed("00-ingest"):
@@ -983,220 +1007,199 @@ def run_pipeline(
 
         gate_active = wanted("09-review") or wanted("10-reviewfix")
         review_resumed = gate_active and resume and run_ctx.stage_ok("09-review")
-        if review_resumed:
-            # issue #118: a resumed PASSING review retries the tracked-map
-            # persistence from its saved report (missing/stale tracked file).
-            # `stage_ok` is a read-only predicate: unlike `resumed()`, it does
-            # not emit a success transition before persistence has succeeded.
-            load_preferred_review_inputs()
-            _retry_map_persistence(cfg, run_ctx)
-            run_ctx.mark_stage(
-                "09-review", "ok", detail="resumed from previous attempt"
-            )
         saved_report = (
             _stage_output_json(run_ctx, "09-review")
             if gate_active and not review_resumed
             else None
         )
-        if gate_active and not review_resumed:
-            if saved_report is not None and saved_report.get("verdict") == "pass":
-                # issue #118 review follow-up (major): a saved PASSING report
-                # resumes the persistence FIRST, independently of the stage
-                # status - a map_persistence_failed stage reads failed here,
-                # and re-running the facts/design review would spend two model
-                # calls re-deriving a verdict that is already on disk. Zero
-                # model calls: persistence retry (which raises on a still
-                # broken mount, keeping the run failed loudly), then ok - the
-                # stage is marked ok only after durable persistence succeeded.
-                load_preferred_review_inputs()
-                _retry_map_persistence(cfg, run_ctx)
-                run_ctx.mark_stage(
-                    "09-review",
-                    "ok",
-                    detail="resumed: map persisted from the saved passing report",
+        prechecked_report: dict[str, Any] | None = None
+        effective_concept_map: dict[str, str] = {}
+        if gate_active:
+            if review_resumed or (
+                saved_report is not None and saved_report.get("verdict") == "pass"
+            ):
+                # A saved pass is evidence, not a bypass: require a valid report
+                # and re-run every deterministic final check on the adopted draft.
+                _validated_passing_review_report(run_ctx)
+            effective_concept_map = prepare_review_state()
+            assert (
+                blocks is not None
+                and render_out is not None
+                and ground_truth is not None
+            )
+            if review_resumed or (
+                saved_report is not None and saved_report.get("verdict") == "pass"
+            ):
+                prechecked_report = review.deterministic_report(
+                    cfg,
+                    run_ctx,
+                    blocks,
+                    render_out,
+                    ground_truth,
+                    effective_concept_map,
                 )
-                print(
-                    "[09-review] resume: recovered the saved passing report "
-                    "with zero model calls (map persistence retried first)"
-                )
-            else:
-                load_preferred_review_inputs()
-                if render_out is None:
-                    render_out = run_ctx.load_stage_output("06-render")
-                # A filtered resume can pair corrected blocks with an older
-                # 06-render manifest. Re-derive the manifest from the exact
-                # adopted draft before any concept check, and persist the
-                # coherent render artifact for the next resume.
-                if blocks is not None:
-                    refreshed = render.refresh_manifest(render_out, blocks, lesson)
-                    if refreshed != render_out.get("manifest"):
-                        render_out["manifest"] = refreshed
-                        run_ctx.save_stage_output("06-render", render_out)
-                        topic_manifest = Path(render_out["topic_dir"]) / "manifest.json"
-                        topic_manifest.write_text(
-                            json.dumps(refreshed, indent=2, ensure_ascii=False) + "\n",
-                            encoding="utf-8",
-                        )
-                    # Close the reviewfix crash window: the adopted draft is
-                    # authoritative, so rebuild HTML from it and enforce exact
-                    # HTML/manifest hook parity before final review.
-                    topic_dir = Path(render_out["topic_dir"])
-                    fixloop._rebuild_html_if_needed(cfg, render_out, topic_dir, blocks)
-                    hook_problems = hooks.hook_issues(
-                        (topic_dir / "index.html").read_text(encoding="utf-8"),
-                        render_out["manifest"],
+                run_ctx.save_stage_output("09-review", prechecked_report)
+                if prechecked_report["verdict"] == "pass":
+                    _retry_map_persistence(cfg, run_ctx)
+                    run_ctx.mark_stage(
+                        "09-review",
+                        "ok",
+                        detail="resumed: deterministic gate passed; map persisted",
                     )
-                    if hook_problems:
-                        raise StageError(
-                            "09-review",
-                            "resume: rebuilt page and manifest disagree: "
-                            + "; ".join(hook_problems),
-                            artifacts_dir=str(run_ctx.stage_dir("09-review")),
-                        )
-                # Effective concept map (section -> curated concept): the map the
-                # last 10-reviewfix round corrected, else the map the last review
-                # judged, else 02-generate's emitted map - so a resume never
-                # restarts the loop from a stale map. A 10-reviewfix `concept_map`
-                # output replaces it for the next round and is persisted on final
-                # pass.
-                effective_concept_map = _effective_concept_map(run_ctx)
-                report = run_review_once(None)
-                rounds = 0
-                max_rounds = cfg.repair["code_rounds"]
-                stall_limit = cfg.repair["stall_rounds"]
-                best = _severity_score(
+                    print(
+                        "[09-review] resume: saved pass revalidated with zero "
+                        "model calls (deterministic gate + map persistence)"
+                    )
+                else:
+                    run_ctx.mark_stage(
+                        "09-review",
+                        "failed",
+                        detail=(
+                            f"verdict=fail issues={len(prechecked_report['issues'])}"
+                        ),
+                        reason_code="review_blocking",
+                        error_class=ErrorClass.GATE_FAIL,
+                    )
+        if gate_active and (
+            prechecked_report is None or prechecked_report["verdict"] == "fail"
+        ):
+            report = (
+                prechecked_report
+                if prechecked_report is not None
+                else run_review_once(None)
+            )
+            rounds = 0
+            max_rounds = cfg.repair["code_rounds"]
+            stall_limit = cfg.repair["stall_rounds"]
+            best = _severity_score(
+                [i for i in report["issues"] if i["severity"] in ("fatal", "major")]
+            )
+            stalls = 0
+            fix_feedback: list[str] = []
+            while (
+                (report["verdict"] == "fail" or fix_feedback)
+                and rounds < max_rounds
+                and stalls < stall_limit
+                and wanted("10-reviewfix")
+            ):
+                rounds += 1
+                tag = f"round-{rounds:02d}"
+                run_ctx.mark_stage("10-reviewfix", "running")
+                assert (
+                    ground_truth is not None
+                    and blocks is not None
+                    and render_out is not None
+                )
+                fix_out = reviewfix.run(
+                    cfg,
+                    run_ctx,
+                    llm,
+                    render_out,
+                    report,
+                    ground_truth,
+                    blocks,
+                    tag,
+                    extra_feedback=fix_feedback,
+                    concept_map=effective_concept_map,
+                )
+                fix_feedback = []
+                run_ctx.save_stage_output("10-reviewfix", fix_out)
+                if fix_out.get("concept_map") is not None:
+                    # Concept-map sync (optional): a corrected map from
+                    # 10-reviewfix becomes the EFFECTIVE map for re-review;
+                    # keys must match current section ids; no orphan/unknown;
+                    # recomputed every round; default keep previous.
+                    effective_concept_map = _normalize_concept_map(
+                        fix_out["concept_map"]
+                    )
+                if fix_out.get("page"):
+                    # Spec corrections adopted (2026-11-09): the corrected
+                    # draft IS the page from here on - the next re-review
+                    # judges the corrected specs, and a resume re-renders
+                    # from them instead of the superseded draft.
+                    blocks = fix_out["page"]
+                run_ctx.mark_stage(
+                    "10-reviewfix",
+                    "ok",
+                    detail=f"rounds={fix_out['rounds']}",
+                    attempts=fix_out["rounds"],
+                )
+                if fix_out["lint_hits"]:
+                    # The fix itself broke a hard lint: the NEXT round repairs
+                    # its own fix (errors-as-context). Re-reviewing lint-broken
+                    # code would waste a model call, so no re-review this round.
+                    fix_feedback = [
+                        "your previous fix violated hard lints: "
+                        + "; ".join(fix_out["lint_hits"])
+                    ]
+                    print(
+                        f"[10-reviewfix] {tag}: the fix violated hard lints -> "
+                        "the next round repairs its own fix"
+                    )
+                    continue
+                if not fix_out["perf_after_fix"]["pass"]:
+                    # A review fix that regressed the perf budget gets the
+                    # regression fed back as the next round's assignment
+                    # (2026-11-06) instead of killing the run.
+                    fix_feedback = [
+                        "your previous fix broke the perf budget: "
+                        + "; ".join(fix_out["perf_after_fix"]["failures"])
+                    ]
+                    print(
+                        f"[10-reviewfix] {tag}: the fix broke the perf budget -> "
+                        "the next round repairs the regression"
+                    )
+                    continue
+                prev = best
+                report = run_review_once(tag)
+                now = _severity_score(
                     [i for i in report["issues"] if i["severity"] in ("fatal", "major")]
                 )
-                stalls = 0
-                fix_feedback: list[str] = []
-                while (
-                    (report["verdict"] == "fail" or fix_feedback)
-                    and rounds < max_rounds
-                    and stalls < stall_limit
-                    and wanted("10-reviewfix")
-                ):
-                    rounds += 1
-                    tag = f"round-{rounds:02d}"
-                    run_ctx.mark_stage("10-reviewfix", "running")
-                    assert (
-                        ground_truth is not None
-                        and blocks is not None
-                        and render_out is not None
+                if now < best:
+                    best, stalls = now, 0
+                else:
+                    stalls += 1
+                corrected = "blocks-corrected " if fix_out.get("page") else ""
+                print(
+                    f"[10-reviewfix] round {rounds}/{max_rounds}: {corrected}review "
+                    f"issue score {prev} -> {now} (best {best}; no-progress streak "
+                    f"{stalls}/{stall_limit})"
+                )
+            # 2026-11-25: the section -> curated-concept map has a pipeline
+            # producer now (see the PIPELINE_VERSION note). Persistence moved
+            # INTO run_review_once (issue #118): the verified map is written
+            # (durable artifact + tracked sources) BEFORE the stage is marked
+            # ok, so a passing review can never resume without its map.
+            if report["verdict"] == "fail" or fix_feedback:
+                reason = (
+                    f"progress plateaued: {stalls} consecutive re-review(s) with "
+                    f"no improvement (best issue score {best})"
+                    if stalls >= stall_limit
+                    else f"fix-round cap {max_rounds} reached"
+                )
+                log_event(
+                    "factory.repair.exhausted",
+                    {
+                        "plateau": stalls >= stall_limit,
+                        "cap_hit": rounds >= max_rounds,
+                    },
+                    stage="09-review",
+                    error_class=ErrorClass.REPAIR_EXHAUSTED,
+                )
+                raise StageError(
+                    "09-review",
+                    f"code review still failing after {rounds} fix round(s) - "
+                    f"{reason}: "
+                    + "; ".join(i["message"][:160] for i in report["issues"])
+                    + (
+                        " | last fix unresolved: " + "; ".join(fix_feedback)
+                        if fix_feedback
+                        else ""
                     )
-                    fix_out = reviewfix.run(
-                        cfg,
-                        run_ctx,
-                        llm,
-                        render_out,
-                        report,
-                        ground_truth,
-                        blocks,
-                        tag,
-                        extra_feedback=fix_feedback,
-                        concept_map=effective_concept_map,
-                    )
-                    fix_feedback = []
-                    run_ctx.save_stage_output("10-reviewfix", fix_out)
-                    if fix_out.get("concept_map") is not None:
-                        # Concept-map sync (optional): a corrected map from
-                        # 10-reviewfix becomes the EFFECTIVE map for re-review;
-                        # keys must match current section ids; no orphan/unknown;
-                        # recomputed every round; default keep previous.
-                        effective_concept_map = _normalize_concept_map(
-                            fix_out["concept_map"]
-                        )
-                    if fix_out.get("page"):
-                        # Spec corrections adopted (2026-11-09): the corrected
-                        # draft IS the page from here on - the next re-review
-                        # judges the corrected specs, and a resume re-renders
-                        # from them instead of the superseded draft.
-                        blocks = fix_out["page"]
-                    run_ctx.mark_stage(
-                        "10-reviewfix",
-                        "ok",
-                        detail=f"rounds={fix_out['rounds']}",
-                        attempts=fix_out["rounds"],
-                    )
-                    if fix_out["lint_hits"]:
-                        # The fix itself broke a hard lint: the NEXT round repairs
-                        # its own fix (errors-as-context). Re-reviewing lint-broken
-                        # code would waste a model call, so no re-review this round.
-                        fix_feedback = [
-                            "your previous fix violated hard lints: "
-                            + "; ".join(fix_out["lint_hits"])
-                        ]
-                        print(
-                            f"[10-reviewfix] {tag}: the fix violated hard lints -> "
-                            "the next round repairs its own fix"
-                        )
-                        continue
-                    if not fix_out["perf_after_fix"]["pass"]:
-                        # A review fix that regressed the perf budget gets the
-                        # regression fed back as the next round's assignment
-                        # (2026-11-06) instead of killing the run.
-                        fix_feedback = [
-                            "your previous fix broke the perf budget: "
-                            + "; ".join(fix_out["perf_after_fix"]["failures"])
-                        ]
-                        print(
-                            f"[10-reviewfix] {tag}: the fix broke the perf budget -> "
-                            "the next round repairs the regression"
-                        )
-                        continue
-                    prev = best
-                    report = run_review_once(tag)
-                    now = _severity_score(
-                        [
-                            i
-                            for i in report["issues"]
-                            if i["severity"] in ("fatal", "major")
-                        ]
-                    )
-                    if now < best:
-                        best, stalls = now, 0
-                    else:
-                        stalls += 1
-                    corrected = "blocks-corrected " if fix_out.get("page") else ""
-                    print(
-                        f"[10-reviewfix] round {rounds}/{max_rounds}: {corrected}review "
-                        f"issue score {prev} -> {now} (best {best}; no-progress streak "
-                        f"{stalls}/{stall_limit})"
-                    )
-                # 2026-11-25: the section -> curated-concept map has a pipeline
-                # producer now (see the PIPELINE_VERSION note). Persistence moved
-                # INTO run_review_once (issue #118): the verified map is written
-                # (durable artifact + tracked sources) BEFORE the stage is marked
-                # ok, so a passing review can never resume without its map.
-                if report["verdict"] == "fail" or fix_feedback:
-                    reason = (
-                        f"progress plateaued: {stalls} consecutive re-review(s) with "
-                        f"no improvement (best issue score {best})"
-                        if stalls >= stall_limit
-                        else f"fix-round cap {max_rounds} reached"
-                    )
-                    log_event(
-                        "factory.repair.exhausted",
-                        {
-                            "plateau": stalls >= stall_limit,
-                            "cap_hit": rounds >= max_rounds,
-                        },
-                        stage="09-review",
-                        error_class=ErrorClass.REPAIR_EXHAUSTED,
-                    )
-                    raise StageError(
-                        "09-review",
-                        f"code review still failing after {rounds} fix round(s) - "
-                        f"{reason}: "
-                        + "; ".join(i["message"][:160] for i in report["issues"])
-                        + (
-                            " | last fix unresolved: " + "; ".join(fix_feedback)
-                            if fix_feedback
-                            else ""
-                        )
-                        + " - the fixed page files are kept: re-trigger the same "
-                        "chapter+class to RESUME with a fresh fix budget",
-                        artifacts_dir=str(run_ctx.stage_dir("09-review")),
-                    )
+                    + " - the fixed page files are kept: re-trigger the same "
+                    "chapter+class to RESUME with a fresh fix budget",
+                    artifacts_dir=str(run_ctx.stage_dir("09-review")),
+                )
 
         # ---- 10a..10d: build-time localization sub-graph (ADR-0021) --------
         if (
