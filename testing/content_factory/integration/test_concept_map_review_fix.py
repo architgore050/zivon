@@ -170,7 +170,12 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         self.tracked_out.parent.mkdir(parents=True, exist_ok=True)
         self.addCleanup(lambda: self.tracked_out.unlink(missing_ok=True))
 
-    def _run(self, llm: MockLLM, run_id: str | None = None) -> dict[str, Any]:
+    def _run(
+        self,
+        llm: MockLLM,
+        run_id: str | None = None,
+        only_stages: list[str] | None = None,
+    ) -> dict[str, Any]:
         tracked = (
             self.tracked_path
             if getattr(self, "tracked_path", None)
@@ -197,7 +202,7 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
                 "Motion",
                 None,
                 run_id or self.run_id,
-                only_stages=["09-review", "10-reviewfix"],
+                only_stages=only_stages or ["09-review", "10-reviewfix"],
             )
 
     # ------------------------------------------------- concept_map fatal routing
@@ -536,6 +541,129 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         )
         status = json.loads((self.run_ctx.dir / "status.json").read_text())
         self.assertEqual(status["stages"]["09-review"]["state"], "failed")
+
+    def test_already_ok_resume_rejects_a_corrupt_review_report(self) -> None:
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        llm = MockLLM(
+            {
+                "analysis": "map every section to the one curated concept",
+                "files": {},
+                "concept_map": corrected,
+            }
+        )
+        self._run(llm)
+        report_path = self.run_ctx.stage_dir("09-review") / "output.json"
+        report_path.write_text("{corrupt", encoding="utf-8")
+        self.tracked_out.unlink(missing_ok=True)
+        (self.run_ctx.stage_dir("09-review") / "concept-map.json").unlink(
+            missing_ok=True
+        )
+        llm2 = MockLLM({"analysis": "noop", "files": {}})
+        with self.assertRaises(StageError):
+            self._run(llm2)
+        self.assertEqual(llm2.calls, [])
+        status = json.loads((self.run_ctx.dir / "status.json").read_text())
+        self.assertEqual(status["stages"]["09-review"]["state"], "failed")
+
+    def test_filtered_resume_closes_the_render_reviewfix_crash_window(self) -> None:
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        plan = {
+            "analysis": "add a teaching block, then crash before fixer output saves",
+            "files": {},
+            "blocks": [
+                {
+                    "id": "b-09",
+                    "type": "text",
+                    "spec": {"paragraphs": ["The commutator reverses the current."]},
+                    "citations": [
+                        {
+                            "claim_id": "claim-01",
+                            "source_id": "ncert",
+                            "locator": "page 97",
+                        }
+                    ],
+                    "section_id": sections[0],
+                }
+            ],
+            "concept_map": corrected,
+        }
+        original_save = RunContext.save_stage_output
+
+        def crash_before_fixer_save(ctx, stage_id, output):
+            if stage_id == "10-reviewfix":
+                raise KeyboardInterrupt
+            return original_save(ctx, stage_id, output)
+
+        with (
+            mock.patch.object(RunContext, "save_stage_output", crash_before_fixer_save),
+            self.assertRaises(KeyboardInterrupt),
+        ):
+            self._run(MockLLM(plan))
+        self.assertFalse(
+            (self.run_ctx.stage_dir("10-reviewfix") / "output.json").exists()
+        )
+        # Resume adopts the old preferred draft. The gate must rebuild HTML and
+        # manifest coherently before review, even if the noop fixer then exhausts.
+        with self.assertRaises(StageError):
+            self._run(MockLLM({"analysis": "noop", "files": {}}))
+        render_out = self.run_ctx.load_stage_output("06-render")
+        html = (Path(render_out["topic_dir"]) / "index.html").read_text()
+        self.assertNotIn('id="b-09"', html)
+        self.assertNotIn("b-09", render_out["manifest"]["blocks"])
+        from factory.hooks import hook_issues
+
+        self.assertEqual(hook_issues(html, render_out["manifest"]), [])
+
+    def test_persistence_recovery_translates_the_final_corrected_draft(self) -> None:
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        plan = {
+            "analysis": "add the final teaching block",
+            "files": {},
+            "blocks": [
+                {
+                    "id": "b-09",
+                    "type": "text",
+                    "spec": {"paragraphs": ["The commutator reverses the current."]},
+                    "citations": [
+                        {
+                            "claim_id": "claim-01",
+                            "source_id": "ncert",
+                            "locator": "page 97",
+                        }
+                    ],
+                    "section_id": sections[0],
+                }
+            ],
+            "concept_map": corrected,
+        }
+        blocked = self.tmp / "blocked-sources"
+        blocked.write_text("not a directory", encoding="utf-8")
+        self.tracked_path = blocked / "concept-map.json"
+        self.addCleanup(lambda: setattr(self, "tracked_path", None))
+        with self.assertRaises(StageError):
+            self._run(MockLLM(plan))
+        self.tracked_path = None
+        captured: list[dict[str, Any]] = []
+
+        def capture_translation(*args):
+            captured.append(args[5])
+            return {"locales": {}}
+
+        with mock.patch(
+            "factory.stages.translate.run", side_effect=capture_translation
+        ):
+            self._run(
+                MockLLM({"analysis": "noop", "files": {}}),
+                only_stages=["09-review", "10-reviewfix", "10a-translate"],
+            )
+        self.assertTrue(captured)
+        self.assertIn("b-09", {b["id"] for b in captured[0]["blocks"]})
 
     def test_failed_persistence_repaired_mount_resumes_with_zero_model_calls(
         self,
