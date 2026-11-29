@@ -336,9 +336,15 @@ def _retry_map_persistence(cfg: Config, run_ctx: RunContext) -> None:
         if not artifact.exists():
             syllabus.write_run_artifact(run_ctx, payload)
         path = syllabus.tracked_map_path(cfg, payload["chapter_id"])
-        current = (
-            json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
-        )
+        try:
+            current = (
+                json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+            )
+        except json.JSONDecodeError:
+            # a corrupt tracked file is rewritten from the saved passing
+            # report (the durable artifact is the truth); a parse error used
+            # to escape as a bare ValueError outside the failure classes
+            current = None
         if current != payload:
             syllabus.write_tracked_map(
                 cfg, run_ctx, render_out, concept_map=concept_map

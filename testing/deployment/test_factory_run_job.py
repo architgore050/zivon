@@ -74,6 +74,9 @@ class FactoryRunJobOwnership(unittest.TestCase):
         self.assertIn("cp -rn", command)
         self.assertIn("/app/sources/syllabus/", command)
         self.assertIn("/target/", command)
+        # the seed MUST run the same image as the factory container: a bump
+        # that updates one and not the other would seed an outdated syllabus
+        self.assertEqual(self.seed["image"], self.factory["image"])
 
     def test_containers_keep_read_only_root_filesystem(self) -> None:
         self.assertTrue(self.seed["securityContext"]["readOnlyRootFilesystem"])

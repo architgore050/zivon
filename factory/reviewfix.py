@@ -80,10 +80,19 @@ def _merged_draft_rule_issues(
         "draft is checked with the rules that need neither (self_containment "
         "and numbers are skipped; the full suite runs on a real pipeline round)"
     )
+    # Without the source pack the allowed-source id set collapses to
+    # {"ncert"}, so the provenance half of the citations rule would
+    # false-positive every citation of the chapter's real book id; the
+    # no-citations and unknown-claim halves still apply.
+    partial_citations = [
+        i
+        for i in checks.rule_citations(blocks["blocks"], ground_truth, {})
+        if "is not in the source pack" not in i["message"]
+    ]
     return (
         checks.rule_shapes(blocks["blocks"])
         + checks.rule_answer_keys(blocks["blocks"])
-        + checks.rule_citations(blocks["blocks"], ground_truth, {})
+        + partial_citations
         + checks.rule_diagram_svg(blocks["blocks"])
         + list(numeric.recompute_blocks(blocks["blocks"])["issues"])
     )
