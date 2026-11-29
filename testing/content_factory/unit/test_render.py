@@ -14,8 +14,8 @@ sys.path.insert(0, str(REPO_ROOT))
 from factory.artifacts import RunContext
 from factory.config import load_config
 from factory.errors import LintError
+from factory.render import refresh_manifest, write_courses_js
 from factory.render import run as render_run
-from factory.render import write_courses_js
 from testing.content_factory.unit._server_env import (
     install_server_env,
     release_server_env,
@@ -111,6 +111,23 @@ class TestRender(unittest.TestCase):
         manifest = json.loads((topic / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(manifest["course_id"], "class-9-physics")
         self.assertTrue(manifest["sources"])
+
+    def test_refresh_manifest_preserves_the_render_content_hash(self):
+        # Derived section/concept metadata must not change page identity. A
+        # reviewfix refresh and a later 06-render of the same teaching draft
+        # must agree, or RAG/index versioning sees phantom content changes.
+        source_pack, lesson, blocks, interactive = minimal_inputs()
+        out = render_run(
+            self.cfg,
+            self.run_ctx,
+            "Motion",
+            source_pack,
+            lesson,
+            blocks,
+            interactive,
+        )
+        refreshed = refresh_manifest(out, blocks, lesson)
+        self.assertEqual(refreshed["content_hash"], out["manifest"]["content_hash"])
 
     def test_every_block_element_carries_its_block_id(self):
         # Shell contract (docs/specs/frontend/shell-injection.md §2):

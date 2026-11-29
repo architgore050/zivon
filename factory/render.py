@@ -459,7 +459,10 @@ def refresh_manifest(
         }
         for entry in refreshed["sections"]
     ]
-    refreshed["content_hash"] = ident.content_hash(chapter_key, lesson, enriched)
+    # Hash the same raw teaching draft that 06-render hashes. Metadata added
+    # below (section_id/concept_id) is derived identity, not teaching content;
+    # including it here made an unchanged fix/resume produce a new hash.
+    refreshed["content_hash"] = ident.content_hash(chapter_key, lesson, draft)
     return refreshed
 
 
