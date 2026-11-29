@@ -199,7 +199,10 @@ next attempt is more valuable than pre-emptive prohibition prose.
     orphan curated concepts (A2's fatal `concept.orphan`), and SECTION-SCOPED
     keyword coverage for the rationalised-NCERT topics (a keyword under a
     different section never satisfies the check). Every finding is a FATAL
-    `concept_map` issue; the verdict stays fail-iff-any-fatal.
+    `concept_map` issue; the verdict stays fail-iff-any-fatal. The final gate
+    also re-runs the FULL deterministic content-rule suite on the exact adopted
+    draft every round, including resume, so a saved rule-broken fixer page
+    cannot pass by skipping 10's own correction checks.
   - `09-review-design`: compact block inventory + final files + doctrine +
     lesson example + rendered screenshots when the endpoint reads images.
     Checks doctrine, frame, usability/access, and a rendering sweep that
@@ -228,7 +231,9 @@ next attempt is more valuable than pre-emptive prohibition prose.
   keyed by the CANONICAL chapter id) BEFORE 09-review is marked ok. A
   persistence failure fails the stage with reason_code `map_persistence_failed`
   (an operational fix, not a review plateau) and a re-trigger resumes the
-  persistence from the saved passing report.
+  persistence from the saved passing report. Resume verifies/repairs a
+  missing, stale or corrupt durable artifact; a non-empty judged map with
+  neither a usable artifact nor a resolvable syllabus chapter fails closed.
 - **Re-review after a clean round.** Lint-broken or perf-regressed fixes are
   sent back before a re-review; a model review of known-broken code is wasted
   spend.

@@ -93,7 +93,9 @@ catcher** — no new stage, no whole-pipeline re-run path:
   rules as any other page content: the FULL rule suite (`run_all_rules`) runs
   on the MERGED draft, and fatal/major findings cost the fix round as feedback
   (issue 118 review follow-up — an uncited teaching block is never valid
-  fixer output).
+  fixer output). The final 09 gate re-runs those deterministic content rules
+  on the exact adopted draft every round, including resume, so a saved
+  rule-broken fixer page cannot bypass the gate.
 - **Persistence is durable and ordered (issue 118, blocker).** On a passing
   review the verified map is written (1) as a durable PVC-backed run artifact
   `runs/<run_id>/09-review/concept-map.json`, then (2) atomically to the
@@ -101,7 +103,10 @@ catcher** — no new stage, no whole-pipeline re-run path:
   BOTH before 09-review is marked ok. A write failure fails the stage with
   `map_persistence_failed` (`PersistenceError` — an operational fix, not a
   review plateau); a re-trigger resumes the persistence from the saved passing
-  report (`_retry_map_persistence`). In the cluster, `k8s/20` mounts the
+  report (`_retry_map_persistence`). Resume verifies/repairs a missing, stale
+  or corrupt durable artifact; a non-empty judged map with neither a usable
+  artifact nor a resolvable syllabus chapter fails closed instead of marking
+  review ok. In the cluster, `k8s/20` mounts the
   zivon-sources PVC at `/app/sources/syllabus` (subPath `syllabus`) and seeds
   it no-clobber from the image's baked syllabus (`seed-syllabus` initContainer,
   the k8s/30 pattern). An explicit `{}` map is honored as a map (presence, not
