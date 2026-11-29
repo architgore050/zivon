@@ -100,9 +100,11 @@ def canonical_chapter_id(
     Resolution order (issue #118): (1) the exact canonical id the renderer's
     key WOULD have if it never truncated - `class-<class>-<full slug of the
     display title>`; (2) a full-slug title match within the class; (3) an
-    explicit `aliases` list on the syllabus record (slug or direct id);
-    (4) None - callers must treat that as 'chapter not in the tracked
-    syllabus', never as 'no curated concepts'."""
+    explicit `aliases` list on the syllabus record (slug or direct id - an
+    alias matches only the normalized requested title, never unconditionally,
+    so a self-id alias cannot catch unrelated titles); (4) None - callers must
+    treat that as 'chapter not in the tracked syllabus', never as 'no curated
+    concepts'."""
     from .render import chapter_display_title
 
     display = chapter_display_title(str(title or ""))
@@ -123,9 +125,12 @@ def canonical_chapter_id(
         if slugify(ch.get("title") or "", max_len=None) == full:
             return str(ch["chapter_id"])
         for alias in ch.get("aliases") or []:
-            if slugify(str(alias), max_len=None) == full or str(alias) == ch.get(
-                "chapter_id"
-            ):
+            # An alias matches only the normalized REQUESTED title (issue #118
+            # review follow-up, minor): an alias that equals the chapter's own
+            # id must never make this record a catch-all for unrelated titles.
+            # Asking by the direct id still resolves - the id slugifies to
+            # itself, so a title equal to the id matches here.
+            if slugify(str(alias), max_len=None) == full:
                 return str(ch["chapter_id"])
     return None
 

@@ -95,6 +95,33 @@ class TestCanonicalChapterResolution(unittest.TestCase):
             "class-9-sound-waves-characteristics-and-applications",
         )
 
+    def test_self_id_alias_is_not_a_catch_all_for_unrelated_titles(self):
+        # issue #118 review follow-up (minor): an alias that equals the
+        # chapter's own id used to match ANY requested title (the old
+        # `str(alias) == chapter_id` clause ignored the input entirely), so
+        # one self-id alias made the record resolve every same-class query.
+        ch = {
+            "chapter_id": "class-9-motion",
+            "title": "Motion",
+            "aliases": ["class-9-motion"],  # the direct-id alias form
+            "concepts": [
+                {"concept_id": "k1", "title": "Motion basics", "description": ""}
+            ],
+        }
+        cfg = _tmp_cfg([ch])
+        # an unrelated same-class query must NOT resolve to this record
+        self.assertIsNone(syllabus.canonical_chapter_id(cfg, "Sound and Hearing", 9))
+        self.assertIsNone(syllabus.canonical_chapter_id(cfg, "Work and Energy", 9))
+        # asking by the direct id still resolves (the id slugifies to itself)
+        self.assertEqual(
+            syllabus.canonical_chapter_id(cfg, "class-9-motion", 9),
+            "class-9-motion",
+        )
+        # the real title still resolves
+        self.assertEqual(
+            syllabus.canonical_chapter_id(cfg, "Motion", 9), "class-9-motion"
+        )
+
     def test_class_scoping_excludes_other_classes(self):
         cfg = _real_cfg()
         # "Waves" is a class-11 chapter; asked as class 9 it must not resolve
