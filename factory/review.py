@@ -46,7 +46,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from . import concept_map_verify, shots, syllabus
+from . import checks, concept_map_verify, shots, syllabus
 from .artifacts import RunContext
 from .config import Config
 from .design import design_context
@@ -368,6 +368,8 @@ def run(
         for issue in _static_review_findings(topic_dir)
     ]
     rule_issues = list(static_issues)
+    content_issues = _content_rule_findings(run_ctx, blocks, ground_truth)
+    rule_issues.extend(content_issues)
     # Harness guarantee, not reviewer prose: concept coverage is re-derived
     # every round from the CURRENT blocks + effective map. A missing concept
     # is a fatal concept_map finding, so the orchestrator routes it through
@@ -421,11 +423,15 @@ def run(
         + [issue_entry(STAGE_ID, "static", round_tag, i) for i in static_issues]
         # Concept-coverage findings are deterministic gate evidence; tag the
         # call so the ledger can distinguish them from model findings.
-        + [issue_entry(STAGE_ID, "concept_map", round_tag, i) for i in concept_issues],
+        + [issue_entry(STAGE_ID, "concept_map", round_tag, i) for i in concept_issues]
+        # Content-rule findings are deterministic evidence on the exact adopted
+        # draft (including resume); keep them distinct from model judgement.
+        + [issue_entry(STAGE_ID, "rules", round_tag, i) for i in content_issues],
     )
     print(
         f"[{STAGE_ID}] facts call: {len(facts_report['issues'])} issue(s); "
         f"design call: {len(design_report['issues'])} issue(s); "
+        f"content rules: {len(content_issues)} finding(s); "
         f"concept coverage: {len(concept_issues)} finding(s); "
         f"merged verdict={report['verdict']}"
     )
@@ -540,6 +546,44 @@ def _static_review_findings(topic_dir: Path) -> list[str]:
         data = json.loads(manifest_path.read_text(encoding="utf-8"))
         if not data.get("sources"):
             findings.append("manifest has no sources listed (traceability broken)")
+    return findings
+
+
+def _content_rule_findings(
+    run_ctx: RunContext,
+    blocks: dict[str, Any],
+    ground_truth: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Re-run the deterministic content rules on the exact adopted draft.
+
+    This is the final 09 gate, so it must hold on resume too: a 10-reviewfix
+    page saved with unresolved rule hits is still the preferred draft, and
+    model/static/concept checks alone do not catch uncited or malformed
+    teaching content. Fatal/major findings route back into the same bounded
+    repair loop.
+    """
+    try:
+        lesson = run_ctx.load_stage_output("02-generate")["lesson"]
+        source_pack = run_ctx.load_stage_output("01-locate")
+    except Exception:  # noqa: BLE001 - partial review runs may lack artifacts
+        print(
+            "[09-review] partial run without lesson/source pack: deterministic "
+            "content rules skipped (the full pipeline always has both)"
+        )
+        return []
+    report = checks.run_all_rules(blocks["blocks"], lesson, ground_truth, source_pack)
+    findings: list[dict[str, Any]] = []
+    for issue in report["rule_issues"]:
+        if issue["severity"] not in ("fatal", "major"):
+            continue
+        finding: dict[str, Any] = {
+            "severity": issue["severity"],
+            "category": issue["category"],
+            "message": issue["message"],
+        }
+        if issue.get("block_id"):
+            finding["block_id"] = issue["block_id"]
+        findings.append(finding)
     return findings
 
 

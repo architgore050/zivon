@@ -191,6 +191,8 @@ def _error_class_for(exc: FactoryError) -> ErrorClass | None:
         return ErrorClass.VALIDATION_ERROR
     if isinstance(exc, MissingArtifactError):
         return ErrorClass.INFRA_ERROR
+    if isinstance(exc, PersistenceError):
+        return ErrorClass.INFRA_ERROR
     return None
 
 
@@ -278,7 +280,15 @@ def _persist_verified_map(
         cfg, run_ctx, render_out, concept_map
     )
     if payload is None:
-        return  # nothing to persist (no resolvable chapter / no map in effect)
+        if concept_map:
+            raise PersistenceError(
+                "09-review",
+                "verified concept map is non-empty but the chapter cannot be "
+                "resolved in the tracked syllabus; refusing to mark review ok "
+                "without a persisted map",
+                artifacts_dir=str(run_ctx.stage_dir("09-review")),
+            )
+        return  # no map in effect: nothing to persist
     try:
         syllabus.write_run_artifact(run_ctx, payload)
     except OSError as exc:
@@ -293,12 +303,11 @@ def _persist_verified_map(
 
 def _retry_map_persistence(cfg: Config, run_ctx: RunContext) -> None:
     """Resume path (issue #118): re-persist the verified map from the saved
-    PASSING report when the tracked file is missing or stale. A cluster run
-    that persisted the durable artifact but lost the tracked write (readonly
-    rootfs, removed mount) recovers here instead of resuming without a map.
-    No model calls: the verdict already lives on disk. Raises when the saved
-    pass cannot be honored (render artifact lost, write still failing) so the
-    caller never marks the stage ok behind a persistence that did not happen."""
+    PASSING report when either copy is missing, stale or corrupt. No model
+    calls: the verdict already lives on disk. A non-empty judged map with no
+    usable durable artifact and no resolvable syllabus fails loudly - the
+    caller never marks the stage ok behind a persistence that did not happen.
+    """
     report = _stage_output_json(run_ctx, "09-review") or {}
     if report.get("verdict") != "pass" or report.get("concept_map") is None:
         return
@@ -307,11 +316,6 @@ def _retry_map_persistence(cfg: Config, run_ctx: RunContext) -> None:
         return  # an explicitly empty map was judged: nothing to persist
     render_out = _stage_output_json(run_ctx, "06-render")
     if render_out is None:
-        # A passing 09 review always ran against saved 06-render artifacts
-        # (run_review_once loads them); their absence means the run dir lost
-        # evidence, and marking anything ok here would violate the
-        # persist-before-ok contract. Fail loudly instead of silently
-        # resuming without a map (issue #118 review follow-up).
         raise StageError(
             "09-review",
             "resume: the saved passing report carries a concept map but the "
@@ -319,21 +323,49 @@ def _retry_map_persistence(cfg: Config, run_ctx: RunContext) -> None:
             "with --fresh",
             artifacts_dir=str(run_ctx.stage_dir("09-review")),
         )
+
+    artifact = syllabus.concept_map_artifact_path(run_ctx)
+    artifact_payload: dict[str, Any] | None = None
+    if artifact.exists():
+        try:
+            candidate = json.loads(artifact.read_text(encoding="utf-8"))
+            if (
+                isinstance(candidate, dict)
+                and candidate.get("section_concept_map") == concept_map
+            ):
+                artifact_payload = candidate
+        except (OSError, json.JSONDecodeError):
+            # A corrupt durable artifact is repaired below from the saved
+            # passing report when the syllabus can rebuild the payload.
+            artifact_payload = None
+
     try:
         payload = syllabus.tracked_map_payload_for_run(
             cfg, run_ctx, render_out, concept_map
         )
     except Exception as exc:
-        raise StageError(
-            "09-review",
-            f"resume map persistence could not rebuild the payload ({exc})",
-            artifacts_dir=str(run_ctx.stage_dir("09-review")),
-        ) from exc
+        if artifact_payload is None:
+            raise StageError(
+                "09-review",
+                f"resume map persistence could not rebuild the payload ({exc})",
+                artifacts_dir=str(run_ctx.stage_dir("09-review")),
+            ) from exc
+        payload = artifact_payload
     if payload is None:
-        return
+        if artifact_payload is None:
+            raise PersistenceError(
+                "09-review",
+                "resume: the saved passing report carries a non-empty concept "
+                "map, but neither a usable durable artifact nor a resolvable "
+                "syllabus chapter can rebuild it; refusing to mark review ok",
+                artifacts_dir=str(run_ctx.stage_dir("09-review")),
+            )
+        payload = artifact_payload
+
     try:
-        artifact = syllabus.concept_map_artifact_path(run_ctx)
-        if not artifact.exists():
+        # The durable artifact is the PVC-backed export source. Rewrite it when
+        # missing, corrupt or stale relative to the saved passing report.
+        if artifact_payload != payload:
             syllabus.write_run_artifact(run_ctx, payload)
         path = syllabus.tracked_map_path(cfg, payload["chapter_id"])
         try:
@@ -341,13 +373,15 @@ def _retry_map_persistence(cfg: Config, run_ctx: RunContext) -> None:
                 json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
             )
         except json.JSONDecodeError:
-            # a corrupt tracked file is rewritten from the saved passing
-            # report (the durable artifact is the truth); a parse error used
-            # to escape as a bare ValueError outside the failure classes
             current = None
         if current != payload:
-            syllabus.write_tracked_map(
-                cfg, run_ctx, render_out, concept_map=concept_map
+            syllabus.write_concept_map(
+                cfg,
+                chapter_id=payload["chapter_id"],
+                section_concept_map=payload["section_concept_map"],
+                lesson_topic_slug=payload.get("lesson_topic_slug"),
+                lesson_manifest=payload.get("lesson_manifest"),
+                notes=payload.get("notes") or "",
             )
             print(
                 "[09-review] resume: re-persisted the verified concept map from "
@@ -863,19 +897,10 @@ def run_pipeline(
                 # is marked ok - a persistence failure fails the stage loudly
                 # (reason_code map_persistence_failed) and a re-trigger resumes
                 # the persistence from this saved passing report.
-                try:
-                    _persist_verified_map(
-                        cfg, run_ctx, render_out, effective_concept_map
-                    )
-                except StageError:
-                    run_ctx.mark_stage(
-                        "09-review",
-                        "failed",
-                        detail="verified concept map persistence failed",
-                        reason_code="map_persistence_failed",
-                        error_class=ErrorClass.GATE_FAIL,
-                    )
-                    raise
+                # The outer FactoryError handler records the single terminal
+                # transition (and map_persistence_failed reason). Do not mark
+                # failed here too: that duplicates events and elapsed time.
+                _persist_verified_map(cfg, run_ctx, render_out, effective_concept_map)
             run_ctx.mark_stage(
                 "09-review",
                 "ok" if report["verdict"] == "pass" else "failed",
@@ -927,7 +952,7 @@ def run_pipeline(
                 if blocks is None:
                     generated = run_ctx.load_stage_output("02-generate")
                     ground_truth = generated["ground_truth"]
-                    blocks = generated["blocks"]
+                    blocks = _preferred_blocks(run_ctx, generated["blocks"])
                 if ground_truth is None:
                     ground_truth = run_ctx.load_stage_output("02-generate")[
                         "ground_truth"

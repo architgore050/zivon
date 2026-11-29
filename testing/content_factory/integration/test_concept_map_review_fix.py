@@ -411,14 +411,23 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         self.assertEqual(status["stages"]["09-review"]["state"], "failed")
         # the failure carries its OWN reason code (PersistenceError, issue
         # #118): an operational fix (mount/volume), not a review plateau
-        self.assertTrue(
-            any(
-                name == "factory.stage.fail"
-                and kw.get("stage") == "09-review"
-                and (fields or {}).get("reason_code") == "map_persistence_failed"
-                for name, fields, kw in events
-            ),
-            events,
+        fail_events = [
+            e
+            for e in events
+            if e[0] == "factory.stage.fail"
+            and e[2].get("stage") == "09-review"
+            and e[1].get("reason_code") == "map_persistence_failed"
+        ]
+        self.assertEqual(len(fail_events), 1, events)
+        self.assertEqual(fail_events[0][1].get("reason_code"), "map_persistence_failed")
+        self.assertEqual(
+            getattr(fail_events[0][2].get("error_class"), "value", None),
+            "infra_error",
+        )
+        run_report = json.loads((self.run_ctx.dir / "run_report.json").read_text())
+        self.assertEqual(
+            run_report["stage_durations_s"]["09-review"],
+            status["stages"]["09-review"]["elapsed_s"],
         )
         # the durable artifact was written BEFORE the tracked write failed
         artifact = self.run_ctx.stage_dir("09-review") / "concept-map.json"
@@ -565,6 +574,151 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         self.assertEqual(status["stages"]["09-review"]["state"], "ok")
         tracked = json.loads(self.tracked_out.read_text())
         self.assertEqual(tracked["section_concept_map"], corrected)
+
+    def test_resume_nonempty_map_without_syllabus_or_artifacts_fails_closed(
+        self,
+    ) -> None:
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        llm = MockLLM(
+            {
+                "analysis": "map every section to the one curated concept",
+                "files": {},
+                "concept_map": corrected,
+            }
+        )
+        self._run(llm)
+        self.tracked_out.unlink()
+        (self.run_ctx.stage_dir("09-review") / "concept-map.json").unlink()
+        self.syllabus_path.unlink()
+        llm2 = MockLLM({"analysis": "noop", "files": {}})
+        events: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
+        with (
+            mock.patch(
+                "factory.artifacts.log_event",
+                side_effect=lambda name, fields=None, **kw: events.append(
+                    (name, fields or {}, kw)
+                ),
+            ),
+            self.assertRaises(StageError),
+        ):
+            self._run(llm2)
+        self.assertEqual(llm2.calls, [])
+        self.assertFalse(
+            any(
+                name == "factory.stage.ok" and kw.get("stage") == "09-review"
+                for name, _, kw in events
+            )
+        )
+        status = json.loads((self.run_ctx.dir / "status.json").read_text())
+        self.assertEqual(status["stages"]["09-review"]["state"], "failed")
+
+    def test_resume_repairs_a_corrupt_durable_concept_map_artifact(self) -> None:
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        llm = MockLLM(
+            {
+                "analysis": "map every section to the one curated concept",
+                "files": {},
+                "concept_map": corrected,
+            }
+        )
+        self._run(llm)
+        self.tracked_out.unlink()
+        artifact = self.run_ctx.stage_dir("09-review") / "concept-map.json"
+        artifact.write_text("{corrupt", encoding="utf-8")
+        llm2 = MockLLM({"analysis": "noop", "files": {}})
+        self._run(llm2)
+        self.assertEqual(llm2.calls, [])
+        durable = json.loads(artifact.read_text())
+        tracked = json.loads(self.tracked_out.read_text())
+        self.assertEqual(durable, tracked)
+        self.assertEqual(durable["section_concept_map"], corrected)
+
+    def test_resume_rechecks_a_rule_broken_fixer_draft(self) -> None:
+        # A fixer page saved with unresolved deterministic rule hits must not
+        # become a clean resume shortcut: final 09 re-runs the content rules on
+        # the adopted draft and routes the citation failure back to 10.
+        self.cfg = dataclasses.replace(
+            self.cfg,
+            data={
+                **self.cfg.data,
+                "repair": {**self.cfg.repair, "code_rounds": 1},
+            },
+        )
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        first = sections[0]
+        corrected = {sid: "k1" for sid in sections}
+        uncited = {
+            "analysis": "add an uncited teaching block",
+            "files": {},
+            "blocks": [
+                {
+                    "id": "b-09",
+                    "type": "text",
+                    "spec": {"paragraphs": ["The commutator reverses the current."]},
+                    "citations": [],
+                    "section_id": first,
+                }
+            ],
+            "concept_map": corrected,
+        }
+        cited = {
+            "analysis": "same teaching block with its ground-truth citation",
+            "files": {},
+            "blocks": [
+                {
+                    "id": "b-09",
+                    "type": "text",
+                    "spec": {"paragraphs": ["The commutator reverses the current."]},
+                    "citations": [
+                        {
+                            "claim_id": "claim-01",
+                            "source_id": "ncert",
+                            "locator": "page 97",
+                        }
+                    ],
+                    "section_id": first,
+                }
+            ],
+            "concept_map": corrected,
+        }
+        llm = TwoPlanLLM(uncited, cited)
+        with self.assertRaises(StageError):
+            self._run(llm)
+        # Resume adopts the saved bad page; 09 must catch it before any pass.
+        self._run(llm)
+        ledger = [
+            json.loads(line)
+            for line in (self.run_ctx.dir / "issues_ledger.jsonl")
+            .read_text()
+            .strip()
+            .splitlines()
+        ]
+        self.assertTrue(
+            any(
+                row.get("call") == "rules"
+                and row.get("category") == "fact"
+                and "no citations" in row.get("message", "")
+                for row in ledger
+            ),
+            ledger,
+        )
+        review_out = json.loads(
+            (self.run_ctx.stage_dir("09-review") / "output.json").read_text()
+        )
+        self.assertEqual(review_out["verdict"], "pass")
+        fix_out = json.loads(
+            (self.run_ctx.stage_dir("10-reviewfix") / "output.json").read_text()
+        )
+        self.assertTrue(
+            next(block for block in fix_out["page"]["blocks"] if block["id"] == "b-09")[
+                "citations"
+            ]
+        )
 
     # ------------------------- full rule suite on fixer corrections (#118)
     def test_uncited_fixer_block_costs_the_round_and_feeds_back(self) -> None:
