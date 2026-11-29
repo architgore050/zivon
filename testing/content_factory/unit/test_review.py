@@ -475,9 +475,15 @@ class TestReviewCalls(unittest.TestCase):
         with patches[0], patches[1]:
             report = self._review(StubLLM(), concept_map={"sec-01": "k1"})
         self.assertEqual(report["concept_map"], {"sec-01": "k1"})
-        # no map in effect -> the field reads as absent, not as an empty map
+        # no map in effect -> the field is OMITTED, never null (issue #118
+        # review follow-up, minor: a null violates REVIEW_REPORT's object
+        # type); an explicitly empty map stays present as {}
         report = self._review(StubLLM())
-        self.assertIsNone(report["concept_map"])
+        self.assertNotIn("concept_map", report)
+        patches = self._curated()
+        with patches[0], patches[1]:
+            report = self._review(StubLLM(), concept_map={})
+        self.assertEqual(report["concept_map"], {})
 
     def test_emitted_map_is_verified_even_without_curated_vocabulary(self):
         # The checker owns its gate; the call site never weakens it. An
@@ -495,13 +501,24 @@ class TestReviewCalls(unittest.TestCase):
 
     def test_review_report_validates_against_its_own_schema(self):
         # issue #118 (minor): REVIEW_REPORT is no longer an alias of
-        # CHECK_REPORT - the judged concept_map must validate.
+        # CHECK_REPORT - the judged concept_map must validate. All three map
+        # states are valid artifacts (issue #118 review follow-up): absent
+        # (no map in effect), explicitly empty ({}) and populated.
         import jsonschema
 
         from factory.schemas import SCHEMAS
 
-        report = self._review(StubLLM(), concept_map={"sec-01": "k1"})
-        jsonschema.validate(report, SCHEMAS["review_report"])
+        patches = self._curated()
+        with patches[0], patches[1]:
+            populated = self._review(StubLLM(), concept_map={"sec-01": "k1"})
+        jsonschema.validate(populated, SCHEMAS["review_report"])
+        patches = self._curated()
+        with patches[0], patches[1]:
+            empty = self._review(StubLLM(), concept_map={})
+        jsonschema.validate(empty, SCHEMAS["review_report"])
+        absent = self._review(StubLLM())
+        self.assertNotIn("concept_map", absent)
+        jsonschema.validate(absent, SCHEMAS["review_report"])
 
 
 class ReviewFixStubLLM:

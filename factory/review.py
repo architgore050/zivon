@@ -390,17 +390,20 @@ def run(
     # fail iff any fatal issue (static, deterministic concept coverage, or
     # model-found); majors are advisory.
     has_fatal = any(i["severity"] == "fatal" for i in issues)
-    report = {
+    report: dict[str, Any] = {
         "verdict": "fail" if rule_issues or has_fatal else "pass",
         "issues": rule_issues + issues,
+    }
+    if concept_map is not None:
         # The EFFECTIVE map this verdict judged (2026-11-25): a resume
         # re-derives it from here (factory.stages._effective_concept_map)
         # instead of restarting the loop from 02-generate's emitted map.
-        # None = no map in effect; {} = an explicitly empty map (issue #118:
-        # the two are distinct - an empty correction must not resurrect a
-        # stale map on resume).
-        "concept_map": concept_map,
-    }
+        # ABSENT = no map in effect; {} = an explicitly empty map (issue
+        # #118: the two are distinct - an empty correction must not
+        # resurrect a stale map on resume). Absent, not null (issue #118
+        # review follow-up, minor): REVIEW_REPORT types the field as an
+        # object, so a null violates the report's own schema.
+        report["concept_map"] = concept_map
     run_ctx.save_stage_output(STAGE_ID, report)
     if round_tag:
         run_ctx.write_json(
