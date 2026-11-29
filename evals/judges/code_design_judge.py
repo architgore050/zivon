@@ -10,6 +10,7 @@ from __future__ import annotations
 import dataclasses
 import json
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any, cast
 from unittest import mock
@@ -199,8 +200,10 @@ def calibrate_09_review(
     clean_passed = 0
 
     for rel_path in card.golden_inputs.get("seeded_defects", []):
-        if "SD-REV-" not in rel_path:
+        if "SD-REV-" not in rel_path and "SD-CM-" not in rel_path:
             continue
+        if "SD-CM-" in rel_path and "SD-CM-005" not in rel_path:
+            continue  # deterministic-only bundles have no rendered judge input
         spath = cfg.repo_root / rel_path
         sample = json.loads(spath.read_text(encoding="utf-8"))
         sid = sample["sample_id"]
@@ -215,15 +218,36 @@ def calibrate_09_review(
                 run_ctx, inp["blocks"], inp["ground_truth"], render_out
             )
             adapter = judge_client.as_factory_llm()
-            report = review.run(
-                fcfg,
-                run_ctx,
-                cast(LLMClient, adapter),
-                inp["blocks"],
-                render_out,
-                inp["ground_truth"],
-                round_tag=sid.lower(),
-            )
+            with ExitStack() as stack:
+                if "SD-CM-" in rel_path:
+                    stack.enter_context(
+                        mock.patch(
+                            "factory.review.syllabus.resolve_chapter",
+                            return_value={"chapter_id": "class-9-motion"},
+                        )
+                    )
+                    stack.enter_context(
+                        mock.patch(
+                            "factory.review.syllabus.curated_concepts",
+                            return_value=[
+                                {
+                                    "concept_id": "k-motor",
+                                    "title": "Electric motor",
+                                    "description": "How a current-carrying coil turns in a magnetic field.",
+                                }
+                            ],
+                        )
+                    )
+                report = review.run(
+                    fcfg,
+                    run_ctx,
+                    cast(LLMClient, adapter),
+                    inp["blocks"],
+                    render_out,
+                    inp["ground_truth"],
+                    round_tag=sid.lower(),
+                    concept_map=inp.get("concept_map"),
+                )
             call_meta = adapter.last_call_meta
 
         actual_verdict = report.get("verdict", "pass")

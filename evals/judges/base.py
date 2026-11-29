@@ -342,6 +342,18 @@ def calibrated_rubric_responder(
                     "message": "Simulation b-06 draw loop subtracts 0.5*a*t^2 instead of adding it, contradicting eq-02.",
                 }
             )
+        if (
+            "sec-01 -> k-motor (Electric motor)" in user_text
+            and "This section covers speed and acceleration only." in user_text
+        ):
+            f_issues.append(
+                {
+                    "block_id": "b-01",
+                    "severity": "fatal",
+                    "category": "concept_map",
+                    "message": "sec-01 is mapped to Electric motor but teaches only speed and acceleration.",
+                }
+            )
         return {"issues": f_issues}
 
     # 3. Stage 09-review-design
