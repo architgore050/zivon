@@ -446,6 +446,11 @@ def refresh_manifest(
     refreshed["sections"] = _manifest_sections(lesson, enriched, chapter_key)
     refreshed["blocks"] = _manifest_block_map(enriched)
     refreshed["counts"] = _manifest_counts(enriched)
+    # The legacy per-type counts refresh too (issue #118 review follow-up,
+    # minor): consumers read block_counts.diagram etc.
+    # (evals/checkers/synthesizer_checks.py), so leaving the v2-render value
+    # stale after a fixer-added block would misreport the page's makeup.
+    refreshed["block_counts"] = _block_counts({"blocks": enriched})
     refreshed["concepts"] = [
         {
             "concept_id": entry["concept_id"],

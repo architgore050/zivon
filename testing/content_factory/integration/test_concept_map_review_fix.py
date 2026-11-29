@@ -615,6 +615,13 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
             manifest["counts"]["lesson_blocks"],
             seeded["render_out"]["manifest"]["counts"]["lesson_blocks"] + 1,
         )
+        # the legacy per-type counts refresh with the same round (issue #118
+        # review follow-up, minor): a consumer reading block_counts.diagram
+        # (evals/checkers/synthesizer_checks.py) must not see a stale value
+        self.assertEqual(
+            manifest["block_counts"]["text"],
+            seeded["render_out"]["manifest"]["block_counts"]["text"] + 1,
+        )
         # the rebuilt page renders the block inside the declared section wrapper
         html = (
             Path(self.run_ctx.load_stage_output("06-render")["topic_dir"])
