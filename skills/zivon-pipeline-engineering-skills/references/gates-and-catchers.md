@@ -190,7 +190,9 @@ next attempt is more valuable than pre-emptive prohibition prose.
     concept map and the curated concepts' titles/descriptions (issue 118). No
     doctrine, no example. Checks answer keys, cited-fact contradictions, drawn
     behaviour, HTML-vs-JS consistency, and whether a mapped section actually
-    TEACHES the concept it is mapped to.
+    TEACHES the concept it is mapped to (reported as a fatal `concept_map`
+    finding - the task's return contract names the category, issue 118 review
+    follow-up).
   - The deterministic concept-coverage gate (issue 118, 2026-11-27) is harness
     code re-derived EVERY round from the current blocks + manifest + effective
     map: sections missing from the map, unknown keys/targets, unmapped blocks,

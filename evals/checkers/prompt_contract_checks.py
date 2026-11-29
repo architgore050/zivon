@@ -553,6 +553,11 @@ def check_09_review_prompt_contract(
                 "49 s",
                 "do not invent problems",
                 "starting 'unverified:'",
+                # issue 118 review follow-up (major): the concept-map context
+                # asks the facts reviewer for fatal concept_map judgement, so
+                # the pinned task's contract must allow that category.
+                "a section that fails to teach the curated concept it is mapped to",
+                '"inconsistency"|"concept_map"',
             ]
             + [c["statement"] for c in gt["claims"]]
             + [e["expression"] for e in gt["equations"]],
@@ -770,6 +775,10 @@ def check_09_review_concept_map_gate(
                 "k-motion",
                 "Describing motion",
                 "Distance, displacement and speed",
+                # issue 118 review follow-up (major): the facts reviewer's
+                # teaching judgement is contract-grade - the category it must
+                # use is stated in both the empty-map and in-effect contexts.
+                "is a fatal issue with category concept_map",
             ],
             check_id,
             "09-review-facts concept-map context (empty map)",

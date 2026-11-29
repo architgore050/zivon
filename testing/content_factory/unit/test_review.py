@@ -441,6 +441,33 @@ class TestReviewCalls(unittest.TestCase):
         self.assertIn("Distance, displacement and speed", user)
         self.assertTrue(user.endswith(review._FACTS_TASK))
 
+    def test_facts_task_contract_allows_the_concept_map_category(self):
+        # issue #118 review follow-up (major): the concept context asks the
+        # facts reviewer for a fatal `concept_map` finding, so the pinned
+        # task's return contract must allow that category (schema already
+        # does - REVIEW_CATEGORIES carries concept_map) and the severity
+        # ladder must name it. A contract that contradicts its own context
+        # manufactures schema violations or silent omissions.
+        self.assertIn('"inconsistency"|"concept_map"', review._FACTS_TASK)
+        self.assertIn(
+            "a section that fails to teach the curated concept it is mapped to",
+            review._FACTS_TASK,
+        )
+        # both concept contexts name the category the reviewer must report
+        self.assertIn(
+            "category concept_map",
+            review._concept_context_text(
+                {}, [{"concept_id": "k1", "title": "t", "description": "d"}]
+            ),
+        )
+        self.assertIn(
+            "category concept_map",
+            review._concept_context_text(
+                {"sec-01": "k1"},
+                [{"concept_id": "k1", "title": "t", "description": "d"}],
+            ),
+        )
+
     def test_report_records_the_judged_concept_map(self):
         # The report carries the EFFECTIVE map this verdict judged - the
         # resume re-derives it from here (stages._effective_concept_map).

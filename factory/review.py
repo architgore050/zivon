@@ -88,18 +88,22 @@ _FACTS_TASK = (
     "to 37 s) is inconsistent - fatal when a learner would be misled "
     "(category inconsistency).\n"
     "STEP 5 - Report. Severity ladder: fatal = a wrong answer key, a "
-    "contradiction of the CITED FACTS, physically wrong drawn behaviour, or "
-    "a misleading inconsistency; major = a learner would be misled but the "
-    "physics stays usable; minor = style or wording. If you suspect an issue "
-    "but cannot confirm it from the files above, report it as minor with "
-    "the message starting 'unverified:' - never as fatal or major. If the "
-    "page's truth is genuinely correct, return an empty issues array - do "
-    "not invent problems to justify your role.\n"
+    "contradiction of the CITED FACTS, physically wrong drawn behaviour, a "
+    "misleading inconsistency, or a section that fails to teach the curated "
+    "concept it is mapped to (category concept_map - judge this against the "
+    "SECTION -> CURATED CONCEPT MAP and CURATED CONCEPTS context above; the "
+    "deterministic coverage gate is re-derived by code either way). major = "
+    "a learner would be misled but the physics stays usable; minor = style "
+    "or wording. If you suspect an issue but cannot confirm it from the "
+    "files above, report it as minor with the message starting "
+    "'unverified:' - never as fatal or major. If the page's truth is "
+    "genuinely correct, return an empty issues array - do not invent "
+    "problems to justify your role.\n"
     'Return {"issues": [{"block_id": optional, "severity": '
     '"fatal"|"major"|"minor", "category": "answer_key"|"fact"|'
-    '"drawn_behaviour"|"inconsistency", "message"}]} - keep every issue '
-    "message under 40 words with one concrete pointer (a block id or a short "
-    "quoted snippet)."
+    '"drawn_behaviour"|"inconsistency"|"concept_map", "message"}]} - keep '
+    "every issue message under 40 words with one concrete pointer (a block "
+    "id or a short quoted snippet)."
 )
 
 _DESIGN_TASK = (
@@ -472,7 +476,8 @@ def _concept_context_text(
         map_block = (
             "NO CONCEPT MAP IS IN EFFECT YET - the deterministic gate flags "
             "that separately; your added judgement: check whether the page "
-            "teaches the curated concepts below at all"
+            "teaches the curated concepts below at all (a page that teaches "
+            "none of them is a fatal issue with category concept_map)"
         )
     descriptions = "\n".join(
         f"- {c['concept_id']}: {c['title']}"
