@@ -160,7 +160,7 @@ The content factory ships as a container image (`Dockerfile` at the repo root):
 
 ```bash
 docker build -t zivon-factory:0.3.23 .
-docker build -f Dockerfile.llm-manager -t zivon-llm-manager:0.1.0 .   # the model-call node (slim, no torch)
+docker build -f Dockerfile.llm-manager -t zivon-llm-manager:0.1.2 .   # the model-call node (slim, no torch)
 docker build -f Dockerfile.dashboard -t zivon-dashboard:0.1.0 .       # the admin dashboard (slim + kubectl)
 docker build -f Dockerfile.backend -t zivon-backend:0.1.0 .           # core backend monolith (FastAPI + DB + guard)
 docker run --rm zivon-factory:0.3.23                          # environment smoke test
@@ -191,7 +191,7 @@ Manifests live in `k8s/` (numeric prefix = apply order); `k8s/infra.env` is the 
 ```bash
 minikube start --driver=docker
 minikube image load zivon-factory:0.3.23   # minikube has its own container store
-minikube image load zivon-llm-manager:0.1.0   # the model-call node
+minikube image load zivon-llm-manager:0.1.2   # the model-call node
 scripts/apply-k8s.sh                      # ConfigMaps + all manifests + rendered CronJob + startup test run
 kubectl get jobs,pods,deploy,svc,cronjob,pvc -n zivon
 kubectl logs job/factory-smoke -n zivon   # expect: smoke test passed

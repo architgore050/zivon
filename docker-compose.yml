@@ -21,7 +21,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.llm-manager
-    image: zivon-llm-manager:0.1.0
+    image: zivon-llm-manager:0.1.2
     environment:
       - ZIVON_BASE_URL=${ZIVON_NODE_UPSTREAM_URL:-${ZIVON_BASE_URL:-}}
       - ZIVON_MODEL=${ZIVON_MODEL:-}
