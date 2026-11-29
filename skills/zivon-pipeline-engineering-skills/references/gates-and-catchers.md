@@ -214,10 +214,12 @@ next attempt is more valuable than pre-emptive prohibition prose.
   final pass); and nothing outside those. A missing concept is repaired with
   REAL teaching blocks under an existing section plus the corrected map -
   never by rewording or dropping the concept. A block-mutation round now also
-  REFRESHES the manifest (sections' block groups, block map, counts, content
-  hash) with every explicit `section_id` honored, before the rebuild and
-  re-review; missing rendered hooks or block-rule violations in the fix's own
-  specs cost a round as feedback.
+  REFRESHES the manifest (sections' block groups, block map, counts, legacy
+  `block_counts`, content hash) with every explicit `section_id` honored,
+  before the rebuild and re-review; missing rendered hooks, or fatal/major
+  findings from the FULL deterministic rule suite (`run_all_rules`) on the
+  MERGED draft, cost a round as feedback (issue 118 review follow-up: an
+  uncited teaching block is a round-costing defect, not valid fixer output).
 - **Persistence is ordered (issue 118):** on a passing review the verified map
   is written (durable run artifact `runs/<run_id>/09-review/concept-map.json`,
   then the tracked `sources/syllabus/chapters/<chapter_id>.concept-map.json`,

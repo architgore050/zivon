@@ -78,11 +78,42 @@ class MockLLM:
     def __init__(self, reviewfix_plan: dict[str, Any]):
         self.reviewfix_plan = reviewfix_plan
         self.calls: list[str] = []
+        self.user_msgs: list[tuple[str, str]] = []
 
     def call(self, stage_id, messages, schema, schema_name, **kw):
         self.calls.append(stage_id)
+        self.user_msgs.append(
+            (
+                stage_id,
+                next(m["content"] for m in messages if m["role"] == "user"),
+            )
+        )
         if stage_id == "10-reviewfix":
             return json.loads(json.dumps(self.reviewfix_plan))
+        return {"issues": []}
+
+
+class TwoPlanLLM(MockLLM):
+    """The first fixer round returns first_plan; every later round returns
+    second_plan (the repaired fix)."""
+
+    def __init__(self, first_plan: dict[str, Any], second_plan: dict[str, Any]):
+        super().__init__(first_plan)
+        self.second_plan = second_plan
+        self.fix_rounds = 0
+
+    def call(self, stage_id, messages, schema, schema_name, **kw):
+        self.calls.append(stage_id)
+        self.user_msgs.append(
+            (
+                stage_id,
+                next(m["content"] for m in messages if m["role"] == "user"),
+            )
+        )
+        if stage_id == "10-reviewfix":
+            self.fix_rounds += 1
+            plan = self.reviewfix_plan if self.fix_rounds == 1 else self.second_plan
+            return json.loads(json.dumps(plan))
         return {"issues": []}
 
 
@@ -456,6 +487,80 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         tracked = json.loads(self.tracked_out.read_text())
         self.assertEqual(tracked["section_concept_map"], corrected)
 
+    # ------------------------- full rule suite on fixer corrections (#118)
+    def test_uncited_fixer_block_costs_the_round_and_feeds_back(self) -> None:
+        # issue #118 review follow-up (major): a fixer correction that
+        # violates a deterministic rule (here: a text block with
+        # `citations: []`, fatal per factory.checks.rule_citations) is
+        # lint-broken like any other fix failure - the round is spent, the
+        # rule finding is the NEXT round's feedback, and only the CITED
+        # correction re-reviews and passes. Uncited teaching content must
+        # never be encodable as valid fixer behavior.
+        seeded = _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        del seeded
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        first = sections[0]
+        corrected = {sid: "k1" for sid in sections}
+        uncited = {
+            "analysis": "add a teaching block under the mapped section",
+            "files": {},
+            "blocks": [
+                {
+                    "id": "b-09",
+                    "type": "text",
+                    "spec": {"paragraphs": ["The commutator reverses the current."]},
+                    "citations": [],
+                    "section_id": first,
+                }
+            ],
+            "concept_map": corrected,
+        }
+        cited = {
+            "analysis": "same teaching block, now citing its ground-truth claim",
+            "files": {},
+            "blocks": [
+                {
+                    "id": "b-09",
+                    "type": "text",
+                    "spec": {"paragraphs": ["The commutator reverses the current."]},
+                    "citations": [
+                        {
+                            "claim_id": "claim-01",
+                            "source_id": "ncert",
+                            "locator": "page 97",
+                        }
+                    ],
+                    "section_id": first,
+                }
+            ],
+            "concept_map": corrected,
+        }
+        llm = TwoPlanLLM(uncited, cited)
+        self._run(llm)
+        history = json.loads(
+            (self.run_ctx.stage_dir("10-reviewfix") / "history.json").read_text()
+        )
+        # round 1 was lint-broken BY THE RULE SUITE (citations rule, not just
+        # the diagram rule)
+        self.assertTrue(
+            any("no citations" in hit for hit in history[0]["lint_hits"]),
+            history[0]["lint_hits"],
+        )
+        # two rounds were spent (the repair round is real, it costs budget)
+        self.assertEqual(len(history), 2)
+        # the rule finding was the second round's feedback (errors-as-context)
+        fixer_msgs = [t for s, t in llm.user_msgs if s == "10-reviewfix"]
+        self.assertIn("no citations", fixer_msgs[1], fixer_msgs[1][:400])
+        # the final re-review passed on the cited correction
+        review_out = json.loads(
+            (self.run_ctx.stage_dir("09-review") / "output.json").read_text()
+        )
+        self.assertEqual(review_out["verdict"], "pass")
+        # the corrected map persisted from the pass
+        self.assertTrue(self.tracked_out.exists())
+        tracked = json.loads(self.tracked_out.read_text())
+        self.assertEqual(tracked["section_concept_map"], corrected)
+
     # ---------------------------------- new-block section identity + manifest
     def test_fixer_appended_block_lands_in_its_declared_section_and_manifest(
         self,
@@ -477,7 +582,12 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
                     "The motor spins because the commutator reverses the current in the coil."
                 ]
             },
-            "citations": [],
+            # issue #118 review follow-up (major): a fixer-appended factual
+            # block is page content - it must CITE a ground-truth claim, or
+            # the deterministic citations rule costs the fix its round.
+            "citations": [
+                {"claim_id": "claim-01", "source_id": "ncert", "locator": "page 97"}
+            ],
             "section_id": first,  # declared: appended at the END of the draft
         }
         llm = MockLLM(
@@ -555,7 +665,13 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
                     "id": "b-10",
                     "type": "text",
                     "spec": {"paragraphs": ["A motor uses a commutator."]},
-                    "citations": [],
+                    "citations": [
+                        {
+                            "claim_id": "claim-01",
+                            "source_id": "ncert",
+                            "locator": "page 97",
+                        }
+                    ],
                     "section_id": sections[-1],
                 }
             ],

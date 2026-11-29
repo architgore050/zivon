@@ -30,9 +30,8 @@ from typing import Any
 
 from logging_manager import log_event
 
-from . import syllabus
+from . import checks, numeric, syllabus
 from .artifacts import RunContext
-from .checks import rule_diagram_svg
 from .config import Config
 from .design import design_context, palette_text
 from .fixloop import FIXABLE, _apply_plan, _rebuild_html_if_needed, _specs_text
@@ -42,6 +41,52 @@ from .perf import _harness
 from .schemas import FIX_PLAN
 
 STAGE_ID = "10-reviewfix"
+
+
+def _merged_draft_rule_issues(
+    run_ctx: RunContext,
+    blocks: dict[str, Any],
+    ground_truth: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """The deterministic rule suite on the MERGED draft (issue #118 review
+    follow-up, major). The earlier drafts already passed these rules
+    (02-generate's retry loop, 03-check's gate), so a fatal/major finding here
+    is attributable to THIS round's fix - it becomes the next round's
+    assignment, exactly like a lint hit.
+
+    lesson/source_pack load from the run artifacts. A partial run that lacks
+    them is checked with the rules that do not need them and the skip is
+    printed loudly - coverage is never silently disabled."""
+    try:
+        lesson = run_ctx.load_stage_output("02-generate")["lesson"]
+    except Exception:  # noqa: BLE001 - partial runs rebuild from the manifest
+        lesson = None
+    try:
+        source_pack = run_ctx.load_stage_output("01-locate")
+    except Exception:  # noqa: BLE001 - partial run without locate is normal
+        source_pack = None
+    if lesson is not None and source_pack is not None:
+        report = checks.run_all_rules(
+            blocks["blocks"], lesson, ground_truth, source_pack
+        )
+        return list(report["rule_issues"])
+    missing = [
+        name
+        for name, value in (("lesson", lesson), ("source_pack", source_pack))
+        if value is None
+    ]
+    print(
+        f"[{STAGE_ID}] partial run without {', '.join(missing)}: the merged "
+        "draft is checked with the rules that need neither (self_containment "
+        "and numbers are skipped; the full suite runs on a real pipeline round)"
+    )
+    return (
+        checks.rule_shapes(blocks["blocks"])
+        + checks.rule_answer_keys(blocks["blocks"])
+        + checks.rule_citations(blocks["blocks"], ground_truth, {})
+        + checks.rule_diagram_svg(blocks["blocks"])
+        + list(numeric.recompute_blocks(blocks["blocks"])["issues"])
+    )
 
 
 def run(
@@ -164,10 +209,17 @@ def run(
                 f"{missing_hooks} - the manifest and the page disagree; re-emit "
                 "the body from your corrected specs"
             )
-        # Deterministic block rules on THIS round's corrections only: a rule
-        # violation in the fix's own specs is the next round's assignment.
+        # Full deterministic rule suite on the MERGED draft (issue #118
+        # review follow-up, major): the fixer's corrections are page content
+        # like any other - an uncited teaching block or a broken answer key
+        # must cost the fix round exactly as it would at 03-check, not pass
+        # because only the diagram rule looked at the fix. Fatal/major
+        # findings are the next round's assignment (errors-as-context);
+        # minors ride along without failing the round.
         lint_hits.extend(
-            i["message"] for i in rule_diagram_svg(plan.get("blocks") or [])
+            i["message"]
+            for i in _merged_draft_rule_issues(run_ctx, blocks, ground_truth)
+            if i["severity"] in ("fatal", "major")
         )
 
     # Files this plan wrote (renderer-owned names were dropped by _apply_plan,
@@ -268,6 +320,9 @@ def _system() -> str:
         "unchanged unless the finding says otherwise). The renderer will re-draw the "
         "page body from your corrected specs. Do NOT re-specify simulation blocks - "
         "simulation behaviour is page.js draw code, fix it there.\n"
+        "- Corrected blocks are page content: they must pass the same deterministic "
+        "rules as the draft (every text/worked_example/check/reveal block cites at "
+        "least one ground-truth claim; check answers match their options).\n"
         "- The page must still TEACH: every block spec stays implemented, every "
         "simulation keeps its learning_goal, default_behaviour and controls, and the "
         "drawn behaviour must keep matching the CITED FACTS.\n"

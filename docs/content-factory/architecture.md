@@ -85,10 +85,15 @@ catcher** — no new stage, no whole-pipeline re-run path:
   orchestrator threads the correction into the next round's re-review;
   `repair.code_rounds`, stall detection, `factory.repair.exhausted` and
   `REPAIR_EXHAUSTED` are unchanged. A block-mutation round refreshes the
-  manifest (section groups, block map, counts, content hash) with every
-  explicit `section_id` honored before the rebuild and re-review (issue 118),
-  and the facts reviewer now also sees the map + curated concept metadata so a
-  remap without teaching is reviewable judgement, not only a code rule.
+  manifest (section groups, block map, counts, legacy `block_counts`, content
+  hash) with every explicit `section_id` honored before the rebuild and
+  re-review (issue 118), and the facts reviewer now also sees the map + curated
+  concept metadata so a remap without teaching is reviewable judgement, not
+  only a code rule. The correction round is held to the same deterministic
+  rules as any other page content: the FULL rule suite (`run_all_rules`) runs
+  on the MERGED draft, and fatal/major findings cost the fix round as feedback
+  (issue 118 review follow-up — an uncited teaching block is never valid
+  fixer output).
 - **Persistence is durable and ordered (issue 118, blocker).** On a passing
   review the verified map is written (1) as a durable PVC-backed run artifact
   `runs/<run_id>/09-review/concept-map.json`, then (2) atomically to the
