@@ -238,6 +238,10 @@ next attempt is more valuable than pre-emptive prohibition prose.
   neither a usable artifact nor a resolvable syllabus chapter fails closed.
   Fallback validates the complete payload identity and field types before any
   write.
+- **Resume coherence:** an already-ok 09 requires a parseable, schema-valid
+  passing report. Filtered resume rebuilds HTML/manifest from `_preferred_blocks`
+  and enforces hook parity before review; translation uses the same preferred
+  draft. Corrupt reports fail closed.
 - **Re-review after a clean round.** Lint-broken or perf-regressed fixes are
   sent back before a re-review; a model review of known-broken code is wasted
   spend.

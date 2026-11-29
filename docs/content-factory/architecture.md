@@ -125,7 +125,11 @@ catcher** — no new stage, no whole-pipeline re-run path:
   correction, else the map the last 09-review report judged, else 02-generate's
   emitted map — `_effective_concept_map` in `factory/stages.py`, the map
   analogue of `_preferred_blocks`), so a resume never restarts the loop from a
-  stale map.
+  stale map. An already-ok review requires a parseable, schema-valid passing
+  report; filtered resume rebuilds HTML/manifest from the preferred draft and
+  enforces hook parity before review; translation uses that same preferred
+  draft. Legacy reports derive the full chapter id from class + full title when
+  canonical metadata is absent.
 - **The offline checkpoint shares the checker.**
   `scripts/verify_magnetic_manifest.py` stays a thin CLI over the same
   function (exit 1 = findings, 0 = pass, 2 = missing inputs) — no
