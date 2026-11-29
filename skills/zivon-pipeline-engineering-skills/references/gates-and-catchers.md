@@ -204,7 +204,9 @@ next attempt is more valuable than pre-emptive prohibition prose.
     draft every round, including resume, so a saved rule-broken fixer page
     cannot pass by skipping 10's own correction checks. Missing lesson/source
     inputs fail closed before model calls; unknown explicit section ids are
-    fatal; the refreshed manifest is saved with the render artifact.
+    fatal; the refreshed manifest is saved with the render artifact. A saved
+    passing report is revalidated through this deterministic gate before resume
+    honors it; missing/corrupt syllabus data fails generation and review closed.
   - `09-review-design`: compact block inventory + final files + doctrine +
     lesson example + rendered screenshots when the endpoint reads images.
     Checks doctrine, frame, usability/access, and a rendering sweep that
@@ -213,7 +215,8 @@ next attempt is more valuable than pre-emptive prohibition prose.
   retries text-only; that is a capability fallback, not a quality pass.
 - **Verdict rule:** fail iff any fatal. Categories are a fixed enum; keep
   `03-check`'s `category` gap in mind (its prompt does not ask for one, so
-  cross-run analysis sees `content`).
+  cross-run analysis sees `content`). Merged 09 reports carry
+  `review_contract_version: "2"`; legacy reports without it fail closed on resume.
 - **10's exits:** replacement `page.js` / `page.css`; corrected full block
   objects under `blocks` (the spec-correction channel); a corrected
   `concept_map` (issue 118 - full map, current section ids, no unknown ids,
@@ -237,7 +240,9 @@ next attempt is more valuable than pre-emptive prohibition prose.
   missing, stale or corrupt durable artifact; a non-empty judged map with
   neither a usable artifact nor a resolvable syllabus chapter fails closed.
   Fallback validates the complete payload identity and field types before any
-  write.
+  write. Tracked-map writes use unique same-directory temp files plus an
+  interprocess compare/write/verify lock, so concurrent runs cannot publish
+  torn JSON.
 - **Resume coherence:** an already-ok 09 requires a parseable, schema-valid
   passing report. Filtered resume rebuilds HTML/manifest from `_preferred_blocks`
   and enforces hook parity before review; translation uses the same preferred

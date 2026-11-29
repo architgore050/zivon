@@ -72,9 +72,9 @@ Templates are copied and filled per change:
 
 ## Provenance
 
-- **Authored for this repo**, 2026-11-14, against `main` at `57147bb`
+- **Authored for this repo**, 2026-11-29, against `main` at `db51b7a`
   (`PIPELINE_VERSION = "9"`, `git status` clean at authoring time).
-- **Evidence date:** `2026-11-14`. Perishable facts (version numbers, stage
+- **Evidence date:** `2026-11-29`. Perishable facts (version numbers, stage
   ids, event names, eval schema enums, budgets) are true for that date and
   must be re-verified against `factory/`, `docs/`, and the run artifacts
   before being repeated as current.

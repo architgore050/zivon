@@ -60,9 +60,11 @@ catcher** — no new stage, no whole-pipeline re-run path:
   class-11/12 chapters, so the tracked syllabus is never looked up by that
   key) and the model returns a top-level `concept_map` {lesson section id →
   curated concept id} alongside ground_truth/lesson/blocks. The field is
-  additive and optional in `GENERATED` (existing v9 run dirs stay valid — no
-  `PIPELINE_VERSION` bump); a chapter the syllabus does not cover — or covers
-  with zero concepts — is told the empty map is the correct output.
+  additive and optional in `GENERATED`; a chapter the syllabus does not cover —
+  or covers with zero concepts — is told the empty map is the correct output.
+  Missing/corrupt syllabus data fails generation and final review closed.
+  `PIPELINE_VERSION` stays **9**; merged review reports carry
+  `REVIEW_CONTRACT_VERSION=2`, and legacy reports without it fail closed on resume.
 - **One deterministic checker.**
   `factory/concept_map_verify.concept_coverage_problems` is the single checker
   for: sections missing from the map, map keys matching no current section,
@@ -109,8 +111,9 @@ catcher** — no new stage, no whole-pipeline re-run path:
   or corrupt durable artifact; a non-empty judged map with neither a usable
   artifact nor a resolvable syllabus chapter fails closed instead of marking
   review ok. Durable payload fallback validates the full identity (canonical
-  chapter id, lesson slug/path, map and field types). In the cluster, `k8s/20`
-  mounts the
+  chapter id, lesson slug/path, map and field types). Tracked writes use unique
+  temp files and an interprocess compare/write/verify lock. In the cluster,
+  `k8s/20` mounts the
   zivon-sources PVC at `/app/sources/syllabus` (subPath `syllabus`) and seeds
   it no-clobber from the image's baked syllabus (`seed-syllabus` initContainer,
   the k8s/30 pattern). An explicit `{}` map is honored as a map (presence, not
@@ -152,7 +155,10 @@ resume, gate reports with stable rule ids, `llm_manager` through
 `factory/llm.py`, `logging_manager` events with map rows, eval cards) — not
 their stage code. A2 consumes P1's published lesson manifest
 (`data-section-id`, `data-concept-id`, `blocks`) and owns the
-`section → curated concept` map; the pack is consumed by the practice/speaking
+`section → curated concept` map; when the renderer's 40-character chapter id
+is truncated, A2 resolves class + full normalized chapter title (or a typed
+alias) to the canonical syllabus id before comparing identity. The pack is
+consumed by the practice/speaking
 frontends and, later, by F0's DB importer. A targeted stage re-run marks the
 stages that consume it `stale`, so a later full run never resumes a pack built
 from the previous priors. Full contract, gate-rule table, time-prior formula,
@@ -757,8 +763,10 @@ metadata"):
 - `write_courses_js` also writes `catalogue.json` from the same manifest scan,
   so the browser file and the machine catalogue cannot drift.
 
-`PIPELINE_VERSION` stays **9**: every field above is additive, so a version-9
-run directory remains resumable and its drafts render with derived metadata.
+`PIPELINE_VERSION` stays **9**: the concept-map producer, deterministic final-gate
+resume validation, race-safe persistence and canonical A2 identity resolution
+are additive to the v9 artifact shape. Merged review reports carry
+`REVIEW_CONTRACT_VERSION=2`; legacy reports without it fail closed on resume.
 
 ### Catalogue v2 publish, locale hrefs and the version guard (P5, 2026-11-16)
 

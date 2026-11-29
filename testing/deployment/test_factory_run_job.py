@@ -102,6 +102,16 @@ class FactoryRunJobOwnership(unittest.TestCase):
 class FactoryImageVersion(unittest.TestCase):
     """The eval provenance default and deployed factory image cannot drift."""
 
+    def test_scheduled_suite_includes_integration_and_deployment(self) -> None:
+        manifest = yaml.safe_load(
+            (REPO_ROOT / "k8s" / "50-test-cronjob.yaml").read_text(encoding="utf-8")
+        )
+        command = manifest["spec"]["jobTemplate"]["spec"]["template"]["spec"][
+            "containers"
+        ][0]["command"][-1]
+        self.assertIn("testing/content_factory/integration", command)
+        self.assertIn("testing/deployment", command)
+
     def test_eval_default_matches_factory_eval_images_and_dockerfile(self) -> None:
         tag = EvalConfig.from_env({}).factory_image_tag
         factory_doc = _load_manifest()

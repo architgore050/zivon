@@ -6,7 +6,7 @@ compatibility: Requires a Zivon checkout with Python 3.12 (the CI version) and n
 metadata:
   owner: zivon
   version: "1.0"
-  evidence_date: "2026-11-14"
+  evidence_date: "2026-11-29"
   pipeline_version: "9"
 ---
 
@@ -15,7 +15,7 @@ metadata:
 How to change the content factory without breaking the contracts that make it
 resumable, reviewable, and safe to publish. The bundle is specific to this
 repo: it names real stage ids, file paths, schemas, and commands. Facts are
-dated **2026-11-14** against `PIPELINE_VERSION = "9"`; re-verify perishable
+dated **2026-11-29** against `PIPELINE_VERSION = "9"`; re-verify perishable
 values before repeating them as current.
 
 ## When to use this
