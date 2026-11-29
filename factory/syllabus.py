@@ -25,9 +25,12 @@ via `resolve_chapter` - never by the truncated renderer key.
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import re
+import tempfile
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -309,11 +312,59 @@ def _atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
     """Write JSON atomically (issue #118): a killed process must never leave a
     half-written tracked map (or durable artifact) behind - the temp file is
     written in the same directory and `os.replace`d over the target."""
-    tmp = path.with_name(f".{path.name}.tmp")
-    tmp.write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp_name = tempfile.mkstemp(
+        prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent)
     )
-    os.replace(tmp, path)
+    tmp = Path(tmp_name)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(payload, handle, indent=2, ensure_ascii=False)
+            handle.write("\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(tmp, path)
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+@contextmanager
+def _exclusive_path_lock(path: Path):
+    """Serialize compare/write/verify for one tracked map across processes."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = path.with_name(f".{path.name}.lock")
+    with lock_path.open("a+", encoding="utf-8") as handle:
+        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
+def sync_tracked_map(cfg: Config, payload: dict[str, Any]) -> Path:
+    """Compare/write/verify a tracked map under one interprocess lock."""
+    if not valid_tracked_map_payload(payload):
+        raise PersistenceError(
+            PERSISTENCE_STAGE,
+            "refusing to write an invalid tracked concept-map payload",
+        )
+    path = tracked_map_path(cfg, payload["chapter_id"])
+    with _exclusive_path_lock(path):
+        try:
+            current = (
+                json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+            )
+        except json.JSONDecodeError:
+            current = None
+        if current != payload:
+            _atomic_write_json(path, payload)
+        installed = json.loads(path.read_text(encoding="utf-8"))
+        if installed != payload:
+            raise PersistenceError(
+                PERSISTENCE_STAGE,
+                "tracked concept-map verification failed after write",
+            )
+    return path
 
 
 def write_concept_map(
@@ -325,8 +376,6 @@ def write_concept_map(
     lesson_manifest: str | None,
     notes: str,
 ) -> Path:
-    path = tracked_map_path(cfg, chapter_id)
-    path.parent.mkdir(parents=True, exist_ok=True)
     payload = tracked_map_payload(
         chapter_id=chapter_id,
         section_concept_map=section_concept_map,
@@ -334,8 +383,7 @@ def write_concept_map(
         lesson_manifest=lesson_manifest,
         notes=notes,
     )
-    _atomic_write_json(path, payload)
-    return path
+    return sync_tracked_map(cfg, payload)
 
 
 def concept_map_artifact_path(run_ctx: Any) -> Path:
@@ -466,6 +514,7 @@ __all__ = [
     "located_chapter_id",
     "resolve_chapter",
     "syllabus_state",
+    "sync_tracked_map",
     "tracked_map_path",
     "tracked_map_payload",
     "tracked_map_payload_for_run",

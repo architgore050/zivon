@@ -20,6 +20,8 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from factory.artifacts import slugify
+
 from .config import AssessmentConfig
 from .errors import AssessmentGateError, AssessmentStageError
 from .validators import Issue, gate_report, issues_for_reasons, validate_concept_graph
@@ -65,6 +67,22 @@ def _lesson_manifest_path(cfg: AssessmentConfig, chapter: dict[str, Any]):
     return cfg.frontend_dir / "courses" / course_id / slug / "manifest.json"
 
 
+def _chapter_identity_matches(
+    manifest: dict[str, Any], chapter: dict[str, Any]
+) -> bool:
+    """Accept the renderer's truncated id when class + full title is canonical."""
+    if manifest.get("chapter_id") == chapter.get("chapter_id"):
+        return True
+    rendered_title = str((manifest.get("chapter") or {}).get("title") or "")
+    if not rendered_title:
+        return False
+    rendered = slugify(rendered_title, max_len=None)
+    candidates = [chapter.get("title") or "", *(chapter.get("aliases") or [])]
+    return rendered in {
+        slugify(str(candidate), max_len=None) for candidate in candidates if candidate
+    }
+
+
 def load_lesson_manifest(
     cfg: AssessmentConfig, chapter: dict[str, Any]
 ) -> tuple[dict[str, Any] | None, str | None, list[Issue]]:
@@ -89,7 +107,7 @@ def load_lesson_manifest(
                 )
             ],
         )
-    if manifest.get("chapter_id") != chapter["chapter_id"]:
+    if not _chapter_identity_matches(manifest, chapter):
         issues.append(
             Issue(
                 "concept.manifest_mismatch",

@@ -16,6 +16,7 @@ import os
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest import mock
 
@@ -406,6 +407,25 @@ class TestTrackedMapPersistence(unittest.TestCase):
                 self.assertFalse(
                     syllabus.valid_tracked_map_payload(candidate, **expected)
                 )
+
+    def test_concurrent_writers_leave_valid_json(self) -> None:
+        cfg = self._cfg_with_chapter()
+        base = syllabus.tracked_map_payload_for_run(
+            cfg, self._run_ctx(cfg), self._render_out(), {"sec-01": "k1"}
+        )
+        assert base is not None
+        first = {**base, "notes": "writer one"}
+        second = {**base, "notes": "writer two"}
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            paths = list(
+                pool.map(
+                    lambda payload: syllabus.sync_tracked_map(cfg, payload),
+                    (first, second),
+                )
+            )
+        self.assertEqual(paths[0], paths[1])
+        installed = json.loads(paths[0].read_text())
+        self.assertIn(installed, (first, second))
 
     def test_durable_run_artifact_round_trips_the_payload(self):
         cfg = self._cfg_with_chapter()
