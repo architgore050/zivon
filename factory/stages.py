@@ -888,12 +888,22 @@ def run_pipeline(
             return report
 
         gate_active = wanted("09-review") or wanted("10-reviewfix")
-        if gate_active and resumed("09-review"):
+        review_resumed = gate_active and resume and run_ctx.stage_ok("09-review")
+        if review_resumed:
             # issue #118: a resumed PASSING review retries the tracked-map
             # persistence from its saved report (missing/stale tracked file).
+            # `stage_ok` is a read-only predicate: unlike `resumed()`, it does
+            # not emit a success transition before persistence has succeeded.
             _retry_map_persistence(cfg, run_ctx)
-        if gate_active and not resumed("09-review"):
-            saved_report = _stage_output_json(run_ctx, "09-review")
+            run_ctx.mark_stage(
+                "09-review", "ok", detail="resumed from previous attempt"
+            )
+        saved_report = (
+            _stage_output_json(run_ctx, "09-review")
+            if gate_active and not review_resumed
+            else None
+        )
+        if gate_active and not review_resumed:
             if saved_report is not None and saved_report.get("verdict") == "pass":
                 # issue #118 review follow-up (major): a saved PASSING report
                 # resumes the persistence FIRST, independently of the stage

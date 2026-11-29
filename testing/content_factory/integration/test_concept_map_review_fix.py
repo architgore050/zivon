@@ -445,12 +445,87 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         self._run(llm)
         self.assertTrue(self.tracked_out.exists())
         self.tracked_out.unlink()  # the tracked write was lost after the pass
+        # Give the inherited stage a non-zero duration so a duplicate resumed
+        # transition cannot silently double it in the next run report.
+        status_path = self.run_ctx.dir / "status.json"
+        status = json.loads(status_path.read_text())
+        status["stages"]["09-review"]["elapsed_s"] = 12.3
+        status_path.write_text(json.dumps(status), encoding="utf-8")
         # re-trigger: 09-review is ok -> the gate retries persistence only
         llm2 = MockLLM({"analysis": "noop", "files": {}})
-        self._run(llm2)
+        events: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
+        with mock.patch(
+            "factory.artifacts.log_event",
+            side_effect=lambda name, fields=None, **kw: events.append(
+                (name, fields or {}, kw)
+            ),
+        ):
+            self._run(llm2)
         self.assertEqual(llm2.calls, [])  # no review, no fixer: resume only
         tracked = json.loads(self.tracked_out.read_text())
         self.assertEqual(tracked["section_concept_map"], corrected)
+        ok_events = [
+            e
+            for e in events
+            if e[0] == "factory.stage.ok" and e[2].get("stage") == "09-review"
+        ]
+        self.assertEqual(len(ok_events), 1, events)
+        report = json.loads((self.run_ctx.dir / "run_report.json").read_text())
+        self.assertEqual(report["stage_durations_s"]["09-review"], 12.3)
+
+    def test_already_ok_resume_with_broken_map_mount_emits_no_success(
+        self,
+    ) -> None:
+        # The already-ok recovery path must not use the side-effecting
+        # `resumed()` helper as its predicate: a broken mount would otherwise
+        # emit factory.stage.ok before persistence fails.
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        llm = MockLLM(
+            {
+                "analysis": "map every section to the one curated concept",
+                "files": {},
+                "concept_map": corrected,
+            }
+        )
+        self._run(llm)
+        self.tracked_out.unlink()
+        blocked = self.tmp / "blocked-sources"
+        blocked.write_text("not a directory", encoding="utf-8")
+        self.tracked_path = blocked / "concept-map.json"
+        self.addCleanup(lambda: setattr(self, "tracked_path", None))
+        llm2 = MockLLM({"analysis": "noop", "files": {}})
+        events: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
+        with (
+            mock.patch(
+                "factory.artifacts.log_event",
+                side_effect=lambda name, fields=None, **kw: events.append(
+                    (name, fields or {}, kw)
+                ),
+            ),
+            self.assertRaises(StageError),
+        ):
+            self._run(llm2)
+        self.assertEqual(llm2.calls, [])
+        self.assertFalse(
+            any(
+                name == "factory.stage.ok" and kw.get("stage") == "09-review"
+                for name, _, kw in events
+            ),
+            events,
+        )
+        self.assertTrue(
+            any(
+                name == "factory.stage.fail"
+                and kw.get("stage") == "09-review"
+                and fields.get("reason_code") == "map_persistence_failed"
+                for name, fields, kw in events
+            ),
+            events,
+        )
+        status = json.loads((self.run_ctx.dir / "status.json").read_text())
+        self.assertEqual(status["stages"]["09-review"]["state"], "failed")
 
     def test_failed_persistence_repaired_mount_resumes_with_zero_model_calls(
         self,
