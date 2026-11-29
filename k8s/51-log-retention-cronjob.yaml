@@ -43,7 +43,7 @@ spec:
             runAsUser: 1000
           containers:
             - name: retention
-              image: zivon-factory:0.3.17
+              image: zivon-factory:0.3.23
               imagePullPolicy: IfNotPresent
               command:
                 - sh

@@ -43,7 +43,7 @@ spec:
             fsGroup: 1000
           containers:
             - name: evals
-              image: zivon-factory:0.3.17
+              image: zivon-factory:0.3.23
               imagePullPolicy: IfNotPresent
               # `run --suite full` already includes the EV-REV calibration judge
               # calls; a second `calibrate` invocation would duplicate every call.

@@ -88,6 +88,29 @@ evidence saved under `evals_runs/`; then the Magnetic Effects regeneration with
 pipeline re-run), `scripts/verify_magnetic_manifest.py` exiting 0 on the
 regenerated lesson, and `python3 -m factory.exam --class 10`.
 
+**Same branch, second batch (2026-11-29, from the local review loop):** the
+review of the follow-up branch found five majors and four minors, all fixed
+in place: (1) a saved PASSING 09 report now resumes the map persistence
+before any model call — the `map_persistence_failed` state no longer spends
+two fresh review calls after the mount is repaired (zero-call test proves
+it); (2) 10-reviewfix corrections are held to the FULL deterministic rule
+suite (`run_all_rules` on the merged draft — an uncited teaching block costs
+its round instead of passing; the fixture no longer encodes uncited content
+as valid); (3) the facts prompt's return contract names the `concept_map`
+category its context asks for; (4) the factory image is bumped **0.3.23**
+everywhere (gotcha 9 — the PR changed runtime code but kept 0.3.22; the
+stale 0.3.17 evals/log-retention/compose references lifted too); (5) `k8s/20`
+carries `fsGroup: 1000` + `OnRootMismatch` (the k8s/52 pattern — a
+root-owned provisioned PVC would otherwise lock out the uid-1000 seed and
+factory; pinned by the new `testing/deployment` manifest tests, wired into
+CI's suite loop); (6) the review report OMITS `concept_map` when no map is in
+effect instead of emitting a schema-violating null; (7) a self-id syllabus
+alias no longer resolves unrelated titles; (8) the manifest refresh updates
+legacy `block_counts` too; (9) the kubernetes runbook documents the syllabus
+mount, seed, fsGroup, re-seed procedure, and the `map_persistence_failed`
+operator check. Cluster execution remains founder-local: the manifest
+contracts are pinned by unit tests here, not verified on a cluster.
+
 ## Status 2026-11-21 — F11 hermetic E2E suite rebuilt and green (63 tests)
 
 F11's acceptance-flow suite landed on `feature/w-f11-e2e` after the previous

@@ -386,7 +386,7 @@ jobs:
         # failure fails the job; the guard only skips ABSENT folders.
         run: |
           status=0
-          for d in docs backend voice translation narration observability logging_manager evals skills e2e; do
+          for d in docs deployment backend voice translation narration observability logging_manager evals skills e2e; do
             if [ -d "testing/$d" ]; then
               echo "=== testing/$d ==="
               python -m unittest discover -s "testing/$d" -t . -v || status=1

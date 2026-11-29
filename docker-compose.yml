@@ -32,7 +32,7 @@ services:
 
   factory:
     build: .
-    image: zivon-factory:0.3.22
+    image: zivon-factory:0.3.23
     environment:
       - ZIVON_BASE_URL=${ZIVON_BASE_URL:-}
       - ZIVON_MODEL=${ZIVON_MODEL:-}
@@ -208,7 +208,7 @@ services:
   # k8s/52 runs the exact same command), profile-gated, no ports.
   evals-runner:
     build: .
-    image: zivon-factory:0.3.17
+    image: zivon-factory:0.3.23
     profiles: ["dev-stack"]
     command: ["python", "-m", "evals", "run", "--suite", "smoke", "--fail-on-regression"]
     environment:

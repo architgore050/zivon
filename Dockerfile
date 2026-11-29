@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # Zivon content factory image.
-#   Build:  docker build -t zivon-factory:0.3.22 .
-#   Smoke:  docker run --rm zivon-factory:0.3.22
+#   Build:  docker build -t zivon-factory:0.3.23 .
+#   Smoke:  docker run --rm zivon-factory:0.3.23
 
 FROM python:3.12-slim
 
