@@ -180,6 +180,8 @@ prerequisites and section references are curated and reviewed here.
 - The 2025 Class 9 edition has four Physics chapters (Describing Motion Around
   Us, How Forces Affect Motion, Work Energy and Simple Machines, Sound Waves),
   not the five of the pre-2025 division. The manifest follows the textbook.
+- Optional chapter `aliases` are typed strings and validated by both the lesson
+  pipeline's canonical resolver and the A1 assessment schema.
 
 ### 4.2 Chapter seed bank (`sources/syllabus/chapters/<chapter_id>.items.json`)
 

@@ -216,6 +216,11 @@ SYLLABUS_CHAPTER = {
         "class": {"type": "integer", "minimum": 9, "maximum": 12},
         "number": {"type": "integer", "minimum": 1, "maximum": 40},
         "title": {"type": "string", "minLength": 3},
+        "aliases": {
+            "type": "array",
+            "items": {"type": "string", "minLength": 1},
+            "uniqueItems": True,
+        },
         "title_hi": {"type": "string", "minLength": 1},
         "book_id": {"type": "string", "minLength": 3},
         "status": {"enum": ["live", "lesson_only", "in_development"]},

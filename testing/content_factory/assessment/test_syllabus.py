@@ -42,6 +42,12 @@ class TestShippedSyllabus(SyllabusTestBase):
         report = gate_report(self.validate(self.syllabus))
         self.assertEqual(report["verdict"], "pass", report["issues"])
 
+    def test_optional_chapter_aliases_validate(self) -> None:
+        aliased = copy.deepcopy(self.syllabus)
+        aliased["classes"][0]["chapters"][0]["aliases"] = ["alternate chapter title"]
+        report = gate_report(self.validate(aliased))
+        self.assertEqual(report["verdict"], "pass", report["issues"])
+
     def test_covers_classes_9_to_12_once(self) -> None:
         self.assertEqual(
             [entry["class"] for entry in self.syllabus["classes"]], [9, 10, 11, 12]
