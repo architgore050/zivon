@@ -417,6 +417,45 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
         tracked = json.loads(self.tracked_out.read_text())
         self.assertEqual(tracked["section_concept_map"], corrected)
 
+    def test_failed_persistence_repaired_mount_resumes_with_zero_model_calls(
+        self,
+    ) -> None:
+        # issue #118 review follow-up (major): after a map_persistence_failed
+        # stage (tracked write blocked), a REPAIRED mount re-triggers the
+        # persistence from the SAVED passing report - never a fresh
+        # facts/design review (the verdict is already on disk; re-running it
+        # would spend model calls and could flip the verdict). Zero model
+        # calls, and the stage is ok only after the durable persistence.
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        llm = MockLLM(
+            {
+                "analysis": "map every section to the one curated concept",
+                "files": {},
+                "concept_map": corrected,
+            }
+        )
+        blocked = self.tmp / "blocked-sources"  # a FILE, not a directory
+        blocked.write_text("not a directory", encoding="utf-8")
+        self.tracked_path = blocked / "concept-map.json"
+        self.addCleanup(lambda: setattr(self, "tracked_path", None))
+        with self.assertRaises(StageError):
+            self._run(llm)
+        status = json.loads((self.run_ctx.dir / "status.json").read_text())
+        self.assertEqual(status["stages"]["09-review"]["state"], "failed")
+        # the mount is repaired (tracked path writable again) and re-triggered
+        self.tracked_path = None
+        llm2 = MockLLM({"analysis": "noop", "files": {}})
+        self._run(llm2)
+        # ZERO model calls: no fresh facts/design review, no fixer round -
+        # the saved pass is honored, only the persistence is retried.
+        self.assertEqual(llm2.calls, [], llm2.calls)
+        status = json.loads((self.run_ctx.dir / "status.json").read_text())
+        self.assertEqual(status["stages"]["09-review"]["state"], "ok")
+        tracked = json.loads(self.tracked_out.read_text())
+        self.assertEqual(tracked["section_concept_map"], corrected)
+
     # ---------------------------------- new-block section identity + manifest
     def test_fixer_appended_block_lands_in_its_declared_section_and_manifest(
         self,
