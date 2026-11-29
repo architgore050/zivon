@@ -64,6 +64,61 @@ def _stage_files(tmp_topic: Path, files: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _seed_review_artifacts(
+    run_ctx: RunContext,
+    blocks: dict[str, Any],
+    ground_truth: dict[str, Any],
+    render_out: dict[str, Any],
+) -> None:
+    """Seed the upstream artifacts final 09 requires in an isolated judge run.
+
+    The golden samples carry rendered files/blocks/facts, not a full source
+    pack. Build a coherent lesson/source view from the sample itself so the
+    deterministic content rules run without inventing extra facts.
+    """
+    manifest = render_out.get("manifest") or {}
+    section_ids = [
+        str(section["id"])
+        for section in manifest.get("sections", [])
+        if isinstance(section, dict) and section.get("id")
+    ]
+    if not section_ids:
+        section_ids = list(
+            dict.fromkeys(
+                str(block["section_id"])
+                for block in blocks.get("blocks", [])
+                if block.get("section_id")
+            )
+        ) or ["sec-01"]
+    lesson = {
+        "sections": [
+            {"id": section_id, "title": section_id, "paragraphs": []}
+            for section_id in section_ids
+        ],
+        "glossary": [],
+    }
+    corpus = json.dumps(
+        {"blocks": blocks, "ground_truth": ground_truth, "manifest": manifest},
+        ensure_ascii=False,
+    )
+    source_pack = {
+        "ncert_text": corpus,
+        "chapter": {
+            "book_id": "ncert",
+            "title": str((manifest.get("chapter") or {}).get("title") or "Motion"),
+            "book_title": "Eval golden source",
+            "class": int(manifest.get("class") or 9),
+            "pages": [1, 1],
+        },
+        "supplements": [],
+    }
+    run_ctx.save_stage_output(
+        "02-generate",
+        {"lesson": lesson, "blocks": blocks, "ground_truth": ground_truth},
+    )
+    run_ctx.save_stage_output("01-locate", source_pack)
+
+
 def evaluate_visual_and_code(
     cfg: EvalConfig,
     card: EvalCard,
@@ -81,6 +136,7 @@ def evaluate_visual_and_code(
         tmp = Path(td)
         fcfg, run_ctx = _make_review_env(cfg, tmp)
         render_out = _stage_files(tmp / "topic", inp["files"])
+        _seed_review_artifacts(run_ctx, inp["blocks"], inp["ground_truth"], render_out)
         adapter = judge_client.as_factory_llm()
         report = review.run(
             fcfg,
@@ -155,6 +211,9 @@ def calibrate_09_review(
             tmp = Path(td)
             fcfg, run_ctx = _make_review_env(cfg, tmp)
             render_out = _stage_files(tmp / "topic", inp["files"])
+            _seed_review_artifacts(
+                run_ctx, inp["blocks"], inp["ground_truth"], render_out
+            )
             adapter = judge_client.as_factory_llm()
             report = review.run(
                 fcfg,
