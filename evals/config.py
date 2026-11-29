@@ -97,7 +97,7 @@ class EvalConfig:
     stream_usage: bool = True
     json_mode: bool = True
     heartbeat_s: float = 60.0
-    factory_image_tag: str = "0.3.17"
+    factory_image_tag: str = "0.3.23"
 
     @classmethod
     def from_env(
@@ -220,7 +220,7 @@ class EvalConfig:
             ),
             heartbeat_s=heartbeat_s,
             factory_image_tag=(
-                _clean_env(env_map, "ZIVON_FACTORY_IMAGE_TAG") or "0.3.17"
+                _clean_env(env_map, "ZIVON_FACTORY_IMAGE_TAG") or "0.3.23"
             ),
         )
 

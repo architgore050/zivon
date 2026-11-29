@@ -29,8 +29,12 @@ from typing import Any
 
 import yaml
 
+from evals.config import EvalConfig
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = REPO_ROOT / "k8s" / "20-factory-run-job.yaml"
+EVAL_MANIFEST = REPO_ROOT / "k8s" / "52-eval-cronjob.yaml"
+DOCKERFILE = REPO_ROOT / "Dockerfile"
 
 
 def _load_manifest() -> dict[str, Any]:
@@ -93,6 +97,29 @@ class FactoryRunJobOwnership(unittest.TestCase):
             seed_mounts["/target"]["name"],
             factory_mounts["/app/sources/syllabus"]["name"],
         )
+
+
+class FactoryImageVersion(unittest.TestCase):
+    """The eval provenance default and deployed factory image cannot drift."""
+
+    def test_eval_default_matches_factory_eval_images_and_dockerfile(self) -> None:
+        tag = EvalConfig.from_env({}).factory_image_tag
+        factory_doc = _load_manifest()
+        factory_pod = factory_doc["spec"]["template"]["spec"]
+        factory = next(c for c in factory_pod["containers"] if c["name"] == "factory")
+        seed = next(
+            c for c in factory_pod["initContainers"] if c["name"] == "seed-syllabus"
+        )
+        eval_doc = yaml.safe_load(EVAL_MANIFEST.read_text(encoding="utf-8"))
+        eval_pod = eval_doc["spec"]["jobTemplate"]["spec"]["template"]["spec"]
+        evals = next(c for c in eval_pod["containers"] if c["name"] == "evals")
+        env = {item["name"]: item.get("value") for item in evals.get("env", [])}
+
+        self.assertEqual(factory["image"], f"zivon-factory:{tag}")
+        self.assertEqual(seed["image"], factory["image"])
+        self.assertEqual(evals["image"], factory["image"])
+        self.assertEqual(env.get("ZIVON_FACTORY_IMAGE_TAG"), tag)
+        self.assertIn(f"zivon-factory:{tag}", DOCKERFILE.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

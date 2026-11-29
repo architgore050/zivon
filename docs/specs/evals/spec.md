@@ -579,7 +579,7 @@ spec:
             fsGroup: 1000
           containers:
             - name: evals
-              image: zivon-factory:0.3.19
+              image: zivon-factory:0.3.23
               imagePullPolicy: IfNotPresent
               command:
                 - python
@@ -607,6 +607,8 @@ spec:
                   value: "1"
                 - name: ZIVON_EVAL_RUNS_DIR
                   value: "/app/evals_runs"
+                - name: ZIVON_FACTORY_IMAGE_TAG
+                  value: "0.3.23"
               volumeMounts:
                 - name: sources
                   mountPath: /app/evals_runs
