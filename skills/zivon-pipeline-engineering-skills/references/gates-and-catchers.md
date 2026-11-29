@@ -202,7 +202,9 @@ next attempt is more valuable than pre-emptive prohibition prose.
     `concept_map` issue; the verdict stays fail-iff-any-fatal. The final gate
     also re-runs the FULL deterministic content-rule suite on the exact adopted
     draft every round, including resume, so a saved rule-broken fixer page
-    cannot pass by skipping 10's own correction checks.
+    cannot pass by skipping 10's own correction checks. Missing lesson/source
+    inputs fail closed before model calls; unknown explicit section ids are
+    fatal; the refreshed manifest is saved with the render artifact.
   - `09-review-design`: compact block inventory + final files + doctrine +
     lesson example + rendered screenshots when the endpoint reads images.
     Checks doctrine, frame, usability/access, and a rendering sweep that
@@ -234,6 +236,8 @@ next attempt is more valuable than pre-emptive prohibition prose.
   persistence from the saved passing report. Resume verifies/repairs a
   missing, stale or corrupt durable artifact; a non-empty judged map with
   neither a usable artifact nor a resolvable syllabus chapter fails closed.
+  Fallback validates the complete payload identity and field types before any
+  write.
 - **Re-review after a clean round.** Lint-broken or perf-regressed fixes are
   sent back before a re-review; a model review of known-broken code is wasted
   spend.
