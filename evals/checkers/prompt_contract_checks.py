@@ -504,6 +504,13 @@ def check_09_review_prompt_contract(
         gt = _load_fixture(cfg.repo_root, "gt.json")
 
         render_out = render_run(fcfg, run_ctx, "Motion", pack, lesson, blocks, inter)
+        # Final 09 now fails closed without its deterministic rule inputs; seed
+        # the same upstream artifacts a real pipeline run supplies.
+        run_ctx.save_stage_output(
+            "02-generate",
+            {"lesson": lesson, "blocks": blocks, "ground_truth": gt},
+        )
+        run_ctx.save_stage_output("01-locate", pack)
         stub = _CaptureLLM({"issues": []})
         review.run(fcfg, run_ctx, cast(LLMClient, stub), blocks, render_out, gt)
 
@@ -699,6 +706,11 @@ def check_09_review_concept_map_gate(
         inter = {"b-06": _load_fixture(cfg.repo_root, "05-interactive.json")}
         gt = _load_fixture(cfg.repo_root, "gt.json")
         render_out = render_run(fcfg, run_ctx, "Motion", pack, lesson, blocks, inter)
+        run_ctx.save_stage_output(
+            "02-generate",
+            {"lesson": lesson, "blocks": blocks, "ground_truth": gt},
+        )
+        run_ctx.save_stage_output("01-locate", pack)
 
         curated_records = [
             {
