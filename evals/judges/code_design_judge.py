@@ -2,7 +2,7 @@
 
 Reuses `factory.review.run` verbatim (`_FACTS_TASK` and `_DESIGN_TASK`,
 `card-template.md` Rule 1) to evaluate rendered visual pages and to calibrate the
-two-call `09-review` gate against `SD-REV-001..006`.
+two-call `09-review` gate against `SD-REV-001..006` + `SD-CM-005`.
 """
 
 from __future__ import annotations
@@ -181,11 +181,11 @@ def calibrate_09_review(
     context: dict[str, Any],
 ) -> JudgeOutcome:
     """`EV-REV-002` Part B: Calibrate `09-review` (`09-review-facts` + `09-review-design`)
-    across `SD-REV-001..006` (`12` model calls total: `2` per sample).
+    across `SD-REV-001..006` + `SD-CM-005` (`14` model calls total: `2` per sample).
 
     Verifies:
-    - `fatal_recall == 1.00` (`3/3` on `SD-REV-001..003`)
-    - `blocking_recall == 1.00` (`5/5` on `SD-REV-001..005`, matching expected `category`)
+    - `fatal_recall == 1.00` (`4/4` on `SD-REV-001..003` + `SD-CM-005`)
+    - `blocking_recall == 1.00` (`6/6` on `SD-REV-001..005` + `SD-CM-005`, matching expected `category`)
     - `clean_specificity == 1.00` (`SD-REV-006` returns `verdict == 'pass'`, `0` fatals)
     - Thinking-loop guard: `max_completion_tokens <= 35000` and `length_cuts == 0`
     """

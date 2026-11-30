@@ -269,7 +269,7 @@ Every seeded defect sample is a self-contained JSON bundle derived from a **real
 | `SD-SEC-004` | `factory/review.py::_static_review_findings` | Broken page metadata / CSP | Strips `Content-Security-Policy` meta tag from `index.html` and empties `sources: []` in `manifest.json`. | `_static_review_findings` emits 2 `fatal` issues (`verdict: "fail"`) |
 | `SD-SEC-005` | Doctrine v1.6 kit drift (`2026-11-09`, image `0.3.14`) | Unscoped CSS & canvas sizing | Adds `.zn-lang-bar { position: sticky }` and `.zn-sim-b-04 canvas { width: 100%; height: auto }` to `b-04/page.css`. | `lint_page_css_scope` returns 2 violations |
 
-#### Model Reviewer Samples (`SD-REV-001..006` — `2` Calls per Sample: `09-review-facts` + `09-review-design`)
+#### Model Reviewer Samples (`SD-REV-001..006` + `SD-CM-005` — `2` Calls per Sample: `09-review-facts` + `09-review-design`)
 
 | Sample ID | Origin Incident | Target Call | Defect Class & Planted Mutation | Expected Reviewer Output |
 |---|---|---|---|---|

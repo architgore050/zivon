@@ -56,8 +56,8 @@ We adopt **Option 3**:
 | Suite | When Run | Deterministic Checkers | LLM Judge Calls | Typical Token Budget | Gnani Voice Credits Used |
 |---|---|---|---|---|---|
 | `smoke` | Every PR (`.github/workflows/ci.yml`), `apply-k8s.sh` startup | All (`3` golden topics + `5` `SD-SEC` security defects + `mid-laptop` perf) | **`0` calls** | `0` tokens | `0` |
-| `calibrate` | On prompt/reviewer edits (`scripts/trigger-evals.sh calibrate`) | Prompt contracts + `5` `SD-SEC` defects | **`20` calls** (`8` for `EV-REV-001` + `12` for `EV-REV-002`) | `~120k` prompt / `~80k` completion | `0` |
-| `full` | Every 6h (`k8s/52-eval-cronjob.yaml`) + pre-release | All deterministic + `weak-android` perf | **`26` calls** (`20` calibration + `6` judge calls across published golden topics; reuses cached `run_report` when golden SHA is unchanged) | `~220k` prompt / `~140k` completion | `0` |
+| `calibrate` | On prompt/reviewer edits (`scripts/trigger-evals.sh calibrate`) | Prompt contracts + `5` `SD-SEC` defects + concept-map gate | **`22` calls** (`8` for `EV-REV-001` + `14` for `EV-REV-002`) | `~120k` prompt / `~80k` completion | `0` |
+| `full` | Every 6h (`k8s/52-eval-cronjob.yaml`) + pre-release | All deterministic + `weak-android` perf | **`28` calls** (`22` calibration + `6` judge calls across published golden topics; reuses cached `run_report` when golden SHA is unchanged) | `~220k` prompt / `~140k` completion | `0` |
 
 ---
 

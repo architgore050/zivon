@@ -40,7 +40,9 @@ class TestCalibrationAndJudges(unittest.TestCase):
 
         rev2 = self.cards["EV-REV-002"]
         assert rev2.llm_judge is not None
-        out2 = run_judge(rev2.llm_judge.entrypoint, self.cfg, rev2, client)
+        rev2_client = JudgeClient.mock(self.cfg)
+        out2 = run_judge(rev2.llm_judge.entrypoint, self.cfg, rev2, rev2_client)
+        self.assertEqual(rev2_client.stats.calls, 14)
         self.assertEqual(out2.verdict, "pass")
         self.assertEqual(out2.metrics["fatal_recall"], 1.0)
         self.assertEqual(out2.metrics["blocking_recall"], 1.0)

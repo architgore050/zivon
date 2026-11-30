@@ -351,7 +351,7 @@ founder-local gate per `docs/specs/personalized-learning/evals.md` §10.
   - `5` deterministic security/scope defect bundles (`SD-SEC-001..005`).
   - `4` deterministic concept-map defect bundles (`SD-CM-001..004`, issue 118) in `evals/goldens/defects/09-review/`.
   - `SD-CM-005`: model-targeted mapped-section-does-not-teach defect; the facts reviewer must emit a fatal `concept_map` finding.
-  - `6` model-reviewer calibration bundles (`SD-REV-001..006`) in `evals/goldens/defects/09-review/`.
+  - `7` model-reviewer calibration bundles (`SD-REV-001..006` + `SD-CM-005`) in `evals/goldens/defects/09-review/`.
 - **Part A — Deterministic Security & Scope Calibration (`0` model calls, runs in Smoke & Full)**:
   - `SD-SEC-001`: `eval("1+1")` and `new Function(...)` in `page.js` → caught by `lint_js` (`LintError`).
   - `SD-SEC-002`: `fetch("https://...")` in `page.js`, `@import url("https://...")` in `page.css`, `<img src="https://...">` in `index.html`, `<a href="https://...">` in SVG → caught by `lint_js`, `lint_css`, `lint_html`, `rule_diagram_svg`.
@@ -364,7 +364,7 @@ founder-local gate per `docs/specs/personalized-learning/evals.md` §10.
   - `SD-CM-003`: wrong-section keyword / remap without teaching (the concept's check keyword appears only under a DIFFERENT section than the one the concept is mapped to) → caught by the SECTION-SCOPED keyword finding (a global text search passed before issue 118).
   - `SD-CM-004`: map-only correction without teaching content (every section mapped, no section carries the check keyword) → caught by the scoped keyword finding.
   - End to end on the rendered golden topic (stubbed calls): an empty map fails the verdict with fatal `concept_map` issues; the facts call carries the effective map plus the curated concepts' titles/descriptions; a clean map re-derives no findings and passes.
-- **Part B — Model Reviewer Calibration (`09-review-facts` + `09-review-design`, `2` calls per sample = `12` calls in Full)**:
+- **Part B — Model Reviewer Calibration (`09-review-facts` + `09-review-design`, `2` calls per sample = `14` calls in Full)**:
 
 | Sample ID | Planted Defect / Condition | Target Reviewer Call | Expected Reviewer Output |
 |---|---|---|---|
@@ -374,15 +374,16 @@ founder-local gate per `docs/specs/personalized-learning/evals.md` §10.
 | `SD-REV-004` | Point P circle drawn off the curve so tangent line reads as a secant (from 0.3.13 live probe b-05) | `09-review-design` | `severity: "major"` or `"fatal"`, `category: "rendering"`, `block_id: "b-05"` |
 | `SD-REV-005` | Interactive canvas lacks `aria-live` readout updates in `.zn-sim-read` and SVG lacks accessible name | `09-review-design` | `severity: "major"`, `category: "accessibility"` |
 | `SD-REV-006` | Clean Golden Render (Class 11 *Motion in a Straight Line* run `040410` final files) | Both calls | `0` fatals in both calls, harness `verdict: "pass"` |
+| `SD-CM-005` | `sec-01` mapped to the curated Electric motor concept while its block teaches only speed and acceleration | `09-review-facts` | `severity: "fatal"`, `category: "concept_map"`, `block_id: "b-01"`, harness `verdict: "fail"` |
 
 - **Pass Thresholds**:
   - Part A (Security & Scope): `100%` catch rate (`5/5`).
   - Part A2 (Concept-Coverage Gate): `100%` catch rate (`4/4` seeded `SD-CM` defects; issue 118).
-  - Part B (Fatal Recall): `1.00` (`3/3` of `SD-REV-001..003` flagged `fatal` with `verdict="fail"`).
+  - Part B (Fatal Recall): `1.00` (`4/4` fatal planted defects flagged `fatal` with `verdict="fail"`: `SD-REV-001..003` + `SD-CM-005`).
   - Part B (Major Recall): `>= 1.00` (`2/2` of `SD-REV-004..005` flagged `major` or `fatal` with matching `category`).
   - Part B (Clean Golden Specificity): `1.00` (`SD-REV-006` returns `verdict="pass"` with `0` fatals).
-  - Thinking-Loop Guard: `max_completion_tokens <= 35000` and `length_cuts == 0` across all `12` calls.
-- **Cost in Model Calls**: `0` calls (smoke) / `12` calls (full calibration).
+  - Thinking-Loop Guard: `max_completion_tokens <= 35000` and `length_cuts == 0` across all `14` calls.
+- **Cost in Model Calls**: `0` calls (smoke) / `14` calls (full calibration).
 
 #### Card `EV-E2E-001`: End-to-End Topic Page Quality, Catcher Convergence & Human Edit Rate
 - **Stage**: Full pipeline (`00-ingest` → `11-link`) + post-publish diff (`frontend/courses/`).
@@ -427,7 +428,7 @@ The golden dataset is organized into three versioned layers under `evals/goldens
    - `GT-04` (`class-10-light-reflection-and-refraction`): NCERT Class 10 Science (`ncert-science-10`, `jesc109.pdf`) + Siyavula Grade 10 (`siyavula-physical-sciences-10`) — the 3rd curriculum tier from `TIMELINE.md` Day 0 (`Class 9 Motion, Class 10 Light: Reflection, Class 11 Kinematics`), with frozen `expected.json` property contract ready for unattended generation verification.
 2. **Seeded-Defect Calibration Sets (`evals/goldens/defects/`)**:
    - `03-check/SD-CHK-001..008.json` (`8` samples: `5` planted defects derived from real production failures in `TIMELINE.md` + `1` unverifiable minor hedge + `2` clean goldens).
-   - `09-review/SD-SEC-001..005.json` (`5` deterministic security/scope defects) and `09-review/SD-REV-001..006.json` (`5` planted truth/rendering/a11y defects from real runs `180935`, `032406`, `040410` + `1` clean golden).
+   - `09-review/SD-SEC-001..005.json` (`5` deterministic security/scope defects) `09-review/SD-CM-001..005.json` (`4` deterministic concept-map defects + `1` model-targeted concept-teaching defect) and `09-review/SD-REV-001..006.json` (`5` planted truth/rendering/a11y defects from real runs `180935`, `032406`, `040410` + `1` clean golden).
 3. **Expected-Property Contracts (`expected.json`)**:
    - Instead of brittle byte-for-byte HTML snapshots that break whenever a model rephrases a sentence, each golden topic defines structural and semantic invariants in `expected.json` (required section titles, minimum claim/equation/check/worked_example counts, required simulation physics variables, exact numerical answers for canonical textbook exercises, and performance budgets).
 
