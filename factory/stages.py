@@ -273,6 +273,16 @@ def _validated_passing_review_report(run_ctx: RunContext) -> dict[str, Any]:
             "accept the previous ok status",
             artifacts_dir=str(run_ctx.stage_dir("09-review")),
         )
+    if any(
+        isinstance(i, dict) and i.get("severity") == "fatal"
+        for i in report.get("issues", [])
+    ):
+        raise StageError(
+            "09-review",
+            "resume: 09-review output claims pass but carries a fatal issue; "
+            "refusing to accept the previous ok status",
+            artifacts_dir=str(run_ctx.stage_dir("09-review")),
+        )
     return report
 
 

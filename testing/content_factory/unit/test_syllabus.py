@@ -362,7 +362,10 @@ class TestTrackedMapPersistence(unittest.TestCase):
         data = json.loads(path.read_text(encoding="utf-8"))
         self.assertEqual(data["section_concept_map"], {"sec-01": "k1"})
         # no temp file survives an atomic write
-        self.assertEqual([p.name for p in path.parent.iterdir()], [path.name])
+        self.assertEqual(
+            [p.name for p in path.parent.iterdir() if not p.name.endswith(".lock")],
+            [path.name],
+        )
 
     def test_tracked_write_failure_raises_persistence_error(self):
         from factory.errors import PersistenceError
@@ -407,6 +410,25 @@ class TestTrackedMapPersistence(unittest.TestCase):
                 self.assertFalse(
                     syllabus.valid_tracked_map_payload(candidate, **expected)
                 )
+
+    def test_production_write_uses_the_locking_writer(self) -> None:
+        cfg = self._cfg_with_chapter()
+        original_sync = syllabus.sync_tracked_map
+        with mock.patch(
+            "factory.syllabus.sync_tracked_map",
+            wraps=lambda c, p: original_sync(c, p),
+        ) as sync:
+            path = syllabus.write_tracked_map(
+                cfg,
+                self._run_ctx(cfg),
+                self._render_out(),
+                {"sec-01": "k1"},
+            )
+        sync.assert_called_once()
+        assert path is not None
+        self.assertEqual(
+            json.loads(path.read_text())["section_concept_map"], {"sec-01": "k1"}
+        )
 
     def test_concurrent_writers_leave_valid_json(self) -> None:
         cfg = self._cfg_with_chapter()

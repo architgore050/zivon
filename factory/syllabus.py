@@ -484,10 +484,8 @@ def write_tracked_map(
     payload = tracked_map_payload_for_run(cfg, run_ctx, render_out, concept_map)
     if payload is None:
         return None
-    path = tracked_map_path(cfg, payload["chapter_id"])
     try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        _atomic_write_json(path, payload)
+        path = sync_tracked_map(cfg, payload)
     except OSError as exc:
         raise PersistenceError(
             PERSISTENCE_STAGE,

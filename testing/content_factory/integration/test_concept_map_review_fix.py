@@ -875,6 +875,33 @@ class ConceptMapReviewFixIntegration(unittest.TestCase):
             ]
         )
 
+    def test_already_ok_resume_rejects_pass_with_fatal_issue(self) -> None:
+        _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
+        sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
+        corrected = {sid: "k1" for sid in sections}
+        llm = MockLLM(
+            {
+                "analysis": "map every section",
+                "files": {},
+                "concept_map": corrected,
+            }
+        )
+        self._run(llm)
+        report_path = self.run_ctx.stage_dir("09-review") / "output.json"
+        report = json.loads(report_path.read_text())
+        report["issues"].append(
+            {
+                "severity": "fatal",
+                "category": "fact",
+                "message": "tampered fatal finding on a passing report",
+            }
+        )
+        report_path.write_text(json.dumps(report), encoding="utf-8")
+        llm2 = MockLLM({"analysis": "noop", "files": {}})
+        with self.assertRaises(StageError):
+            self._run(llm2)
+        self.assertEqual(llm2.calls, [])
+
     def test_saved_pass_resume_revalidates_deterministic_rules(self) -> None:
         _seed(self.tmp, self.run_ctx, self.cfg, concept_map={})
         sections = [s["id"] for s in _seeded_sections(self.run_ctx)]
