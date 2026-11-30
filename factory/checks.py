@@ -151,6 +151,31 @@ def rule_citations(
     return issues
 
 
+def rule_section_ids(
+    blocks: list[dict[str, Any]], lesson: dict[str, Any]
+) -> list[dict[str, Any]]:
+    """An explicit block section must name a current lesson section.
+
+    Schema shape alone allows `sec-99`; letting it reach the renderer creates
+    a manifest/HTML ownership split and can false-pass concept coverage.
+    """
+    known = {str(s.get("id")) for s in lesson.get("sections", []) if s.get("id")}
+    issues: list[dict[str, Any]] = []
+    for block in blocks:
+        declared = block.get("section_id")
+        if declared and str(declared) not in known:
+            issues.append(
+                _issue(
+                    block,
+                    "fatal",
+                    f"section_id {declared!r} is not a current lesson section "
+                    f"(known: {sorted(known)})",
+                    "section_id",
+                )
+            )
+    return issues
+
+
 def rule_self_containment(
     blocks: list[dict[str, Any]], lesson: dict[str, Any]
 ) -> list[dict[str, Any]]:
@@ -412,6 +437,7 @@ def run_all_rules(
         shape_issues
         + rule_answer_keys(blocks)
         + rule_citations(blocks, ground_truth, source_pack)
+        + rule_section_ids(blocks, lesson)
         + rule_self_containment(blocks, lesson)
         + rule_numbers(blocks, ground_truth, source_pack)
         + rule_diagram_svg(blocks)

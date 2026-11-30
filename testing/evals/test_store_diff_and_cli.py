@@ -20,7 +20,12 @@ from evals.diff import compute_run_diff
 mig_0001 = importlib.import_module("evals.migrations.versions.0001_eval_result_store")
 from evals.models import load_all_cards
 from evals.runner import run_eval_suite
-from evals.store import EvalStore, generate_uuid7, validate_kid_session_dpdp
+from evals.store import (
+    EvalStore,
+    eval_run_report_from_dict,
+    generate_uuid7,
+    validate_kid_session_dpdp,
+)
 
 
 class _RecordingOp:
@@ -44,6 +49,13 @@ class TestStoreDiffAndCli(unittest.TestCase):
             }
         )
 
+    def test_missing_factory_image_tag_is_unknown_not_fabricated(self) -> None:
+        report = run_eval_suite(self.cfg, suite="calibrate")
+        payload = dataclasses.asdict(report)
+        del payload["factory_image_tag"]
+        restored = eval_run_report_from_dict(payload)
+        self.assertEqual(restored.factory_image_tag, "unknown")
+
     def test_uuidv7_is_monotonic_and_rfc9562_version_7(self) -> None:
         u1 = generate_uuid7(1700000000000)
         u2 = generate_uuid7(1700000000001)
@@ -64,8 +76,8 @@ class TestStoreDiffAndCli(unittest.TestCase):
             counts1["card_results"], 5
         )  # EV-PL-001/002/004 joined the calibrate suite (2026-11-21)
         self.assertEqual(
-            counts1["defect_samples"], 32
-        )  # +SD-PLJ-C04 faithfulness regression clean sample (2026-11-22)
+            counts1["defect_samples"], 33
+        )  # +SD-CM-005 concept-teaching calibration sample
 
         with sqlite3.connect(self.db_path) as conn:
             run_rows = conn.execute("SELECT COUNT(*) FROM eval_run").fetchone()[0]
@@ -80,8 +92,8 @@ class TestStoreDiffAndCli(unittest.TestCase):
             card_rows, 5
         )  # EV-PL-001/002/004 joined the calibrate suite (2026-11-21)
         self.assertEqual(
-            sample_rows, 32
-        )  # +SD-PLJ-C04 faithfulness regression clean sample (2026-11-22)
+            sample_rows, 33
+        )  # +SD-CM-005 concept-teaching calibration sample
 
     def test_store_degrades_to_jsonl_and_creates_outbox_when_db_unreachable(
         self,

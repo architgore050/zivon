@@ -3,7 +3,7 @@
 Proves:
 1. Calibrated rubric responder achieves 100% fatal recall, 100% blocking recall,
    and 100% clean specificity across `EV-REV-001` (8 samples) and `EV-REV-002`
-   (11 samples: 5 security + 6 model).
+   (16 bundles: 5 security + 5 concept-map + 6 reviewer; 7 judge samples).
 2. A permissive/blind judge that misses planted defects FAILS calibration (`fatal_recall == 0.0`).
 3. An over-eager adversarial judge that flags clean samples as fatal FAILS calibration
    (`clean_specificity < 1.0`).
@@ -27,7 +27,7 @@ class TestCalibrationAndJudges(unittest.TestCase):
         self.cfg = EvalConfig.from_env({"ZIVON_EVAL_MOCK": "1"})
         self.cards = load_all_cards(self.cfg.cards_dir)
 
-    def test_calibrated_judge_passes_all_cards_and_19_seeded_defects(self) -> None:
+    def test_calibrated_judge_passes_all_cards_and_15_judge_samples(self) -> None:
         client = JudgeClient.mock(self.cfg)
         rev1 = self.cards["EV-REV-001"]
         assert rev1.llm_judge is not None
@@ -40,12 +40,14 @@ class TestCalibrationAndJudges(unittest.TestCase):
 
         rev2 = self.cards["EV-REV-002"]
         assert rev2.llm_judge is not None
-        out2 = run_judge(rev2.llm_judge.entrypoint, self.cfg, rev2, client)
+        rev2_client = JudgeClient.mock(self.cfg)
+        out2 = run_judge(rev2.llm_judge.entrypoint, self.cfg, rev2, rev2_client)
+        self.assertEqual(rev2_client.stats.calls, 14)
         self.assertEqual(out2.verdict, "pass")
         self.assertEqual(out2.metrics["fatal_recall"], 1.0)
         self.assertEqual(out2.metrics["blocking_recall"], 1.0)
         self.assertEqual(out2.metrics["clean_specificity"], 1.0)
-        self.assertEqual(len(out2.defect_samples), 6)
+        self.assertEqual(len(out2.defect_samples), 7)
 
     def test_blind_permissive_judge_fails_calibration(self) -> None:
         """A judge that rubber-stamps every draft must fail EV-REV-001 and EV-REV-002."""

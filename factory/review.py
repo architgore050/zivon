@@ -46,17 +46,18 @@ import json
 from pathlib import Path
 from typing import Any
 
-from . import concept_map_verify, shots, syllabus
+from . import checks, concept_map_verify, shots, syllabus
 from .artifacts import RunContext
 from .config import Config
 from .design import design_context
-from .errors import LintError, ModelCallError
+from .errors import LintError, ModelCallError, StageError
 from .ledger import issue_entry
 from .lint import lint_file
 from .llm import LLMClient
 from .schemas import REVIEW_CALL_REPORT
 
 STAGE_ID = "09-review"
+REVIEW_CONTRACT_VERSION = "2"
 
 REVIEWABLE = ("index.html", "page.js", "page.css")
 
@@ -88,18 +89,22 @@ _FACTS_TASK = (
     "to 37 s) is inconsistent - fatal when a learner would be misled "
     "(category inconsistency).\n"
     "STEP 5 - Report. Severity ladder: fatal = a wrong answer key, a "
-    "contradiction of the CITED FACTS, physically wrong drawn behaviour, or "
-    "a misleading inconsistency; major = a learner would be misled but the "
-    "physics stays usable; minor = style or wording. If you suspect an issue "
-    "but cannot confirm it from the files above, report it as minor with "
-    "the message starting 'unverified:' - never as fatal or major. If the "
-    "page's truth is genuinely correct, return an empty issues array - do "
-    "not invent problems to justify your role.\n"
+    "contradiction of the CITED FACTS, physically wrong drawn behaviour, a "
+    "misleading inconsistency, or a section that fails to teach the curated "
+    "concept it is mapped to (category concept_map - judge this against the "
+    "SECTION -> CURATED CONCEPT MAP and CURATED CONCEPTS context above; the "
+    "deterministic coverage gate is re-derived by code either way). major = "
+    "a learner would be misled but the physics stays usable; minor = style "
+    "or wording. If you suspect an issue but cannot confirm it from the "
+    "files above, report it as minor with the message starting "
+    "'unverified:' - never as fatal or major. If the page's truth is "
+    "genuinely correct, return an empty issues array - do not invent "
+    "problems to justify your role.\n"
     'Return {"issues": [{"block_id": optional, "severity": '
     '"fatal"|"major"|"minor", "category": "answer_key"|"fact"|'
-    '"drawn_behaviour"|"inconsistency", "message"}]} - keep every issue '
-    "message under 40 words with one concrete pointer (a block id or a short "
-    "quoted snippet)."
+    '"drawn_behaviour"|"inconsistency"|"concept_map", "message"}]} - keep '
+    "every issue message under 40 words with one concrete pointer (a block "
+    "id or a short quoted snippet)."
 )
 
 _DESIGN_TASK = (
@@ -225,6 +230,10 @@ def run(
             artifacts_dir=str(run_ctx.stage_dir(STAGE_ID)),
         )
 
+    # Final-gate inputs are mandatory. Fail before spending model calls if the
+    # adopted draft cannot be checked against the lesson/source artifacts.
+    content_issues = _content_rule_findings(run_ctx, blocks, ground_truth)
+
     files_text = "\n\n".join(
         f"=== {name} ===\n{(topic_dir / name).read_text(encoding='utf-8')}"
         for name in REVIEWABLE
@@ -233,6 +242,28 @@ def run(
     spec_text = json.dumps(blocks["blocks"], indent=1, ensure_ascii=False)
     facts_text = _facts_text(ground_truth)
     identity = _identity_header(render_out)
+    # Canonical chapter resolution (issue #118) - computed once, used both for
+    # the facts reviewer's concept context and for the deterministic gate.
+    manifest = render_out.get("manifest") or {}
+    chapter_title = str((manifest.get("chapter") or {}).get("title") or "")
+    state = syllabus.syllabus_state(cfg)
+    if state != "ok":
+        raise StageError(
+            STAGE_ID,
+            f"tracked syllabus is {state} ({syllabus.DEFAULT_SYLLABUS_REL}); "
+            "refusing final review without a reliable concept vocabulary",
+            artifacts_dir=str(run_ctx.stage_dir(STAGE_ID)),
+        )
+    ch = syllabus.resolve_chapter(cfg, chapter_title, manifest.get("class"))
+    curated_records = syllabus.curated_concepts(cfg, ch["chapter_id"]) if ch else []
+    curated = [c["concept_id"] for c in curated_records]
+    concept_context = _concept_context_text(concept_map, curated_records)
+    if ch is None:
+        print(
+            f"[{STAGE_ID}] concept coverage: chapter '{chapter_title}' is not "
+            "in the tracked syllabus; an emitted map is still verified, but "
+            "no curated vocabulary is enforced"
+        )
 
     # Attempt artifacts namespace per call: attempts/facts/attempt-NN,
     # attempts/design/attempt-NN (re-reviews: attempts/round-01-facts/...).
@@ -254,6 +285,7 @@ def run(
                     + facts_text
                     + "\n\nFINAL PAGE FILES:\n"
                     + files_text
+                    + concept_context
                     + "\n\n"
                     + _FACTS_TASK
                 ),
@@ -339,6 +371,7 @@ def run(
         for issue in _static_review_findings(topic_dir)
     ]
     rule_issues = list(static_issues)
+    rule_issues.extend(content_issues)
     # Harness guarantee, not reviewer prose: concept coverage is re-derived
     # every round from the CURRENT blocks + effective map. A missing concept
     # is a fatal concept_map finding, so the orchestrator routes it through
@@ -346,8 +379,7 @@ def run(
     # The checker owns its own gate (nothing to verify without curated
     # vocabulary AND an emitted map); this call site never weakens it - an
     # emitted map is verified even for a chapter the syllabus does not curate.
-    chapter_id = str((render_out.get("manifest") or {}).get("chapter_id") or "")
-    curated = syllabus.curated_concept_ids(cfg, chapter_id)
+    # (Chapter resolution is canonical and hoisted above - issue #118.)
     concept_issues = [
         {"severity": "fatal", "category": "concept_map", "message": problem}
         for problem in concept_map_verify.concept_coverage_problems(
@@ -362,14 +394,23 @@ def run(
     # fail iff any fatal issue (static, deterministic concept coverage, or
     # model-found); majors are advisory.
     has_fatal = any(i["severity"] == "fatal" for i in issues)
-    report = {
+    report: dict[str, Any] = {
+        "review_contract_version": REVIEW_CONTRACT_VERSION,
         "verdict": "fail" if rule_issues or has_fatal else "pass",
         "issues": rule_issues + issues,
+    }
+    if concept_map is not None:
         # The EFFECTIVE map this verdict judged (2026-11-25): a resume
         # re-derives it from here (factory.stages._effective_concept_map)
         # instead of restarting the loop from 02-generate's emitted map.
-        "concept_map": concept_map or None,
-    }
+        # ABSENT = no map in effect; {} = an explicitly empty map (issue
+        # #118: the two are distinct - an empty correction must not
+        # resurrect a stale map on resume). Absent, not null (issue #118
+        # review follow-up, minor): REVIEW_REPORT types the field as an
+        # object, so a null violates the report's own schema.
+        report["concept_map"] = concept_map
+        if ch is not None:
+            report["concept_map_chapter_id"] = ch["chapter_id"]
     run_ctx.save_stage_output(STAGE_ID, report)
     if round_tag:
         run_ctx.write_json(
@@ -387,11 +428,15 @@ def run(
         + [issue_entry(STAGE_ID, "static", round_tag, i) for i in static_issues]
         # Concept-coverage findings are deterministic gate evidence; tag the
         # call so the ledger can distinguish them from model findings.
-        + [issue_entry(STAGE_ID, "concept_map", round_tag, i) for i in concept_issues],
+        + [issue_entry(STAGE_ID, "concept_map", round_tag, i) for i in concept_issues]
+        # Content-rule findings are deterministic evidence on the exact adopted
+        # draft (including resume); keep them distinct from model judgement.
+        + [issue_entry(STAGE_ID, "rules", round_tag, i) for i in content_issues],
     )
     print(
         f"[{STAGE_ID}] facts call: {len(facts_report['issues'])} issue(s); "
         f"design call: {len(design_report['issues'])} issue(s); "
+        f"content rules: {len(content_issues)} finding(s); "
         f"concept coverage: {len(concept_issues)} finding(s); "
         f"merged verdict={report['verdict']}"
     )
@@ -413,6 +458,52 @@ def _facts_text(ground_truth: dict[str, Any]) -> str:
     for e in ground_truth.get("equations", []):
         lines.append(f"- {e['id']}: {e['expression']} ({e['description']})")
     return "\n".join(lines)
+
+
+def _concept_context_text(
+    concept_map: dict[str, Any] | None,
+    curated_records: list[dict[str, Any]],
+) -> str:
+    """The facts reviewer's concept-map context (issue #118): the curated
+    concepts' titles/descriptions (what the page must TEACH) plus, when a map
+    is in effect, the effective section -> concept mapping - so the reviewer
+    can judge whether the section a concept is mapped to actually teaches it
+    (a remap that satisfies the checker without teaching content is
+    reviewable). Empty only when the chapter has no curated concepts."""
+    if not curated_records:
+        return ""
+    by_id = {c["concept_id"]: c for c in curated_records}
+    if concept_map:
+        lines: list[str] = []
+        for section_id, concept_id in sorted(concept_map.items()):
+            record = by_id.get(str(concept_id))
+            label = f" ({record['title']})" if record else " (unknown curated id)"
+            lines.append(f"- {section_id} -> {concept_id}{label}")
+        map_block = (
+            "SECTION -> CURATED CONCEPT MAP IN EFFECT (deterministic coverage "
+            "is also re-derived by code; your added judgement: check that the "
+            "section a concept is mapped to actually TEACHES the concept below "
+            "- a section that does not teach its mapped concept is a fatal "
+            "issue with category concept_map):\n" + "\n".join(lines)
+        )
+    else:
+        map_block = (
+            "NO CONCEPT MAP IS IN EFFECT YET - the deterministic gate flags "
+            "that separately; your added judgement: check whether the page "
+            "teaches the curated concepts below at all (a page that teaches "
+            "none of them is a fatal issue with category concept_map)"
+        )
+    descriptions = "\n".join(
+        f"- {c['concept_id']}: {c['title']}"
+        + (f" - {c['description']}" if c["description"] else "")
+        for c in curated_records
+    )
+    return (
+        "\n\n"
+        + map_block
+        + "\n\nCURATED CONCEPTS (titles/descriptions the mapped sections must "
+        "teach):\n" + descriptions
+    )
 
 
 def _identity_header(render_out: dict[str, Any]) -> str:
@@ -461,6 +552,110 @@ def _static_review_findings(topic_dir: Path) -> list[str]:
         if not data.get("sources"):
             findings.append("manifest has no sources listed (traceability broken)")
     return findings
+
+
+def _content_rule_findings(
+    run_ctx: RunContext,
+    blocks: dict[str, Any],
+    ground_truth: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Re-run the deterministic content rules on the exact adopted draft.
+
+    This is the final 09 gate, so it must hold on resume too: a 10-reviewfix
+    page saved with unresolved rule hits is still the preferred draft, and
+    model/static/concept checks alone do not catch uncited or malformed
+    teaching content. Fatal/major findings route back into the same bounded
+    repair loop.
+    """
+    try:
+        lesson = run_ctx.load_stage_output("02-generate")["lesson"]
+        source_pack = run_ctx.load_stage_output("01-locate")
+    except Exception as exc:
+        raise StageError(
+            STAGE_ID,
+            "final deterministic content-rule inputs are unavailable "
+            f"(02-generate.lesson / 01-locate): {exc}",
+            artifacts_dir=str(run_ctx.stage_dir(STAGE_ID)),
+        ) from exc
+    report = checks.run_all_rules(blocks["blocks"], lesson, ground_truth, source_pack)
+    findings: list[dict[str, Any]] = []
+    for issue in report["rule_issues"]:
+        if issue["severity"] not in ("fatal", "major"):
+            continue
+        finding: dict[str, Any] = {
+            "severity": issue["severity"],
+            "category": issue["category"],
+            "message": issue["message"],
+        }
+        if issue.get("rule"):
+            finding["rule"] = issue["rule"]
+        if issue.get("block_id"):
+            finding["block_id"] = issue["block_id"]
+        findings.append(finding)
+    return findings
+
+
+def deterministic_report(
+    cfg: Config,
+    run_ctx: RunContext,
+    blocks: dict[str, Any],
+    render_out: dict[str, Any],
+    ground_truth: dict[str, Any],
+    concept_map: dict[str, Any] | None,
+) -> dict[str, Any]:
+    """Final 09 deterministic gate, without model calls.
+
+    Accepted saved-pass resumes run this before honoring the previous verdict;
+    any failure enters the same bounded 10-reviewfix loop as a fresh review.
+    """
+    topic_dir = Path(render_out["topic_dir"])
+    all_hits: list[str] = []
+    for name in REVIEWABLE:
+        path = topic_dir / name
+        if path.exists():
+            all_hits += lint_file(path)
+    if all_hits:
+        raise LintError(
+            STAGE_ID,
+            "final files violate hard lints:\n" + "\n".join(all_hits),
+            artifacts_dir=str(run_ctx.stage_dir(STAGE_ID)),
+        )
+    static_issues = [
+        {"severity": "fatal", "category": "other", "message": issue}
+        for issue in _static_review_findings(topic_dir)
+    ]
+    content_issues = _content_rule_findings(run_ctx, blocks, ground_truth)
+    manifest = render_out.get("manifest") or {}
+    chapter_title = str((manifest.get("chapter") or {}).get("title") or "")
+    state = syllabus.syllabus_state(cfg)
+    if state != "ok":
+        raise StageError(
+            STAGE_ID,
+            f"tracked syllabus is {state} ({syllabus.DEFAULT_SYLLABUS_REL})",
+            artifacts_dir=str(run_ctx.stage_dir(STAGE_ID)),
+        )
+    ch = syllabus.resolve_chapter(cfg, chapter_title, manifest.get("class"))
+    curated = syllabus.curated_concept_ids(cfg, ch["chapter_id"]) if ch else []
+    concept_issues = [
+        {"severity": "fatal", "category": "concept_map", "message": problem}
+        for problem in concept_map_verify.concept_coverage_problems(
+            manifest=manifest,
+            blocks=blocks,
+            concept_map=concept_map,
+            curated_concepts=curated,
+        )
+    ]
+    issues = static_issues + content_issues + concept_issues
+    report: dict[str, Any] = {
+        "review_contract_version": REVIEW_CONTRACT_VERSION,
+        "verdict": "fail" if issues else "pass",
+        "issues": issues,
+    }
+    if concept_map is not None:
+        report["concept_map"] = concept_map
+        if ch is not None:
+            report["concept_map_chapter_id"] = ch["chapter_id"]
+    return report
 
 
 def _system(tag: str, role: str) -> str:

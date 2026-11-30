@@ -7,6 +7,7 @@ mechanics tests added in the visual-review refactor stay here (harness behaviour
 not prompt calibration).
 """
 
+import copy
 import dataclasses
 import json
 import sys
@@ -16,14 +17,17 @@ from pathlib import Path
 from typing import Any, cast
 from unittest import mock
 
+import jsonschema
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 
 from factory import review, reviewfix
 from factory.artifacts import RunContext
-from factory.errors import ModelCallError
+from factory.errors import ModelCallError, StageError
 from factory.llm import LLMClient
 from factory.render import run as render_run
+from factory.schemas import REVIEW_REPORT
 from testing.content_factory.unit.test_render import make_cfg, minimal_inputs
 
 FIXTURES = REPO_ROOT / "testing" / "content_factory" / "mocks" / "fixtures"
@@ -112,6 +116,11 @@ class TestReviewCalls(unittest.TestCase):
         )
         source_pack, lesson, blocks, interactive = minimal_inputs()
         self.blocks = blocks
+        self.run_ctx.save_stage_output(
+            "02-generate",
+            {"lesson": lesson, "blocks": blocks, "ground_truth": load("gt.json")},
+        )
+        self.run_ctx.save_stage_output("01-locate", source_pack)
         self.render_out = render_run(
             self.cfg,
             self.run_ctx,
@@ -140,6 +149,46 @@ class TestReviewCalls(unittest.TestCase):
             self.render_out,
             load("gt.json"),
             concept_map=concept_map,
+        )
+
+    def test_corrupt_syllabus_fails_before_review_model_calls(self) -> None:
+        stub = StubLLM()
+        with (
+            mock.patch("factory.syllabus.syllabus_state", return_value="corrupt"),
+            self.assertRaises(StageError),
+        ):
+            self._review(stub)
+        self.assertEqual(stub.calls, [])
+
+    def test_missing_content_rule_inputs_fail_before_model_calls(self) -> None:
+        empty_ctx = RunContext(self.tmp / "isolated-runs", "t-review-missing-inputs")
+        stub = StubLLM()
+        with self.assertRaises(StageError):
+            review.run(
+                self.cfg,
+                empty_ctx,
+                cast(LLMClient, stub),
+                self.blocks,
+                self.render_out,
+                load("gt.json"),
+            )
+        self.assertEqual(stub.calls, [])
+
+    def test_real_rule_findings_validate_the_merged_report_schema(self) -> None:
+        bad_blocks = copy.deepcopy(self.blocks)
+        text_block = next(b for b in bad_blocks["blocks"] if b["type"] == "text")
+        text_block["citations"] = []
+        findings = review._content_rule_findings(
+            self.run_ctx, bad_blocks, load("gt.json")
+        )
+        self.assertTrue(findings)
+        jsonschema.validate(
+            {
+                "review_contract_version": "2",
+                "verdict": "fail",
+                "issues": findings,
+            },
+            REVIEW_REPORT,
         )
 
     # ------------------------------------------------------ the context split
@@ -388,13 +437,35 @@ class TestReviewCalls(unittest.TestCase):
         self.assertFalse((self.run_ctx.dir / "issues_ledger.jsonl").exists())
 
     # ------------------------------------------- deterministic concept gate
+    # Canonical chapter resolution (issue #118): the review seam is
+    # resolve_chapter + curated_concepts (the real resolver), not a flat id
+    # list - a chapter the syllabus resolves carries its concepts with it.
+    CURATED_RECORDS = (
+        {
+            "concept_id": "k1",
+            "title": "Motion basics",
+            "description": "Distance, displacement and speed",
+        },
+    )
+
+    def _curated(self):
+        return (
+            mock.patch(
+                "factory.review.syllabus.resolve_chapter",
+                return_value={"chapter_id": "class-9-motion"},
+            ),
+            mock.patch(
+                "factory.review.syllabus.curated_concepts",
+                return_value=self.CURATED_RECORDS,
+            ),
+        )
+
     def test_concept_coverage_findings_are_fatal_concept_map_issues(self):
         # 2026-11-25: coverage is re-derived by the harness every round from
         # the current blocks + effective map; each finding is a FATAL
         # concept_map issue (routes the verdict to the bounded 10-reviewfix).
-        with mock.patch(
-            "factory.review.syllabus.curated_concept_ids", return_value=["k1"]
-        ):
+        patches = self._curated()
+        with patches[0], patches[1]:
             report = self._review(StubLLM(), concept_map={})
         self.assertEqual(report["verdict"], "fail")
         self.assertTrue(
@@ -405,32 +476,98 @@ class TestReviewCalls(unittest.TestCase):
             report["issues"],
         )
 
+    def test_facts_call_carries_the_effective_map_and_concept_metadata(self):
+        # issue #118: the facts reviewer judges whether a mapped section
+        # actually TEACHES its concept, so the call carries the map plus each
+        # curated concept's title/description - and the pinned task stays LAST.
+        patches = self._curated()
+        with patches[0], patches[1]:
+            stub = StubLLM()
+            self._review(stub, concept_map={"sec-01": "k1"})
+        user = stub.user("facts")
+        self.assertIn("SECTION -> CURATED CONCEPT MAP IN EFFECT", user)
+        self.assertIn("sec-01 -> k1 (Motion basics)", user)
+        self.assertIn("Distance, displacement and speed", user)
+        self.assertTrue(user.endswith(review._FACTS_TASK))
+
+    def test_facts_task_contract_allows_the_concept_map_category(self):
+        # issue #118 review follow-up (major): the concept context asks the
+        # facts reviewer for a fatal `concept_map` finding, so the pinned
+        # task's return contract must allow that category (schema already
+        # does - REVIEW_CATEGORIES carries concept_map) and the severity
+        # ladder must name it. A contract that contradicts its own context
+        # manufactures schema violations or silent omissions.
+        self.assertIn('"inconsistency"|"concept_map"', review._FACTS_TASK)
+        self.assertIn(
+            "a section that fails to teach the curated concept it is mapped to",
+            review._FACTS_TASK,
+        )
+        # both concept contexts name the category the reviewer must report
+        self.assertIn(
+            "category concept_map",
+            review._concept_context_text(
+                {}, [{"concept_id": "k1", "title": "t", "description": "d"}]
+            ),
+        )
+        self.assertIn(
+            "category concept_map",
+            review._concept_context_text(
+                {"sec-01": "k1"},
+                [{"concept_id": "k1", "title": "t", "description": "d"}],
+            ),
+        )
+
     def test_report_records_the_judged_concept_map(self):
         # The report carries the EFFECTIVE map this verdict judged - the
         # resume re-derives it from here (stages._effective_concept_map).
-        with mock.patch(
-            "factory.review.syllabus.curated_concept_ids", return_value=["k1"]
-        ):
+        patches = self._curated()
+        with patches[0], patches[1]:
             report = self._review(StubLLM(), concept_map={"sec-01": "k1"})
         self.assertEqual(report["concept_map"], {"sec-01": "k1"})
-        # no map in effect -> the field reads as absent, not as an empty map
+        # no map in effect -> the field is OMITTED, never null (issue #118
+        # review follow-up, minor: a null violates REVIEW_REPORT's object
+        # type); an explicitly empty map stays present as {}
         report = self._review(StubLLM())
-        self.assertIsNone(report["concept_map"])
+        self.assertNotIn("concept_map", report)
+        patches = self._curated()
+        with patches[0], patches[1]:
+            report = self._review(StubLLM(), concept_map={})
+        self.assertEqual(report["concept_map"], {})
 
     def test_emitted_map_is_verified_even_without_curated_vocabulary(self):
         # The checker owns its gate; the call site never weakens it. An
         # emitted map with invented ids fails even for a chapter the tracked
-        # syllabus does not curate (otherwise the unverified map would be
-        # persisted on pass).
-        with mock.patch("factory.review.syllabus.curated_concept_ids", return_value=[]):
-            report = self._review(
-                StubLLM(), concept_map={"sec-01": "not-a-curated-concept"}
-            )
+        # syllabus does not curate (the Motion fixture is genuinely absent
+        # from sources/syllabus/syllabus.json - no patching here).
+        report = self._review(
+            StubLLM(), concept_map={"sec-01": "not-a-curated-concept"}
+        )
         self.assertEqual(report["verdict"], "fail")
         self.assertTrue(
             any("unknown to the syllabus" in i["message"] for i in report["issues"]),
             report["issues"],
         )
+
+    def test_review_report_validates_against_its_own_schema(self):
+        # issue #118 (minor): REVIEW_REPORT is no longer an alias of
+        # CHECK_REPORT - the judged concept_map must validate. All three map
+        # states are valid artifacts (issue #118 review follow-up): absent
+        # (no map in effect), explicitly empty ({}) and populated.
+        import jsonschema
+
+        from factory.schemas import SCHEMAS
+
+        patches = self._curated()
+        with patches[0], patches[1]:
+            populated = self._review(StubLLM(), concept_map={"sec-01": "k1"})
+        jsonschema.validate(populated, SCHEMAS["review_report"])
+        patches = self._curated()
+        with patches[0], patches[1]:
+            empty = self._review(StubLLM(), concept_map={})
+        jsonschema.validate(empty, SCHEMAS["review_report"])
+        absent = self._review(StubLLM())
+        self.assertNotIn("concept_map", absent)
+        jsonschema.validate(absent, SCHEMAS["review_report"])
 
 
 class ReviewFixStubLLM:

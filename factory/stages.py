@@ -41,7 +41,10 @@ import hashlib
 import json
 import os
 import time
+from pathlib import Path
 from typing import Any
+
+import jsonschema
 
 from logging_manager import ErrorClass, Severity, bind_context, log_event
 
@@ -49,6 +52,7 @@ from . import (
     agents,
     checks,
     fixloop,
+    hooks,
     ingest,
     interactive,
     link,
@@ -70,9 +74,11 @@ from .errors import (
     ConfigError,
     FactoryError,
     MissingArtifactError,
+    PersistenceError,
     StageError,
 )
 from .llm import LLMClient
+from .schemas import REVIEW_REPORT
 
 # Bump when the stage graph or stage contracts change: old run dirs then
 # refuse resume instead than mixing artifacts from two pipeline shapes.
@@ -104,11 +110,11 @@ from .llm import LLMClient
 # (numeric-check answer = bare number; diagram CONTENT law; axis-follows-data
 # and graph-content review; in-figure-label legibility). Version-8 pages were
 # titled and slugged by the model's headline - re-trigger with --fresh.
-# (2026-11-25, pipeline-produced section -> curated-concept map): 02-generate
-# now emits GENERATED.concept_map and 09-review verifies it; the write of the
-# tracked sources/syllabus/chapters/<chapter_id>.concept-map.json happens in
-# stages.py on a passing review. The new key is optional - existing v9 run
-# dirs and pages stay valid, so no bump here.
+# (2026-11-29, issue #118 review hardening): deterministic final-gate checks
+# now run on accepted saved-pass resumes, syllabus data fails closed, map writes
+# are race-safe, and A2 resolves long-title canonical identities. The pipeline
+# artifact shape stays v9; reports carry REVIEW_CONTRACT_VERSION=2 and legacy
+# reports without it fail closed.
 PIPELINE_VERSION = "9"
 
 STAGE_ORDER = [
@@ -190,6 +196,8 @@ def _error_class_for(exc: FactoryError) -> ErrorClass | None:
         return ErrorClass.VALIDATION_ERROR
     if isinstance(exc, MissingArtifactError):
         return ErrorClass.INFRA_ERROR
+    if isinstance(exc, PersistenceError):
+        return ErrorClass.INFRA_ERROR
     return None
 
 
@@ -200,6 +208,8 @@ def _reason_code_for(exc: FactoryError) -> str:
         return "config_mismatch"
     if isinstance(exc, BudgetError):
         return "budget_unfixable" if not exc.fixable else "budget_fixable"
+    if isinstance(exc, PersistenceError):
+        return "map_persistence_failed"
     if isinstance(exc, StageError):
         return "catcher_exhausted"
     return type(exc).__name__
@@ -238,24 +248,215 @@ def _stage_output_json(run_ctx: RunContext, stage_id: str) -> dict[str, Any] | N
     return data if isinstance(data, dict) else None
 
 
+def _validated_passing_review_report(run_ctx: RunContext) -> dict[str, Any]:
+    """A resume may accept 09=ok only with a parseable, valid passing report."""
+    report = _stage_output_json(run_ctx, "09-review")
+    if report is None:
+        raise StageError(
+            "09-review",
+            "resume: 09-review output is missing or corrupt; refusing to accept "
+            "the previous ok status",
+            artifacts_dir=str(run_ctx.stage_dir("09-review")),
+        )
+    try:
+        jsonschema.validate(report, REVIEW_REPORT)
+    except jsonschema.ValidationError as exc:
+        raise StageError(
+            "09-review",
+            f"resume: 09-review output is schema-invalid ({exc.message})",
+            artifacts_dir=str(run_ctx.stage_dir("09-review")),
+        ) from exc
+    if report.get("verdict") != "pass":
+        raise StageError(
+            "09-review",
+            "resume: 09-review output is not a passing verdict; refusing to "
+            "accept the previous ok status",
+            artifacts_dir=str(run_ctx.stage_dir("09-review")),
+        )
+    if any(
+        isinstance(i, dict) and i.get("severity") == "fatal"
+        for i in report.get("issues", [])
+    ):
+        raise StageError(
+            "09-review",
+            "resume: 09-review output claims pass but carries a fatal issue; "
+            "refusing to accept the previous ok status",
+            artifacts_dir=str(run_ctx.stage_dir("09-review")),
+        )
+    return report
+
+
 def _effective_concept_map(run_ctx: RunContext) -> dict[str, str]:
     """The concept map a (re)started review loop must judge, in the order the
     events happened: the map the last 10-reviewfix round CORRECTED, else the
     map the last 09-review report judged, else 02-generate's emitted map -
     the map analogue of `_preferred_blocks` (a resume never restarts the loop
-    from a stale map; 2026-11-25)."""
-    corrected = _normalize_concept_map(
-        (_stage_output_json(run_ctx, "10-reviewfix") or {}).get("concept_map")
+    from a stale map; 2026-11-25). An EXPLICIT empty map is honored (issue
+    #118): presence of the field - not truthiness - decides, so a fixer
+    correction of `{}` or an explicitly empty judged map is never discarded
+    in favour of a stale one."""
+    corrected_raw = (_stage_output_json(run_ctx, "10-reviewfix") or {}).get(
+        "concept_map"
     )
-    if corrected:
-        return corrected
-    judged = _normalize_concept_map(
-        (_stage_output_json(run_ctx, "09-review") or {}).get("concept_map")
-    )
-    if judged:
-        return judged
+    if corrected_raw is not None:
+        return _normalize_concept_map(corrected_raw)
+    judged_raw = (_stage_output_json(run_ctx, "09-review") or {}).get("concept_map")
+    if judged_raw is not None:
+        return _normalize_concept_map(judged_raw)
     generated = _stage_output_json(run_ctx, "02-generate") or {}
     return _normalize_concept_map(generated.get("concept_map"))
+
+
+def _persist_verified_map(
+    cfg: Config,
+    run_ctx: RunContext,
+    render_out: dict[str, Any],
+    concept_map: dict[str, Any] | None,
+) -> None:
+    """Durably persist the verified map (issue #118, blocker): the PVC-backed
+    run artifact FIRST (the export/commit source; survives pod death), then
+    the tracked-sources write (atomic). Both happen BEFORE 09-review is
+    marked ok - the stage must never read ok with no map persisted behind it,
+    and a failed write raises StageError so the run fails loudly and a
+    re-trigger resumes the persistence from the saved passing report."""
+    payload = syllabus.tracked_map_payload_for_run(
+        cfg, run_ctx, render_out, concept_map
+    )
+    if payload is None:
+        if concept_map:
+            raise PersistenceError(
+                "09-review",
+                "verified concept map is non-empty but the chapter cannot be "
+                "resolved in the tracked syllabus; refusing to mark review ok "
+                "without a persisted map",
+                artifacts_dir=str(run_ctx.stage_dir("09-review")),
+            )
+        return  # no map in effect: nothing to persist
+    try:
+        syllabus.write_run_artifact(run_ctx, payload)
+    except OSError as exc:
+        raise PersistenceError(
+            "09-review",
+            f"durable concept-map artifact write failed ({exc}); the run "
+            "artifacts volume must be writable (k8s/20 bridge)",
+            artifacts_dir=str(run_ctx.stage_dir("09-review")),
+        ) from exc
+    syllabus.write_tracked_map(cfg, run_ctx, render_out, concept_map=concept_map)
+
+
+def _retry_map_persistence(cfg: Config, run_ctx: RunContext) -> None:
+    """Resume path (issue #118): re-persist the verified map from the saved
+    PASSING report when either copy is missing, stale or corrupt. No model
+    calls: the verdict already lives on disk. A non-empty judged map with no
+    usable durable artifact and no resolvable syllabus fails loudly - the
+    caller never marks the stage ok behind a persistence that did not happen.
+    """
+    report = _validated_passing_review_report(run_ctx)
+    if report.get("concept_map") is None:
+        return
+    concept_map = _normalize_concept_map(report["concept_map"])
+    if not concept_map:
+        return  # an explicitly empty map was judged: nothing to persist
+    render_out = _stage_output_json(run_ctx, "06-render")
+    if render_out is None:
+        raise StageError(
+            "09-review",
+            "resume: the saved passing report carries a concept map but the "
+            "06-render artifact is gone - the run dir lost evidence; re-run "
+            "with --fresh",
+            artifacts_dir=str(run_ctx.stage_dir("09-review")),
+        )
+
+    manifest = render_out.get("manifest") or {}
+    expected_slug = str(manifest.get("topic_slug") or "")
+    expected_manifest_path = str(
+        Path(cfg.paths["frontend"])
+        / "courses"
+        / str(manifest.get("course_id"))
+        / expected_slug
+        / "manifest.json"
+    )
+    expected_chapter_id = report.get("concept_map_chapter_id")
+    if not expected_chapter_id:
+        class_level = manifest.get("class")
+        chapter_title = str((manifest.get("chapter") or {}).get("title") or "")
+        if class_level is not None and chapter_title:
+            # Legacy v9 reports predate concept_map_chapter_id. The full-title
+            # renderer identity is still safer than accepting a truncated id;
+            # alias-only canonicalization fails closed when the syllabus is
+            # unavailable.
+            expected_chapter_id = (
+                f"class-{class_level}-{slugify(chapter_title, max_len=None)}"
+            )
+    artifact = syllabus.concept_map_artifact_path(run_ctx)
+    artifact_payload: dict[str, Any] | None = None
+    if artifact.exists():
+        try:
+            candidate = json.loads(artifact.read_text(encoding="utf-8"))
+            if (
+                expected_chapter_id is not None
+                and syllabus.valid_tracked_map_payload(
+                    candidate,
+                    chapter_id=expected_chapter_id,
+                    lesson_topic_slug=expected_slug,
+                    lesson_manifest=expected_manifest_path,
+                )
+                and candidate.get("section_concept_map") == concept_map
+            ):
+                artifact_payload = candidate
+        except (OSError, json.JSONDecodeError):
+            # A corrupt durable artifact is repaired below from the saved
+            # passing report when the syllabus can rebuild the payload.
+            artifact_payload = None
+
+    try:
+        payload = syllabus.tracked_map_payload_for_run(
+            cfg, run_ctx, render_out, concept_map
+        )
+    except Exception as exc:
+        if artifact_payload is None:
+            raise StageError(
+                "09-review",
+                f"resume map persistence could not rebuild the payload ({exc})",
+                artifacts_dir=str(run_ctx.stage_dir("09-review")),
+            ) from exc
+        payload = artifact_payload
+    if payload is None:
+        if artifact_payload is None:
+            raise PersistenceError(
+                "09-review",
+                "resume: the saved passing report carries a non-empty concept "
+                "map, but neither a usable durable artifact nor a resolvable "
+                "syllabus chapter can rebuild it; refusing to mark review ok",
+                artifacts_dir=str(run_ctx.stage_dir("09-review")),
+            )
+        payload = artifact_payload
+
+    try:
+        # The durable artifact is the PVC-backed export source. Rewrite it when
+        # missing, corrupt or stale relative to the saved passing report.
+        if artifact_payload != payload:
+            syllabus.write_run_artifact(run_ctx, payload)
+        path = syllabus.tracked_map_path(cfg, payload["chapter_id"])
+        try:
+            before = (
+                json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+            )
+        except json.JSONDecodeError:
+            before = None
+        syllabus.sync_tracked_map(cfg, payload)
+        if before != payload:
+            print(
+                "[09-review] resume: re-persisted the verified concept map from "
+                "the saved passing report"
+            )
+    except OSError as exc:
+        raise PersistenceError(
+            "09-review",
+            f"resume concept-map persistence failed ({exc}); fix the "
+            "tracked-sources mount (k8s/20 bridge) and re-trigger",
+            artifacts_dir=str(run_ctx.stage_dir("09-review")),
+        ) from exc
 
 
 def _severity_score(issues: list[dict[str, Any]]) -> int:
@@ -411,6 +612,46 @@ def run_pipeline(
             run_ctx.mark_stage(stage, "ok", detail="resumed from previous attempt")
             return True
         return False
+
+    def load_preferred_review_inputs() -> None:
+        """Rehydrate the exact adopted draft for early resume and translation."""
+        nonlocal blocks, lesson, ground_truth
+        if blocks is None or lesson is None or ground_truth is None:
+            generated = run_ctx.load_stage_output("02-generate")
+            ground_truth = generated["ground_truth"]
+            lesson = generated["lesson"]
+            blocks = _preferred_blocks(run_ctx, generated["blocks"])
+
+    def prepare_review_state() -> dict[str, str]:
+        """Make blocks, manifest and HTML coherent before any final review."""
+        nonlocal render_out
+        load_preferred_review_inputs()
+        if render_out is None:
+            render_out = run_ctx.load_stage_output("06-render")
+        assert blocks is not None and lesson is not None
+        refreshed = render.refresh_manifest(render_out, blocks, lesson)
+        if refreshed != render_out.get("manifest"):
+            render_out["manifest"] = refreshed
+            run_ctx.save_stage_output("06-render", render_out)
+            topic_manifest = Path(render_out["topic_dir"]) / "manifest.json"
+            topic_manifest.write_text(
+                json.dumps(refreshed, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+        topic_dir = Path(render_out["topic_dir"])
+        fixloop._rebuild_html_if_needed(cfg, render_out, topic_dir, blocks)
+        hook_problems = hooks.hook_issues(
+            (topic_dir / "index.html").read_text(encoding="utf-8"),
+            render_out["manifest"],
+        )
+        if hook_problems:
+            raise StageError(
+                "09-review",
+                "resume: rebuilt page and manifest disagree: "
+                + "; ".join(hook_problems),
+                artifacts_dir=str(run_ctx.stage_dir("09-review")),
+            )
+        return _effective_concept_map(run_ctx)
 
     try:
         if wanted("00-ingest") and not resumed("00-ingest"):
@@ -753,6 +994,16 @@ def run_pipeline(
                 round_tag=round_tag,
                 concept_map=effective_concept_map,
             )
+            if report["verdict"] == "pass":
+                # issue #118 ordering: the verified map is persisted (durable
+                # run artifact + tracked sources, both atomic) BEFORE the stage
+                # is marked ok - a persistence failure fails the stage loudly
+                # (reason_code map_persistence_failed) and a re-trigger resumes
+                # the persistence from this saved passing report.
+                # The outer FactoryError handler records the single terminal
+                # transition (and map_persistence_failed reason). Do not mark
+                # failed here too: that duplicates events and elapsed time.
+                _persist_verified_map(cfg, run_ctx, render_out, effective_concept_map)
             run_ctx.mark_stage(
                 "09-review",
                 "ok" if report["verdict"] == "pass" else "failed",
@@ -765,23 +1016,68 @@ def run_pipeline(
             return report
 
         gate_active = wanted("09-review") or wanted("10-reviewfix")
-        if gate_active and not resumed("09-review"):
-            if blocks is None:
-                generated = run_ctx.load_stage_output("02-generate")
-                ground_truth = generated["ground_truth"]
-                blocks = generated["blocks"]
-            if ground_truth is None:
-                ground_truth = run_ctx.load_stage_output("02-generate")["ground_truth"]
-            if render_out is None:
-                render_out = run_ctx.load_stage_output("06-render")
-            # Effective concept map (section -> curated concept): the map the
-            # last 10-reviewfix round corrected, else the map the last review
-            # judged, else 02-generate's emitted map - so a resume never
-            # restarts the loop from a stale map. A 10-reviewfix `concept_map`
-            # output replaces it for the next round and is persisted on final
-            # pass.
-            effective_concept_map = _effective_concept_map(run_ctx)
-            report = run_review_once(None)
+        review_resumed = gate_active and resume and run_ctx.stage_ok("09-review")
+        saved_report = (
+            _stage_output_json(run_ctx, "09-review")
+            if gate_active and not review_resumed
+            else None
+        )
+        prechecked_report: dict[str, Any] | None = None
+        effective_concept_map: dict[str, str] = {}
+        if gate_active:
+            if review_resumed or (
+                saved_report is not None and saved_report.get("verdict") == "pass"
+            ):
+                # A saved pass is evidence, not a bypass: require a valid report
+                # and re-run every deterministic final check on the adopted draft.
+                _validated_passing_review_report(run_ctx)
+            effective_concept_map = prepare_review_state()
+            assert (
+                blocks is not None
+                and render_out is not None
+                and ground_truth is not None
+            )
+            if review_resumed or (
+                saved_report is not None and saved_report.get("verdict") == "pass"
+            ):
+                prechecked_report = review.deterministic_report(
+                    cfg,
+                    run_ctx,
+                    blocks,
+                    render_out,
+                    ground_truth,
+                    effective_concept_map,
+                )
+                run_ctx.save_stage_output("09-review", prechecked_report)
+                if prechecked_report["verdict"] == "pass":
+                    _retry_map_persistence(cfg, run_ctx)
+                    run_ctx.mark_stage(
+                        "09-review",
+                        "ok",
+                        detail="resumed: deterministic gate passed; map persisted",
+                    )
+                    print(
+                        "[09-review] resume: saved pass revalidated with zero "
+                        "model calls (deterministic gate + map persistence)"
+                    )
+                else:
+                    run_ctx.mark_stage(
+                        "09-review",
+                        "failed",
+                        detail=(
+                            f"verdict=fail issues={len(prechecked_report['issues'])}"
+                        ),
+                        reason_code="review_blocking",
+                        error_class=ErrorClass.GATE_FAIL,
+                    )
+        if gate_active and (
+            prechecked_report is None or prechecked_report["verdict"] == "fail"
+        ):
+            report = (
+                prechecked_report
+                if prechecked_report is not None
+                else run_review_once(None)
+            )
             rounds = 0
             max_rounds = cfg.repair["code_rounds"]
             stall_limit = cfg.repair["stall_rounds"]
@@ -799,6 +1095,11 @@ def run_pipeline(
                 rounds += 1
                 tag = f"round-{rounds:02d}"
                 run_ctx.mark_stage("10-reviewfix", "running")
+                assert (
+                    ground_truth is not None
+                    and blocks is not None
+                    and render_out is not None
+                )
                 fix_out = reviewfix.run(
                     cfg,
                     run_ctx,
@@ -875,16 +1176,10 @@ def run_pipeline(
                     f"{stalls}/{stall_limit})"
                 )
             # 2026-11-25: the section -> curated-concept map has a pipeline
-            # producer now (see the PIPELINE_VERSION note). On a passing final
-            # review, persist the verified map to the tracked
-            # sources/syllabus/chapters/<chapter_id>.concept-map.json.
-            if report["verdict"] == "pass":
-                syllabus.write_tracked_map(
-                    cfg,
-                    run_ctx,
-                    render_out,
-                    concept_map=effective_concept_map,
-                )
+            # producer now (see the PIPELINE_VERSION note). Persistence moved
+            # INTO run_review_once (issue #118): the verified map is written
+            # (durable artifact + tracked sources) BEFORE the stage is marked
+            # ok, so a passing review can never resume without its map.
             if report["verdict"] == "fail" or fix_feedback:
                 reason = (
                     f"progress plateaued: {stalls} consecutive re-review(s) with "
@@ -894,7 +1189,10 @@ def run_pipeline(
                 )
                 log_event(
                     "factory.repair.exhausted",
-                    {"plateau": stalls >= stall_limit, "cap_hit": rounds >= max_rounds},
+                    {
+                        "plateau": stalls >= stall_limit,
+                        "cap_hit": rounds >= max_rounds,
+                    },
                     stage="09-review",
                     error_class=ErrorClass.REPAIR_EXHAUSTED,
                 )
@@ -921,14 +1219,7 @@ def run_pipeline(
             or wanted("10d-transrender")
         ):
             if blocks is None or lesson is None or ground_truth is None:
-                generated = run_ctx.load_stage_output("02-generate")
-                ground_truth = generated["ground_truth"]
-                lesson = generated["lesson"]
-                blocks = (
-                    run_ctx.load_stage_output("04-repair")["page"]
-                    if run_ctx.stage_ok("04-repair")
-                    else generated["blocks"]
-                )
+                load_preferred_review_inputs()
             if render_out is None and (
                 (run_ctx.stage_dir("06-render") / "output.json").exists()
                 or wanted("10d-transrender")
@@ -1228,16 +1519,21 @@ def run_pipeline(
             run_ctx.mark_stage("12-narration", "ok", detail=detail)
 
         run_ctx.finish(ok=True, detail="pipeline complete")
-        # `blocks` is the 02-generate handoff dict ({"blocks": [...]}); count
-        # the actual block list, not the dict's keys.
-        block_list = (
-            blocks.get("blocks", []) if isinstance(blocks, dict) else (blocks or [])
-        )
+        # Count the adopted draft, not the dict keys. A resume that only
+        # rehydrates render metadata still reports the manifest's block count.
+        if isinstance(blocks, dict):
+            published_count = len(blocks.get("blocks", []))
+        elif blocks is not None:
+            published_count = len(blocks)
+        elif render_out is not None:
+            published_count = len(render_out.get("manifest", {}).get("blocks", {}))
+        else:
+            published_count = 0
         log_event(
             "factory.run.completed",
             {
                 "stage_durations_present": bool(run_ctx.stage_durations()),
-                "blocks_published": len(block_list),
+                "blocks_published": published_count,
             },
             latency_ms=int((time.monotonic() - run_t0) * 1000),
         )

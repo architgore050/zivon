@@ -141,7 +141,7 @@ def eval_run_report_from_dict(d: dict[str, Any]) -> EvalRunReport:
         eval_run_id=d["eval_run_id"],
         suite=d["suite"],
         pipeline_version=int(d.get("pipeline_version", 1)),
-        factory_image_tag=str(d.get("factory_image_tag", "0.3.17")),
+        factory_image_tag=str(d.get("factory_image_tag", "unknown")),
         git_sha=d["git_sha"],
         prompt_bundle_sha256=d["prompt_bundle_sha256"],
         generator_model=d["generator_model"],

@@ -12,6 +12,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from typing import Any, cast
+from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
@@ -19,6 +20,7 @@ sys.path.insert(0, str(REPO_ROOT))
 from factory import agents
 from factory.artifacts import RunContext
 from factory.config import load_config
+from factory.errors import StageError
 from factory.llm import LLMClient
 from factory.schemas import GENERATED, REPAIR
 from testing.content_factory.unit._server_env import (
@@ -105,6 +107,15 @@ class TestGenerateRuleWiring(unittest.TestCase):
         generated = load("02-generate.json")
         jsonschema.validate(instance=generated, schema=GENERATED)
         self.assertEqual(self._run_generate(StubLLM()), generated)
+
+    def test_corrupt_syllabus_fails_before_generation(self):
+        stub = StubLLM()
+        with (
+            mock.patch("factory.syllabus.syllabus_state", return_value="corrupt"),
+            self.assertRaises(StageError),
+        ):
+            self._run_generate(stub)
+        self.assertEqual(stub.messages, [])
 
     def test_diagram_content_law_is_in_the_prompt(self):
         # Founder report 2026-11-10: diagrams carried basic CONTENT mistakes

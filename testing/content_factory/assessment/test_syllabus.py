@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
+from factory.assessment import concepts as concepts_stage
 from factory.assessment import syllabus as syllabus_stage
 from factory.assessment.config import AssessmentConfig, catalog_book_ids
 from factory.assessment.errors import AssessmentStageError
@@ -41,6 +43,55 @@ class TestShippedSyllabus(SyllabusTestBase):
     def test_shipped_syllabus_passes_its_gate(self) -> None:
         report = gate_report(self.validate(self.syllabus))
         self.assertEqual(report["verdict"], "pass", report["issues"])
+
+    def test_optional_chapter_aliases_validate(self) -> None:
+        aliased = copy.deepcopy(self.syllabus)
+        aliased["classes"][0]["chapters"][0]["aliases"] = ["alternate chapter title"]
+        report = gate_report(self.validate(aliased))
+        self.assertEqual(report["verdict"], "pass", report["issues"])
+
+    def test_long_title_renderer_identity_resolves_to_canonical_chapter(self) -> None:
+        tmp = Path(tempfile.mkdtemp())
+        cfg = dataclasses.replace(
+            self.cfg,
+            repo_root=tmp,
+            frontend_dir=tmp / "frontend",
+        )
+        chapter = copy.deepcopy(
+            next(
+                ch
+                for entry in self.syllabus["classes"]
+                for ch in entry["chapters"]
+                if ch["chapter_id"]
+                == "class-9-sound-waves-characteristics-and-applications"
+            )
+        )
+        chapter["lesson_topic_slug"] = "sound-waves-characteristics-and-applications"
+        topic = (
+            cfg.frontend_dir
+            / "courses"
+            / "class-9-physics"
+            / chapter["lesson_topic_slug"]
+        )
+        topic.mkdir(parents=True)
+        (topic / "manifest.json").write_text(
+            json.dumps(
+                {
+                    "chapter_id": "class-9-sound-waves-characteristics-and-applicat",
+                    "class": 9,
+                    "chapter": {"title": chapter["title"]},
+                    "sections": [{"id": "sec-01", "title": "Sound"}],
+                    "blocks": {"b-01": {"type": "text", "section_id": "sec-01"}},
+                }
+            ),
+            encoding="utf-8",
+        )
+        manifest, _, issues = concepts_stage.load_lesson_manifest(cfg, chapter)
+        self.assertIsNotNone(manifest)
+        self.assertFalse(
+            any(issue.rule == "concept.manifest_mismatch" for issue in issues),
+            issues,
+        )
 
     def test_covers_classes_9_to_12_once(self) -> None:
         self.assertEqual(

@@ -55,28 +55,69 @@ pipeline producer, wired as a **deterministic 09-review gate with the bounded
 catcher** — no new stage, no whole-pipeline re-run path:
 
 - **02-generate emits it.** The generation prompt lists the chapter's curated
-  concept ids (`factory/syllabus.curated_concept_ids`) and the model returns a
-  top-level `concept_map` {lesson section id → curated concept id} alongside
-  ground_truth/lesson/blocks. The field is additive and optional in `GENERATED`
-  (existing v9 run dirs stay valid — no `PIPELINE_VERSION` bump).
+  concept ids (resolved CANONICALLY by class + full normalized title — issue
+  118: the renderer's 40-char slug key truncates Sound Waves and most
+  class-11/12 chapters, so the tracked syllabus is never looked up by that
+  key) and the model returns a top-level `concept_map` {lesson section id →
+  curated concept id} alongside ground_truth/lesson/blocks. The field is
+  additive and optional in `GENERATED`; a chapter the syllabus does not cover —
+  or covers with zero concepts — is told the empty map is the correct output.
+  Missing/corrupt syllabus data fails generation and final review closed.
+  `PIPELINE_VERSION` stays **9**; merged review reports carry
+  `REVIEW_CONTRACT_VERSION=2`, and legacy reports without it fail closed on resume.
 - **One deterministic checker.**
   `factory/concept_map_verify.concept_coverage_problems` is the single checker
   for: sections missing from the map, map keys matching no current section,
   map targets unknown to the syllabus, blocks landing on no mapped section,
   orphan curated concepts (A2's fatal `concept.orphan`), and keyword coverage
   for the three rationalised-NCERT topics (electric motor, electromagnetic
-  induction, electric generator). **09-review calls it on EVERY round**,
+  induction, electric generator) — keyword coverage is SECTION-SCOPED (issue
+  118): a keyword carried by a block under a different section never satisfies
+  the check, so a remap without teaching is caught. **09-review calls it on
+  EVERY round**,
   re-deriving coverage from the current blocks + manifest + the effective map,
   and every finding is a FATAL `concept_map` issue; the verdict stays
   harness-computed. No prompt prose enforces any of this.
 - **Failures route through the bounded 10-reviewfix loop, never a pipeline
-  re-run.** The fixer receives the effective map + curated ids and may return
-  a corrected `concept_map` (full map, current section ids, no unknown ids)
-  alongside real teaching blocks: a missing concept is repaired by mapping an
-  existing section and ADDING teaching content under it, never by rewording or
-  dropping the concept. The orchestrator threads the correction into the next
-  round's re-review; `repair.code_rounds`, stall detection,
-  `factory.repair.exhausted` and `REPAIR_EXHAUSTED` are unchanged.
+  re-run.** The fixer receives the effective map + curated ids (with titles
+  and descriptions) and may return a corrected `concept_map` (full map,
+  current section ids, no unknown ids) alongside real teaching blocks: a
+  missing concept is repaired by mapping an existing section and ADDING
+  teaching content under it, never by rewording or dropping the concept. The
+  orchestrator threads the correction into the next round's re-review;
+  `repair.code_rounds`, stall detection, `factory.repair.exhausted` and
+  `REPAIR_EXHAUSTED` are unchanged. A block-mutation round refreshes the
+  manifest (section groups, block map, counts, legacy `block_counts`, content
+  hash) with every explicit `section_id` honored before the rebuild and
+  re-review (issue 118), and the facts reviewer now also sees the map + curated
+  concept metadata so a remap without teaching is reviewable judgement, not
+  only a code rule. The correction round is held to the same deterministic
+  rules as any other page content: the FULL rule suite (`run_all_rules`) runs
+  on the MERGED draft, and fatal/major findings cost the fix round as feedback
+  (issue 118 review follow-up — an uncited teaching block is never valid
+  fixer output). The final 09 gate re-runs those deterministic content rules
+  on the exact adopted draft every round, including resume, so a saved
+  rule-broken fixer page cannot bypass the gate. Missing lesson/source inputs
+  fail closed before model calls; unknown explicit section ids are fatal, and
+  the refreshed manifest is persisted with the corrected render artifact.
+- **Persistence is durable and ordered (issue 118, blocker).** On a passing
+  review the verified map is written (1) as a durable PVC-backed run artifact
+  `runs/<run_id>/09-review/concept-map.json`, then (2) atomically to the
+  tracked `sources/syllabus/chapters/<canonical chapter_id>.concept-map.json`,
+  BOTH before 09-review is marked ok. A write failure fails the stage with
+  `map_persistence_failed` (`PersistenceError` — an operational fix, not a
+  review plateau); a re-trigger resumes the persistence from the saved passing
+  report (`_retry_map_persistence`). Resume verifies/repairs a missing, stale
+  or corrupt durable artifact; a non-empty judged map with neither a usable
+  artifact nor a resolvable syllabus chapter fails closed instead of marking
+  review ok. Durable payload fallback validates the full identity (canonical
+  chapter id, lesson slug/path, map and field types). Tracked writes use unique
+  temp files and an interprocess compare/write/verify lock. In the cluster,
+  `k8s/20` mounts the
+  zivon-sources PVC at `/app/sources/syllabus` (subPath `syllabus`) and seeds
+  it no-clobber from the image's baked syllabus (`seed-syllabus` initContainer,
+  the k8s/30 pattern). An explicit `{}` map is honored as a map (presence, not
+  truthiness) — it never resurrects a stale map on resume.
 - **The effective map, and persistence only on the final passing review.** The
   map in effect is 02-generate's emitted map, upgraded by any 10-reviewfix
   correction. On the FINAL verdict=pass only,
@@ -87,7 +128,11 @@ catcher** — no new stage, no whole-pipeline re-run path:
   correction, else the map the last 09-review report judged, else 02-generate's
   emitted map — `_effective_concept_map` in `factory/stages.py`, the map
   analogue of `_preferred_blocks`), so a resume never restarts the loop from a
-  stale map.
+  stale map. An already-ok review requires a parseable, schema-valid passing
+  report; filtered resume rebuilds HTML/manifest from the preferred draft and
+  enforces hook parity before review; translation uses that same preferred
+  draft. Legacy reports derive the full chapter id from class + full title when
+  canonical metadata is absent.
 - **The offline checkpoint shares the checker.**
   `scripts/verify_magnetic_manifest.py` stays a thin CLI over the same
   function (exit 1 = findings, 0 = pass, 2 = missing inputs) — no
@@ -110,7 +155,10 @@ resume, gate reports with stable rule ids, `llm_manager` through
 `factory/llm.py`, `logging_manager` events with map rows, eval cards) — not
 their stage code. A2 consumes P1's published lesson manifest
 (`data-section-id`, `data-concept-id`, `blocks`) and owns the
-`section → curated concept` map; the pack is consumed by the practice/speaking
+`section → curated concept` map; when the renderer's 40-character chapter id
+is truncated, A2 resolves class + full normalized chapter title (or a typed
+alias) to the canonical syllabus id before comparing identity. The pack is
+consumed by the practice/speaking
 frontends and, later, by F0's DB importer. A targeted stage re-run marks the
 stages that consume it `stale`, so a later full run never resumes a pack built
 from the previous priors. Full contract, gate-rule table, time-prior formula,
@@ -715,8 +763,10 @@ metadata"):
 - `write_courses_js` also writes `catalogue.json` from the same manifest scan,
   so the browser file and the machine catalogue cannot drift.
 
-`PIPELINE_VERSION` stays **9**: every field above is additive, so a version-9
-run directory remains resumable and its drafts render with derived metadata.
+`PIPELINE_VERSION` stays **9**: the concept-map producer, deterministic final-gate
+resume validation, race-safe persistence and canonical A2 identity resolution
+are additive to the v9 artifact shape. Merged review reports carry
+`REVIEW_CONTRACT_VERSION=2`; legacy reports without it fail closed on resume.
 
 ### Catalogue v2 publish, locale hrefs and the version guard (P5, 2026-11-16)
 

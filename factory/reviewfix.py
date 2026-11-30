@@ -30,7 +30,7 @@ from typing import Any
 
 from logging_manager import log_event
 
-from . import syllabus
+from . import checks, numeric, syllabus
 from .artifacts import RunContext
 from .config import Config
 from .design import design_context, palette_text
@@ -41,6 +41,62 @@ from .perf import _harness
 from .schemas import FIX_PLAN
 
 STAGE_ID = "10-reviewfix"
+
+
+def _merged_draft_rule_issues(
+    run_ctx: RunContext,
+    blocks: dict[str, Any],
+    ground_truth: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """The deterministic rule suite on the MERGED draft (issue #118 review
+    follow-up, major). The earlier drafts already passed these rules
+    (02-generate's retry loop, 03-check's gate), so a fatal/major finding here
+    is attributable to THIS round's fix - it becomes the next round's
+    assignment, exactly like a lint hit.
+
+    lesson/source_pack load from the run artifacts. A partial run that lacks
+    them is checked with the rules that do not need them and the skip is
+    printed loudly - coverage is never silently disabled."""
+    try:
+        lesson = run_ctx.load_stage_output("02-generate")["lesson"]
+    except Exception:  # noqa: BLE001 - partial runs rebuild from the manifest
+        lesson = None
+    try:
+        source_pack = run_ctx.load_stage_output("01-locate")
+    except Exception:  # noqa: BLE001 - partial run without locate is normal
+        source_pack = None
+    if lesson is not None and source_pack is not None:
+        report = checks.run_all_rules(
+            blocks["blocks"], lesson, ground_truth, source_pack
+        )
+        return list(report["rule_issues"])
+    missing = [
+        name
+        for name, value in (("lesson", lesson), ("source_pack", source_pack))
+        if value is None
+    ]
+    print(
+        f"[{STAGE_ID}] partial run without {', '.join(missing)}: the merged "
+        "draft is checked with the rules that need neither (rule_section_ids, "
+        "rule_self_containment and rule_numbers are skipped; the full suite "
+        "runs on a real pipeline round)"
+    )
+    # Without the source pack the allowed-source id set collapses to
+    # {"ncert"}, so the provenance half of the citations rule would
+    # false-positive every citation of the chapter's real book id; the
+    # no-citations and unknown-claim halves still apply.
+    partial_citations = [
+        i
+        for i in checks.rule_citations(blocks["blocks"], ground_truth, {})
+        if "is not in the source pack" not in i["message"]
+    ]
+    return (
+        checks.rule_shapes(blocks["blocks"])
+        + checks.rule_answer_keys(blocks["blocks"])
+        + partial_citations
+        + checks.rule_diagram_svg(blocks["blocks"])
+        + list(numeric.recompute_blocks(blocks["blocks"])["issues"])
+    )
 
 
 def run(
@@ -130,7 +186,58 @@ def run(
     lint_hits = [*rejected]
     if merged_blocks is not None:
         blocks = merged_blocks
+        # Manifest refresh (issue #118): the merged draft is the page's truth.
+        # The manifest sections/block map/counts/content hash are re-derived
+        # from the merged specs (explicit section_id honored) and persisted to
+        # manifest.json + the in-memory render_out BEFORE the page rebuild, so
+        # the rebuild, the next re-review and the staging sync all judge the
+        # page the manifest actually describes.
+        from .render import refresh_manifest  # local: renderer owns the manifest
+
+        try:
+            lesson = run_ctx.load_stage_output("02-generate")["lesson"]
+        except Exception:  # noqa: BLE001 - partial runs rebuild from the manifest
+            lesson = None
+        refreshed = refresh_manifest(render_out, blocks, lesson)
+        (topic_dir / "manifest.json").write_text(
+            json.dumps(refreshed, indent=2, ensure_ascii=False) + "\n",
+            encoding="utf-8",
+        )
+        render_out["manifest"] = refreshed
+        # Keep the resumable render artifact coherent with the corrected
+        # draft. A filtered 09/10 resume otherwise loads this stale manifest
+        # while _preferred_blocks loads the corrected page.
+        run_ctx.save_stage_output("06-render", render_out)
     _rebuild_html_if_needed(cfg, render_out, topic_dir, blocks)
+    if merged_blocks is not None:
+        # Hook check AFTER the rebuild: every block of the merged draft must be
+        # addressable in the page the rebuild just emitted (id + manifest-v2
+        # hooks); a missing hook means the page and its manifest disagree.
+        html_after = (topic_dir / "index.html").read_text(encoding="utf-8")
+        missing_hooks = [
+            b["id"] for b in blocks["blocks"] if f'id="{b["id"]}"' not in html_after
+        ]
+        if missing_hooks:
+            lint_hits.append(
+                f"the rebuilt page is missing the rendered hook(s) for block(s) "
+                f"{missing_hooks} - the manifest and the page disagree; re-emit "
+                "the body from your corrected specs"
+            )
+        from .hooks import hook_issues
+
+        lint_hits.extend(hook_issues(html_after, render_out["manifest"]))
+        # Full deterministic rule suite on the MERGED draft (issue #118
+        # review follow-up, major): the fixer's corrections are page content
+        # like any other - an uncited teaching block or a broken answer key
+        # must cost the fix round exactly as it would at 03-check, not pass
+        # because only the diagram rule looked at the fix. Fatal/major
+        # findings are the next round's assignment (errors-as-context);
+        # minors ride along without failing the round.
+        lint_hits.extend(
+            i["message"]
+            for i in _merged_draft_rule_issues(run_ctx, blocks, ground_truth)
+            if i["severity"] in ("fatal", "major")
+        )
 
     # Files this plan wrote (renderer-owned names were dropped by _apply_plan,
     # same filter as before); used for the history's files_changed.
@@ -230,6 +337,9 @@ def _system() -> str:
         "unchanged unless the finding says otherwise). The renderer will re-draw the "
         "page body from your corrected specs. Do NOT re-specify simulation blocks - "
         "simulation behaviour is page.js draw code, fix it there.\n"
+        "- Corrected blocks are page content: they must pass the same deterministic "
+        "rules as the draft (every text/worked_example/check/reveal block cites at "
+        "least one ground-truth claim; check answers match their options).\n"
         "- The page must still TEACH: every block spec stays implemented, every "
         "simulation keeps its learning_goal, default_behaviour and controls, and the "
         "drawn behaviour must keep matching the CITED FACTS.\n"
@@ -287,8 +397,21 @@ def _user_msg(
         "\n\n".join(f"=== {name} ===\n{content}" for name, content in files.items())
         or "(no topic files yet)"
     )
-    chapter_id = str((render_out.get("manifest") or {}).get("chapter_id") or "")
-    curated = syllabus.curated_concept_ids(cfg, chapter_id)
+    manifest = render_out.get("manifest") or {}
+    # Canonical chapter resolution (issue #118): the fixer must see the REAL
+    # curated vocabulary - the renderer's truncated chapter_id can carry none.
+    ch = syllabus.resolve_chapter(
+        cfg,
+        str((manifest.get("chapter") or {}).get("title") or ""),
+        manifest.get("class"),
+    )
+    curated = syllabus.curated_concept_ids(cfg, ch["chapter_id"]) if ch else []
+    concept_records = syllabus.curated_concepts(cfg, ch["chapter_id"]) if ch else []
+    concept_lines = "\n".join(
+        f"- {c['concept_id']}: {c['title']}"
+        + (f" - {c['description']}" if c["description"] else "")
+        for c in concept_records
+    )
     concept_map_block = (
         "\n\nCONCEPT MAP IN EFFECT (section id -> curated concept id; keys must "
         "match current section ids; every curated concept below must own at "
@@ -296,6 +419,14 @@ def _user_msg(
         + json.dumps(concept_map or {}, ensure_ascii=False, sort_keys=True)
         + "\nCurated concept ids for this chapter: "
         + (", ".join(curated) if curated else "(none found)")
+        + (
+            "\nCurated concepts the mapped sections must TEACH (title - "
+            "description; a teaching block you add must genuinely carry this "
+            "material, with the concept's check keywords in its text):\n"
+            + concept_lines
+            if concept_lines
+            else ""
+        )
     )
     return (
         feedback_block

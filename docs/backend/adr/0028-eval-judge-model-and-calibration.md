@@ -15,6 +15,11 @@ The `evals/` framework evaluates both:
 1. **Generated topic artifacts** (Curator claims, Synthesizer lessons/blocks, Visual Builder JS/CSS/HTML), and
 2. **The factory's own reviewer stages** (`03-check` in `EV-REV-001` and `09-review-facts`/`09-review-design` in `EV-REV-002`) against a seeded-defect corpus (`19` samples total: `5` deterministic security defects + `14` model-evaluated samples).
 
+The counts in the narrative below are the original 2026-11-15 values; the
+current corpus inventory, call budgets and judge thresholds are in
+`docs/specs/evals/spec.md` and `evals/cards/EV-REV-002.yaml` (2026-11-29:
+16 bundles, 15 judge samples, 22 calibration calls).
+
 We must decide:
 - Which model acts as the LLM judge in `evals/judges/`,
 - How judge calls route through the cluster (`llm_manager`),
@@ -56,8 +61,8 @@ We adopt **Option 3**:
 | Suite | When Run | Deterministic Checkers | LLM Judge Calls | Typical Token Budget | Gnani Voice Credits Used |
 |---|---|---|---|---|---|
 | `smoke` | Every PR (`.github/workflows/ci.yml`), `apply-k8s.sh` startup | All (`3` golden topics + `5` `SD-SEC` security defects + `mid-laptop` perf) | **`0` calls** | `0` tokens | `0` |
-| `calibrate` | On prompt/reviewer edits (`scripts/trigger-evals.sh calibrate`) | Prompt contracts + `5` `SD-SEC` defects | **`20` calls** (`8` for `EV-REV-001` + `12` for `EV-REV-002`) | `~120k` prompt / `~80k` completion | `0` |
-| `full` | Every 6h (`k8s/52-eval-cronjob.yaml`) + pre-release | All deterministic + `weak-android` perf | **`26` calls** (`20` calibration + `6` judge calls across published golden topics; reuses cached `run_report` when golden SHA is unchanged) | `~220k` prompt / `~140k` completion | `0` |
+| `calibrate` | On prompt/reviewer edits (`scripts/trigger-evals.sh calibrate`) | Prompt contracts + `5` `SD-SEC` defects + concept-map gate | **`22` calls** (`8` for `EV-REV-001` + `14` for `EV-REV-002`) | `~120k` prompt / `~80k` completion | `0` |
+| `full` | Every 6h (`k8s/52-eval-cronjob.yaml`) + pre-release | All deterministic + `weak-android` perf | **`28` calls** (`22` calibration + `6` judge calls across published golden topics; reuses cached `run_report` when golden SHA is unchanged) | `~220k` prompt / `~140k` completion | `0` |
 
 ---
 

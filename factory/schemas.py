@@ -343,6 +343,11 @@ REVIEW_CATEGORIES = [
     "other",
 ]
 
+# Merged 09 reports also carry deterministic code-rule findings. Keep the
+# model-facing REVIEW_CALL_REPORT enum closed, but let the harness report name
+# the code-side classes that actually occur in production.
+HARNESS_REVIEW_CATEGORIES = REVIEW_CATEGORIES + ["content", "numeric", "glossary"]
+
 CHECK_REPORT = {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
@@ -438,7 +443,40 @@ FIX_PLAN = {
     },
 }
 
-REVIEW_REPORT = CHECK_REPORT  # same shape: verdict + issues
+# REVIEW_REPORT is its OWN schema (issue #118, 2026-11-27): it used to alias
+# CHECK_REPORT, whose `additionalProperties: false` rejects the `concept_map`
+# field every real 09-review report now carries (the EFFECTIVE map the verdict
+# judged; a resume re-derives it from the artifact). Same verdict/issues
+# shape, plus the judged map (absent = no map in effect; {} = explicitly
+# empty). The model-facing 09 sub-calls remain REVIEW_CALL_REPORT (issues
+# only) - this schema describes the merged harness report.
+REVIEW_REPORT = {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "required": ["review_contract_version", "verdict", "issues"],
+    "additionalProperties": False,
+    "properties": {
+        "review_contract_version": {"const": "2"},
+        "verdict": {"enum": ["pass", "fail"]},
+        "issues": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["severity", "message"],
+                "additionalProperties": False,
+                "properties": {
+                    "block_id": {"type": "string"},
+                    "severity": {"enum": ["fatal", "major", "minor"]},
+                    "category": {"enum": HARNESS_REVIEW_CATEGORIES},
+                    "rule": {"type": "string"},
+                    "message": {"type": "string", "minLength": 10},
+                },
+            },
+        },
+        "concept_map": _CONCEPT_MAP_FIELD,
+        "concept_map_chapter_id": {"type": "string", "minLength": 1},
+    },
+}
 
 # 09-review sub-call contract (2026-11-08 split): ISSUES ONLY. The verdict is
 # computed by the harness from severities - the rule that used to be prompt

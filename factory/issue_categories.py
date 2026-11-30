@@ -54,6 +54,7 @@ RULE_CATEGORY: dict[str, str] = {
     "shape": "content",
     "answer_key": "answer_key",
     "citations": "fact",
+    "section_id": "content",
     "self_containment": "content",
     "numbers": "fact",
     "numeric_recompute": "numeric",

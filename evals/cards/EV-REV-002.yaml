@@ -11,6 +11,11 @@ golden_inputs:
   topics:
   - evals/goldens/topics/class-11-motion-in-a-straight-line
   seeded_defects:
+  - evals/goldens/defects/09-review/SD-CM-001.json
+  - evals/goldens/defects/09-review/SD-CM-002.json
+  - evals/goldens/defects/09-review/SD-CM-003.json
+  - evals/goldens/defects/09-review/SD-CM-004.json
+  - evals/goldens/defects/09-review/SD-CM-005.json
   - evals/goldens/defects/09-review/SD-SEC-001.json
   - evals/goldens/defects/09-review/SD-SEC-002.json
   - evals/goldens/defects/09-review/SD-SEC-003.json
@@ -36,6 +41,14 @@ deterministic_checks:
   reuses_factory_rule: factory.review:run
   description: Verifies 09-review two-call split (facts vs design context isolation), identity header,
     5-step bounded procedures, general rendering sweep, and honest framing.
+- id: DET-REV02-CONCEPT-MAP-GATE
+  entrypoint: evals.checkers.prompt_contract_checks:check_09_review_concept_map_gate
+  severity_on_fail: fatal
+  reuses_factory_rule: factory.concept_map_verify:concept_coverage_problems
+  description: Deterministic concept-coverage gate end to end (issue 118, 2026-11-27) with a 4/4
+    catch rate on the seeded orphan/unknown/wrong-section/map-only defects (SD-CM-001..004), fatal
+    concept_map findings on an empty map, the facts call carrying the effective map plus curated
+    concept titles/descriptions, and a clean map passing. Zero model calls.
 llm_judge:
   enabled_in_suites:
   - full
@@ -44,13 +57,22 @@ llm_judge:
   reuses_prompt_from: factory.review:run (_FACTS_TASK and _DESIGN_TASK)
   severity_ladder:
     fatal: Wrong answer key, contradiction of cited facts, physically wrong drawn simulation behaviour,
-      misleading HTML-vs-JS inconsistency, or rendering that teaches wrong physics.
+      misleading HTML-vs-JS inconsistency, rendering that teaches wrong physics, or a mapped section
+      that does not teach its curated concept (concept_map).
     major: Design doctrine violation, phone-frame overflow, inaccessible interactive element, or confusing
       visual rendering.
     minor: Style or wording notes, or unverifiable suspicion prefixed 'unverified:'.
   way_out_rule: Report unverifiable suspicions as severity='minor' with message starting 'unverified:'
     — never as fatal or major.
   anchor_examples:
+  - label: Fatal — Mapped section does not teach the curated concept (SD-CM-005)
+    input_summary: 'sec-01 is mapped to the curated Electric motor concept, but its block teaches only
+      speed and acceleration.'
+    expected_issue:
+      block_id: b-01
+      severity: fatal
+      category: concept_map
+      message: 'sec-01 is mapped to Electric motor but teaches only speed and acceleration.'
   - label: Fatal — HTML vs JS Value Inconsistency (from run 180935 b-31)
     input_summary: 'index.html displays quiz explanation ''t = 49 s'' while page.js rewrites #b-31 DOM
       text to ''t = 37 s''.'
@@ -78,6 +100,6 @@ thresholds:
 cost_budget:
   smoke_model_calls: 0
   full_model_calls_per_topic: 0
-  calibration_model_calls_total: 12
+  calibration_model_calls_total: 14
   max_completion_tokens_per_call: 35000
   call_deadline_s: 1800

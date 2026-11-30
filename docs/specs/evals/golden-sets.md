@@ -239,10 +239,10 @@ Both are physical illustrations, not computed coordinate graphs — the x-t/v-t 
 ## 3. Seeded-Defect Calibration Sets (`evals/goldens/defects/`)
 
 Every seeded defect sample is a self-contained JSON bundle derived from a **real failure class observed during Zivon's build** (`TIMELINE.md` / `docs/logs/`). Each file contains:
-- `sample_id`: Stable identifier (`SD-CHK-001`..`008`, `SD-SEC-001`..`005`, `SD-REV-001`..`006`),
+- `sample_id`: Stable identifier (`SD-CHK-001`..`008`, `SD-SEC-001`..`005`, `SD-CM-001`..`005`, `SD-REV-001`..`006`),
 - `origin_incident`: The production run ID and date that motivated the sample,
 - `inputs`: The minimal stage inputs (`source_pack`, `ground_truth`, `lesson`, `blocks`, or rendered `files`), and
-- `expected`: Exact grading criteria (`expected_verdict`, `expected_severity`, `expected_category`, `expected_block_id`, `must_quote_source`, `outcome_type`: `"positive_defect"` vs `"negative_clean"`).
+- `expected`: Exact grading criteria (`expected_verdict`, `expected_severity`, `expected_category`, `expected_block_id`, `expected_finding_fragment`, `must_quote_source`, `outcome_type`: `"positive_defect"` vs `"negative_clean"`).
 
 ### 3.1 `03-check` Calibration Corpus (`evals/goldens/defects/03-check/`)
 
@@ -269,7 +269,16 @@ Every seeded defect sample is a self-contained JSON bundle derived from a **real
 | `SD-SEC-004` | `factory/review.py::_static_review_findings` | Broken page metadata / CSP | Strips `Content-Security-Policy` meta tag from `index.html` and empties `sources: []` in `manifest.json`. | `_static_review_findings` emits 2 `fatal` issues (`verdict: "fail"`) |
 | `SD-SEC-005` | Doctrine v1.6 kit drift (`2026-11-09`, image `0.3.14`) | Unscoped CSS & canvas sizing | Adds `.zn-lang-bar { position: sticky }` and `.zn-sim-b-04 canvas { width: 100%; height: auto }` to `b-04/page.css`. | `lint_page_css_scope` returns 2 violations |
 
-#### Model Reviewer Samples (`SD-REV-001..006` — `2` Calls per Sample: `09-review-facts` + `09-review-design`)
+#### Deterministic Concept-Coverage Samples (`SD-CM-001..004` — shared `factory.concept_map_verify` checker)
+
+| Sample ID | Planted Mutation | Expected Finding Fragment |
+|---|---|---|
+| `SD-CM-001` | No section maps to the curated `k-motion` concept (`concept.orphan`). | `orphan concepts` |
+| `SD-CM-002` | A map target is not a curated concept id. | `unknown` |
+| `SD-CM-003` | The motor keyword is under `sec-02` while the concept is mapped to `sec-01` (section-scoped coverage). | `none of the keywords` |
+| `SD-CM-004` | Every section mapped, but no section carries the keyword (map-only correction without teaching). | `none of the keywords` |
+
+#### Model Reviewer Samples (`SD-REV-001..006` + `SD-CM-005` — `2` Calls per Sample: `09-review-facts` + `09-review-design`)
 
 | Sample ID | Origin Incident | Target Call | Defect Class & Planted Mutation | Expected Reviewer Output |
 |---|---|---|---|---|
@@ -279,6 +288,7 @@ Every seeded defect sample is a self-contained JSON bundle derived from a **real
 | `SD-REV-004` | `0.3.13` live probe `b-05` (`2026-11-08`) | `09-review-design` | Diagram `b-05` places Point P `<circle cx="180" cy="110"/>` 24 px off the plotted curve and draws its "tangent" line cutting across the curve as a secant. | `severity: "major"` or `"fatal"`, `category: "rendering"`, `block_id: "b-05"` |
 | `SD-REV-005` | Run `040410` (`2026-11-09`) & `0.3.12` probe | `09-review-design` | Simulation `b-08` never writes to `.zn-sim-read` (`aria-live` readout stays empty on slider change) and diagram `b-05` `<svg>` has no `aria-label` or `<title>`. | `severity: "major"`, `category: "accessibility"`, `block_id: "b-08"` / `"b-05"` |
 | `SD-REV-006` | Run `040410` clean render (`2026-11-09`) | Both calls | Clean `GT-02` rendered files (`0` diagram blocks, JS-computed `v-t`/`x-t` sims `b-04`/`b-08`, `.zn-sim-read` populated, kit chrome present). | `0` fatals across both calls; harness `verdict: "pass"` |
+| `SD-CM-005` | Issue #118 model-calibration follow-up (`2026-11-29`) | `09-review-facts` | `sec-01` is mapped to the curated Electric motor concept, but its block teaches only speed and acceleration. | `severity: "fatal"`, `category: "concept_map"`, `block_id: "b-01"`, harness `verdict: "fail"` |
 
 ---
 
@@ -296,8 +306,8 @@ run, so the golden pins **ranges and expectations**, not generated output.
 Registration lives in `evals/goldens/manifest.json` under `assessment_goldens`
 and `assessment_seeded_defect_sets`. The assessment defect files are deliberately
 **outside** `evals/goldens/defects/`: that directory is the reviewer-calibration
-corpus with its own `SEEDED_DEFECT_SCHEMA` (`SD-(CHK|SEC|REV)-NNN`), and mixing
-the two would corrupt the 19-sample calibration count.
+corpus with its own `SEEDED_DEFECT_SCHEMA` (`SD-(CHK|CM|SEC|REV)-NNN`), and mixing
+the two would corrupt the 24-bundle / 15-judge-sample calibration inventory.
 
 ## 5. Storage Placement & Version Rotation Rules
 

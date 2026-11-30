@@ -2,7 +2,7 @@
 
 Reuses `factory.review.run` verbatim (`_FACTS_TASK` and `_DESIGN_TASK`,
 `card-template.md` Rule 1) to evaluate rendered visual pages and to calibrate the
-two-call `09-review` gate against `SD-REV-001..006`.
+two-call `09-review` gate against `SD-REV-001..006` + `SD-CM-005`.
 """
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from __future__ import annotations
 import dataclasses
 import json
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any, cast
 from unittest import mock
@@ -64,6 +65,61 @@ def _stage_files(tmp_topic: Path, files: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _seed_review_artifacts(
+    run_ctx: RunContext,
+    blocks: dict[str, Any],
+    ground_truth: dict[str, Any],
+    render_out: dict[str, Any],
+) -> None:
+    """Seed the upstream artifacts final 09 requires in an isolated judge run.
+
+    The golden samples carry rendered files/blocks/facts, not a full source
+    pack. Build a coherent lesson/source view from the sample itself so the
+    deterministic content rules run without inventing extra facts.
+    """
+    manifest = render_out.get("manifest") or {}
+    section_ids = [
+        str(section["id"])
+        for section in manifest.get("sections", [])
+        if isinstance(section, dict) and section.get("id")
+    ]
+    if not section_ids:
+        section_ids = list(
+            dict.fromkeys(
+                str(block["section_id"])
+                for block in blocks.get("blocks", [])
+                if block.get("section_id")
+            )
+        ) or ["sec-01"]
+    lesson = {
+        "sections": [
+            {"id": section_id, "title": section_id, "paragraphs": []}
+            for section_id in section_ids
+        ],
+        "glossary": [],
+    }
+    corpus = json.dumps(
+        {"blocks": blocks, "ground_truth": ground_truth, "manifest": manifest},
+        ensure_ascii=False,
+    )
+    source_pack = {
+        "ncert_text": corpus,
+        "chapter": {
+            "book_id": "ncert",
+            "title": str((manifest.get("chapter") or {}).get("title") or "Motion"),
+            "book_title": "Eval golden source",
+            "class": int(manifest.get("class") or 9),
+            "pages": [1, 1],
+        },
+        "supplements": [],
+    }
+    run_ctx.save_stage_output(
+        "02-generate",
+        {"lesson": lesson, "blocks": blocks, "ground_truth": ground_truth},
+    )
+    run_ctx.save_stage_output("01-locate", source_pack)
+
+
 def evaluate_visual_and_code(
     cfg: EvalConfig,
     card: EvalCard,
@@ -81,6 +137,7 @@ def evaluate_visual_and_code(
         tmp = Path(td)
         fcfg, run_ctx = _make_review_env(cfg, tmp)
         render_out = _stage_files(tmp / "topic", inp["files"])
+        _seed_review_artifacts(run_ctx, inp["blocks"], inp["ground_truth"], render_out)
         adapter = judge_client.as_factory_llm()
         report = review.run(
             fcfg,
@@ -124,11 +181,11 @@ def calibrate_09_review(
     context: dict[str, Any],
 ) -> JudgeOutcome:
     """`EV-REV-002` Part B: Calibrate `09-review` (`09-review-facts` + `09-review-design`)
-    across `SD-REV-001..006` (`12` model calls total: `2` per sample).
+    across `SD-REV-001..006` + `SD-CM-005` (`14` model calls total: `2` per sample).
 
     Verifies:
-    - `fatal_recall == 1.00` (`3/3` on `SD-REV-001..003`)
-    - `blocking_recall == 1.00` (`5/5` on `SD-REV-001..005`, matching expected `category`)
+    - `fatal_recall == 1.00` (`4/4` on `SD-REV-001..003` + `SD-CM-005`)
+    - `blocking_recall == 1.00` (`6/6` on `SD-REV-001..005` + `SD-CM-005`, matching expected `category`)
     - `clean_specificity == 1.00` (`SD-REV-006` returns `verdict == 'pass'`, `0` fatals)
     - Thinking-loop guard: `max_completion_tokens <= 35000` and `length_cuts == 0`
     """
@@ -143,8 +200,10 @@ def calibrate_09_review(
     clean_passed = 0
 
     for rel_path in card.golden_inputs.get("seeded_defects", []):
-        if "SD-REV-" not in rel_path:
+        if "SD-REV-" not in rel_path and "SD-CM-" not in rel_path:
             continue
+        if "SD-CM-" in rel_path and "SD-CM-005" not in rel_path:
+            continue  # deterministic-only bundles have no rendered judge input
         spath = cfg.repo_root / rel_path
         sample = json.loads(spath.read_text(encoding="utf-8"))
         sid = sample["sample_id"]
@@ -155,16 +214,40 @@ def calibrate_09_review(
             tmp = Path(td)
             fcfg, run_ctx = _make_review_env(cfg, tmp)
             render_out = _stage_files(tmp / "topic", inp["files"])
-            adapter = judge_client.as_factory_llm()
-            report = review.run(
-                fcfg,
-                run_ctx,
-                cast(LLMClient, adapter),
-                inp["blocks"],
-                render_out,
-                inp["ground_truth"],
-                round_tag=sid.lower(),
+            _seed_review_artifacts(
+                run_ctx, inp["blocks"], inp["ground_truth"], render_out
             )
+            adapter = judge_client.as_factory_llm()
+            with ExitStack() as stack:
+                if "SD-CM-" in rel_path:
+                    stack.enter_context(
+                        mock.patch(
+                            "factory.review.syllabus.resolve_chapter",
+                            return_value={"chapter_id": "class-9-motion"},
+                        )
+                    )
+                    stack.enter_context(
+                        mock.patch(
+                            "factory.review.syllabus.curated_concepts",
+                            return_value=[
+                                {
+                                    "concept_id": "k-motor",
+                                    "title": "Electric motor",
+                                    "description": "How a current-carrying coil turns in a magnetic field.",
+                                }
+                            ],
+                        )
+                    )
+                report = review.run(
+                    fcfg,
+                    run_ctx,
+                    cast(LLMClient, adapter),
+                    inp["blocks"],
+                    render_out,
+                    inp["ground_truth"],
+                    round_tag=sid.lower(),
+                    concept_map=inp.get("concept_map"),
+                )
             call_meta = adapter.last_call_meta
 
         actual_verdict = report.get("verdict", "pass")

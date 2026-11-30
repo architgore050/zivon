@@ -263,9 +263,9 @@ class ProvenanceTests(unittest.TestCase):
     def test_evidence_date_and_pipeline_version_are_recorded(self) -> None:
         skill = _read("SKILL.md")
         readme = _read("README.md")
-        self.assertIn('evidence_date: "2026-11-14"', skill)
+        self.assertIn('evidence_date: "2026-11-29"', skill)
         self.assertIn('pipeline_version: "9"', skill)
-        self.assertIn("2026-11-14", readme)
+        self.assertIn("2026-11-29", readme)
 
     def test_external_sources_are_linked_and_counted(self) -> None:
         skill = _read("SKILL.md")
