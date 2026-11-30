@@ -15,6 +15,11 @@ The `evals/` framework evaluates both:
 1. **Generated topic artifacts** (Curator claims, Synthesizer lessons/blocks, Visual Builder JS/CSS/HTML), and
 2. **The factory's own reviewer stages** (`03-check` in `EV-REV-001` and `09-review-facts`/`09-review-design` in `EV-REV-002`) against a seeded-defect corpus (`19` samples total: `5` deterministic security defects + `14` model-evaluated samples).
 
+The counts in the narrative below are the original 2026-11-15 values; the
+current corpus inventory, call budgets and judge thresholds are in
+`docs/specs/evals/spec.md` and `evals/cards/EV-REV-002.yaml` (2026-11-29:
+16 bundles, 15 judge samples, 22 calibration calls).
+
 We must decide:
 - Which model acts as the LLM judge in `evals/judges/`,
 - How judge calls route through the cluster (`llm_manager`),
