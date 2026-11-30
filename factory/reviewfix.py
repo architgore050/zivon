@@ -77,8 +77,9 @@ def _merged_draft_rule_issues(
     ]
     print(
         f"[{STAGE_ID}] partial run without {', '.join(missing)}: the merged "
-        "draft is checked with the rules that need neither (self_containment "
-        "and numbers are skipped; the full suite runs on a real pipeline round)"
+        "draft is checked with the rules that need neither (rule_section_ids, "
+        "rule_self_containment and rule_numbers are skipped; the full suite "
+        "runs on a real pipeline round)"
     )
     # Without the source pack the allowed-source id set collapses to
     # {"ncert"}, so the provenance half of the citations rule would

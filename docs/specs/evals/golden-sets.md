@@ -239,7 +239,7 @@ Both are physical illustrations, not computed coordinate graphs — the x-t/v-t 
 ## 3. Seeded-Defect Calibration Sets (`evals/goldens/defects/`)
 
 Every seeded defect sample is a self-contained JSON bundle derived from a **real failure class observed during Zivon's build** (`TIMELINE.md` / `docs/logs/`). Each file contains:
-- `sample_id`: Stable identifier (`SD-CHK-001`..`008`, `SD-SEC-001`..`005`, `SD-REV-001`..`006`),
+- `sample_id`: Stable identifier (`SD-CHK-001`..`008`, `SD-SEC-001`..`005`, `SD-CM-001`..`005`, `SD-REV-001`..`006`),
 - `origin_incident`: The production run ID and date that motivated the sample,
 - `inputs`: The minimal stage inputs (`source_pack`, `ground_truth`, `lesson`, `blocks`, or rendered `files`), and
 - `expected`: Exact grading criteria (`expected_verdict`, `expected_severity`, `expected_category`, `expected_block_id`, `must_quote_source`, `outcome_type`: `"positive_defect"` vs `"negative_clean"`).
