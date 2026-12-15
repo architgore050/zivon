@@ -6713,6 +6713,8 @@
         lowDataHint: "Plain paper, fewer effects. Saved on this device.",
         on: "On",
         off: "Off",
+        speed: "Speed",
+        voiceState: "Voice state",
         voiceIdle: "Voice idle",
         voiceReady: "Voice ready",
         voiceListening: "Listening…",
@@ -6736,6 +6738,8 @@
         lowDataHint: "सादा कागज़, कम एनिमेशन। इस फ़ोन पर याद रहेगा।",
         on: "चालू",
         off: "बंद",
+        speed: "गति",
+        voiceState: "आवाज़ की स्थिति",
         voiceIdle: "आवाज़ बंद",
         voiceReady: "आवाज़ तैयार",
         voiceListening: "सुन रहे हैं…",
@@ -6759,6 +6763,8 @@
         lowDataHint: "Saada kaagaz, kam animation. Is phone par yaad rahega.",
         on: "On",
         off: "Off",
+        speed: "Gati",
+        voiceState: "Awaaz ki sthiti",
         voiceIdle: "Awaaz band",
         voiceReady: "Awaaz taiyaar",
         voiceListening: "Sun rahe hain…",
@@ -6996,6 +7002,14 @@
         var target = data.sec ? document.getElementById(data.sec) : null;
         if (target) {
           target.scrollIntoView({ block: "start", behavior: "auto" });
+          /* Read-aloud controls and shell chrome mount asynchronously and can
+             push the section down after this first alignment. Re-align once,
+             but only if the learner has not scrolled in the meantime. */
+          var alignedAt = window.scrollY;
+          setTimeout(function () {
+            if (!target.isConnected || window.scrollY !== alignedAt) return;
+            target.scrollIntoView({ block: "start", behavior: "auto" });
+          }, 600);
         } else if (typeof data.y === "number") {
           window.scrollTo(0, data.y);
         }
@@ -7265,7 +7279,7 @@
       var speed = document.createElement("button");
       speed.type = "button";
       speed.className = "zn-sahayak-listen-btn zn-sahayak-speed";
-      speed.setAttribute("aria-label", "Speed");
+      speed.setAttribute("aria-label", t("speed"));
       speed.textContent = speedLabel();
 
       var here = document.createElement("button");
@@ -7374,7 +7388,7 @@
       row.className = "zn-sahayak-voice-state";
       row.setAttribute("data-state", "idle");
       row.setAttribute("role", "group");
-      row.setAttribute("aria-label", "Voice state");
+      row.setAttribute("aria-label", t("voiceState"));
       var dot = document.createElement("span");
       dot.className = "zn-sahayak-voice-dot";
       dot.setAttribute("aria-hidden", "true");
@@ -7447,6 +7461,9 @@
       if (gc) gc.setAttribute("aria-label", t("close"));
       var gt = document.querySelector(".zn-sahayak-glossary-title");
       if (gt) gt.textContent = t("glossary");
+      document.querySelectorAll(".zn-sahayak-speed").forEach(function (b) { b.setAttribute("aria-label", t("speed")); });
+      var stateRow = document.querySelector(".zn-sahayak-voice-state");
+      if (stateRow) stateRow.setAttribute("aria-label", t("voiceState"));
       var region = document.querySelector(".zn-voice-dock-region");
       if (region) updateVoiceState(region);
     }

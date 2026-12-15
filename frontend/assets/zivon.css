@@ -1968,6 +1968,8 @@ body[data-dock-containment="expanded"] .zn-page:not(.zn-home) {
 @font-face {
   font-family: "Zivon Devanagari";
   src:
+    local("Noto Sans Devanagari Regular"),
+    local("NotoSansDevanagari-Regular"),
     local("Noto Sans Devanagari"),
     local("Nirmala UI"),
     local("Mangal"),

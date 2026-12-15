@@ -57,7 +57,8 @@ All changes are additive; no generated page, pipeline output, or content file is
 - **Language continuity.** A capture-phase click listener on the language chip (or the
   dock’s language option) stores `{section id, scrollY, timestamp}` in
   `sessionStorage["zivon.sahayak.anchor"]` before navigation; the next page restores it
-  once, within two minutes, and only for the same lesson base path.
+  within two minutes, only for the same lesson base path, and re-aligns once after late
+  shell injection if the learner has not scrolled in the meantime.
 - **Listen-along.** The manifest’s existing `narration.blocks` map drives audio playback
   (same URLs the read-aloud control already uses), one `<audio>` element at a time.
   Sections without narration use `speechSynthesis` in the page language; if neither is

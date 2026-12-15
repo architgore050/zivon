@@ -1790,9 +1790,13 @@ html.zn-lite *::after {
   .thumb-lang > summary { flex: 1 1 auto; list-style: none; }
   .thumb-lang > summary::-webkit-details-marker { display: none; }
   .thumb-lang-panel {
-    position: absolute;
-    left: 0;
-    bottom: calc(100% + 0.5rem);
+    /* Fixed + centred: the Language trigger sits in the middle third of the
+       bar, so anchoring the panel to it pushed the panel past the right edge
+       on a 360 px phone. */
+    position: fixed;
+    left: 50%;
+    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
     width: min(16rem, calc(100vw - 1rem));
     padding: 0.25rem;
     background: var(--paper-light, #f6f0cf);
