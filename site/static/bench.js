@@ -15,6 +15,9 @@
   // --- checks ---------------------------------------------------------------
   function initCheck(check) {
     var options = $$("[data-check-option]", check);
+    var numericInput = $("[data-check-numeric]", check);
+    var numericAnswer = parseFloat(check.getAttribute("data-numeric-answer"));
+    var isNumeric = check.getAttribute("data-format") === "numeric";
     var submit = $("[data-check-submit]", check);
     var why = $("[data-check-why]", check);
     var feedback = $("[data-check-feedback]", check);
@@ -34,6 +37,11 @@
     }
 
     function selected() {
+      if (isNumeric) {
+        if (!numericInput || numericInput.value.trim() === "") return -1;
+        var v = parseFloat(numericInput.value.replace(",", "."));
+        return isNaN(v) ? -2 : v;
+      }
       for (var i = 0; i < options.length; i++) if (options[i].checked) return parseInt(options[i].value, 10);
       return -1;
     }
@@ -48,16 +56,23 @@
 
     function grade() {
       var pick = selected();
-      if (pick === -1) {
+      if (pick === -1 || pick === -2) {
         feedback.hidden = false;
         feedback.innerHTML = '<div class="logline"><span class="logline__key">Input</span><span class="check__explain">' +
-          (check.getAttribute("data-msg-pick") || "Pick an option first.") + "</span></div>";
+          (pick === -2 ? "Enter a number, for example 19.6."
+            : (check.getAttribute("data-msg-pick") || "Pick an option first.")) + "</span></div>";
         setLamp("warn", "No input");
         return;
       }
       if (answered) return;
       answered = true;
-      correct = pick === answer;
+      if (isNumeric) {
+        var tol = Math.max(0.01, Math.abs(numericAnswer) * 0.01);
+        correct = Math.abs(pick - numericAnswer) <= tol;
+        if (numericInput) numericInput.disabled = true;
+      } else {
+        correct = pick === answer;
+      }
       options.forEach(function (opt) {
         opt.disabled = true;
         var row = opt.closest(".option");
@@ -84,6 +99,10 @@
         setLamp("idle", "Ready");
         feedback.hidden = true;
       });
+    });
+    if (numericInput) numericInput.addEventListener("input", function () {
+      setLamp("idle", "Ready");
+      feedback.hidden = true;
     });
     if (why) why.addEventListener("click", function () {
       var open = why.getAttribute("aria-expanded") === "true";
@@ -144,9 +163,28 @@
     var demo = $("[data-comms-demo]", dock);
     var tag = $("[data-comms-tag]", dock);
     setCommsState(dock, "idle");
+    var timers = [];
+    function stopDemo() {
+      timers.forEach(clearTimeout);
+      timers = [];
+      demo.removeAttribute("data-running");
+    }
     if (ptt) {
       ptt.setAttribute("data-state", "unsupported");
       ptt.addEventListener("click", function () {
+        var running = demo && demo.getAttribute("data-running") === "true";
+        if (running) {
+          // barge-in: the key interrupts the turn, as it would in the product
+          stopDemo();
+          setCommsState(dock, "offline");
+          if (tag) tag.textContent = "Interrupted";
+          var line = document.createElement("div");
+          line.className = "turn turn--zivon";
+          line.innerHTML = '<span class="turn__who">System</span><span class="turn__text">Scripted turn interrupted (barge-in). Microphone capture is unavailable in this preview.</span>';
+          var t = $("[data-comms-transcript]", dock);
+          if (t) t.appendChild(line);
+          return;
+        }
         setCommsState(dock, "offline");
         ptt.textContent = "Microphone unavailable in preview";
         if (tag) tag.textContent = "No mic";
@@ -161,7 +199,7 @@
         (function next(i) {
           if (i >= steps.length) { demo.removeAttribute("data-running"); return; }
           setCommsState(dock, steps[i][0]);
-          if (steps[i][1]) setTimeout(function () { next(i + 1); }, steps[i][1]);
+          if (steps[i][1]) timers.push(setTimeout(function () { next(i + 1); }, steps[i][1]));
         })(0);
       });
     }
@@ -319,6 +357,18 @@
       out.checkFeedbackShown = !!(f && !f.hidden && f.textContent.trim().length > 10);
       out.checkLamp = (c.previousElementSibling && c.previousElementSibling.querySelector("[data-verdict-lamp]") || {}).className || null;
     }
+    var num = document.querySelector('[data-format="numeric"]');
+    if (num) {
+      var ni = num.querySelector("[data-check-numeric]");
+      var nb = num.querySelector("[data-check-submit]");
+      if (ni && nb) {
+        ni.value = num.getAttribute("data-numeric-answer");
+        ni.dispatchEvent(new Event("input", { bubbles: true }));
+        nb.click();
+        var nf = num.querySelector("[data-check-feedback]");
+        out.numericCheck = nf && !nf.hidden ? nf.textContent.trim().slice(0, 80) : "no feedback";
+      }
+    }
     var sim = document.querySelector("[data-sim]");
     if (sim) {
       out.simReadouts = sim.querySelectorAll(".readout-cell").length;
@@ -326,6 +376,28 @@
       var input = sim.querySelector("[data-sim-input]");
       if (input) { input.value = input.max; input.dispatchEvent(new Event("input", { bubbles: true })); }
       out.simReadoutTextAfter = (sim.querySelector("[data-sim-readouts]") || {}).textContent || "";
+    }
+    var search = document.querySelector("[data-catalogue-search]");
+    if (search) {
+      search.value = "electric";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      out.catalogueVisible = document.querySelectorAll("#catalogue-table tbody tr:not([hidden])").length;
+      var cls = document.querySelector('[data-filter-class="9"]');
+      if (cls) cls.click();
+      out.catalogueAfterClass = document.querySelectorAll("#catalogue-table tbody tr:not([hidden])").length;
+    }
+    var setting = document.querySelector('[data-setting="highContrast"]');
+    if (setting) {
+      setting.checked = true;
+      setting.dispatchEvent(new Event("change", { bubbles: true }));
+      out.settingApplied = document.documentElement.classList.contains("high-contrast");
+      setting.checked = false;
+      setting.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    var runnerSubmit = document.querySelector("[data-runner-submit]");
+    if (runnerSubmit) {
+      runnerSubmit.click();
+      out.runnerSummary = !document.querySelector("[data-runner-summary]").hidden;
     }
     var dock = document.querySelector("[data-comms]");
     if (dock) {

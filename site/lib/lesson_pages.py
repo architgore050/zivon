@@ -74,6 +74,16 @@ def render_check(block, lesson, locale) -> str:
             f'data-check-option><span class="option__key" aria-hidden="true">{key}</span>'
             f'<span class="option__text">{esc(opt)}</span></label>'
         )
+    numeric = spec.get("format") == "numeric"
+    numeric_field = ""
+    if numeric:
+        numeric_field = (
+            '<div class="field" style="max-width:320px;margin-bottom:16px">'
+            f'<label class="field__label" for="num-{esc(bid)}">Your answer · number</label>'
+            f'<input class="input" id="num-{esc(bid)}" type="text" inputmode="decimal" '
+            f'autocomplete="off" data-check-numeric aria-describedby="num-{esc(bid)}-hint">'
+            f'<p class="field__hint" id="num-{esc(bid)}-hint">Plain number, e.g. 19.6. Units are in the question.</p></div>'
+        )
     submit = ui(lesson, locale, "lesson.check.submit", "Check")
     why = ui(lesson, locale, "lesson.check.why", "Why?")
     pick = ui(lesson, locale, "lesson.check.pick_first", "Pick an option first.")
@@ -82,13 +92,15 @@ def render_check(block, lesson, locale) -> str:
         f'<span class="lamp lamp--idle" data-verdict-lamp aria-hidden="true"></span>'
         f'<span data-verdict-label>Standby</span></div>'
         f'<div class="check" data-check data-answer-index="{int(spec.get("answer_index", 0))}"'
+        f' data-numeric-answer="{esc(spec.get("answer", "")) if numeric else ""}"'
+        f' data-format="{esc(spec.get("format", "mcq"))}"'
         f' data-msg-pick="{esc(pick)}">'
         f'<div class="check__body">'
         f'<p class="check__question">{esc(spec.get("question", ""))}</p>'
-        f'<div class="check__options" role="radiogroup" aria-label="{esc(spec.get("question", "Options"))}">'
-        + "".join(options) +
-        '</div>'
-        f'<div class="check__actions">'
+        + (numeric_field or
+           f'<div class="check__options" role="radiogroup" aria-label="{esc(spec.get("question", "Options"))}">'
+           + "".join(options) + '</div>')
+        + f'<div class="check__actions">'
         f'<button class="btn btn--primary" type="button" data-check-submit>{esc(submit)}</button>'
         f'<button class="btn btn--ghost" type="button" data-check-why aria-expanded="false">{esc(why)}</button>'
         '</div>'
@@ -97,6 +109,9 @@ def render_check(block, lesson, locale) -> str:
         f'<div class="logline"><span class="logline__key">Why</span><span class="check__explain">{esc(spec.get("explanation", ""))}</span></div>'
         f'<div class="logline"><span class="logline__key">Target</span><span class="check__explain">{esc(spec.get("expected_understanding", ""))}</span></div>'
         '</template>'
+        '<noscript><details class="reveal" style="margin-top:12px"><summary>Why? · without JavaScript</summary>'
+        f'<div class="reveal__body"><p class="check__explain">{esc(spec.get("explanation", ""))}</p>'
+        f'<p class="check__explain"><b>Target:</b> {esc(spec.get("expected_understanding", ""))}</p></div></details></noscript>'
         '</div></div>'
     )
 
@@ -160,6 +175,7 @@ def render_simulation(block, lesson) -> str:
         '<span class="micro">Values computed in the browser from the physics stated above.</span>'
         '</div>'
         f'<p class="sim__goal">Default behaviour · {esc(spec.get("default_behaviour", ""))}</p>'
+        '<noscript><p class="micro">The interactive plot needs JavaScript. The default behaviour above describes what it shows.</p></noscript>'
         '</div></figure>'
     )
 
@@ -272,7 +288,7 @@ def comms_console(lesson, locale) -> str:
         '<button class="ptt" type="button" data-ptt data-state="unsupported">'
         '<span aria-hidden="true">◉</span> Hold to talk</button>'
         '<button class="btn btn--sm btn--block" type="button" data-comms-demo>Preview a scripted turn</button>'
-        '<p class="comms__note">Voice input needs a microphone and the Zivon voice backend. This preview does not open the microphone; the states and the sample turn are shown so the interface can be reviewed honestly.</p>'
+        '<p class="comms__note">Voice input needs a microphone and the Zivon voice backend. This preview does not open the microphone; the states and the sample turn are shown so the interface can be reviewed honestly. Pressing the key during a scripted turn interrupts it, as barge-in would.</p>'
         '</div></div>'
     )
 

@@ -128,5 +128,8 @@ class Content:
             "diagrams": sum(l.block_types("en").get("diagram", 0) for l in self.lessons),
             "worked": sum(l.block_types("en").get("worked_example", 0) for l in self.lessons),
             "reveals": sum(l.block_types("en").get("reveal", 0) for l in self.lessons),
-            "audio_blocks": sum(l.audio_count() for l in self.lessons),
+            "audio_blocks": sum(
+                1 for l in self.lessons for b in l.i18n["en"]["blocks"] if l.audio_for(b["id"])
+            ),
+            "narration_entries": sum(l.audio_count() for l in self.lessons),
         }

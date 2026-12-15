@@ -468,6 +468,10 @@ hr {
   .bottombar__link:hover { color: var(--text); }
 
   body { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0)); }
+  .langs a, .lang-key { min-height: 44px; padding-inline: 12px; }
+  .foot a { min-height: 44px; }
+  .toc a { min-height: 44px; align-items: center; }
+  .rail__link { min-height: 44px; }
   .stage__inner { padding: var(--s5) var(--s4) var(--s8); }
   .strip { padding-inline: var(--s4); }
   .strip__right > span:not(.strip__led) { display: none; }

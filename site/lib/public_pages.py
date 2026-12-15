@@ -221,6 +221,25 @@ def home_faq(body: str) -> str:
     return f'<div class="faq-list">{"".join(items)}</div>'
 
 
+def home_how(body: str) -> str:
+    """The 01/02/03 loop, re-typeset as a procedure without losing a word."""
+    intro, rest = body.split("01 ", 1)
+    parts = re.split(r"(?=0\d )", "01 " + rest)
+    steps = []
+    for part in parts:
+        m = re.match(r"0\d (.*?)\.(.*)", part, re.S)
+        if not m:
+            continue
+        steps.append(
+            f'<li><div><div class="trace__title">{esc(m.group(1))}</div>'
+            f'<div class="trace__detail">{esc(m.group(2).strip())}</div></div></li>'
+        )
+    return (
+        f'<div class="prose prose--dim">{paragraphize(intro)}</div>'
+        f'<ol class="trace" style="margin-top:16px">{"".join(steps)}</ol>'
+    )
+
+
 def build_home(content, out, write):
     text = site_text(content, "index")
     markers = [
@@ -229,6 +248,7 @@ def build_home(content, out, write):
         "Who is building this", "Still wondering", "One chapter is enough to know.",
     ]
     custom = {
+        "How it works": lambda body, title: home_how(body),
         "The page it points at": lambda body, title: (
             f'<div class="prose prose--dim">{paragraphize(body)}</div>'
             + home_force_diagram(content)
@@ -278,6 +298,18 @@ def build_home(content, out, write):
 # CATALOGUE: instrument table with real counts
 # ---------------------------------------------------------------------------
 
+def chapter_note(lesson) -> str:
+    chapter = lesson.chapter or {}
+    bits = []
+    if chapter.get("number"):
+        bits.append(f"Ch. {chapter['number']}")
+    if chapter.get("book"):
+        bits.append(str(chapter["book"]))
+    if chapter.get("pages"):
+        bits.append("pp. " + "–".join(str(p) for p in chapter["pages"]))
+    return " · ".join(bits)
+
+
 def catalogue_rows(content) -> str:
     rows = []
     for lesson in content.lessons:
@@ -287,7 +319,7 @@ def catalogue_rows(content) -> str:
             f'<tr data-class="{lesson.class_no}" data-search="{esc((lesson.title_en + " " + lesson.slug + " " + " ".join(c["title"] for c in lesson.topic.get("concepts", []))).lower())}">'
             f'<td class="mono">C{lesson.class_no}</td>'
             f'<td><a href="{esc(rel("catalogue/", lesson.route("en")))}">{esc(lesson.title_en)}</a>'
-            f'<div class="micro" style="margin-top:4px">{esc(lesson.chapter.get("title", ""))}</div></td>'
+            f'<div class="micro" style="margin-top:4px">{esc(chapter_note(lesson))}</div></td>'
             f'<td class="num">{counts.get("lesson_blocks", 0)}</td>'
             f'<td class="num">{counts.get("checks", 0)}</td>'
             f'<td class="num">{counts.get("simulations", 0)}</td>'
@@ -355,15 +387,20 @@ def build_catalogue(content, out, write):
 # CLASS HUBS: channel lists from the real catalogue
 # ---------------------------------------------------------------------------
 
+def plural(n, word: str) -> str:
+    n = int(n or 0)
+    return f"{n} {word}" + ("" if n == 1 else "s")
+
+
 def build_class(content, out, write, cls: int):
     lessons = content.by_class.get(cls, [])
     text = site_text(content, f"class-{cls}-physics")
     rows = "".join(
         f'<a class="channel" href="{esc(rel(f"courses/class-{cls}-physics/", l.route("en")))}">'
-        f'<span class="channel__id mono">{esc(l.manifest.get("lesson_id", l.slug).split("-")[0][:2].upper())}-{lessons.index(l)+1:02d}</span>'
+        f'<span class="channel__id mono">C{cls}-{lessons.index(l)+1:02d}</span>'
         f'<span class="channel__main"><span class="channel__title">{esc(l.title_en)}</span>'
         f'<span class="channel__meta mono">{l.block_count("en")} blocks · {l.manifest.get("counts", {}).get("checks", 0)} checks · '
-        f'{l.manifest.get("counts", {}).get("simulations", 0)} sims · 3 locales</span></span>'
+        f'{plural(l.manifest.get("counts", {}).get("simulations", 0), "sim")} · 3 locales</span></span>'
         f'<span class="tag tag--ok">Live</span><span class="channel__arrow" aria-hidden="true">→</span></a>'
         for l in lessons
     ) or (
@@ -385,7 +422,7 @@ def build_class(content, out, write, cls: int):
         + '</div>'
         + page_markers(text, ["What a chapter contains"], start_idx=1)
         + '<details class="source-note"><summary class="micro">Interface state copy preserved from the static export</summary>'
-        + f'<div class="prose prose--dim" style="margin-top:12px">{paragraphize(text.split("What a chapter contains")[0].split(f"Class {cls} Physics",1)[1] if f"Class {cls} Physics" in text else "")}</div></details>'
+        + f'<div class="prose prose--dim" style="margin-top:12px">{paragraphize(class_remainder(text, cls))}</div></details>'
     )
     html = shell(content, f"courses/class-{cls}-physics/", f"class-{cls}", f"Class {cls} Physics — Zivon Bench", body,
                  description=f"Class {cls} Physics chapters published on Zivon.",
@@ -396,6 +433,16 @@ def build_class(content, out, write, cls: int):
 # ---------------------------------------------------------------------------
 # LOCALE HUBS (hi / hi-Latn)
 # ---------------------------------------------------------------------------
+
+def class_remainder(text: str, cls: int) -> str:
+    if f"Class {cls} Physics" not in text:
+        return ""
+    rest = text.split(f"Class {cls} Physics", 1)[1]
+    lede = ("Every chapter below has a lesson you can open now. Practice and chapter tests are not built yet; "
+            "each card says so instead of offering a dead link.")
+    rest = rest.replace(lede, "", 1)
+    return rest.split("What a chapter contains")[0]
+
 
 def build_locale_hub(content, out, write, locale: str):
     meta = LOCALE_META[locale]

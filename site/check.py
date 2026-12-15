@@ -279,7 +279,7 @@ def main() -> int:
     print(f"pages built           {len(pages)}")
     print(f"lesson-locale pages   {len(content.lessons)} topics x {len(LOCALES)} = {len(lesson_rows)}  "
           f"(block instances {sum(r[2] for r in lesson_rows)})")
-    print(f"public pages          {sum(1 for k in PUBLIC if (DIST / (PUBLIC[k].rstrip('/') + '/index.html' if not PUBLIC[k].endswith('.html') else PUBLIC[k])).exists())} / {len(PUBLIC)}")
+    print(f"public pages          {sum(1 for k in PUBLIC if route_path(PUBLIC[k]).exists())} / {len(PUBLIC)}")
     print(f"workbench pages       {sum(1 for a in APPS if (DIST / a / 'index.html').exists())} / {len(APPS)}")
     print(f"audio narration links {sum(r[4] for r in lesson_rows)}")
     print()
