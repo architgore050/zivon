@@ -1,0 +1,101 @@
+/* ==========================================================================
+   BENCH / tokens
+   Instrument-console design system. Every text/background pair used in the
+   interface is recorded in site/README.md with its measured WCAG ratio.
+   ========================================================================== */
+
+:root {
+  /* --- ground: graphite, green-shifted, never pure black --------------- */
+  --bg:            #0B0D0C;
+  --bg-raised:     #111413;
+  --panel:         #151918;
+  --panel-2:       #1B201E;
+  --panel-3:       #222824;
+
+  /* --- rules and boundaries ------------------------------------------- */
+  --line:          #29302D;   /* hairline separator, decorative */
+  --line-strong:   #3A423E;   /* structural rule */
+  --line-control:  #616B66;   /* interactive boundary: 3.53:1 on bg, 3.21:1 on panel */
+
+  /* --- ink ------------------------------------------------------------- */
+  --text:          #E9EEEB;
+  --text-dim:      #A8B2AC;
+  --text-faint:    #7E8882;
+
+  /* --- signal --------------------------------------------------------- */
+  --accent:        #C3F53C;   /* phosphor lime: primary signal */
+  --accent-ink:    #0B0D0C;   /* text on accent */
+  --accent-soft:   #1E2612;   /* accent wash on dark */
+  --cyan:          #5AD8E6;   /* secondary signal / measurement */
+  --cyan-soft:     #10262A;
+  --amber:         #F0B54A;   /* warning */
+  --amber-soft:    #2A2110;
+  --ok:            #6FE39B;   /* correct / available */
+  --ok-soft:       #10251A;
+  --bad:           #FF7A6B;   /* incorrect / unavailable */
+  --bad-soft:      #2A1513;
+
+  /* --- paper inset for blueprint diagrams ------------------------------ */
+  --paper:         #EFEDE4;
+  --paper-ink:     #1C1B18;
+  --paper-line:    #B9B4A2;
+
+  /* --- typography ------------------------------------------------------ */
+  --font-display: Inter, "Helvetica Neue", "Liberation Sans", Arial, sans-serif;
+  --font-body: Inter, "Noto Sans Devanagari", system-ui, -apple-system, "Liberation Sans", sans-serif;
+  --font-mono: "Ubuntu Mono", "DejaVu Sans Mono", "Liberation Mono", monospace;
+  --font-deva: "Noto Sans Devanagari", "Noto Sans", sans-serif;
+
+  --fs-micro:  0.6875rem;  /* 11px mono labels */
+  --fs-meta:   0.75rem;    /* 12px */
+  --fs-small:  0.8125rem;  /* 13px */
+  --fs-body:   1rem;       /* 16px floor */
+  --fs-body-l: 1.0625rem;  /* 17px long-form */
+  --fs-h3:     1.25rem;
+  --fs-h2:     clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+  --fs-h1:     clamp(1.9rem, 1.2rem + 2.6vw, 3.2rem);
+  --fs-display: clamp(2.2rem, 1rem + 6vw, 5.2rem);
+
+  --lh-tight: 1.05;
+  --lh-head:  1.15;
+  --lh-body:  1.6;
+  --track-tight: -0.03em;
+  --track-label: 0.12em;
+
+  /* --- spacing: 4px base, closed scale --------------------------------- */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+
+  /* --- structure ------------------------------------------------------- */
+  --rail-w: 224px;
+  --readout-w: 296px;
+  --stage-max: 1080px;
+  --radius: 2px;
+  --hairline: 1px;
+
+  /* --- motion: mechanical, short, no bounce ----------------------------- */
+  --t-fast: 80ms;
+  --t-base: 120ms;
+  --t-slow: 160ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --z-rail: 40;
+  --z-dock: 50;
+  --z-modal: 80;
+
+  color-scheme: dark;
+}
+
+/* The one light surface in the system: blueprint diagrams print on paper. */
+.paper {
+  --text: var(--paper-ink);
+  --line: var(--paper-line);
+  color-scheme: light;
+}
