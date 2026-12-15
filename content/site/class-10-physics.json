@@ -1,0 +1,40 @@
+{
+  "source_html": "frontend/class-10-physics/index.html",
+  "title": "Class 10 Physics — Zivon",
+  "text": "Course · Physics · Class 10 Class 10 Physics Every chapter below has a lesson you can open now. Practice and chapter tests are not built yet; each card says so instead of offering a dead link. The chapter count appears with JavaScript. Class 10 chapters LessonsLive for every chapter listed PracticeNot built yet Chapter testsNot built yet The chapter list did not load. The page reads the generated courses.js file the lessons use. If it is missing, this deployment has no published catalogue yet. Open the sitemap No published chapter for Class 10 yet. This is the Class 10 course page. A chapter appears here only after its lesson passes review and publishes. The catalogue never lists an unpublished page. The chapter list needs JavaScript. Every published chapter is listed in the sitemap. The lessons themselves are plain pages and need no JavaScript to read. Physics by class Class 9 Class 10 Class 11 Class 12 What a chapter contains Read, move it, check it, ask. A lesson is a full chapter: text, diagrams, at least one simulation, worked examples and short checks. Its source pack records the NCERT chapter and pages it was written from. How a page is made →",
+  "headings": [
+    "Class 10 Physics",
+    "Class 10 chapters",
+    "Read, move it, check it, ask."
+  ],
+  "links": [
+    {
+      "href": "/sitemap.xml",
+      "text": "Open the sitemap"
+    },
+    {
+      "href": "/sitemap.xml",
+      "text": "sitemap"
+    },
+    {
+      "href": "/class-9-physics/",
+      "text": "Class 9"
+    },
+    {
+      "href": "/class-10-physics/",
+      "text": "Class 10"
+    },
+    {
+      "href": "/class-11-physics/",
+      "text": "Class 11"
+    },
+    {
+      "href": "/class-12-physics/",
+      "text": "Class 12"
+    },
+    {
+      "href": "/method/",
+      "text": "How a page is made →"
+    }
+  ]
+}

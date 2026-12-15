@@ -1,0 +1,615 @@
+{
+  "lesson": {
+    "course_id": "class-11-physics",
+    "topic_slug": "units-and-measurement"
+  },
+  "locale": "en",
+  "source_html": "frontend/courses/class-11-physics/units-and-measurement/index.html",
+  "title": "Units and Measurement",
+  "kicker": "class-11-physics",
+  "sections": [
+    {
+      "id": "sec-01",
+      "concept_id": "class-11-units-and-measurement-sec-01",
+      "blocks": [
+        {
+          "id": "b-01",
+          "type": "text",
+          "concept_id": "class-11-units-and-measurement-sec-01",
+          "element_id": null,
+          "text": "You measure length with a scale and mass with a balance. Measurement means comparison with a standard. That standard is called a unit. The result of measurement is a number with a unit. For example, a length is written as a number in metres. Units for base quantities are base units. Units for other quantities are derived units. All of them together form a system of units."
+        },
+        {
+          "id": "b-02",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-01",
+          "element_id": "EL-LES-01-025",
+          "text": "What is the result of a measurement? A number only A number accompanied by a unit A unit only A number without any standard Check Why?Measurement compares a quantity with a unit, so the result is a number with a unit."
+        }
+      ]
+    },
+    {
+      "id": "sec-02",
+      "concept_id": "class-11-units-and-measurement-sec-02",
+      "blocks": [
+        {
+          "id": "b-03",
+          "type": "text",
+          "concept_id": "class-11-units-and-measurement-sec-02",
+          "element_id": null,
+          "text": "Earlier systems were CGS, FPS and MKS. CGS used centimetre, gram and second. FPS used foot, pound and second. MKS used metre, kilogram and second. SI is now internationally accepted. It was developed by BIPM in 1971 and revised in November 2018. This book follows SI units. SI has seven base units. Plane angle has unit radian, rad. Solid angle has unit steradian, sr. Both are dimensionless. SI uses the decimal system."
+        },
+        {
+          "id": "b-04",
+          "type": "diagram",
+          "concept_id": "class-11-units-and-measurement-sec-02",
+          "element_id": "EL-LES-01-014",
+          "text": "LengthmMasskgTimesCurrentATemp.KAmountmolLightcdSeven SI base quantities and units Seven SI base quantities with their units and symbols."
+        },
+        {
+          "id": "b-05",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "Which set gives SI base units for length, mass and time? centimetre, gram, second foot, pound, second metre, kilogram, second metre, gram, second Check Why?MKS and SI use metre, kilogram and second for length, mass and time."
+        }
+      ]
+    },
+    {
+      "id": "sec-03",
+      "concept_id": "class-11-units-and-measurement-sec-03",
+      "blocks": [
+        {
+          "id": "b-06",
+          "type": "text",
+          "concept_id": "class-11-units-and-measurement-sec-03",
+          "element_id": null,
+          "text": "Significant figures are reliable digits plus the first uncertain digit. In 1.62 s, 1 and 6 are certain and 2 is uncertain, so there are three significant figures. In 287.5 cm there are four. All non-zero digits are significant. Zeros between two non-zero digits are significant. Zeros before the first non-zero digit in a number less than 1 are not significant. Trailing zeros without a decimal point are not significant. Trailing zeros with a decimal point are significant. Changing units does not change significant figures. Precision depends on the least count of the instrument."
+        },
+        {
+          "id": "b-07",
+          "type": "reveal",
+          "concept_id": "class-11-units-and-measurement-sec-03",
+          "element_id": null,
+          "text": "Scientific notation and order of magnitude Write a × 10bWrite the number as a × 10b where a is between 1 and 10 and b is any positive or negative exponent. Find order of magnitudeRound a to 1 for a ≤ 5 and to 10 for 5 < a ≤ 10. The number is then about 10b and b is the order of magnitude. Use examplesEarth diameter 1.28 × 107 m is of order 107 m with order 7. Hydrogen atom diameter 1.06 × 10-10 m is of order 10-10 m with order -10. Trailing zerosIn scientific notation all zeros in a are significant, so 4.700 m = 4.700 × 102 cm has four significant figures."
+        },
+        {
+          "id": "b-08",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-03",
+          "element_id": "EL-LES-01-025",
+          "text": "How many significant figures are in 0.2370 g cm-3? 2 3 4 5 Check Why?Leading zeros are not significant and the trailing zero with a decimal point is significant, so 2, 3, 7 and 0 give four. Similarly 0.007 m2 has 1, 2.64 × 1024 kg has 3, 6.320 J has 4, 6.032 N m-2 has 4 and 0.0006032 m2 has 4."
+        },
+        {
+          "id": "b-09",
+          "type": "text",
+          "concept_id": "class-11-units-and-measurement-sec-03",
+          "element_id": null,
+          "text": "In multiplication or division, keep as many significant figures as the number with the least significant figures. Density 4.237 g divided by 2.51 cm3 is reported as 1.69 g cm-3, not to many decimal places. In addition or subtraction, keep as many decimal places as the number with the least decimal places. The sum 436.32 g, 227.2 g and 0.301 g is 663.8 g. The difference 0.307 m - 0.304 m is 0.003 m. Do not use the multiplication rule for addition and subtraction."
+        },
+        {
+          "id": "b-10",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-03",
+          "element_id": null,
+          "text": "Worked example 5.74 g of a substance occupies 1.2 cm3. Express its density by keeping the significant figures in view. Count significant figures Mass 5.74 g has 3 significant figures. Volume 1.2 cm3 has 2 significant figures. Divide Density = 5.74 / 1.2 = 4.783... g cm-3. Round to least Round to 2 significant figures, the least in the data. Answer 4.8 g cm-3"
+        },
+        {
+          "id": "b-11",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-03",
+          "element_id": null,
+          "text": "Worked example Each side of a cube is measured to be 7.203 m. What are the total surface area and the volume of the cube to appropriate significant figures? Count significant figures Length 7.203 m has 4 significant figures, so area and volume need 4. Surface area Area = 6 × (7.203)2 = 311.299254 m2, rounded to 311.3 m2. Volume Volume = (7.203)3 = 373.714754 m3, rounded to 373.7 m3. Answer Surface area 311.3 m2, volume 373.7 m3"
+        }
+      ]
+    },
+    {
+      "id": "sec-04",
+      "concept_id": "class-11-units-and-measurement-sec-04",
+      "blocks": [
+        {
+          "id": "b-12",
+          "type": "reveal",
+          "concept_id": "class-11-units-and-measurement-sec-04",
+          "element_id": null,
+          "text": "Rounding off uncertain digits Dropped digit more than 5Raise the preceding digit by 1. Example: 2.746 to three significant figures is 2.75. Dropped digit less than 5Leave the preceding digit unchanged. Example: 1.743 to three significant figures is 1.74. Dropped digit exactly 5If preceding digit is even, drop the 5. If odd, raise it by 1. So 2.745 becomes 2.74 and 2.735 becomes 2.74. Intermediate stepsKeep one extra digit in intermediate steps and round at the end to avoid building up rounding errors."
+        },
+        {
+          "id": "b-13",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-04",
+          "element_id": "EL-LES-01-025",
+          "text": "436.32 g + 227.2 g + 0.301 g = ? g to correct decimal places Your answer: Check Why?Arithmetic sum is 663.821 g, but 227.2 g is correct to only one decimal place, so round to 663.8 g."
+        },
+        {
+          "id": "b-14",
+          "type": "text",
+          "concept_id": "class-11-units-and-measurement-sec-04",
+          "element_id": null,
+          "text": "Uncertainty in a product combines. For a sheet 16.2 cm by 10.1 cm, each measurement is ± 0.1 cm, so area 163.62 cm2 has about 1.6% error and is quoted as 164 ± 3 cm2. Subtraction can reduce significant figures. 12.9 g - 7.06 g is 5.8 g, not 5.84 g, because decimal places matter. Relative error depends on the number itself. Keep one extra digit in intermediate steps of multi-step work."
+        },
+        {
+          "id": "b-15",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-04",
+          "element_id": "EL-LES-01-025",
+          "text": "Both 1.02 g and 9.89 g are accurate to ± 0.01 g. Which has smaller relative error? 1.02 g 9.89 g Both are equal Cannot say Check Why?Relative error in 1.02 g is (±0.01/1.02) × 100% = ±1%. In 9.89 g it is (±0.01/9.89) × 100% = ±0.1%, so 9.89 g has smaller relative error."
+        }
+      ]
+    },
+    {
+      "id": "sec-05",
+      "concept_id": "class-11-units-and-measurement-sec-05",
+      "blocks": [
+        {
+          "id": "b-16",
+          "type": "text",
+          "concept_id": "class-11-units-and-measurement-sec-05",
+          "element_id": null,
+          "text": "Dimensions describe the nature of a quantity. Length is [L], mass is [M], time is [T], electric current is [A], temperature is [K], luminous intensity is [cd] and amount of substance is [mol]. Volume is three lengths, so dimensions are [L3]. It has zero dimension in mass and time. Force is mass times acceleration, so dimensions are [M L T-2]. Magnitudes are not considered, so speed and velocity both have [L T-1]."
+        },
+        {
+          "id": "b-17",
+          "type": "diagram",
+          "concept_id": "class-11-units-and-measurement-sec-05",
+          "element_id": "EL-LES-01-014",
+          "text": "Volume = L × L × L[L3]Force = M × L / T2[M L T-2]Dimensions from base quantities [L], [M], [T] Volume and force expressed in base dimensions."
+        }
+      ]
+    },
+    {
+      "id": "sec-06",
+      "concept_id": "class-11-units-and-measurement-sec-06",
+      "blocks": [
+        {
+          "id": "b-18",
+          "type": "text",
+          "concept_id": "class-11-units-and-measurement-sec-06",
+          "element_id": null,
+          "text": "A dimensional formula shows how base quantities represent a quantity. Volume is [M0 L3 T0]. Speed is [M0 L T-1]. Acceleration is [M0 L T-2]. Mass density is [M L-3 T0]. A dimensional equation equates a quantity with its formula. [V] = [M0 L3 T0], [v] = [M0 L T-1], [F] = [M L T-2] and [ρ] = [M L-3 T0]. You get dimensional equations from relations between quantities by replacing each quantity with its dimensions."
+        },
+        {
+          "id": "b-19",
+          "type": "reveal",
+          "concept_id": "class-11-units-and-measurement-sec-06",
+          "element_id": null,
+          "text": "Checking x = x0 + v0 t + (1/2) a t2 Left side[x] = [L]. First term right[x0] = [L]. Second term right[v0 t] = [L T-1][T] = [L]. Third term right[(1/2) a t2] = [L T-2][T2] = [L]. ConclusionEach term has dimension of length, same as left side, so the equation is dimensionally correct. Passing does not prove it right."
+        },
+        {
+          "id": "b-20",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-06",
+          "element_id": null,
+          "text": "Worked example Let us consider an equation 1/2 m v2 = m g h where m is the mass of the body, v its velocity, g is the acceleration due to gravity and h is the height. Check whether this equation is dimensionally correct. Left side [M][L T-1]2 = [M][L2 T-2] = [M L2 T-2]. Right side [M][L T-2][L] = [M][L2 T-2] = [M L2 T-2]. Compare Dimensions of LHS and RHS are the same, so the equation is dimensionally correct. Answer Dimensionally correct"
+        },
+        {
+          "id": "b-21",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-06",
+          "element_id": null,
+          "text": "Worked example The SI unit of energy is J = kg m2 s-2; that of speed v is m s-1 and of acceleration a is m s-2. Which of the formulae for kinetic energy (K) can you rule out on dimensional arguments (m stands for mass): (a) K = m2 v3 (b) K = (1/2) m v2 (c) K = m a (d) K = (3/16) m v2 (e) K = (1/2) m v2 + m a Dimensions of K K has dimensions [M L2 T-2] from J = kg m2 s-2. Check each formula (a) gives [M2 L3 T-3], (b) and (d) give [M L2 T-2], (c) gives [M L T-2], (e) adds quantities of different dimensions so has no proper dimensions. Rule out (a), (c) and (e) are ruled out. Dimensions cannot distinguish (b) and (d). The correct formula is (b). Answer (a), (c) and (e) ruled out; correct is (b) K = (1/2) m v2"
+        },
+        {
+          "id": "b-22",
+          "type": "reveal",
+          "concept_id": "class-11-units-and-measurement-sec-06",
+          "element_id": null,
+          "text": "Deducing pendulum period by dimensions Assume product formSuppose period T depends on length l, mass m and gravity g as T = k lx gy mz, where k is dimensionless and x, y, z are exponents. Match dimensions[T] = [L]x [L T-2]y [M]z gives Lx+y T-2y Mz, so x + y = 0, -2y = 1 and z = 0. Solvex = 1/2, y = -1/2, z = 0, so T = k l1/2 g-1/2 = k sqrt(l/g). Constantk cannot be obtained by dimensions. Actually k = 2π, so T = 2π sqrt(l/g)."
+        },
+        {
+          "id": "b-23",
+          "type": "simulation",
+          "concept_id": "class-11-units-and-measurement-sec-06",
+          "element_id": "EL-LES-01-018",
+          "text": "Pendulum period versus length Length l (m)1 Shows period T = 2π sqrt(l/g) for a simple pendulum as length changes."
+        },
+        {
+          "id": "b-24",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-06",
+          "element_id": "EL-LES-01-025",
+          "text": "Which addition is allowed by the principle of homogeneity? velocity + force electric current - thermodynamic temperature length + length speed + force Check Why?Only quantities with the same dimensions can be added or subtracted. Length plus length has the same dimension [L] on both sides."
+        }
+      ]
+    },
+    {
+      "id": "sec-08",
+      "concept_id": "class-11-units-and-measurement-sec-08",
+      "blocks": [
+        {
+          "id": "b-25",
+          "type": "text",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": null,
+          "text": "Base quantities are length, mass, time, electric current, temperature, amount of substance and luminous intensity. Their units are metre, kilogram, second, ampere, kelvin, mole and candela. Derived units can have special names such as joule, newton and watt. Units in calculations are treated as algebraic quantities. Only proper significant figures should be retained. Dimensions check equations, but a dimensionally correct equation need not be exact and a dimensionally wrong equation must be wrong."
+        },
+        {
+          "id": "b-26",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": null,
+          "text": "Worked example Fill in the blanks: (a) volume of a cube of side 1 cm in m3 (b) vehicle moving with speed 18 km h-1 covers m in 1 s (c) 1 kg m2 s-2 = g cm2 s-2 (d) 3.0 m s-2 = km h-2 (e) 1 m = ly (f) G = 6.67 × 10-11 N m2 (kg)-2 = (cm)3 s-2 g-1 Cube and vehicle 1 cm = 0.01 m, so volume = (0.01)3 = 1 × 10-6 m3. 18 km h-1 = 5 m s-1, so in 1 s it covers 5 m. Energy unit 1 kg = 1000 g and 1 m = 100 cm, so 1 kg m2 s-2 = 1000 × 10000 = 1 × 107 g cm2 s-2. Acceleration 3.0 m s-2 = 0.003 km per (1/3600 h)2 = 38880 km h-2. Light year and G Light year is 9.47 × 1015 m from the source example, so 1 m = 1.06 × 10-16 ly. For G, 1 N = 105 g cm s-2, giving 6.67 × 10-8 (cm)3 s-2 g-1. Answer 1 × 10-6 m3; 5 m; 1 × 107 g cm2 s-2; 38880 km h-2; 1.06 × 10-16 ly; 6.67 × 10-8 (cm)3 s-2 g-1"
+        },
+        {
+          "id": "b-27",
+          "type": "reveal",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": null,
+          "text": "Calorie in new units Start with calorieA calorie equals about 4.2 J and 1 J = 1 kg m2 s-2. New unitsNew unit of mass equals α kg, length equals β m and time equals γ s. Treat units as algebraic quantities. Convert1 kg = 1/α new mass units, 1 m = 1/β new length units, 1 s = 1/γ new time units, so 1 kg m2 s-2 = α-1 β-2 γ2 new units. ResultCalorie magnitude is 4.2 α-1 β-2 γ2 in the new units."
+        },
+        {
+          "id": "b-28",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "Which statement is meaningful without specifying a standard for comparison? atoms are very small objects a jet plane moves with great speed a proton is much more massive than an electron the mass of Jupiter is very large Check Why?Large or small is meaningless without a standard. Proton compared with electron specifies the standard, the electron, while the others do not specify a standard."
+        },
+        {
+          "id": "b-29",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "A new unit of length is chosen so speed of light in vacuum is unity. Light takes 8 min and 20 s from Sun to Earth. What is the distance in the new unit? Your answer: Check Why?Time is 8 × 60 + 20 = 500 s. With speed = 1 in the new unit, distance = speed × time = 500 new units."
+        },
+        {
+          "id": "b-30",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "Which is the most precise device for measuring length: (a) vernier callipers with 20 divisions on sliding scale (b) screw gauge of pitch 1 mm and 100 divisions on circular scale (c) optical instrument that can measure length to within a wavelength of light? (a) vernier callipers (b) screw gauge (c) optical instrument All are equally precise Check Why?Precision depends on least count. The optical instrument measures to within a wavelength of light, the smallest scale in the list, so it is the most precise."
+        },
+        {
+          "id": "b-31",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": null,
+          "text": "Worked example A student measures the thickness of a human hair by looking at it through a microscope of magnification 100. He makes 20 observations and finds that the average width of the hair in the field of view of the microscope is 3.5 mm. What is the estimate on the thickness of hair? Use magnification Actual thickness = observed width / magnification = 3.5 mm / 100. Calculate 3.5 / 100 = 0.035 mm. Significant figures 3.5 mm has 2 significant figures, so answer is 0.035 mm = 3.5 × 10-5 m. Answer 0.035 mm or 3.5 × 10-5 m"
+        },
+        {
+          "id": "b-32",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "Why is a set of 100 measurements of the diameter of a thin brass rod expected to yield a more reliable estimate than a set of 5 measurements only? 100 measurements change the diameter More observations give a more reliable average estimate 5 measurements are always wrong The rod becomes thinner Check Why?More observations improve the average estimate. The same principle applies to estimating thread diameter with a metre scale and to repeated measurements in general."
+        },
+        {
+          "id": "b-33",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": null,
+          "text": "Worked example The photograph of a house occupies an area of 1.75 cm2 on a 35 mm slide. The slide is projected on to a screen, and the area of the house on the screen is 1.55 m2. What is the linear magnification of the projector-screen arrangement? Convert slide area 1.75 cm2 = 1.75 × 10-4 m2. Area ratio Area ratio = 1.55 / (1.75 × 10-4) = 8857. Linear magnification Linear magnification = sqrt(area ratio) = sqrt(8857) = 94.1 to three significant figures. Answer 94.1"
+        },
+        {
+          "id": "b-34",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": null,
+          "text": "Worked example The length, breadth and thickness of a rectangular sheet of metal are 4.234 m, 1.005 m, and 2.01 cm respectively. Give the area and volume of the sheet to correct significant figures. Area Area = 4.234 × 1.005 = 4.25517 m2. Both have 4 significant figures, so area = 4.255 m2. Thickness in metres 2.01 cm = 0.0201 m, with 3 significant figures. Volume Volume = 4.255 × 0.0201 = 0.0855 m3 to 3 significant figures. Answer Area 4.255 m2, volume 0.0855 m3"
+        },
+        {
+          "id": "b-35",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": null,
+          "text": "Worked example The mass of a box measured by a grocer's balance is 2.30 kg. Two gold pieces of masses 20.15 g and 20.17 g are added to the box. What is (a) the total mass of the box, (b) the difference in the masses of the pieces to correct significant figures? Total mass 2.30 kg = 2300 g correct to 10 g place. Total = 2300 + 20.15 + 20.17 = 2340.32 g, rounded by decimal places to 2340 g = 2.34 kg. Difference Difference = 20.17 - 20.15 = 0.02 g, correct to two decimal places. Answer (a) 2.34 kg (b) 0.02 g"
+        },
+        {
+          "id": "b-36",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "A boy writes m/m0 = (1 - v2)-1/2 and forgets where to put c. Where must c go for dimensional correctness? With v as v/c inside the bracket With m in numerator With m0 in denominator Nowhere, c is not needed Check Why?v and c both have dimensions [L T-1], so v/c is dimensionless. The argument of the function must be dimensionless, and ratio of similar quantities is dimensionless."
+        },
+        {
+          "id": "b-37",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": null,
+          "text": "Worked example The unit of length convenient on the atomic scale is known as an angstrom and is denoted by Å: 1 Å = 10-10 m. The size of a hydrogen atom is about 0.5 Å. What is the total atomic volume in m3 of a mole of hydrogen atoms? Volume per atom Size = 0.5 Å = 0.5 × 10-10 m. Volume per atom = (0.5 × 10-10)3 = 1.25 × 10-31 m3. Number per mole One mole contains 6.02214076 × 1023 elementary entities from the mole definition. Total volume Total = 1.25 × 10-31 × 6.022 × 1023 = 7.5 × 10-8 m3. Answer 7.5 × 10-8 m3"
+        },
+        {
+          "id": "b-38",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "One mole of an ideal gas at standard temperature and pressure occupies 22.4 L. Taking size of hydrogen molecule as about 1 Å, what is the ratio of molar volume to atomic volume of a mole of hydrogen? Your answer: Check Why?Molar volume = 22.4 L = 2.24 × 10-2 m3. Atomic volume = (1 × 10-10)3 × 6.022 × 1023 = 6.0 × 10-7 m3. Ratio = 2.24 × 10-2 / 6.0 × 10-7 = 3.7 × 104. The ratio is large because in a gas atoms are far apart and most of the volume is empty space between them."
+        },
+        {
+          "id": "b-39",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "If you look out of a fast moving train, nearby trees seem to move rapidly opposite to the train but distant objects seem stationary. Why? Nearby objects move faster than the train Nearby objects change direction quickly relative to you, distant objects change direction very slowly Distant objects are stationary in space Light from distant objects is slower Check Why?Apparent motion depends on how fast the direction to the object changes for the moving observer. Nearby objects change direction quickly, distant objects change direction slowly, so they seem to move with you or be stationary."
+        },
+        {
+          "id": "b-40",
+          "type": "worked_example",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": null,
+          "text": "Worked example The Sun is a hot plasma with inner core temperature exceeding 107 K and outer surface about 6000 K. Expect the mass density of the Sun to be in the range of solids and liquids or gases? Check with mass of the Sun = 2.0 × 1030 kg, radius of the Sun = 7.0 × 108 m. Volume of Sun Volume = (4/3) π r3 = (4/3) π (7.0 × 108)3 = 1.44 × 1027 m3. Density Density = mass / volume = 2.0 × 1030 / 1.44 × 1027 = 1.4 × 103 kg m-3. Compare range 1.4 × 103 kg m-3 is in the range of solids and liquids, not gases, so the guess for solids and liquids range is correct. Answer 1.4 × 103 kg m-3, in the range of solids and liquids"
+        },
+        {
+          "id": "b-41",
+          "type": "check",
+          "concept_id": "class-11-units-and-measurement-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "What does dimensional analysis tell us about an equation? A dimensionally correct equation must be exact A dimensionally correct equation need not be exact, but a dimensionally wrong equation must be wrong Dimensional analysis gives all constants Dimensions can distinguish quantities with same dimensions Check Why?If an equation fails the test it is proved wrong. If it passes, it is not proved right. Constants cannot be obtained and quantities with same dimensions cannot be distinguished."
+        }
+      ]
+    }
+  ],
+  "i18n_rendered": {
+    "b-00-meta.title": "Units and Measurement",
+    "ui.objectives_heading": "After this lesson you can:",
+    "b-00-meta.objectives.0": "After this lesson you can explain what a unit, a base quantity and a derived unit are.",
+    "b-00-meta.objectives.1": "After this lesson you can use significant figures, rounding and uncertainty rules in calculations.",
+    "b-00-meta.objectives.2": "After this lesson you can write dimensional formulae and use dimensional analysis to check equations and deduce relations.",
+    "b-01.paragraphs.0": "You measure length with a scale and mass with a balance. Measurement means comparison with a standard. That standard is called a unit.",
+    "b-01.paragraphs.1": "The result of measurement is a number with a unit. For example, a length is written as a number in metres.",
+    "b-01.paragraphs.2": "Units for base quantities are base units. Units for other quantities are derived units. All of them together form a system of units.",
+    "b-02.question": "What is the result of a measurement?",
+    "b-02.options.0": "A number only",
+    "b-02.options.1": "A number accompanied by a unit",
+    "b-02.options.2": "A unit only",
+    "b-02.options.3": "A number without any standard",
+    "ui.check_submit": "Check",
+    "ui.check_why": "Why?",
+    "b-02.explanation": "Measurement compares a quantity with a unit, so the result is a number with a unit.",
+    "b-03.paragraphs.0": "Earlier systems were CGS, FPS and MKS. CGS used centimetre, gram and second. FPS used foot, pound and second. MKS used metre, kilogram and second.",
+    "b-03.paragraphs.1": "SI is now internationally accepted. It was developed by BIPM in 1971 and revised in November 2018. This book follows SI units.",
+    "b-03.paragraphs.2": "SI has seven base units. Plane angle has unit radian, rad. Solid angle has unit steradian, sr. Both are dimensionless. SI uses the decimal system.",
+    "b-04.caption": "Seven SI base quantities with their units and symbols.",
+    "b-05.question": "Which set gives SI base units for length, mass and time?",
+    "b-05.options.0": "centimetre, gram, second",
+    "b-05.options.1": "foot, pound, second",
+    "b-05.options.2": "metre, kilogram, second",
+    "b-05.options.3": "metre, gram, second",
+    "b-05.explanation": "MKS and SI use metre, kilogram and second for length, mass and time.",
+    "b-06.paragraphs.0": "Significant figures are reliable digits plus the first uncertain digit. In 1.62 s, 1 and 6 are certain and 2 is uncertain, so there are three significant figures. In 287.5 cm there are four.",
+    "b-06.paragraphs.1": "All non-zero digits are significant. Zeros between two non-zero digits are significant. Zeros before the first non-zero digit in a number less than 1 are not significant.",
+    "b-06.paragraphs.2": "Trailing zeros without a decimal point are not significant. Trailing zeros with a decimal point are significant. Changing units does not change significant figures. Precision depends on the least count of the instrument.",
+    "b-07.title": "Scientific notation and order of magnitude",
+    "b-07.steps.0.title": "Write a × 10b",
+    "b-07.steps.0.detail": "Write the number as a × 10b where a is between 1 and 10 and b is any positive or negative exponent.",
+    "b-07.steps.1.title": "Find order of magnitude",
+    "b-07.steps.1.detail": "Round a to 1 for a ≤ 5 and to 10 for 5 < a ≤ 10. The number is then about 10b and b is the order of magnitude.",
+    "b-07.steps.2.title": "Use examples",
+    "b-07.steps.2.detail": "Earth diameter 1.28 × 107 m is of order 107 m with order 7. Hydrogen atom diameter 1.06 × 10-10 m is of order 10-10 m with order -10.",
+    "b-07.steps.3.title": "Trailing zeros",
+    "b-07.steps.3.detail": "In scientific notation all zeros in a are significant, so 4.700 m = 4.700 × 102 cm has four significant figures.",
+    "b-08.question": "How many significant figures are in 0.2370 g cm-3?",
+    "b-08.options.0": "2",
+    "b-08.options.1": "3",
+    "b-08.options.2": "4",
+    "b-08.options.3": "5",
+    "b-08.explanation": "Leading zeros are not significant and the trailing zero with a decimal point is significant, so 2, 3, 7 and 0 give four. Similarly 0.007 m2 has 1, 2.64 × 1024 kg has 3, 6.320 J has 4, 6.032 N m-2 has 4 and 0.0006032 m2 has 4.",
+    "b-09.paragraphs.0": "In multiplication or division, keep as many significant figures as the number with the least significant figures. Density 4.237 g divided by 2.51 cm3 is reported as 1.69 g cm-3, not to many decimal places.",
+    "b-09.paragraphs.1": "In addition or subtraction, keep as many decimal places as the number with the least decimal places. The sum 436.32 g, 227.2 g and 0.301 g is 663.8 g.",
+    "b-09.paragraphs.2": "The difference 0.307 m - 0.304 m is 0.003 m. Do not use the multiplication rule for addition and subtraction.",
+    "ui.example_heading": "Worked example",
+    "b-10.problem": "5.74 g of a substance occupies 1.2 cm3. Express its density by keeping the significant figures in view.",
+    "b-10.steps.0.title": "Count significant figures",
+    "b-10.steps.0.detail": "Mass 5.74 g has 3 significant figures. Volume 1.2 cm3 has 2 significant figures.",
+    "b-10.steps.1.title": "Divide",
+    "b-10.steps.1.detail": "Density = 5.74 / 1.2 = 4.783... g cm-3.",
+    "b-10.steps.2.title": "Round to least",
+    "b-10.steps.2.detail": "Round to 2 significant figures, the least in the data.",
+    "ui.answer_label": "Answer",
+    "b-10.answer": "4.8 g cm-3",
+    "b-11.problem": "Each side of a cube is measured to be 7.203 m. What are the total surface area and the volume of the cube to appropriate significant figures?",
+    "b-11.steps.0.title": "Count significant figures",
+    "b-11.steps.0.detail": "Length 7.203 m has 4 significant figures, so area and volume need 4.",
+    "b-11.steps.1.title": "Surface area",
+    "b-11.steps.1.detail": "Area = 6 × (7.203)2 = 311.299254 m2, rounded to 311.3 m2.",
+    "b-11.steps.2.title": "Volume",
+    "b-11.steps.2.detail": "Volume = (7.203)3 = 373.714754 m3, rounded to 373.7 m3.",
+    "b-11.answer": "Surface area 311.3 m2, volume 373.7 m3",
+    "b-12.title": "Rounding off uncertain digits",
+    "b-12.steps.0.title": "Dropped digit more than 5",
+    "b-12.steps.0.detail": "Raise the preceding digit by 1. Example: 2.746 to three significant figures is 2.75.",
+    "b-12.steps.1.title": "Dropped digit less than 5",
+    "b-12.steps.1.detail": "Leave the preceding digit unchanged. Example: 1.743 to three significant figures is 1.74.",
+    "b-12.steps.2.title": "Dropped digit exactly 5",
+    "b-12.steps.2.detail": "If preceding digit is even, drop the 5. If odd, raise it by 1. So 2.745 becomes 2.74 and 2.735 becomes 2.74.",
+    "b-12.steps.3.title": "Intermediate steps",
+    "b-12.steps.3.detail": "Keep one extra digit in intermediate steps and round at the end to avoid building up rounding errors.",
+    "b-13.question": "436.32 g + 227.2 g + 0.301 g = ? g to correct decimal places",
+    "ui.check_your_answer": "Your answer:",
+    "b-13.explanation": "Arithmetic sum is 663.821 g, but 227.2 g is correct to only one decimal place, so round to 663.8 g.",
+    "b-14.paragraphs.0": "Uncertainty in a product combines. For a sheet 16.2 cm by 10.1 cm, each measurement is ± 0.1 cm, so area 163.62 cm2 has about 1.6% error and is quoted as 164 ± 3 cm2.",
+    "b-14.paragraphs.1": "Subtraction can reduce significant figures. 12.9 g - 7.06 g is 5.8 g, not 5.84 g, because decimal places matter.",
+    "b-14.paragraphs.2": "Relative error depends on the number itself. Keep one extra digit in intermediate steps of multi-step work.",
+    "b-15.question": "Both 1.02 g and 9.89 g are accurate to ± 0.01 g. Which has smaller relative error?",
+    "b-15.options.0": "1.02 g",
+    "b-15.options.1": "9.89 g",
+    "b-15.options.2": "Both are equal",
+    "b-15.options.3": "Cannot say",
+    "b-15.explanation": "Relative error in 1.02 g is (±0.01/1.02) × 100% = ±1%. In 9.89 g it is (±0.01/9.89) × 100% = ±0.1%, so 9.89 g has smaller relative error.",
+    "b-16.paragraphs.0": "Dimensions describe the nature of a quantity. Length is [L], mass is [M], time is [T], electric current is [A], temperature is [K], luminous intensity is [cd] and amount of substance is [mol].",
+    "b-16.paragraphs.1": "Volume is three lengths, so dimensions are [L3]. It has zero dimension in mass and time.",
+    "b-16.paragraphs.2": "Force is mass times acceleration, so dimensions are [M L T-2]. Magnitudes are not considered, so speed and velocity both have [L T-1].",
+    "b-17.caption": "Volume and force expressed in base dimensions.",
+    "b-18.paragraphs.0": "A dimensional formula shows how base quantities represent a quantity. Volume is [M0 L3 T0]. Speed is [M0 L T-1]. Acceleration is [M0 L T-2]. Mass density is [M L-3 T0].",
+    "b-18.paragraphs.1": "A dimensional equation equates a quantity with its formula. [V] = [M0 L3 T0], [v] = [M0 L T-1], [F] = [M L T-2] and [ρ] = [M L-3 T0].",
+    "b-18.paragraphs.2": "You get dimensional equations from relations between quantities by replacing each quantity with its dimensions.",
+    "b-19.title": "Checking x = x0 + v0 t + (1/2) a t2",
+    "b-19.steps.0.title": "Left side",
+    "b-19.steps.0.detail": "[x] = [L].",
+    "b-19.steps.1.title": "First term right",
+    "b-19.steps.1.detail": "[x0] = [L].",
+    "b-19.steps.2.title": "Second term right",
+    "b-19.steps.2.detail": "[v0 t] = [L T-1][T] = [L].",
+    "b-19.steps.3.title": "Third term right",
+    "b-19.steps.3.detail": "[(1/2) a t2] = [L T-2][T2] = [L].",
+    "b-19.steps.4.title": "Conclusion",
+    "b-19.steps.4.detail": "Each term has dimension of length, same as left side, so the equation is dimensionally correct. Passing does not prove it right.",
+    "b-20.problem": "Let us consider an equation 1/2 m v2 = m g h where m is the mass of the body, v its velocity, g is the acceleration due to gravity and h is the height. Check whether this equation is dimensionally correct.",
+    "b-20.steps.0.title": "Left side",
+    "b-20.steps.0.detail": "[M][L T-1]2 = [M][L2 T-2] = [M L2 T-2].",
+    "b-20.steps.1.title": "Right side",
+    "b-20.steps.1.detail": "[M][L T-2][L] = [M][L2 T-2] = [M L2 T-2].",
+    "b-20.steps.2.title": "Compare",
+    "b-20.steps.2.detail": "Dimensions of LHS and RHS are the same, so the equation is dimensionally correct.",
+    "b-20.answer": "Dimensionally correct",
+    "b-21.problem": "The SI unit of energy is J = kg m2 s-2; that of speed v is m s-1 and of acceleration a is m s-2. Which of the formulae for kinetic energy (K) can you rule out on dimensional arguments (m stands for mass): (a) K = m2 v3 (b) K = (1/2) m v2 (c) K = m a (d) K = (3/16) m v2 (e) K = (1/2) m v2 + m a",
+    "b-21.steps.0.title": "Dimensions of K",
+    "b-21.steps.0.detail": "K has dimensions [M L2 T-2] from J = kg m2 s-2.",
+    "b-21.steps.1.title": "Check each formula",
+    "b-21.steps.1.detail": "(a) gives [M2 L3 T-3], (b) and (d) give [M L2 T-2], (c) gives [M L T-2], (e) adds quantities of different dimensions so has no proper dimensions.",
+    "b-21.steps.2.title": "Rule out",
+    "b-21.steps.2.detail": "(a), (c) and (e) are ruled out. Dimensions cannot distinguish (b) and (d). The correct formula is (b).",
+    "b-21.answer": "(a), (c) and (e) ruled out; correct is (b) K = (1/2) m v2",
+    "b-22.title": "Deducing pendulum period by dimensions",
+    "b-22.steps.0.title": "Assume product form",
+    "b-22.steps.0.detail": "Suppose period T depends on length l, mass m and gravity g as T = k lx gy mz, where k is dimensionless and x, y, z are exponents.",
+    "b-22.steps.1.title": "Match dimensions",
+    "b-22.steps.1.detail": "[T] = [L]x [L T-2]y [M]z gives Lx+y T-2y Mz, so x + y = 0, -2y = 1 and z = 0.",
+    "b-22.steps.2.title": "Solve",
+    "b-22.steps.2.detail": "x = 1/2, y = -1/2, z = 0, so T = k l1/2 g-1/2 = k sqrt(l/g).",
+    "b-22.steps.3.title": "Constant",
+    "b-22.steps.3.detail": "k cannot be obtained by dimensions. Actually k = 2π, so T = 2π sqrt(l/g).",
+    "b-23.title": "Pendulum period versus length",
+    "b-23.controls.length.label": "Length l (m)",
+    "b-23.description": "Shows period T = 2π sqrt(l/g) for a simple pendulum as length changes.",
+    "b-24.question": "Which addition is allowed by the principle of homogeneity?",
+    "b-24.options.0": "velocity + force",
+    "b-24.options.1": "electric current - thermodynamic temperature",
+    "b-24.options.2": "length + length",
+    "b-24.options.3": "speed + force",
+    "b-24.explanation": "Only quantities with the same dimensions can be added or subtracted. Length plus length has the same dimension [L] on both sides.",
+    "b-25.paragraphs.0": "Base quantities are length, mass, time, electric current, temperature, amount of substance and luminous intensity. Their units are metre, kilogram, second, ampere, kelvin, mole and candela.",
+    "b-25.paragraphs.1": "Derived units can have special names such as joule, newton and watt. Units in calculations are treated as algebraic quantities.",
+    "b-25.paragraphs.2": "Only proper significant figures should be retained. Dimensions check equations, but a dimensionally correct equation need not be exact and a dimensionally wrong equation must be wrong.",
+    "b-26.problem": "Fill in the blanks: (a) volume of a cube of side 1 cm in m3 (b) vehicle moving with speed 18 km h-1 covers m in 1 s (c) 1 kg m2 s-2 = g cm2 s-2 (d) 3.0 m s-2 = km h-2 (e) 1 m = ly (f) G = 6.67 × 10-11 N m2 (kg)-2 = (cm)3 s-2 g-1",
+    "b-26.steps.0.title": "Cube and vehicle",
+    "b-26.steps.0.detail": "1 cm = 0.01 m, so volume = (0.01)3 = 1 × 10-6 m3. 18 km h-1 = 5 m s-1, so in 1 s it covers 5 m.",
+    "b-26.steps.1.title": "Energy unit",
+    "b-26.steps.1.detail": "1 kg = 1000 g and 1 m = 100 cm, so 1 kg m2 s-2 = 1000 × 10000 = 1 × 107 g cm2 s-2.",
+    "b-26.steps.2.title": "Acceleration",
+    "b-26.steps.2.detail": "3.0 m s-2 = 0.003 km per (1/3600 h)2 = 38880 km h-2.",
+    "b-26.steps.3.title": "Light year and G",
+    "b-26.steps.3.detail": "Light year is 9.47 × 1015 m from the source example, so 1 m = 1.06 × 10-16 ly. For G, 1 N = 105 g cm s-2, giving 6.67 × 10-8 (cm)3 s-2 g-1.",
+    "b-26.answer": "1 × 10-6 m3; 5 m; 1 × 107 g cm2 s-2; 38880 km h-2; 1.06 × 10-16 ly; 6.67 × 10-8 (cm)3 s-2 g-1",
+    "b-27.title": "Calorie in new units",
+    "b-27.steps.0.title": "Start with calorie",
+    "b-27.steps.0.detail": "A calorie equals about 4.2 J and 1 J = 1 kg m2 s-2.",
+    "b-27.steps.1.title": "New units",
+    "b-27.steps.1.detail": "New unit of mass equals α kg, length equals β m and time equals γ s. Treat units as algebraic quantities.",
+    "b-27.steps.2.title": "Convert",
+    "b-27.steps.2.detail": "1 kg = 1/α new mass units, 1 m = 1/β new length units, 1 s = 1/γ new time units, so 1 kg m2 s-2 = α-1 β-2 γ2 new units.",
+    "b-27.steps.3.title": "Result",
+    "b-27.steps.3.detail": "Calorie magnitude is 4.2 α-1 β-2 γ2 in the new units.",
+    "b-28.question": "Which statement is meaningful without specifying a standard for comparison?",
+    "b-28.options.0": "atoms are very small objects",
+    "b-28.options.1": "a jet plane moves with great speed",
+    "b-28.options.2": "a proton is much more massive than an electron",
+    "b-28.options.3": "the mass of Jupiter is very large",
+    "b-28.explanation": "Large or small is meaningless without a standard. Proton compared with electron specifies the standard, the electron, while the others do not specify a standard.",
+    "b-29.question": "A new unit of length is chosen so speed of light in vacuum is unity. Light takes 8 min and 20 s from Sun to Earth. What is the distance in the new unit?",
+    "b-29.explanation": "Time is 8 × 60 + 20 = 500 s. With speed = 1 in the new unit, distance = speed × time = 500 new units.",
+    "b-30.question": "Which is the most precise device for measuring length: (a) vernier callipers with 20 divisions on sliding scale (b) screw gauge of pitch 1 mm and 100 divisions on circular scale (c) optical instrument that can measure length to within a wavelength of light?",
+    "b-30.options.0": "(a) vernier callipers",
+    "b-30.options.1": "(b) screw gauge",
+    "b-30.options.2": "(c) optical instrument",
+    "b-30.options.3": "All are equally precise",
+    "b-30.explanation": "Precision depends on least count. The optical instrument measures to within a wavelength of light, the smallest scale in the list, so it is the most precise.",
+    "b-31.problem": "A student measures the thickness of a human hair by looking at it through a microscope of magnification 100. He makes 20 observations and finds that the average width of the hair in the field of view of the microscope is 3.5 mm. What is the estimate on the thickness of hair?",
+    "b-31.steps.0.title": "Use magnification",
+    "b-31.steps.0.detail": "Actual thickness = observed width / magnification = 3.5 mm / 100.",
+    "b-31.steps.1.title": "Calculate",
+    "b-31.steps.1.detail": "3.5 / 100 = 0.035 mm.",
+    "b-31.steps.2.title": "Significant figures",
+    "b-31.steps.2.detail": "3.5 mm has 2 significant figures, so answer is 0.035 mm = 3.5 × 10-5 m.",
+    "b-31.answer": "0.035 mm or 3.5 × 10-5 m",
+    "b-32.question": "Why is a set of 100 measurements of the diameter of a thin brass rod expected to yield a more reliable estimate than a set of 5 measurements only?",
+    "b-32.options.0": "100 measurements change the diameter",
+    "b-32.options.1": "More observations give a more reliable average estimate",
+    "b-32.options.2": "5 measurements are always wrong",
+    "b-32.options.3": "The rod becomes thinner",
+    "b-32.explanation": "More observations improve the average estimate. The same principle applies to estimating thread diameter with a metre scale and to repeated measurements in general.",
+    "b-33.problem": "The photograph of a house occupies an area of 1.75 cm2 on a 35 mm slide. The slide is projected on to a screen, and the area of the house on the screen is 1.55 m2. What is the linear magnification of the projector-screen arrangement?",
+    "b-33.steps.0.title": "Convert slide area",
+    "b-33.steps.0.detail": "1.75 cm2 = 1.75 × 10-4 m2.",
+    "b-33.steps.1.title": "Area ratio",
+    "b-33.steps.1.detail": "Area ratio = 1.55 / (1.75 × 10-4) = 8857.",
+    "b-33.steps.2.title": "Linear magnification",
+    "b-33.steps.2.detail": "Linear magnification = sqrt(area ratio) = sqrt(8857) = 94.1 to three significant figures.",
+    "b-33.answer": "94.1",
+    "b-34.problem": "The length, breadth and thickness of a rectangular sheet of metal are 4.234 m, 1.005 m, and 2.01 cm respectively. Give the area and volume of the sheet to correct significant figures.",
+    "b-34.steps.0.title": "Area",
+    "b-34.steps.0.detail": "Area = 4.234 × 1.005 = 4.25517 m2. Both have 4 significant figures, so area = 4.255 m2.",
+    "b-34.steps.1.title": "Thickness in metres",
+    "b-34.steps.1.detail": "2.01 cm = 0.0201 m, with 3 significant figures.",
+    "b-34.steps.2.title": "Volume",
+    "b-34.steps.2.detail": "Volume = 4.255 × 0.0201 = 0.0855 m3 to 3 significant figures.",
+    "b-34.answer": "Area 4.255 m2, volume 0.0855 m3",
+    "b-35.problem": "The mass of a box measured by a grocer's balance is 2.30 kg. Two gold pieces of masses 20.15 g and 20.17 g are added to the box. What is (a) the total mass of the box, (b) the difference in the masses of the pieces to correct significant figures?",
+    "b-35.steps.0.title": "Total mass",
+    "b-35.steps.0.detail": "2.30 kg = 2300 g correct to 10 g place. Total = 2300 + 20.15 + 20.17 = 2340.32 g, rounded by decimal places to 2340 g = 2.34 kg.",
+    "b-35.steps.1.title": "Difference",
+    "b-35.steps.1.detail": "Difference = 20.17 - 20.15 = 0.02 g, correct to two decimal places.",
+    "b-35.answer": "(a) 2.34 kg (b) 0.02 g",
+    "b-36.question": "A boy writes m/m0 = (1 - v2)-1/2 and forgets where to put c. Where must c go for dimensional correctness?",
+    "b-36.options.0": "With v as v/c inside the bracket",
+    "b-36.options.1": "With m in numerator",
+    "b-36.options.2": "With m0 in denominator",
+    "b-36.options.3": "Nowhere, c is not needed",
+    "b-36.explanation": "v and c both have dimensions [L T-1], so v/c is dimensionless. The argument of the function must be dimensionless, and ratio of similar quantities is dimensionless.",
+    "b-37.problem": "The unit of length convenient on the atomic scale is known as an angstrom and is denoted by Å: 1 Å = 10-10 m. The size of a hydrogen atom is about 0.5 Å. What is the total atomic volume in m3 of a mole of hydrogen atoms?",
+    "b-37.steps.0.title": "Volume per atom",
+    "b-37.steps.0.detail": "Size = 0.5 Å = 0.5 × 10-10 m. Volume per atom = (0.5 × 10-10)3 = 1.25 × 10-31 m3.",
+    "b-37.steps.1.title": "Number per mole",
+    "b-37.steps.1.detail": "One mole contains 6.02214076 × 1023 elementary entities from the mole definition.",
+    "b-37.steps.2.title": "Total volume",
+    "b-37.steps.2.detail": "Total = 1.25 × 10-31 × 6.022 × 1023 = 7.5 × 10-8 m3.",
+    "b-37.answer": "7.5 × 10-8 m3",
+    "b-38.question": "One mole of an ideal gas at standard temperature and pressure occupies 22.4 L. Taking size of hydrogen molecule as about 1 Å, what is the ratio of molar volume to atomic volume of a mole of hydrogen?",
+    "b-38.explanation": "Molar volume = 22.4 L = 2.24 × 10-2 m3. Atomic volume = (1 × 10-10)3 × 6.022 × 1023 = 6.0 × 10-7 m3. Ratio = 2.24 × 10-2 / 6.0 × 10-7 = 3.7 × 104. The ratio is large because in a gas atoms are far apart and most of the volume is empty space between them.",
+    "b-39.question": "If you look out of a fast moving train, nearby trees seem to move rapidly opposite to the train but distant objects seem stationary. Why?",
+    "b-39.options.0": "Nearby objects move faster than the train",
+    "b-39.options.1": "Nearby objects change direction quickly relative to you, distant objects change direction very slowly",
+    "b-39.options.2": "Distant objects are stationary in space",
+    "b-39.options.3": "Light from distant objects is slower",
+    "b-39.explanation": "Apparent motion depends on how fast the direction to the object changes for the moving observer. Nearby objects change direction quickly, distant objects change direction slowly, so they seem to move with you or be stationary.",
+    "b-40.problem": "The Sun is a hot plasma with inner core temperature exceeding 107 K and outer surface about 6000 K. Expect the mass density of the Sun to be in the range of solids and liquids or gases? Check with mass of the Sun = 2.0 × 1030 kg, radius of the Sun = 7.0 × 108 m.",
+    "b-40.steps.0.title": "Volume of Sun",
+    "b-40.steps.0.detail": "Volume = (4/3) π r3 = (4/3) π (7.0 × 108)3 = 1.44 × 1027 m3.",
+    "b-40.steps.1.title": "Density",
+    "b-40.steps.1.detail": "Density = mass / volume = 2.0 × 1030 / 1.44 × 1027 = 1.4 × 103 kg m-3.",
+    "b-40.steps.2.title": "Compare range",
+    "b-40.steps.2.detail": "1.4 × 103 kg m-3 is in the range of solids and liquids, not gases, so the guess for solids and liquids range is correct.",
+    "b-40.answer": "1.4 × 103 kg m-3, in the range of solids and liquids",
+    "b-41.question": "What does dimensional analysis tell us about an equation?",
+    "b-41.options.0": "A dimensionally correct equation must be exact",
+    "b-41.options.1": "A dimensionally correct equation need not be exact, but a dimensionally wrong equation must be wrong",
+    "b-41.options.2": "Dimensional analysis gives all constants",
+    "b-41.options.3": "Dimensions can distinguish quantities with same dimensions",
+    "b-41.explanation": "If an equation fails the test it is proved wrong. If it passes, it is not proved right. Constants cannot be obtained and quantities with same dimensions cannot be distinguished.",
+    "ui.glossary_heading": "Glossary",
+    "b-00-meta.glossary.0.term": "unit",
+    "b-00-meta.glossary.0.definition": "A standard reference with which a physical quantity is compared.",
+    "b-00-meta.glossary.1.term": "base quantity",
+    "b-00-meta.glossary.1.definition": "A fundamental quantity chosen for a system of units, such as length, mass and time.",
+    "b-00-meta.glossary.2.term": "derived unit",
+    "b-00-meta.glossary.2.definition": "A unit formed as a combination of base units for a derived quantity.",
+    "b-00-meta.glossary.3.term": "significant figures",
+    "b-00-meta.glossary.3.definition": "Reliable digits plus the first uncertain digit in a measurement.",
+    "b-00-meta.glossary.4.term": "dimension",
+    "b-00-meta.glossary.4.definition": "Powers of base quantities that represent a physical quantity, written in square brackets.",
+    "b-00-meta.glossary.5.term": "dimensional formula",
+    "b-00-meta.glossary.5.definition": "Expression showing which base quantities represent the dimensions of a quantity.",
+    "b-00-meta.glossary.6.term": "order of magnitude",
+    "b-00-meta.glossary.6.definition": "The exponent b in a × 10b for an approximate estimate of a number.",
+    "b-00-meta.glossary.7.term": "principle of homogeneity",
+    "b-00-meta.glossary.7.definition": "Only quantities with the same dimensions can be added or subtracted.",
+    "ui.sources_footer": "Generated by the Zivon content factory. Sources are listed in the course index."
+  },
+  "untagged_text": [
+    "class-11-physics",
+    "1"
+  ],
+  "diagrams": [
+    "content/diagrams/class-11-physics/units-and-measurement/en/b-04-00.svg",
+    "content/diagrams/class-11-physics/units-and-measurement/en/b-17-01.svg"
+  ]
+}
