@@ -60,3 +60,8 @@ sources/cache/
 # --- local tool binaries (installed via curl; real copies live in /usr/local/bin) ---
 kubectl
 minikube-linux-amd64
+
+# --- concept build output / QA artifacts ---
+site/dist/
+/screenshots/
+*.shot.png
