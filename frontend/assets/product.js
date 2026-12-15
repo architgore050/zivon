@@ -637,13 +637,29 @@
      reads on lesson pages, so the choice follows the learner. */
   var LITE_KEY = "zivon.sahayak.prefs";
 
+  function autoLite() {
+    try {
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn) {
+        if (conn.saveData) return true;
+        var et = String(conn.effectiveType || "");
+        if (et === "2g" || et === "slow-2g") return true;
+      }
+      if (typeof navigator.deviceMemory === "number" && navigator.deviceMemory > 0 && navigator.deviceMemory <= 2) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
   function readLitePref() {
     try {
       var raw = window.localStorage && window.localStorage.getItem(LITE_KEY);
-      var prefs = raw ? JSON.parse(raw) : {};
-      return Boolean(prefs && prefs.lite);
+      var prefs = raw ? JSON.parse(raw) : null;
+      if (prefs && typeof prefs.lite === "boolean") return prefs.lite;
+      return autoLite();
     } catch (e) {
-      return false;
+      return autoLite();
     }
   }
 
