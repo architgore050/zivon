@@ -156,7 +156,8 @@ PASS · links, assets, blocks, locales, landmarks
 - The voice tutor is a **preview companion**, not a live tutor: real orb states + a
   labelled scripted sample. There is no STT, TTS backend or microphone capture. The orb's
   screen-reader-only button label remains English; visible state labels and hint are
-  localised.
+  localised. Site chrome (nav/footer/buttons) stays English; lesson chrome uses the i18n
+  `ui_strings`, and lesson bodies are fully localised.
 - App surfaces are **honest demos**: practice/tests grade real lesson checks in the
   browser, speaking shows a scripted explanation with no mic, progress/SWOT use labelled
   demo fixtures, admin shows build-generated data. Nothing is wired to the backend, no

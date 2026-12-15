@@ -1645,9 +1645,13 @@ def render_block(block: dict, ctx: dict) -> str:
         # The inline SVG is trusted repository content. Make it responsive and
         # give it a role if it has none; never inject it inside text content.
         svg = svg.replace("<svg", '<svg class="lesson-svg"', 1)
-        if "role=" not in svg.split(">", 1)[0]:
-            svg = svg.replace('<svg class="lesson-svg"', '<svg class="lesson-svg" role="img"', 1)
         caption = spec.get("caption", "")
+        head = svg.split(">", 1)[0]
+        if "role=" not in head:
+            svg = svg.replace('<svg class="lesson-svg"', '<svg class="lesson-svg" role="img"', 1)
+        if "aria-label" not in head and caption:
+            label = esc(caption if len(caption) <= 180 else caption[:177] + "…")
+            svg = svg.replace('<svg class="lesson-svg"', f'<svg class="lesson-svg" aria-label="{label}"', 1)
         return f"""
 <figure class="block block-diagram" id="{esc(block['id'])}" data-block-id="{esc(block['id'])}" data-block-type="diagram">
   <div class="diagram-frame">{svg}</div>
