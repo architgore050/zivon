@@ -232,3 +232,5 @@
   .runner__bar .btn:last-child { margin-left: 0; }
   .chart { padding: var(--s3); }
 }
+
+.runner__summary .micro, .runner__summary p { color: var(--text-dim); }
