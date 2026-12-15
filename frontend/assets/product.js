@@ -630,12 +630,108 @@
     show(root, true);
   }
 
+  /* ---- checkpoint reviews due (device-local, read-only) ------------------
+     The lesson pages write zivon.checkpoints.v1 in localStorage (see
+     ZivonCheckpoints in zivon.js). This strip only READS it so a learner can
+     find the chapters whose ideas are due. Guarded: private mode or a
+     corrupted value just hides the strip. No network, no writes. */
+  var REVIEW_STORAGE_KEY = "zivon.checkpoints.v1";
+
+  function readDueReviews() {
+    var raw = null;
+    try {
+      raw = window.localStorage ? window.localStorage.getItem(REVIEW_STORAGE_KEY) : null;
+    } catch (e) {
+      return null;
+    }
+    if (!raw) return null;
+    var data = null;
+    try { data = JSON.parse(raw); } catch (e) { return null; }
+    if (!data || data.v !== 1 || !data.checks || typeof data.checks !== "object") return null;
+    /* Spaced review can be paused on the lesson page; the strip must agree. */
+    if (data.settings && data.settings.intervals === false) return null;
+    var now = Date.now();
+    var byLesson = {};
+    Object.keys(data.checks).forEach(function (key) {
+      var rec = data.checks[key];
+      if (!rec || !rec.dueAt || rec.dueAt > now) return;
+      var lesson = rec.lessonHref || rec.lessonKey || key;
+      if (!byLesson[lesson]) {
+        byLesson[lesson] = {
+          href: text(rec.lessonHref),
+          title: text(rec.lessonTitle),
+          count: 0,
+          earliest: rec.dueAt
+        };
+      }
+      byLesson[lesson].count += 1;
+      if (rec.dueAt < byLesson[lesson].earliest) byLesson[lesson].earliest = rec.dueAt;
+    });
+    return Object.keys(byLesson).map(function (key) { return byLesson[key]; });
+  }
+
+  function sameLessonHref(a, b) {
+    function norm(value) {
+      var out = String(value || "").replace(/index\.html$/i, "").replace(/\/+$/, "");
+      if (out.charAt(0) !== "/") out = "/" + out;
+      return out;
+    }
+    return norm(a) === norm(b);
+  }
+
+  function initReviewStrip() {
+    var root = $("[data-review-strip]");
+    if (!root) return;
+    var due = readDueReviews();
+    if (!due || !due.length) {
+      show(root, false);
+      return;
+    }
+    var courses = readCourses();
+    var entries = courses ? courses.entries : [];
+    var list = $("[data-review-list]", root);
+    var count = $("[data-review-count]", root);
+    if (!list || !count) return;
+    var total = 0;
+    due.forEach(function (lesson) { total += lesson.count; });
+    due.sort(function (a, b) { return a.earliest - b.earliest; });
+    list.textContent = "";
+    var shown = 0;
+    due.forEach(function (lesson) {
+      var entry = null;
+      for (var i = 0; i < entries.length; i += 1) {
+        if (sameLessonHref(entries[i].href, lesson.href)) { entry = entries[i]; break; }
+      }
+      var href = entry ? lessonHref(entry) : lesson.href;
+      if (!href || href.charAt(0) !== "/") return;
+      var title = entry ? entry.title : lesson.title;
+      if (!title) return;
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = href;
+      a.className = "review-strip-link";
+      a.appendChild(document.createTextNode(title));
+      var n = document.createElement("span");
+      n.className = "review-strip-n";
+      n.textContent = lesson.count + (lesson.count === 1 ? " idea" : " ideas");
+      a.appendChild(n);
+      li.appendChild(a);
+      list.appendChild(li);
+      shown += 1;
+    });
+    if (!shown) { show(root, false); return; }
+    count.textContent = total + (total === 1 ? " idea is due" : " ideas are due") +
+      " in " + shown + (shown === 1 ? " chapter." : " chapters.");
+    show(root, true);
+  }
+
   function boot() {
     initMenus();
     initPen();
     initCatalogue();
     initClassPage();
     initCoverage();
+    initReviewStrip();
   }
 
   if (document.readyState === "loading") {
