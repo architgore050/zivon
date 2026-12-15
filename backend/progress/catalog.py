@@ -74,7 +74,7 @@ class CatalogueSnapshot:
 
 
 def catalogue_snapshot(
-    db: DatabaseEngine | None, frontend_dir: str = "frontend"
+    db: DatabaseEngine | None, frontend_dir: str = "content"
 ) -> CatalogueSnapshot:
     """Return the best available catalogue snapshot for progress display."""
     from_db = _from_database(db)

@@ -21,15 +21,13 @@ from typing import Any
 
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
-from fastapi.staticfiles import StaticFiles
-from fastapi.templating import Jinja2Templates
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from logging_manager import log_event
 from logging_manager.context import bind_from_headers, current_context
 
 from .auth import SESSION_COOKIE, AdminAuth
-from .cluster import cluster_available, factory_run_in_progress, job_log_tail, test_jobs
+from .cluster import factory_run_in_progress, job_log_tail, test_jobs
 from .product import (
     REPORT_CATEGORIES,
     REPORT_STATUSES,
@@ -39,7 +37,19 @@ from .product import (
 from .queries import LogStore, RunsArtifacts
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-TEMPLATES = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
+
+# The dashboard templates and static assets were removed with the legacy
+# frontend. Routes and data access stay; HTML views answer 410 until the new
+# frontend supplies its own renderer.
+_REMOVED_BODY = (
+    "<!doctype html>\n"
+    '<html lang="en">\n'
+    '<meta charset="utf-8">\n'
+    "<title>Interface removed</title>\n"
+    "<p>The legacy dashboard interface has been removed as part of the "
+    "frontend redesign. Its JSON health endpoint and backend data access are "
+    "unaffected.</p>\n"
+)
 
 # trigger-factory-run.sh renders the topic through sed into the Job template,
 # so the topic space is an ALLOWLIST, enforced here and in the script itself
@@ -142,11 +152,6 @@ def create_app() -> FastAPI:
     app = FastAPI(title="zivon-dashboard", docs_url=None, redoc_url=None)
     auth = AdminAuth()
     app.add_middleware(CorrelationMiddleware)
-    app.mount(
-        "/static",
-        StaticFiles(directory=str(Path(__file__).parent / "static")),
-        name="static",
-    )
 
     def _store() -> LogStore:
         return LogStore.from_env()
@@ -176,19 +181,8 @@ def create_app() -> FastAPI:
         status_code: int = 200,
         **context: Any,
     ) -> HTMLResponse:
-        base = {
-            "request": request,
-            "request_id": current_context().get("request_id"),
-            "grafana_url": _grafana_url(),
-            "csrf_token": auth.csrf_for(_session_id(request)) or "",
-            "store_error": store.error if store else None,
-            "cluster_up": cluster_available(),
-            "alert_count": len(context.get("alerts", [])),
-        }
-        base.update(context)
-        return TEMPLATES.TemplateResponse(
-            request, template, base, status_code=status_code
-        )
+        del request, template, store, status_code, context
+        return HTMLResponse(_REMOVED_BODY, status_code=410)
 
     # ------------------------------------------------------------- health
     @app.get("/healthz")

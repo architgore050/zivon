@@ -1,31 +1,25 @@
-"""Jinja2 environment and response helper for the server-rendered shell.
+"""Transitional response helper for the retired server-rendered shell.
 
-Every shell response is HTML, never JSON: these are pages a student reads.
-Headers are set here as well as in `docker/nginx.conf` so the backend is safe
-when reached directly in development, and the meta CSP mirrors the nginx app
-location for browsers that honour the tag first.
+The Jinja template environment and every template were removed with the legacy
+frontend. The HTML routes in ``web/routes`` are kept because they carry the
+route/guard wiring a future frontend will reuse, but they can no longer render
+a page. ``render_page`` therefore answers a clear ``410 Gone`` until the new
+frontend supplies its own renderer.
 
-Templates may not use inline `<script>`/`<style>` or DOM event attributes;
-`testing/backend/test_web_shell.py` enforces that contract. Islands ship as
-same-origin files under `frontend/assets/`.
+The CSP constants and ``page_headers`` remain as the security contract those
+routes will need again; ``csrf_field`` stays as the shared form helper.
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping
-from pathlib import Path
 from typing import Any, Final
 
 from fastapi import Request
 from fastapi.responses import HTMLResponse
-from fastapi.templating import Jinja2Templates
 from markupsafe import Markup
 
 from .context import ShellContext
-
-_TEMPLATES_DIR: Final[Path] = Path(__file__).resolve().parent / "templates"
-
-TEMPLATES: Final[Jinja2Templates] = Jinja2Templates(directory=str(_TEMPLATES_DIR))
 
 # The app shell is the only non-lesson surface allowed to call the same-origin
 # API (`connect-src 'self'`) because F3/F5/F6/F7 render small islands that
@@ -43,9 +37,18 @@ CSP_META: Final[str] = (
     "base-uri 'none'; form-action 'self'; object-src 'none'"
 )
 
+_REMOVED_BODY: Final[str] = (
+    "<!doctype html>\n"
+    '<html lang="en">\n'
+    '<meta charset="utf-8">\n'
+    "<title>Interface removed</title>\n"
+    "<p>The legacy HTML interface has been removed as part of the frontend "
+    "redesign. The JSON API under <code>/v1</code> is unaffected.</p>\n"
+)
+
 
 def csrf_field(token: str | None) -> Markup:
-    """Render the hidden CSRF input a future server-rendered form posts back.
+    """Render the hidden CSRF input a server-rendered form posts back.
 
     The value is escaped by `Markup.format`; the token itself is derived from
     the session by `AuthService.csrf_for`, never the raw cookie.
@@ -53,9 +56,6 @@ def csrf_field(token: str | None) -> Markup:
     if not token:
         return Markup("")
     return Markup('<input type="hidden" name="csrf_token" value="{}">').format(token)
-
-
-TEMPLATES.env.globals["csrf_field"] = csrf_field
 
 
 def page_headers() -> dict[str, str]:
@@ -77,41 +77,19 @@ def render_page(
     status_code: int = 200,
     extra: Mapping[str, Any] | None = None,
 ) -> HTMLResponse:
-    """Render a shell page with the shared context and private-page headers."""
-    config = getattr(request.app.state, "config", None)
-    release_tag = str(getattr(config, "release_tag", "") or "")
-    context: dict[str, Any] = {
-        # The copy is English until the UI-translation workstream lands. The
-        # student's saved language is shown as data, not claimed as markup.
-        "page_lang": "en",
-        "page_title": shell.page_title,
-        "shell_kind": shell.shell_kind,
-        "user": shell.user,
-        "csrf_token": shell.csrf_token,
-        "nav_items": shell.nav_items,
-        "active_nav": shell.active_nav,
-        "flash": shell.flash,
-        "error": shell.error,
-        "auth_available": shell.auth_available,
-        "csp_meta": CSP_META,
-        "release_tag": release_tag,
-    }
-    if extra:
-        context.update(extra)
-    response = TEMPLATES.TemplateResponse(
-        request,
-        template_name,
-        context=context,
-        status_code=status_code,
-        headers=page_headers(),
-    )
-    return response
+    """Answer the retired HTML surface with ``410 Gone``.
+
+    Kept signature-compatible so the route modules stay import-safe while the
+    new frontend is designed. ``template_name``, ``status_code`` and ``extra``
+    describe the old presentation and are intentionally ignored.
+    """
+    del request, template_name, shell, status_code, extra
+    return HTMLResponse(_REMOVED_BODY, status_code=410, headers=page_headers())
 
 
 __all__ = [
     "CSP_META",
     "CSP_POLICY",
-    "TEMPLATES",
     "csrf_field",
     "page_headers",
     "render_page",

@@ -191,7 +191,7 @@ class BackendConfig:
     cold_bucket_secondary: str = "zivon-cold-secondary"
     cold_staging_dir: str = "/tmp/zivon-cold-staging"
     runs_dir: str = "runs"
-    frontend_dir: str = "frontend"
+    frontend_dir: str = "content"
     voice_brain_transport: str = "gemini-direct"
     voice_brain_model: str = "gemma-4-26b-a4b-it"
     # Rate limits per minute per IP hash (backend-spec §8.3)
@@ -338,8 +338,8 @@ class BackendConfig:
             ).strip()
             or "/tmp/zivon-cold-staging",
             runs_dir=os.environ.get("ZIVON_RUNS_DIR", "runs").strip() or "runs",
-            frontend_dir=os.environ.get("ZIVON_FRONTEND_DIR", "frontend").strip()
-            or "frontend",
+            frontend_dir=os.environ.get("ZIVON_FRONTEND_DIR", "content").strip()
+            or "content",
             voice_brain_transport=os.environ.get(
                 "ZIVON_VOICE_BRAIN_TRANSPORT", "gemini-direct"
             ).strip()

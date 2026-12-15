@@ -125,13 +125,16 @@ def default_design_context(
     """
     root = repo_root or Path(__file__).resolve().parents[2]
     doctrine_path = root / "docs" / "frontend" / "design-doctrine.md"
-    if not doctrine_path.is_file():
-        raise FileNotFoundError(f"design doctrine not found at {doctrine_path}")
+    css_path = root / "frontend" / "assets" / "zivon.css"
+    if not doctrine_path.is_file() or not css_path.is_file():
+        # The legacy frontend doctrine and shell stylesheet were removed with
+        # the old presentation layer. Keep the artifact builder bootable: it
+        # runs without design material until the new frontend supplies one.
+        return ArtifactDesignContext(
+            doctrine_block="", palette_block="", doctrine_hash=doctrine_hash_of("")
+        )
     doctrine_text = doctrine_path.read_text(encoding="utf-8")
     sections = _doctrine_device_sections(doctrine_text)
-    css_path = root / "frontend" / "assets" / "zivon.css"
-    if not css_path.is_file():
-        raise FileNotFoundError(f"shell stylesheet not found at {css_path}")
     pairs = re.findall(
         r"(--[a-z][a-z0-9-]*)\s*:\s*([^;]+);",
         css_path.read_text(encoding="utf-8"),

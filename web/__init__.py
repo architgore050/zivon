@@ -1,14 +1,10 @@
-"""Server-rendered web shell for the Zivon consumer app (F0 foundation).
+"""HTML route layer for the Zivon consumer app.
 
-`web/` owns the FastAPI routers, the Jinja2 environment, and the shared
-templates that `/app/*` pages use. Feature workstreams add their routes and
-templates under this package (F2 auth, F3 dashboard/progress, F5 practice,
-F6 speaking, F7 tests/series); this module only mounts the shell.
-
-Public pages (landing, catalogue, lessons) stay static in `frontend/`. The
-shell renders the base Field Notes §1-§9 identity from F1's
-`frontend/assets/product.css` and never the §10 lesson devices
-(`docs/frontend/design-doctrine.md` §0).
+`web/` owns the FastAPI routers and the shared context/guard helpers that
+`/app/*` and auth pages use. The legacy Jinja templates and the old static
+frontend were removed in the frontend redesign; `render_page` answers
+``410 Gone`` until a new frontend supplies its own renderer. The routes and
+business logic stay so the new frontend can be wired to them.
 """
 
 from __future__ import annotations
