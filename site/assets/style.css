@@ -4426,7 +4426,7 @@ input[type="range"]:focus-visible {
 
 @media (max-width: 720px) {
   .page--lesson {
-    padding-bottom: 8.5rem;
+    padding-bottom: 15rem;
   }
   .voice-dock {
     position: fixed;
