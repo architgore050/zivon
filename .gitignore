@@ -60,3 +60,7 @@ sources/cache/
 # --- local tool binaries (installed via curl; real copies live in /usr/local/bin) ---
 kubectl
 minikube-linux-amd64
+
+# --- Katha concept build output ---
+site/dist/
+.qa/
