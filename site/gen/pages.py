@@ -631,6 +631,10 @@ def build_class_page(ctx: Context, klass: int) -> Page:
   <div><dt>Chapter tests</dt><dd>{'demo surface' if lessons else 'not built yet'}</dd></div>
   <div><dt>Languages</dt><dd>{'EN · हिं · Hinglish' if lessons else '—'}</dd></div>
 </dl>"""
+    list_heading = f"Class {klass} chapters"
+    if sections and "chapter" in sections[0][0].lower():
+        list_heading = sections[0][0]
+        sections = sections[1:]
     tabs = "".join(
         f'<li><a class="class-tab" href="{url_for(f"class-{k}-physics/", f"{slug}/index.html")}"'
         f'{" aria-current=\"page\"" if k == klass else ""}><span>Class {k}</span>'

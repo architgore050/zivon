@@ -75,6 +75,8 @@ FOOTER_COLUMNS = [
         ("Class 10", "class-10-physics/"),
         ("Class 11", "class-11-physics/"),
         ("Class 12", "class-12-physics/"),
+        ("हिन्दी hub", "hi/"),
+        ("Hinglish hub", "hi-Latn/"),
     ]),
     ("Practise", [
         ("Practice worksheet", "app/practice/"),
@@ -82,6 +84,7 @@ FOOTER_COLUMNS = [
         ("Tests & runner", "app/tests/"),
         ("Progress & SWOT", "app/progress/"),
         ("Study plan", "app/plan/"),
+        ("All app surfaces", "app/"),
     ]),
     ("The project", [
         ("About", "about/"),
