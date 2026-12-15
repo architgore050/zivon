@@ -520,6 +520,10 @@
     const skipShift = "script,style,svg,button,sup,sub,[data-ruled-skip]";
 
     function draw() {
+      /* Sahayak low-data mode: plain paper. Drawing ~900 rule segments is the
+         most likely jank source on a weak phone, so skip it entirely; the
+         settings switch dispatches resize when lite is turned off again. */
+      if (document.documentElement.classList.contains("zn-lite")) return;
       o.beforeDraw && o.beforeDraw();
       const row = px(paper, "var(--row)");
       normalize(paper, o.ref || "p", skipShift, row);
@@ -5215,6 +5219,7 @@
       skip: "script,style,svg,button,sup,sub,.zn-reveal,.zn-sim,.zn-check,[data-ruled-skip]"
     });
     ZivonShell.mount();
+    try { if (window.ZivonSahayak) window.ZivonSahayak.init(); } catch (e) {}
   });
 
   /* --------------- 10. Lesson shell (F4): app bar, chapter drawer, ---------
@@ -6664,4 +6669,828 @@
     }
   };
   window.ZivonShell = ZivonShell;
+
+  /* --------------- 11. Sahayak enhancements (concept C) -------------------
+     "Sahayak" = a patient bilingual study companion on a weak phone.
+     This layer is additive on top of the generated lesson page:
+     - no lesson node is removed or rewritten; every injected node is marked
+       [data-ruled-skip] and carries a data-zn-sahayak* guard flag;
+     - idempotent: each feature checks its own guard before mounting;
+     - fail open: init runs every feature in its own try/catch, so a broken
+       enhancement can never take the lesson text down;
+     - no autoplay, no new network calls (listen-along reuses the narration
+       audio already listed in manifest.json), no inline styles/scripts
+       (the lesson CSP is `style-src 'self'; script-src 'self'`).
+     Features: language-continuity anchor, listen-along (per section, speed,
+     read-from-here, current-block highlight, speechSynthesis fallback),
+     floating glossary, low-data mode with a persisted manual switch, and the
+     voice-dock state machine / 56 px push-to-talk surface.
+     ----------------------------------------------------------------------- */
+  var ZivonSahayak = (function () {
+    "use strict";
+
+    var PREFS_KEY = "zivon.sahayak.prefs";
+    var POS_KEY = "zivon.sahayak.anchor";
+    var RATES = [0.75, 1, 1.25];
+    var state = {
+      inited: false,
+      lite: false,
+      listenMounted: false,
+      langTimer: null
+    };
+
+    var COPY = {
+      en: {
+        listen: "Listen along",
+        pause: "Pause",
+        resume: "Resume",
+        fromHere: "Read from here",
+        reading: "Reading aloud",
+        glossary: "Glossary",
+        close: "Close",
+        settings: "Reading settings",
+        lowData: "Low-data mode",
+        lowDataHint: "Plain paper, fewer effects. Saved on this device.",
+        on: "On",
+        off: "Off",
+        voiceIdle: "Voice idle",
+        voiceReady: "Voice ready",
+        voiceListening: "Listening…",
+        voiceThinking: "Thinking…",
+        voiceSpeaking: "Speaking…",
+        stop: "Stop",
+        voiceUnavailable: "Voice isn't available here. Type your doubt below.",
+        audioUnavailable: "Narration isn't available right now.",
+        noTerms: "No glossary terms on this page."
+      },
+      hi: {
+        listen: "साथ में सुनें",
+        pause: "रोकें",
+        resume: "फिर सुनें",
+        fromHere: "यहाँ से पढ़ें",
+        reading: "पढ़कर सुनाया जा रहा है",
+        glossary: "शब्दावली",
+        close: "बंद करें",
+        settings: "पढ़ने की सेटिंग",
+        lowData: "कम डेटा मोड",
+        lowDataHint: "सादा कागज़, कम एनिमेशन। इस फ़ोन पर याद रहेगा।",
+        on: "चालू",
+        off: "बंद",
+        voiceIdle: "आवाज़ बंद",
+        voiceReady: "आवाज़ तैयार",
+        voiceListening: "सुन रहे हैं…",
+        voiceThinking: "सोच रहे हैं…",
+        voiceSpeaking: "बोल रहे हैं…",
+        stop: "रोकें",
+        voiceUnavailable: "यहाँ आवाज़ उपलब्ध नहीं है। नीचे अपना सवाल लिखें।",
+        audioUnavailable: "सुनाने की सुविधा अभी उपलब्ध नहीं है।",
+        noTerms: "इस पेज पर शब्दावली नहीं है।"
+      },
+      "hi-Latn": {
+        listen: "Saath mein sunein",
+        pause: "Rokein",
+        resume: "Phir sunein",
+        fromHere: "Yahan se padhein",
+        reading: "Padhkar sunaya ja raha hai",
+        glossary: "Shabdavali",
+        close: "Band karein",
+        settings: "Padhne ki setting",
+        lowData: "Kam data mode",
+        lowDataHint: "Saada kaagaz, kam animation. Is phone par yaad rahega.",
+        on: "On",
+        off: "Off",
+        voiceIdle: "Awaaz band",
+        voiceReady: "Awaaz taiyaar",
+        voiceListening: "Sun rahe hain…",
+        voiceThinking: "Soch rahe hain…",
+        voiceSpeaking: "Bol rahe hain…",
+        stop: "Rokein",
+        voiceUnavailable: "Yahan awaaz uplabdh nahi hai. Neeche apna sawaal likhein.",
+        audioUnavailable: "Sunane ki suvidha abhi uplabdh nahi hai.",
+        noTerms: "Is page par shabdavali nahi hai."
+      }
+    };
+
+    function lang() {
+      var raw = String((document.documentElement && document.documentElement.lang) || "en");
+      if (/^hi-latn/i.test(raw)) return "hi-Latn";
+      if (/^hi\b/i.test(raw)) return "hi";
+      return "en";
+    }
+
+    function t(key) {
+      var set = COPY[lang()] || COPY.en;
+      return set[key] || COPY.en[key] || key;
+    }
+
+    function lessonPage() {
+      return document.querySelector(".zn-page:not(.zn-home)");
+    }
+
+    /* ------------------------------ storage ------------------------------ */
+    function readPrefs() {
+      try {
+        var raw = window.localStorage && window.localStorage.getItem(PREFS_KEY);
+        var obj = raw ? JSON.parse(raw) : {};
+        return obj && typeof obj === "object" ? obj : {};
+      } catch (e) { return {}; }
+    }
+
+    function writePrefs(patch) {
+      var prefs = readPrefs();
+      Object.keys(patch || {}).forEach(function (k) { prefs[k] = patch[k]; });
+      try { window.localStorage && window.localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+      return prefs;
+    }
+
+    /* --------------------------- low-data mode --------------------------- */
+    function autoLite() {
+      try {
+        var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn) {
+          if (conn.saveData) return true;
+          var et = String(conn.effectiveType || "");
+          if (et === "2g" || et === "slow-2g") return true;
+        }
+        if (typeof navigator.deviceMemory === "number" && navigator.deviceMemory > 0 && navigator.deviceMemory <= 2) {
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    function isLite() {
+      var prefs = readPrefs();
+      if (typeof prefs.lite === "boolean") return prefs.lite;
+      return autoLite();
+    }
+
+    function applyLite(on, persist) {
+      state.lite = Boolean(on);
+      document.documentElement.classList.toggle("zn-lite", state.lite);
+      document.documentElement.setAttribute("data-zn-lite", state.lite ? "on" : "off");
+      if (persist) writePrefs({ lite: state.lite });
+      var input = document.querySelector(".zn-sahayak-lite-input");
+      if (input) input.checked = state.lite;
+      var value = document.querySelector(".zn-sahayak-lite-value");
+      if (value) value.textContent = state.lite ? t("on") : t("off");
+      if (!state.lite) {
+        /* Let the ruled-paper tool redraw after the lite flag is lifted. */
+        try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+      }
+      return state.lite;
+    }
+
+    /* ------------------------- reading settings -------------------------- */
+    function mountSettings() {
+      if (!lessonPage() || document.querySelector(".zn-sahayak-settings")) return;
+      var details = document.createElement("details");
+      details.className = "zn-sahayak-settings";
+      details.setAttribute("data-ruled-skip", "true");
+      var summary = document.createElement("summary");
+      summary.className = "zn-sahayak-fab-btn zn-sahayak-settings-summary";
+      summary.textContent = "Aa";
+      summary.setAttribute("aria-label", t("settings"));
+      summary.setAttribute("title", t("settings"));
+
+      var panel = document.createElement("div");
+      panel.className = "zn-sahayak-settings-panel";
+      var label = document.createElement("label");
+      label.className = "zn-sahayak-lite-label";
+      var input = document.createElement("input");
+      input.type = "checkbox";
+      input.className = "zn-sahayak-lite-input";
+      input.checked = state.lite;
+      var labelText = document.createElement("span");
+      labelText.textContent = t("lowData");
+      var value = document.createElement("span");
+      value.className = "zn-sahayak-lite-value";
+      value.textContent = state.lite ? t("on") : t("off");
+      label.appendChild(input);
+      label.appendChild(labelText);
+      label.appendChild(value);
+      var hint = document.createElement("p");
+      hint.className = "zn-sahayak-settings-hint";
+      hint.textContent = t("lowDataHint");
+      panel.appendChild(label);
+      panel.appendChild(hint);
+      details.appendChild(summary);
+      details.appendChild(panel);
+      document.body.appendChild(details);
+      input.addEventListener("change", function () { applyLite(input.checked, true); });
+    }
+
+    /* --------------------- floating glossary companion ------------------- */
+    function mountGlossary() {
+      if (document.querySelector(".zn-sahayak-glossary-btn")) return;
+      var gloss = document.querySelector(".zn-page:not(.zn-home) .zn-glossary");
+      if (!gloss) return;
+      var terms = gloss.querySelectorAll("dt");
+      var defs = gloss.querySelectorAll("dd");
+      if (!terms.length) return;
+
+      var dlgId = "zn-sahayak-glossary";
+      var dlg = document.createElement("dialog");
+      dlg.className = "zn-sahayak-glossary-dialog";
+      dlg.id = dlgId;
+      dlg.setAttribute("aria-labelledby", dlgId + "-title");
+      var head = document.createElement("div");
+      head.className = "zn-sahayak-glossary-head";
+      var title = document.createElement("h2");
+      title.id = dlgId + "-title";
+      title.className = "zn-sahayak-glossary-title";
+      title.textContent = t("glossary");
+      var close = document.createElement("button");
+      close.type = "button";
+      close.className = "zn-sahayak-glossary-close";
+      close.textContent = "×";
+      close.setAttribute("aria-label", t("close"));
+      head.appendChild(title);
+      head.appendChild(close);
+
+      var list = document.createElement("dl");
+      list.className = "zn-sahayak-glossary-list";
+      for (var i = 0; i < terms.length; i++) {
+        var dt = document.createElement("dt");
+        dt.textContent = (terms[i].textContent || "").trim();
+        var dd = document.createElement("dd");
+        dd.textContent = defs[i] ? (defs[i].textContent || "").trim() : "";
+        list.appendChild(dt);
+        list.appendChild(dd);
+      }
+      dlg.appendChild(head);
+      dlg.appendChild(list);
+
+      var wrap = document.createElement("div");
+      wrap.className = "zn-sahayak-fab zn-sahayak-fab-glossary";
+      wrap.setAttribute("data-ruled-skip", "true");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "zn-sahayak-fab-btn zn-sahayak-glossary-btn";
+      btn.textContent = t("glossary");
+      btn.setAttribute("aria-haspopup", "dialog");
+      btn.setAttribute("aria-controls", dlgId);
+      wrap.appendChild(btn);
+      document.body.appendChild(wrap);
+      document.body.appendChild(dlg);
+
+      function openGlossary() {
+        if (typeof dlg.showModal === "function") {
+          if (!dlg.open) dlg.showModal();
+        } else {
+          dlg.setAttribute("open", "");
+        }
+      }
+      btn.addEventListener("click", openGlossary);
+      close.addEventListener("click", function () {
+        if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+        try { btn.focus(); } catch (e) {}
+      });
+      dlg.addEventListener("click", function (ev) {
+        if (ev.target === dlg) {
+          if (typeof dlg.close === "function") dlg.close(); else dlg.removeAttribute("open");
+        }
+      });
+    }
+
+    /* ------------------- language continuity (anchor) -------------------- */
+    function lessonBase() {
+      return String(window.location.pathname || "/")
+        .replace(/\/(hi|hi-Latn)\/?$/, "/")
+        .replace(/\/index\.html?$/i, "/");
+    }
+
+    function currentSection() {
+      var sections = document.querySelectorAll(".zn-page:not(.zn-home) .zn-section");
+      var best = null;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= 140) best = sections[i];
+      }
+      return best;
+    }
+
+    function rememberAnchor() {
+      var sec = currentSection();
+      if (!sec && !lessonPage()) return;
+      try {
+        window.sessionStorage.setItem(POS_KEY, JSON.stringify({
+          key: lessonBase(),
+          sec: sec ? sec.id : null,
+          y: window.scrollY || window.pageYOffset || 0,
+          ts: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function restoreAnchor() {
+      var raw = null;
+      try { raw = window.sessionStorage.getItem(POS_KEY); } catch (e) { return; }
+      if (!raw) return;
+      var data = null;
+      try { data = JSON.parse(raw); } catch (e) { return; }
+      try { window.sessionStorage.removeItem(POS_KEY); } catch (e) {}
+      if (!data || data.key !== lessonBase()) return;
+      if (Date.now() - data.ts > 120000) return;
+      if (window.location.hash) return;
+      setTimeout(function () {
+        var target = data.sec ? document.getElementById(data.sec) : null;
+        if (target) {
+          target.scrollIntoView({ block: "start", behavior: "auto" });
+        } else if (typeof data.y === "number") {
+          window.scrollTo(0, data.y);
+        }
+      }, 80);
+    }
+
+    function wireAnchorMemory() {
+      document.addEventListener("click", function (ev) {
+        var target = ev.target;
+        if (!target || typeof target.closest !== "function") return;
+        var chip = target.closest(".zn-lang-row .zn-chip, .zn-dock-lang-option");
+        if (!chip || chip.getAttribute("aria-disabled") === "true") return;
+        rememberAnchor();
+      }, true);
+    }
+
+    /* --------------------------- listen-along ---------------------------- */
+    var listen = {
+      mf: null,
+      audio: null,
+      queue: [],
+      index: 0,
+      playing: false,
+      paused: false,
+      rate: 1,
+      sourceSection: null,
+      currentEl: null
+    };
+
+    function hasTTS() {
+      return ("speechSynthesis" in window) && typeof window.SpeechSynthesisUtterance === "function";
+    }
+
+    function narrationLang() {
+      return (listen.mf && listen.mf.narration && listen.mf.narration.lang) || "en";
+    }
+
+    function audioAllowed() {
+      var saved = getSavedLang();
+      return saved === "en" || narrationLang() === saved;
+    }
+
+    function audioUrl(info) {
+      var p = String((info && info.path) || "").trim();
+      if (!p) return "";
+      if (p.charAt(0) === "/") return p;
+      if (p.indexOf("frontend/audio/") === 0) return "/" + p.slice("frontend/".length);
+      if (p.indexOf("audio/") === 0) return "/" + p;
+      return p;
+    }
+
+    function textOf(el) {
+      var clone = el.cloneNode(true);
+      clone.querySelectorAll(
+        "button, input, select, textarea, .zn-sahayak-listen, .zn-read-aloud-wrap, .zn-read-aloud-progress, .zn-sr-only, svg, .zn-untranslated-notice, .zn-check-feedback, .zn-check-why"
+      ).forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+      return (clone.textContent || "").replace(/\s+/g, " ").trim();
+    }
+
+    function blocksOf(sec) {
+      return Array.prototype.slice.call(sec.querySelectorAll("[data-block-type]"));
+    }
+
+    function audioItemsFor(sec) {
+      var out = [];
+      if (!listen.mf || !listen.mf.narration || !listen.mf.narration.available) return out;
+      if (!audioAllowed()) return out;
+      var map = listen.mf.narration.blocks || {};
+      blocksOf(sec).forEach(function (el) {
+        var info = map[el.id];
+        var url = info && info.available ? audioUrl(info) : "";
+        if (url) out.push({ el: el, mode: "audio", url: url, text: textOf(el) });
+      });
+      return out;
+    }
+
+    function ttsItemsFor(sec) {
+      var out = [];
+      if (!hasTTS()) return out;
+      blocksOf(sec).forEach(function (el) {
+        var txt = textOf(el);
+        if (txt.length > 12) out.push({ el: el, mode: "tts", text: txt });
+      });
+      return out;
+    }
+
+    function itemsFor(sec) {
+      var audio = audioItemsFor(sec);
+      if (audio.length) return audio;
+      return ttsItemsFor(sec);
+    }
+
+    function hasReadable(sec) {
+      return audioItemsFor(sec).length > 0 || hasTTS();
+    }
+
+    function sectionsFrom(sec) {
+      var all = Array.prototype.slice.call(document.querySelectorAll(".zn-page:not(.zn-home) .zn-section"));
+      var start = all.indexOf(sec);
+      return start === -1 ? [sec] : all.slice(start);
+    }
+
+    function ensureAudio() {
+      if (listen.audio) return listen.audio;
+      var audio = document.createElement("audio");
+      audio.preload = "none";
+      audio.className = "zn-sahayak-audio";
+      audio.setAttribute("aria-hidden", "true");
+      audio.addEventListener("ended", nextItem);
+      audio.addEventListener("error", function () {
+        var item = listen.queue[listen.index];
+        if (item && item.mode === "audio" && hasTTS() && item.text) {
+          item.mode = "tts";
+          playItem(item);
+        } else {
+          nextItem();
+        }
+      });
+      document.body.appendChild(audio);
+      listen.audio = audio;
+      return audio;
+    }
+
+    function highlight(el) {
+      if (listen.currentEl === el) return;
+      if (listen.currentEl) listen.currentEl.classList.remove("zn-sahayak-reading");
+      listen.currentEl = el || null;
+      if (listen.currentEl) listen.currentEl.classList.add("zn-sahayak-reading");
+    }
+
+    function speechLang() {
+      var l = lang();
+      if (l === "hi") return "hi-IN";
+      if (l === "hi-Latn") return "en-IN";
+      return "en-IN";
+    }
+
+    function playItem(item) {
+      if (!item) return stopListen();
+      highlight(item.el);
+      updateListenButtons();
+      if (item.mode === "audio") {
+        var audio = ensureAudio();
+        audio.src = item.url;
+        audio.playbackRate = listen.rate;
+        listen.paused = false;
+        var p = audio.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () {
+            if (hasTTS() && item.text) { item.mode = "tts"; playItem(item); }
+            else nextItem();
+          });
+        }
+        return;
+      }
+      if (!hasTTS()) return nextItem();
+      try {
+        window.speechSynthesis.cancel();
+        var u = new window.SpeechSynthesisUtterance(item.text || "");
+        u.lang = speechLang();
+        u.rate = listen.rate;
+        u.onend = nextItem;
+        u.onerror = nextItem;
+        listen.paused = false;
+        window.speechSynthesis.speak(u);
+      } catch (e) { nextItem(); }
+    }
+
+    function nextItem() {
+      if (!listen.playing || listen.paused) return;
+      listen.index += 1;
+      if (listen.index >= listen.queue.length) return stopListen();
+      playItem(listen.queue[listen.index]);
+    }
+
+    function startQueue(items, sourceSec) {
+      if (!items.length) return;
+      stopListen(true);
+      listen.queue = items;
+      listen.index = 0;
+      listen.playing = true;
+      listen.sourceSection = sourceSec || null;
+      playItem(items[0]);
+    }
+
+    function pauseListen() {
+      if (!listen.playing) return;
+      listen.paused = true;
+      try {
+        if (listen.queue[listen.index] && listen.queue[listen.index].mode === "tts" && hasTTS()) {
+          window.speechSynthesis.pause();
+        } else if (listen.audio) {
+          listen.audio.pause();
+        }
+      } catch (e) {}
+      updateListenButtons();
+    }
+
+    function resumeListen() {
+      if (!listen.playing || !listen.paused) return;
+      listen.paused = false;
+      try {
+        if (listen.queue[listen.index] && listen.queue[listen.index].mode === "tts" && hasTTS()) {
+          window.speechSynthesis.resume();
+        } else if (listen.audio) {
+          listen.audio.play();
+        }
+      } catch (e) {}
+      updateListenButtons();
+    }
+
+    function stopListen(silent) {
+      listen.playing = false;
+      listen.paused = false;
+      listen.queue = [];
+      listen.index = 0;
+      listen.sourceSection = null;
+      try {
+        if (hasTTS()) window.speechSynthesis.cancel();
+        if (listen.audio) {
+          listen.audio.pause();
+          listen.audio.removeAttribute("src");
+        }
+      } catch (e) {}
+      highlight(null);
+      updateListenButtons();
+      if (!silent) return;
+    }
+
+    function speedLabel() {
+      return (listen.rate === 1 ? "1" : String(listen.rate)) + "×";
+    }
+
+    function cycleRate() {
+      var idx = RATES.indexOf(listen.rate);
+      listen.rate = RATES[(idx + 1) % RATES.length];
+      if (listen.audio) listen.audio.playbackRate = listen.rate;
+      document.querySelectorAll(".zn-sahayak-speed").forEach(function (b) {
+        b.textContent = speedLabel();
+      });
+    }
+
+    function updateListenButtons() {
+      document.querySelectorAll(".zn-sahayak-play").forEach(function (btn) {
+        var secId = btn.getAttribute("data-section-id");
+        var active = listen.playing && listen.sourceSection && listen.sourceSection.id === secId;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.textContent = active ? (listen.paused ? t("resume") : t("pause")) : t("listen");
+      });
+      document.querySelectorAll(".zn-sahayak-speed").forEach(function (b) { b.textContent = speedLabel(); });
+    }
+
+    function buildListenBar(sec) {
+      var bar = document.createElement("div");
+      bar.className = "zn-sahayak-listen";
+      bar.setAttribute("data-ruled-skip", "true");
+      bar.setAttribute("role", "group");
+      bar.setAttribute("aria-label", t("reading"));
+
+      var play = document.createElement("button");
+      play.type = "button";
+      play.className = "zn-sahayak-listen-btn zn-sahayak-play";
+      play.setAttribute("data-section-id", sec.id);
+      play.setAttribute("aria-pressed", "false");
+      play.textContent = t("listen");
+
+      var speed = document.createElement("button");
+      speed.type = "button";
+      speed.className = "zn-sahayak-listen-btn zn-sahayak-speed";
+      speed.setAttribute("aria-label", "Speed");
+      speed.textContent = speedLabel();
+
+      var here = document.createElement("button");
+      here.type = "button";
+      here.className = "zn-sahayak-listen-btn zn-sahayak-from-here";
+      here.textContent = t("fromHere");
+
+      play.addEventListener("click", function () {
+        if (listen.playing && listen.sourceSection === sec) {
+          if (listen.paused) resumeListen(); else pauseListen();
+          return;
+        }
+        startQueue(itemsFor(sec), sec);
+      });
+      speed.addEventListener("click", cycleRate);
+      here.addEventListener("click", function () {
+        var items = [];
+        sectionsFrom(sec).forEach(function (s) { items = items.concat(itemsFor(s)); });
+        startQueue(items, sec);
+      });
+
+      bar.appendChild(play);
+      bar.appendChild(speed);
+      bar.appendChild(here);
+      sec.insertBefore(bar, sec.firstChild);
+      return bar;
+    }
+
+    function mountListenAlong() {
+      var lesson = lessonPage();
+      if (!lesson) return;
+      var anyAudio = false;
+      if (listen.mf && listen.mf.narration && listen.mf.narration.available && listen.mf.narration.blocks) {
+        anyAudio = Object.keys(listen.mf.narration.blocks).some(function (k) { return document.getElementById(k); });
+      }
+      if (!anyAudio && !hasTTS()) return; /* hide gracefully */
+      lesson.querySelectorAll(".zn-section").forEach(function (sec) {
+        if (sec.querySelector("[data-zn-sahayak-listen]")) return;
+        if (!hasReadable(sec)) return;
+        var bar = buildListenBar(sec);
+        bar.setAttribute("data-zn-sahayak-listen", "true");
+      });
+      state.listenMounted = true;
+      updateListenButtons();
+    }
+
+    function watchManifest() {
+      if (window.__ZIVON_MANIFEST__) {
+        listen.mf = window.__ZIVON_MANIFEST__;
+        mountListenAlong();
+        return;
+      }
+      var tries = 0;
+      var timer = setInterval(function () {
+        if (window.__ZIVON_MANIFEST__) {
+          clearInterval(timer);
+          listen.mf = window.__ZIVON_MANIFEST__;
+          try { mountListenAlong(); } catch (e) {}
+        } else if (++tries > 40) {
+          clearInterval(timer);
+          try { mountListenAlong(); } catch (e) {}
+        }
+      }, 250);
+    }
+
+    /* ------------------- voice dock: state machine ----------------------- */
+    function voiceLabelFor(st) {
+      if (st === "listening") return t("voiceListening");
+      if (st === "thinking" || st === "endpointing" || st === "reconnecting") return t("voiceThinking");
+      if (st === "speaking" || st === "speaking_text") return t("voiceSpeaking");
+      if (st === "ready") return t("voiceReady");
+      return t("voiceIdle");
+    }
+
+    function updateVoiceState(region) {
+      if (!region) return;
+      var row = region.querySelector(".zn-sahayak-voice-state");
+      if (!row) return;
+      var st = region.getAttribute("data-agent-state") || "idle";
+      row.setAttribute("data-state", st);
+      var label = row.querySelector(".zn-sahayak-voice-label");
+      if (label) label.textContent = voiceLabelFor(st);
+      var stop = row.querySelector(".zn-sahayak-stop");
+      if (stop) {
+        stop.hidden = !(st === "listening" || st === "thinking" || st === "endpointing" || st === "speaking" || st === "speaking_text");
+      }
+      var ptt = region.querySelector(".zn-sahayak-ptt");
+      if (ptt) ptt.setAttribute("data-voice-state", st);
+    }
+
+    function enhanceDock(region) {
+      if (!region) return;
+      var sheet = region.querySelector(".zn-dock-sheet");
+      if (!sheet) return;
+      var sheetMic = region.querySelector(".zn-dock-mic-sheet");
+      var stripMic = region.querySelector(".zn-dock-mic-strip");
+      if (sheetMic) sheetMic.classList.add("zn-sahayak-ptt");
+      if (stripMic) stripMic.classList.add("zn-sahayak-ptt-secondary");
+      if (region.getAttribute("data-zn-sahayak") === "true") {
+        updateVoiceState(region);
+        return;
+      }
+      region.setAttribute("data-zn-sahayak", "true");
+
+      var row = document.createElement("div");
+      row.className = "zn-sahayak-voice-state";
+      row.setAttribute("data-state", "idle");
+      row.setAttribute("role", "group");
+      row.setAttribute("aria-label", "Voice state");
+      var dot = document.createElement("span");
+      dot.className = "zn-sahayak-voice-dot";
+      dot.setAttribute("aria-hidden", "true");
+      var label = document.createElement("span");
+      label.className = "zn-sahayak-voice-label";
+      label.setAttribute("aria-live", "polite");
+      label.textContent = t("voiceIdle");
+      var stop = document.createElement("button");
+      stop.type = "button";
+      stop.className = "zn-sahayak-stop";
+      stop.textContent = t("stop");
+      stop.hidden = true;
+      stop.addEventListener("click", function () {
+        if (sheetMic) sheetMic.click();
+      });
+      row.appendChild(dot);
+      row.appendChild(label);
+      row.appendChild(stop);
+
+      var hasMicApi = Boolean(
+        (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) ||
+        navigator.getUserMedia || navigator.webkitGetUserMedia || navigator.mozGetUserMedia
+      );
+      var hasSocket = typeof window.WebSocket === "function";
+      if (!hasMicApi || !hasSocket) {
+        region.setAttribute("data-voice-unavailable", "true");
+        if (sheetMic) sheetMic.disabled = true;
+        if (stripMic) stripMic.disabled = true;
+        var note = document.createElement("p");
+        note.className = "zn-sahayak-voice-fallback";
+        note.textContent = t("voiceUnavailable");
+        row.appendChild(note);
+      }
+
+      var composer = sheet.querySelector(".zn-dock-composer");
+      if (composer && composer.parentNode) composer.parentNode.insertBefore(row, composer);
+      else sheet.appendChild(row);
+
+      if (typeof MutationObserver === "function") {
+        new MutationObserver(function () { updateVoiceState(region); })
+          .observe(region, { attributes: true, attributeFilter: ["data-agent-state"] });
+      }
+      updateVoiceState(region);
+    }
+
+    function wireDock() {
+      if (!window.ZivonVoiceDock || window.ZivonVoiceDock.__sahayakWrapped) return;
+      var original = window.ZivonVoiceDock.lazyMount;
+      window.ZivonVoiceDock.lazyMount = function () {
+        var result = original.apply(this, arguments);
+        try { enhanceDock((result && result.region) || document.querySelector(".zn-voice-dock-region")); } catch (e) {}
+        return result;
+      };
+      window.ZivonVoiceDock.__sahayakWrapped = true;
+    }
+
+    /* ------------------------------ labels ------------------------------- */
+    function refreshLabels() {
+      document.querySelectorAll(".zn-sahayak-play").forEach(function (btn) {
+        if (btn.getAttribute("aria-pressed") !== "true") btn.textContent = t("listen");
+      });
+      document.querySelectorAll(".zn-sahayak-from-here").forEach(function (b) { b.textContent = t("fromHere"); });
+      var summary = document.querySelector(".zn-sahayak-settings-summary");
+      if (summary) { summary.setAttribute("aria-label", t("settings")); summary.title = t("settings"); }
+      var hint = document.querySelector(".zn-sahayak-settings-hint");
+      if (hint) hint.textContent = t("lowDataHint");
+      var g = document.querySelector(".zn-sahayak-glossary-btn");
+      if (g) g.textContent = t("glossary");
+      var gc = document.querySelector(".zn-sahayak-glossary-close");
+      if (gc) gc.setAttribute("aria-label", t("close"));
+      var gt = document.querySelector(".zn-sahayak-glossary-title");
+      if (gt) gt.textContent = t("glossary");
+      var region = document.querySelector(".zn-voice-dock-region");
+      if (region) updateVoiceState(region);
+    }
+
+    function watchLang() {
+      if (typeof MutationObserver !== "function") return;
+      new MutationObserver(function () {
+        clearTimeout(state.langTimer);
+        state.langTimer = setTimeout(refreshLabels, 60);
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+
+    /* ------------------------------- init -------------------------------- */
+    function init() {
+      if (state.inited) return { idempotent: true };
+      state.inited = true;
+      document.documentElement.setAttribute("data-zn-sahayak", "on");
+      var steps = {};
+      try { steps.lite = applyLite(isLite(), false); } catch (e) { steps.lite = false; }
+      if (!lessonPage()) return steps;
+      try { mountSettings(); } catch (e) { steps.settings = String(e); }
+      try { mountGlossary(); } catch (e) { steps.glossary = String(e); }
+      try { wireAnchorMemory(); restoreAnchor(); } catch (e) { steps.anchor = String(e); }
+      try { wireDock(); enhanceDock(document.querySelector(".zn-voice-dock-region")); } catch (e) { steps.dock = String(e); }
+      try { watchManifest(); } catch (e) { steps.listen = String(e); }
+      try { watchLang(); } catch (e) {}
+      /* Starting the per-block read-aloud control stops listen-along, so the
+         two audio paths can never talk over each other. */
+      document.addEventListener("click", function (ev) {
+        var target = ev.target;
+        if (target && typeof target.closest === "function" && target.closest(".zn-read-aloud-btn")) {
+          stopListen(true);
+        }
+      }, true);
+      return steps;
+    }
+
+    return {
+      init: init,
+      isLite: function () { return state.lite; },
+      setLite: function (on) { return applyLite(on, true); },
+      getListenState: function () { return { playing: listen.playing, paused: listen.paused, rate: listen.rate, index: listen.index, total: listen.queue.length }; },
+      stopListen: function () { stopListen(true); }
+    };
+  })();
+  window.ZivonSahayak = ZivonSahayak;
 })();
