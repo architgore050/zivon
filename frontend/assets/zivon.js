@@ -7041,6 +7041,16 @@
     clone.querySelectorAll("[data-element-id]").forEach(function (n) { n.removeAttribute("data-element-id"); });
     clone.querySelectorAll(".zn-cp-confidence, .zn-cp-explain, .zn-cp-calibration").forEach(function (n) { n.remove(); });
     clone.querySelectorAll("[name]").forEach(function (n) { n.setAttribute("name", n.getAttribute("name") + "-cp" + seq); });
+    /* Start each review item from a blank answer: cloning an already-answered
+       fieldset copies the live checked/value state, which would reveal the
+       learner's earlier choice instead of asking them to recall it. */
+    clone.querySelectorAll("input").forEach(function (n) {
+      var type = (n.getAttribute("type") || "text").toLowerCase();
+      if (type === "radio" || type === "checkbox") n.checked = false;
+      else if (type !== "hidden" && type !== "button" && type !== "submit") n.value = "";
+    });
+    clone.querySelectorAll("textarea").forEach(function (n) { n.value = ""; });
+    clone.querySelectorAll("select").forEach(function (n) { n.selectedIndex = 0; });
     var fb = clone.querySelector(".zn-check-feedback");
     if (fb) { fb.textContent = ""; fb.className = "zn-check-feedback"; }
     var why = clone.querySelector(".zn-check-why");

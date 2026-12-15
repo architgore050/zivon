@@ -648,6 +648,8 @@
     var data = null;
     try { data = JSON.parse(raw); } catch (e) { return null; }
     if (!data || data.v !== 1 || !data.checks || typeof data.checks !== "object") return null;
+    /* Spaced review can be paused on the lesson page; the strip must agree. */
+    if (data.settings && data.settings.intervals === false) return null;
     var now = Date.now();
     var byLesson = {};
     Object.keys(data.checks).forEach(function (key) {
