@@ -1733,3 +1733,7 @@ code {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---- catalogue reading metadata (Track C: Calm Reader) ---- */
+.chapter-readtime { color: var(--ink); }
+.chapter-saved { color: var(--pen-blue); }
