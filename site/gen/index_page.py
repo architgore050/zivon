@@ -89,7 +89,7 @@ def cover(ctx) -> str:
       </aside>
 
       <div class="cover-foot">
-        <span><span class="mono">10</span> published chapters · <span class="mono">30</span> lesson editions · <span class="mono">3</span> languages</span>
+        <span><span class="mono">{len(ctx.lessons)}</span> published chapters · <span class="mono">{sum(len(l.i18n) for l in ctx.lessons)}</span> lesson editions · <span class="mono">{len(data.LOCALES)}</span> languages</span>
         <span class="mono">Zivon · Field Notes · 16 Nov 2026</span>
       </div>
     </div>
@@ -168,7 +168,7 @@ def section_page(ctx) -> str:
       </div>
       <aside class="essay-margin" aria-label="Margin notes">
         <p class="note">The same diagram pattern as the live lesson. The tutor uses it to answer the doubt, not to replace it.</p>
-        <p class="margin-fact"><dt>Try it</dt><dd><a href="{href}">Read the full chapter →</a></dd></p>
+        <dl class="margin-fact"><dt>Try it</dt><dd><a href="{href}">Read the full chapter →</a></dd></dl>
       </aside>
     </div>
   </div>
@@ -193,7 +193,7 @@ def section_proof(ctx) -> str:
       </div>
       <aside class="essay-margin" aria-label="Margin notes">
         <p class="note">A confident sentence is not proof; the source is.</p>
-        <p class="margin-fact"><dt>Pipeline</dt><dd>Curate → generate → build visuals → check the physics → review code and page → translate and publish.</dd></p>
+        <dl class="margin-fact"><dt>Pipeline</dt><dd>Curate → generate → build visuals → check the physics → review code and page → translate and publish.</dd></dl>
       </aside>
     </div>
   </div>
@@ -216,7 +216,7 @@ def section_check(check_html: str) -> str:
       </div>
       <aside class="essay-margin" aria-label="Margin notes">
         <p class="note">The check is not a score badge. It tells you which idea to look at again.</p>
-        <p class="margin-fact"><dt>Feedback</dt><dd>Names the reasoning, not just the answer. “Why?” unfolds the explanation and what the question checks.</dd></p>
+        <dl class="margin-fact"><dt>Feedback</dt><dd>Names the reasoning, not just the answer. “Why?” unfolds the explanation and what the question checks.</dd></dl>
       </aside>
     </div>
   </div>
@@ -270,7 +270,7 @@ def section_privacy() -> str:
         ("Who sees it", "You.", "No parent view, no ads, no leaderboard, no sale of data."),
     ]
     rows = "".join(
-        f'<div class="margin-fact"><dt>{esc(k)}</dt><dd><strong>{esc(v)}</strong> {esc(rest)}</dd></div>'
+        f'<dl class="margin-fact"><dt>{esc(k)}</dt><dd><strong>{esc(v)}</strong> {esc(rest)}</dd></dl>'
         for k, v, rest in facts
     )
     return f"""

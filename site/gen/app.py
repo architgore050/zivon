@@ -462,7 +462,7 @@ def admin(ctx) -> Page:
 
 <section class="admin-section">
   <div class="admin-section-head"><h2>Content register</h2><p>Generated from the manifest of every published chapter. This is the real ledger, not a fixture.</p></div>
-  <div class="table-scroll"><table class="ledger">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="ledger">
     <caption>Published chapters · manifest counts</caption>
     <thead><tr><th scope="col">Lesson</th><th scope="col" class="num">Class</th><th scope="col" class="num">Blocks</th><th scope="col" class="num">Checks</th><th scope="col" class="num">Sims</th><th scope="col" class="num">Diagrams</th><th scope="col">Languages</th><th scope="col">State</th></tr></thead>
     <tbody>{''.join(register_rows)}</tbody>
@@ -471,7 +471,7 @@ def admin(ctx) -> Page:
 
 <section class="admin-section">
   <div class="admin-section-head"><h2>Sessions</h2><p>Pseudonymous rows: id, topic, duration, turns. Zero transcripts. Fixture rows, labelled demo.</p></div>
-  <div class="table-scroll"><table class="ledger">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="ledger">
     <caption>Today · demo fixtures</caption>
     <thead><tr><th scope="col">Session</th><th scope="col">Topic</th><th scope="col" class="num">Class</th><th scope="col">Lang</th><th scope="col">Mode</th><th scope="col" class="num">Turns</th><th scope="col">Started</th></tr></thead>
     <tbody>{''.join(f'<tr><td class="mono">{esc(a)}</td><td>{esc(b)}</td><td class="num">{esc(c)}</td><td class="mono">{esc(d)}</td><td>{esc(e)}</td><td class="num">{f}</td><td class="mono">{esc(g)}</td></tr>' for a, b, c, d, e, f, g in sessions)}</tbody>
@@ -480,7 +480,7 @@ def admin(ctx) -> Page:
 
 <section class="admin-section">
   <div class="admin-section-head"><h2>Credits</h2><p>Ledger totals and reconciliation drift. Fixture numbers, labelled demo.</p></div>
-  <div class="table-scroll"><table class="ledger">
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="ledger">
     <caption>Today · demo fixtures</caption>
     <thead><tr><th scope="col">Model</th><th scope="col">Use</th><th scope="col" class="num">Used</th><th scope="col" class="num">Budget</th><th scope="col" class="num">Drift</th></tr></thead>
     <tbody>{''.join(f'<tr><td class="mono">{esc(a)}</td><td>{esc(b)}</td><td class="num">{c}</td><td class="num">{d}</td><td class="num">{esc(e)}</td></tr>' for a, b, c, d, e in credits)}</tbody>

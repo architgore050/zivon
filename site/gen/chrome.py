@@ -193,7 +193,7 @@ def shell(page: Page) -> str:
 {page.head}
 </head>
 <body class="{esc(body_class)}">
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip-link" href="#main">{esc(SKIP_LABELS.get(page.lang, SKIP_LABELS["en"]))}</a>
 {masthead(page)}
 {page.body}
 {footer(page)}
@@ -231,30 +231,37 @@ def rule() -> str:
     return '<hr class="rule">'
 
 
-def lang_switcher(page: Page, options: list[tuple[str, str, str]]) -> str:
+def lang_switcher(page: Page, options: list[tuple[str, str, str]], label: str = "Language") -> str:
     """options: (locale, label, href). Rendered as a compact segmented list."""
     items = []
-    for locale, label, href in options:
+    for locale, name, href in options:
         current = ' aria-current="true"' if locale == page.meta.get("locale") else ""
         items.append(
-            f'<li><a class="lang-option" href="{esc(href)}" hreflang="{esc(locale)}" lang="{esc(locale)}"{current}>{esc(label)}</a></li>'
+            f'<li><a class="lang-option" href="{esc(href)}" hreflang="{esc(locale)}" lang="{esc(locale)}"{current}>{esc(name)}</a></li>'
         )
     return (
-        '<nav class="lang-switch" aria-label="Language">'
-        '<span class="lang-switch-label">Language</span>'
+        f'<nav class="lang-switch" aria-label="{esc(label)}">'
+        f'<span class="lang-switch-label">{esc(label)}</span>'
         f'<ul>{"".join(items)}</ul></nav>'
     )
 
 
+SKIP_LABELS = {"en": "Skip to content", "hi": "मुख्य सामग्री पर जाएँ", "hi-Latn": "Content par jayein"}
+
+
 def translation_badge(lesson, locale: str) -> str:
+    """The product's own label for this edition, never a friendlier one."""
+    doc = lesson.doc(locale)
+    badge = (doc.get("ui_strings") or {}).get("lesson.trans.badge") or ""
     status = lesson.translation_status(locale)
-    state = status.get("status", "")
     fallback = status.get("fallback_blocks") or []
+    if not badge:
+        badge = "Original English" if locale == "en" else "Translated"
     if locale == "en":
-        return '<p class="trans-badge trans-badge--original">Original English text</p>'
-    if state in ("verified", "human-reviewed", "human") and not fallback:
-        return f'<p class="trans-badge trans-badge--ok">{esc(LOCALE_LABELS[locale])} edition · reviewed translation</p>'
-    return (
-        f'<p class="trans-badge trans-badge--warn">{esc(LOCALE_LABELS[locale])} edition · machine translation'
-        f'{f" · {len(fallback)} block(s) fall back to English" if fallback else ""}</p>'
-    )
+        return f'<p class="trans-badge trans-badge--original">{esc(badge)}</p>'
+    if fallback:
+        return (
+            f'<p class="trans-badge trans-badge--warn">{esc(badge)} · '
+            f"{len(fallback)} block(s) fall back to English</p>"
+        )
+    return f'<p class="trans-badge trans-badge--ok">{esc(badge)}</p>' 

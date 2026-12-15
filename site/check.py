@@ -58,17 +58,37 @@ class Doc(HTMLParser):
         self.reveals = 0
         self.audio = 0
         self.headings: list[int] = []
+        self._stack: list[str] = []
+        self._svg = 0
         self._text: list[str] = []
+
+    BLOCK = {"div", "dl", "p", "ul", "ol", "figure", "section", "table", "h1", "h2", "h3",
+             "h4", "h5", "h6", "form", "fieldset", "details", "aside", "header", "footer", "main"}
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "svg":
+            self._svg += 1
+            return
+        if not self._svg and tag not in VOID:
+            if tag == "a" and "a" in self._stack:
+                self.errors.append("nested <a>")
+            if tag in ("dt", "dd") and "dl" not in self._stack:
+                self.errors.append(f"<{tag}> outside <dl>")
+            if tag == "li" and not ({"ul", "ol"} & set(self._stack)):
+                self.errors.append("<li> outside a list")
+            if tag in ("td", "th") and "tr" not in self._stack:
+                self.errors.append(f"<{tag}> outside <tr>")
+            if tag in self.BLOCK and "p" in self._stack:
+                self.errors.append(f"<{tag}> inside <p>")
+            self._stack.append(tag)
         if "id" in a:
             if a["id"] in self.ids:
                 self.errors.append(f"duplicate id #{a['id']}")
             self.ids.add(a["id"])
         if tag == "html":
             self.lang = a.get("lang", "")
-        if tag == "title":
+        if tag == "title" and not self._svg:
             self.in_title = True
             self._text = []
         if tag == "meta" and a.get("name") == "viewport":
@@ -121,7 +141,16 @@ class Doc(HTMLParser):
             pass
 
     def handle_endtag(self, tag):
-        if tag == "title":
+        if tag == "svg":
+            self._svg = max(0, self._svg - 1)
+            return
+        if not self._svg and tag not in VOID:
+            if tag in self._stack:
+                while self._stack and self._stack.pop() != tag:
+                    pass
+            else:
+                self.errors.append(f"stray </{tag}>")
+        if tag == "title" and not self._svg:
             self.in_title = False
             self.title = "".join(self._text).strip()
         if tag == "label" and self._label_stack:
@@ -209,6 +238,8 @@ def check_structure(pages: dict[str, Doc]) -> list[str]:
             findings.append(f"{route}: viewport meta missing")
         if not doc.title:
             findings.append(f"{route}: <title> missing")
+        for err in doc.errors:
+            findings.append(f"{route}: {err}")
         if doc.h1 != 1:
             findings.append(f"{route}: expected exactly one h1, found {doc.h1}")
         previous = 0

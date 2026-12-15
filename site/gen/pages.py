@@ -169,8 +169,8 @@ def margin_links(ctx: Context, slug: str, route: str) -> str:
 
 def source_line(src: dict) -> str:
     return (
-        f'<div class="margin-fact"><dt>Source page</dt>'
-        f"<dd>{esc(src.get('title', ''))}</dd></div>"
+        f'<dl class="margin-fact"><dt>Source page</dt>'
+        f"<dd>{esc(src.get('title', ''))}</dd></dl>"
     )
 
 
@@ -268,7 +268,7 @@ def build_essay(
     margin = (
         f'<p class="note">Read top to bottom, or jump from the margin.</p>'
         f"{margin_links(ctx, slug, route)}"
-        f'<div class="margin-fact"><dt>Last checked</dt><dd>{esc(src.get("title", "") and "16 November 2026")}</dd></div>'
+        f'<dl class="margin-fact"><dt>Last checked</dt><dd>16 November 2026</dd></dl>'
     )
     body = head + essay_spread(main, margin)
     out_route = route if route.endswith("/") else route
@@ -352,8 +352,8 @@ def build_privacy(ctx: Context) -> Page:
         "it is the retention table the product runs on.</p>"
         f"{margin_links(ctx, 'privacy', 'privacy/index.html')}"
         f"{source_line(src)}"
-        '<div class="margin-fact"><dt>Wipe path</dt><dd>Clear my data removes local preferences, '
-        "consent and the device pseudonym, then asks the server to delete any transcript tied to it.</dd></div>"
+        '<dl class="margin-fact"><dt>Wipe path</dt><dd>Clear my data removes local preferences, '
+        "consent and the device pseudonym, then asks the server to delete any transcript tied to it.</dd></dl>"
     )
     body = head + essay_spread("".join(blocks), margin)
     return public_page(
@@ -445,7 +445,7 @@ def build_pricing(ctx: Context) -> Page:
 <div class="price-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem;margin:1.5rem 0 2rem">
   <div class="price-slip">
     <p class="eyebrow">Launch</p>
-    <p class="price-amount">₹0 <small>during launch</small></p>
+    <p class="price-amount">Free <small>during launch</small></p>
     <p class="small" style="margin-top:0.5rem">Every published lesson: text, diagrams, simulations and checks. All three languages. No card, no trial countdown, no auto-renew.</p>
     <ul class="price-list">
       <li>Reading without an account</li>
@@ -641,6 +641,7 @@ def build_class_page(ctx: Context, klass: int) -> Page:
         f'<header class="class-head">{eyebrow("Course", "Physics", f"Class {klass}")}'
         f"<h1>{esc(title)}</h1><p class=\"lede\">{inline(intro)}</p></header>"
         f"{strip}"
+        f'<h2 class="class-list-head">Class {klass} chapters</h2>'
         f'<div class="card-field">{cards}</div>{empty if not lessons else ""}'
         f'<div class="essay-block" style="margin-top:2rem">{section_blocks(sections)}</div>'
     )
@@ -760,8 +761,8 @@ def build_topic_index(ctx: Context, lesson) -> Page:
     </div>
     <aside class="essay-margin" aria-label="Margin notes">
       <p class="note">Pick a language; the blocks stay in the same order.</p>
-      <div class="margin-fact"><dt>Narration</dt><dd>English narration exists for this chapter. Translated narration is not published yet, so non-English editions do not show a play button.</dd></div>
-      <div class="margin-fact"><dt>Route</dt><dd class="mono">/courses/{esc(lesson.course)}/{esc(lesson.topic)}/</dd></div>
+      <dl class="margin-fact"><dt>Narration</dt><dd>English narration exists for this chapter. Translated narration is not published yet, so non-English editions do not show a play button.</dd></dl>
+      <dl class="margin-fact"><dt>Route</dt><dd class="mono">/courses/{esc(lesson.course)}/{esc(lesson.topic)}/</dd></dl>
     </aside>
   </div>
 </div>"""

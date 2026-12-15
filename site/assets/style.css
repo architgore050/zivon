@@ -1276,6 +1276,19 @@ html.force-reduce-motion *::after {
   line-height: 1.35;
 }
 
+.class-list-head {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  margin: 1.5rem 0 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px dotted var(--rule-strong);
+  padding-bottom: 0.3rem;
+}
+
 .class-head {
   padding-bottom: 1rem;
   border-bottom: 3px double var(--ink);
@@ -1388,6 +1401,7 @@ html.force-reduce-motion *::after {
 }
 
 .margin-fact {
+  margin: 0;
   border-top: 1px solid var(--rule);
   padding-top: 0.5rem;
 }
@@ -2725,7 +2739,10 @@ input[type="range"]:focus-visible {
 
 /* 8.8 Annotation margin */
 .lesson-margin {
-  position: static;
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   border-left: 1px solid var(--rule);
   padding-left: clamp(0.75rem, 1.6vw, 1.25rem);
   font-family: var(--font-sans);
@@ -2804,8 +2821,6 @@ input[type="range"]:focus-visible {
 
 /* 8.9 Voice dock */
 .voice-dock {
-  position: sticky;
-  top: 1rem;
   border: 1px solid var(--ink);
   background: var(--paper-raised);
   box-shadow: var(--shadow-lift);
@@ -4238,6 +4253,8 @@ input[type="range"]:focus-visible {
   }
   .lesson-margin {
     position: static;
+    max-height: none;
+    overflow: visible;
     border-left: 0;
     border-top: 1px solid var(--rule);
     padding-left: 0;

@@ -34,6 +34,13 @@
     });
   }
 
+  /* ---- close the "More" menu on an outside click ------------------------ */
+  Array.prototype.forEach.call(doc.querySelectorAll(".nav-more"), function (more) {
+    doc.addEventListener("click", function (event) {
+      if (more.open && !more.contains(event.target)) more.open = false;
+    });
+  });
+
   /* ---- catalogue search and class filter ------------------------------- */
   var search = doc.getElementById("catalogue-search");
   var field = doc.querySelector("[data-catalogue-field]");
@@ -102,6 +109,10 @@
   var annotation = dock.querySelector("[data-voice-annotation]");
   var hint = dock.querySelector("[data-voice-hint]");
   var label = { idle: "Idle", listening: "Listening", thinking: "Thinking", speaking: "Speaking", unsupported: "Unsupported" };
+  try {
+    var localised = JSON.parse(dock.getAttribute("data-labels") || "{}");
+    Object.keys(localised).forEach(function (key) { label[key] = localised[key]; });
+  } catch (e) { /* keep the English defaults */ }
   var timers = [];
   var supported = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
   var canSpeak = "speechSynthesis" in window;

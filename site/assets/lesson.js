@@ -322,9 +322,9 @@
         ],
         marker: [I, V],
         readout: [
-          ["Voltage V", fmt(V) + " V", true],
-          ["Current I", fmt(I) + " A"],
-          ["Resistance R", fmt(R) + " Ω"]
+          ["V", fmt(V) + " V", true],
+          ["I", fmt(I) + " A"],
+          ["R", fmt(R) + " Ω"]
         ]
       };
     },
@@ -343,7 +343,7 @@
         readout: [
           ["v_max", fmt(vmax) + " m/s", true],
           ["µ_s R g", fmt(mus * R * g) + " m²/s²"],
-          ["Centripetal a", fmt(vmax * vmax / R) + " m/s²"]
+          ["a_c", fmt(vmax * vmax / R) + " m/s²"]
         ]
       };
     },
@@ -371,9 +371,9 @@
         }],
         marker: [range, 0],
         readout: [
-          ["Range", fmt(range) + " m", true],
-          ["Max height", fmt(height) + " m"],
-          ["Flight time", fmt(flight) + " s"]
+          ["R", fmt(range) + " m", true],
+          ["H", fmt(height) + " m"],
+          ["T", fmt(flight) + " s"]
         ]
       };
     },
@@ -400,9 +400,9 @@
         ],
         marker: [t, x],
         readout: [
-          ["Position x", fmt(x) + " m", true],
-          ["Velocity v", fmt(v) + " m/s"],
-          ["Slope dx/dt", fmt(v) + " m/s"]
+          ["x", fmt(x) + " m", true],
+          ["v", fmt(v) + " m/s"],
+          ["dx/dt", fmt(v) + " m/s"]
         ]
       };
     },
@@ -424,9 +424,9 @@
         ],
         marker: [t, v],
         readout: [
-          ["v at 6 s", fmt(v) + " m/s", true],
-          ["Displacement", fmt(displacement) + " m"],
-          ["Acceleration", fmt(a) + " m/s²"]
+          ["v(6)", fmt(v) + " m/s", true],
+          ["s", fmt(displacement) + " m"],
+          ["a", fmt(a) + " m/s²"]
         ]
       };
     },
@@ -441,9 +441,9 @@
         series: [{ kind: "curve", points: curve(function (u) { return 2 * Math.PI * Math.sqrt(u / g); }, 0.02, 2), color: INK }],
         marker: [l, T],
         readout: [
-          ["Period T", fmt(T) + " s", true],
-          ["Frequency f", fmt(1 / T) + " Hz"],
-          ["T formula", "2π√(l/g)"]
+          ["T", fmt(T) + " s", true],
+          ["f", fmt(1 / T) + " Hz"],
+          ["g", "9.8 m/s²"]
         ]
       };
     },
@@ -456,9 +456,9 @@
         series: [{ kind: "line", points: [[0, 0], [6, v * 6]], color: INK }],
         marker: [6, v * 6],
         readout: [
-          ["x at 6 s", fmt(v * 6) + " m", true],
-          ["Velocity", fmt(v) + " m/s"],
-          ["Slope", fmt(v) + " m/s"]
+          ["x(6)", fmt(v * 6) + " m", true],
+          ["v", fmt(v) + " m/s"],
+          ["slope", fmt(v) + " m/s"]
         ]
       };
     },
@@ -479,9 +479,9 @@
         ],
         marker: [t, v],
         readout: [
-          ["v at 30 s", fmt(v) + " m/s", true],
-          ["Displacement", fmt(v0 * t + 0.5 * a * t * t) + " m"],
-          ["Slope = a", fmt(a) + " m/s²"]
+          ["v(30)", fmt(v) + " m/s", true],
+          ["s", fmt(v0 * t + 0.5 * a * t * t) + " m"],
+          ["a", fmt(a) + " m/s²"]
         ]
       };
     },
@@ -493,9 +493,9 @@
       var a = (v * v) / R;
       return {
         readout: [
-          ["Speed v", fmt(v) + " m/s", true],
-          ["Centripetal a", fmt(a) + " m/s²"],
-          ["Circumference", fmt(2 * Math.PI * R) + " m"]
+          ["v", fmt(v) + " m/s", true],
+          ["a_c", fmt(a) + " m/s²"],
+          ["C", fmt(2 * Math.PI * R) + " m"]
         ],
         custom: function (g, box) {
           var cx = box.x + box.w * 0.42;
@@ -529,8 +529,8 @@
       return {
         readout: [
           ["Velocity", fmt(v) + " m/s", true],
-          ["Net force", "0 N"],
-          ["x at 6 s", fmt(v * 6) + " m"]
+          ["F_net", "0 N"],
+          ["x(6)", fmt(v * 6) + " m"]
         ],
         custom: function (g, box) {
           var half = (box.w - 8) / 2;
