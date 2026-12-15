@@ -1,0 +1,98 @@
+[
+  {
+    "source_path": "frontend/404.html",
+    "file": "content/public-pages/404.md",
+    "title": "Page not found — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/about/index.html",
+    "file": "content/public-pages/about.md",
+    "title": "About — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/catalogue/index.html",
+    "file": "content/public-pages/catalogue.md",
+    "title": "Physics catalogue — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/class-10-physics/index.html",
+    "file": "content/public-pages/class-10-physics.md",
+    "title": "Class 10 Physics — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/class-11-physics/index.html",
+    "file": "content/public-pages/class-11-physics.md",
+    "title": "Class 11 Physics — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/class-12-physics/index.html",
+    "file": "content/public-pages/class-12-physics.md",
+    "title": "Class 12 Physics — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/class-9-physics/index.html",
+    "file": "content/public-pages/class-9-physics.md",
+    "title": "Class 9 Physics — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/contact/index.html",
+    "file": "content/public-pages/contact.md",
+    "title": "Contact — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/hi/index.html",
+    "file": "content/public-pages/hi.md",
+    "title": "पाठ्यक्रम (Courses) - Zivon",
+    "lang": "hi"
+  },
+  {
+    "source_path": "frontend/hi-Latn/index.html",
+    "file": "content/public-pages/hi-Latn.md",
+    "title": "Courses (Paathyakram) - Zivon",
+    "lang": "hi-Latn"
+  },
+  {
+    "source_path": "frontend/index.html",
+    "file": "content/public-pages/index.md",
+    "title": "Zivon — Ask the page. Out loud. In Hinglish.",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/method/index.html",
+    "file": "content/public-pages/method.md",
+    "title": "Method — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/pricing/index.html",
+    "file": "content/public-pages/pricing.md",
+    "title": "Pricing — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/privacy/index.html",
+    "file": "content/public-pages/privacy.md",
+    "title": "Privacy & data summary — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/status/index.html",
+    "file": "content/public-pages/status.md",
+    "title": "Status — Zivon",
+    "lang": "en"
+  },
+  {
+    "source_path": "frontend/terms/index.html",
+    "file": "content/public-pages/terms.md",
+    "title": "Terms — Zivon",
+    "lang": "en"
+  }
+]
