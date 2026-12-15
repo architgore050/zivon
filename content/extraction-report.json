@@ -1,0 +1,410 @@
+{
+  "lessons": {
+    "frontend/courses/class-10-physics/electricity/hi-Latn/index.html": {
+      "locale": "hi-Latn",
+      "i18n_keys": 321,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 45,
+      "diagrams": 3,
+      "untagged_text_nodes": 3,
+      "untagged_non_svg": [
+        "1",
+        "4"
+      ]
+    },
+    "frontend/courses/class-10-physics/electricity/hi/index.html": {
+      "locale": "hi",
+      "i18n_keys": 321,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 45,
+      "diagrams": 3,
+      "untagged_text_nodes": 3,
+      "untagged_non_svg": [
+        "1",
+        "4"
+      ]
+    },
+    "frontend/courses/class-10-physics/electricity/index.html": {
+      "locale": "en",
+      "i18n_keys": 321,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 45,
+      "diagrams": 3,
+      "untagged_text_nodes": 3,
+      "untagged_non_svg": [
+        "1",
+        "4"
+      ]
+    },
+    "frontend/courses/class-10-physics/light-reflection-and-refraction/hi-Latn/index.html": {
+      "locale": "hi-Latn",
+      "i18n_keys": 271,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 46,
+      "diagrams": 2,
+      "untagged_text_nodes": 1,
+      "untagged_non_svg": []
+    },
+    "frontend/courses/class-10-physics/light-reflection-and-refraction/hi/index.html": {
+      "locale": "hi",
+      "i18n_keys": 271,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 46,
+      "diagrams": 2,
+      "untagged_text_nodes": 1,
+      "untagged_non_svg": []
+    },
+    "frontend/courses/class-10-physics/light-reflection-and-refraction/index.html": {
+      "locale": "en",
+      "i18n_keys": 271,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 46,
+      "diagrams": 2,
+      "untagged_text_nodes": 1,
+      "untagged_non_svg": []
+    },
+    "frontend/courses/class-10-physics/magnetic-effects-of-electric-current/hi-Latn/index.html": {
+      "locale": "hi-Latn",
+      "i18n_keys": 90,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 17,
+      "diagrams": 0,
+      "untagged_text_nodes": 1,
+      "untagged_non_svg": []
+    },
+    "frontend/courses/class-10-physics/magnetic-effects-of-electric-current/hi/index.html": {
+      "locale": "hi",
+      "i18n_keys": 90,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 17,
+      "diagrams": 0,
+      "untagged_text_nodes": 1,
+      "untagged_non_svg": []
+    },
+    "frontend/courses/class-10-physics/magnetic-effects-of-electric-current/index.html": {
+      "locale": "en",
+      "i18n_keys": 90,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 17,
+      "diagrams": 0,
+      "untagged_text_nodes": 1,
+      "untagged_non_svg": []
+    },
+    "frontend/courses/class-10-physics/the-human-eye-and-the-colourful-world/hi-Latn/index.html": {
+      "locale": "hi-Latn",
+      "i18n_keys": 246,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 43,
+      "diagrams": 6,
+      "untagged_text_nodes": 1,
+      "untagged_non_svg": []
+    },
+    "frontend/courses/class-10-physics/the-human-eye-and-the-colourful-world/hi/index.html": {
+      "locale": "hi",
+      "i18n_keys": 246,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 43,
+      "diagrams": 6,
+      "untagged_text_nodes": 1,
+      "untagged_non_svg": []
+    },
+    "frontend/courses/class-10-physics/the-human-eye-and-the-colourful-world/index.html": {
+      "locale": "en",
+      "i18n_keys": 246,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 43,
+      "diagrams": 6,
+      "untagged_text_nodes": 1,
+      "untagged_non_svg": []
+    },
+    "frontend/courses/class-11-physics/laws-of-motion/hi-Latn/index.html": {
+      "locale": "hi-Latn",
+      "i18n_keys": 344,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 53,
+      "diagrams": 2,
+      "untagged_text_nodes": 3,
+      "untagged_non_svg": [
+        "0.5",
+        "30"
+      ]
+    },
+    "frontend/courses/class-11-physics/laws-of-motion/hi/index.html": {
+      "locale": "hi",
+      "i18n_keys": 344,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 53,
+      "diagrams": 2,
+      "untagged_text_nodes": 3,
+      "untagged_non_svg": [
+        "0.5",
+        "30"
+      ]
+    },
+    "frontend/courses/class-11-physics/laws-of-motion/index.html": {
+      "locale": "en",
+      "i18n_keys": 344,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 53,
+      "diagrams": 2,
+      "untagged_text_nodes": 3,
+      "untagged_non_svg": [
+        "0.5",
+        "30"
+      ]
+    },
+    "frontend/courses/class-11-physics/motion-in-a-plane/hi-Latn/index.html": {
+      "locale": "hi-Latn",
+      "i18n_keys": 218,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 42,
+      "diagrams": 4,
+      "untagged_text_nodes": 3,
+      "untagged_non_svg": [
+        "20",
+        "45"
+      ]
+    },
+    "frontend/courses/class-11-physics/motion-in-a-plane/hi/index.html": {
+      "locale": "hi",
+      "i18n_keys": 218,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 42,
+      "diagrams": 4,
+      "untagged_text_nodes": 3,
+      "untagged_non_svg": [
+        "20",
+        "45"
+      ]
+    },
+    "frontend/courses/class-11-physics/motion-in-a-plane/index.html": {
+      "locale": "en",
+      "i18n_keys": 218,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 42,
+      "diagrams": 4,
+      "untagged_text_nodes": 3,
+      "untagged_non_svg": [
+        "20",
+        "45"
+      ]
+    },
+    "frontend/courses/class-11-physics/motion-in-a-straight-line/hi-Latn/index.html": {
+      "locale": "hi-Latn",
+      "i18n_keys": 275,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 42,
+      "diagrams": 1,
+      "untagged_text_nodes": 4,
+      "untagged_non_svg": [
+        "4",
+        "5",
+        "2"
+      ]
+    },
+    "frontend/courses/class-11-physics/motion-in-a-straight-line/hi/index.html": {
+      "locale": "hi",
+      "i18n_keys": 275,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 42,
+      "diagrams": 1,
+      "untagged_text_nodes": 4,
+      "untagged_non_svg": [
+        "4",
+        "5",
+        "2"
+      ]
+    },
+    "frontend/courses/class-11-physics/motion-in-a-straight-line/index.html": {
+      "locale": "en",
+      "i18n_keys": 275,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 42,
+      "diagrams": 1,
+      "untagged_text_nodes": 4,
+      "untagged_non_svg": [
+        "4",
+        "5",
+        "2"
+      ]
+    },
+    "frontend/courses/class-11-physics/units-and-measurement/hi-Latn/index.html": {
+      "locale": "hi-Latn",
+      "i18n_keys": 264,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 41,
+      "diagrams": 2,
+      "untagged_text_nodes": 2,
+      "untagged_non_svg": [
+        "1"
+      ]
+    },
+    "frontend/courses/class-11-physics/units-and-measurement/hi/index.html": {
+      "locale": "hi",
+      "i18n_keys": 264,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 41,
+      "diagrams": 2,
+      "untagged_text_nodes": 2,
+      "untagged_non_svg": [
+        "1"
+      ]
+    },
+    "frontend/courses/class-11-physics/units-and-measurement/index.html": {
+      "locale": "en",
+      "i18n_keys": 264,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 41,
+      "diagrams": 2,
+      "untagged_text_nodes": 2,
+      "untagged_non_svg": [
+        "1"
+      ]
+    },
+    "frontend/courses/class-9-physics/describing-motion-around-us/hi-Latn/index.html": {
+      "locale": "hi-Latn",
+      "i18n_keys": 233,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 42,
+      "diagrams": 2,
+      "untagged_text_nodes": 6,
+      "untagged_non_svg": [
+        "20",
+        "0",
+        "0.5",
+        "5",
+        "10"
+      ]
+    },
+    "frontend/courses/class-9-physics/describing-motion-around-us/hi/index.html": {
+      "locale": "hi",
+      "i18n_keys": 233,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 42,
+      "diagrams": 2,
+      "untagged_text_nodes": 6,
+      "untagged_non_svg": [
+        "20",
+        "0",
+        "0.5",
+        "5",
+        "10"
+      ]
+    },
+    "frontend/courses/class-9-physics/describing-motion-around-us/index.html": {
+      "locale": "en",
+      "i18n_keys": 233,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 42,
+      "diagrams": 2,
+      "untagged_text_nodes": 6,
+      "untagged_non_svg": [
+        "20",
+        "0",
+        "0.5",
+        "5",
+        "10"
+      ]
+    },
+    "frontend/courses/class-9-physics/how-forces-affect-motion/hi-Latn/index.html": {
+      "locale": "hi-Latn",
+      "i18n_keys": 286,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 44,
+      "diagrams": 3,
+      "untagged_text_nodes": 2,
+      "untagged_non_svg": [
+        "2"
+      ]
+    },
+    "frontend/courses/class-9-physics/how-forces-affect-motion/hi/index.html": {
+      "locale": "hi",
+      "i18n_keys": 286,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 44,
+      "diagrams": 3,
+      "untagged_text_nodes": 2,
+      "untagged_non_svg": [
+        "2"
+      ]
+    },
+    "frontend/courses/class-9-physics/how-forces-affect-motion/index.html": {
+      "locale": "en",
+      "i18n_keys": 286,
+      "i18n_keys_missing_from_en_pool": [],
+      "blocks": 44,
+      "diagrams": 3,
+      "untagged_text_nodes": 2,
+      "untagged_non_svg": [
+        "2"
+      ]
+    }
+  },
+  "site_pages": {
+    "frontend/404.html": {
+      "chars": 341,
+      "links": 3
+    },
+    "frontend/about/index.html": {
+      "chars": 2665,
+      "links": 2
+    },
+    "frontend/catalogue/index.html": {
+      "chars": 1358,
+      "links": 4
+    },
+    "frontend/class-10-physics/index.html": {
+      "chars": 1168,
+      "links": 7
+    },
+    "frontend/class-11-physics/index.html": {
+      "chars": 1168,
+      "links": 7
+    },
+    "frontend/class-12-physics/index.html": {
+      "chars": 1168,
+      "links": 7
+    },
+    "frontend/class-9-physics/index.html": {
+      "chars": 1163,
+      "links": 7
+    },
+    "frontend/contact/index.html": {
+      "chars": 2097,
+      "links": 2
+    },
+    "frontend/hi-Latn/index.html": {
+      "chars": 141,
+      "links": 0
+    },
+    "frontend/hi/index.html": {
+      "chars": 141,
+      "links": 0
+    },
+    "frontend/index.html": {
+      "chars": 6148,
+      "links": 7
+    },
+    "frontend/method/index.html": {
+      "chars": 3444,
+      "links": 2
+    },
+    "frontend/pricing/index.html": {
+      "chars": 1647,
+      "links": 4
+    },
+    "frontend/privacy/index.html": {
+      "chars": 2706,
+      "links": 2
+    },
+    "frontend/status/index.html": {
+      "chars": 1676,
+      "links": 2
+    },
+    "frontend/terms/index.html": {
+      "chars": 2558,
+      "links": 2
+    }
+  },
+  "diagrams_total": 75
+}

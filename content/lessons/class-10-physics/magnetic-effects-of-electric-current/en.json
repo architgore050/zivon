@@ -1,0 +1,263 @@
+{
+  "lesson": {
+    "course_id": "class-10-physics",
+    "topic_slug": "magnetic-effects-of-electric-current"
+  },
+  "locale": "en",
+  "source_html": "frontend/courses/class-10-physics/magnetic-effects-of-electric-current/index.html",
+  "title": "Magnetic Effects of Electric Current",
+  "kicker": "class-10-physics",
+  "sections": [
+    {
+      "id": "sec-01",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01",
+      "blocks": [
+        {
+          "id": "b-01",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01",
+          "element_id": null,
+          "text": "A compass needle is a small bar magnet. Its north pole points approximately north and its south pole points approximately south. A magnet affects the space around it. That region is called a magnetic field. Magnetic field lines show the direction and strength of the field. They emerge from the north pole and merge at the south pole. They are closer together where the field is stronger, and they never cross."
+        },
+        {
+          "id": "b-02",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01",
+          "element_id": "EL-LES-01-025",
+          "text": "Why does a compass needle get deflected when brought near a bar magnet? The magnet exerts a force on the compass needle. The compass needle loses its magnetism. The bar magnet becomes an electric wire. The needle points only north. Check Why?A compass needle is a small magnet, so a nearby bar magnet exerts a force on it and deflects it."
+        }
+      ]
+    },
+    {
+      "id": "sec-02",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02",
+      "blocks": [
+        {
+          "id": "b-03",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02",
+          "element_id": null,
+          "text": "An electric current through a metallic conductor produces a magnetic field around it. The field lines form concentric circles around the wire. If the current increases, the field at a given point increases. If you move farther from the wire, the field decreases. Reversing the current reverses the direction of the magnetic field."
+        },
+        {
+          "id": "b-04",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "What happens to the magnetic field at a point if the current in the wire is increased? It decreases. It increases. It becomes zero. It does not change. Check Why?The magnetic field produced at a given point increases as the current through the wire increases."
+        }
+      ]
+    },
+    {
+      "id": "sec-03",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03",
+      "blocks": [
+        {
+          "id": "b-05",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03",
+          "element_id": null,
+          "text": "Hold the current-carrying conductor in your right hand with your thumb pointing along the current. Your fingers wrap around the conductor in the direction of the magnetic field lines. This rule helps you find the field direction without drawing the whole pattern."
+        },
+        {
+          "id": "b-06",
+          "type": "worked_example",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03",
+          "element_id": null,
+          "text": "Worked example A current through a horizontal power line flows in the east to west direction. What is the direction of the magnetic field at a point directly below it and at a point directly above it? Apply the rule Use the right-hand thumb rule with the thumb pointing east to west. Find the field direction The magnetic field turns clockwise in a plane perpendicular to the wire when viewed from the east end, and anti-clockwise when viewed from the west end. Answer Clockwise when viewed from the east end and anti-clockwise when viewed from the west end."
+        },
+        {
+          "id": "b-15",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03",
+          "element_id": null,
+          "text": "Electromagnetic induction occurs when a changing magnetic field induces a current in a conductor. Fleming's right-hand rule gives the direction of the induced current."
+        }
+      ]
+    },
+    {
+      "id": "sec-04",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04",
+      "blocks": [
+        {
+          "id": "b-07",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04",
+          "element_id": null,
+          "text": "When a straight wire is bent into a circular loop, the field lines become larger circles away from the wire. At the centre they appear as straight lines. A coil with n turns produces a field n times as large as a single turn, because the fields add up. A solenoid is a cylindrical coil. Its magnetic field is similar to that of a bar magnet, and inside a long solenoid the field is the same at all points."
+        },
+        {
+          "id": "b-08",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04",
+          "element_id": "EL-LES-01-025",
+          "text": "The magnetic field inside a long straight solenoid carrying current is zero decreases towards its end increases towards its end the same at all points Check Why?Inside a long straight solenoid carrying current, the magnetic field is the same at all points."
+        },
+        {
+          "id": "b-16",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04",
+          "element_id": null,
+          "text": "An electric generator uses a rotating coil to generate AC. A DC generator differs from an AC generator in how the current is taken out of the rotating coil."
+        }
+      ]
+    },
+    {
+      "id": "sec-05",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
+      "blocks": [
+        {
+          "id": "b-09",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
+          "element_id": null,
+          "text": "A current-carrying conductor placed in a magnetic field experiences a force. The force is largest when the current is at right angles to the field. The direction of the force depends on both the current direction and the field direction. Fleming's left-hand rule gives this direction: first finger field, second finger current, thumb force."
+        },
+        {
+          "id": "b-10",
+          "type": "worked_example",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
+          "element_id": null,
+          "text": "Worked example An electron enters a magnetic field at right angles to it. What is the direction of force acting on the electron? Use Fleming's left-hand rule The force is perpendicular to both the magnetic field and the current. Remember current direction The direction of current is taken opposite to the direction of motion of electrons. Find the force The force is directed into the page. Answer Into the page."
+        },
+        {
+          "id": "b-11",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
+          "element_id": "EL-LES-01-025",
+          "text": "When is the force on a current-carrying conductor in a magnetic field largest? When current is parallel to the field When current is at right angles to the field When current is zero When the conductor is very long Check Why?The force is largest when the direction of current is at right angles to the direction of the magnetic field."
+        },
+        {
+          "id": "b-17",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
+          "element_id": null,
+          "text": "An electric motor uses the force on a current-carrying conductor in a magnetic field to turn an armature. The split ring commutator reverses the current in the coil so the motor keeps rotating."
+        }
+      ]
+    },
+    {
+      "id": "sec-06",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06",
+      "blocks": [
+        {
+          "id": "b-12",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06",
+          "element_id": null,
+          "text": "Homes receive power through live and neutral wires, with a potential difference of 220 V. Appliances are connected in parallel so each gets the same potential difference. The earth wire is a safety measure for metallic appliances. A fuse stops excessive current during short-circuiting or overloading."
+        },
+        {
+          "id": "b-13",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06",
+          "element_id": "EL-LES-01-025",
+          "text": "What is the function of an earth wire? It increases voltage. It provides a low-resistance path for leakage current. It heats the appliance. It replaces the fuse. Check Why?The earth wire provides a low-resistance conducting path and keeps the metallic body at earth potential."
+        },
+        {
+          "id": "b-14",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06",
+          "element_id": "EL-LES-01-025",
+          "text": "An electric oven of 2 kW is operated in a 220 V circuit with a 5 A current rating. What result do you expect? It works normally. The fuse may melt due to overloading. The voltage becomes zero. The oven becomes an electromagnet. Check Why?A 2 kW oven draws more current than a 5 A circuit is meant for, so overloading can occur and the fuse can stop the current."
+        }
+      ]
+    }
+  ],
+  "i18n_rendered": {
+    "b-00-meta.title": "Magnetic Effects of Electric Current",
+    "ui.objectives_heading": "After this lesson you can:",
+    "b-00-meta.objectives.0": "After this lesson you can explain how an electric current produces a magnetic field.",
+    "b-00-meta.objectives.1": "After this lesson you can use the right-hand thumb rule and Fleming's left-hand rule.",
+    "b-00-meta.objectives.2": "After this lesson you can describe the magnetic field of a solenoid and the safety features of domestic circuits.",
+    "b-01.paragraphs.0": "A compass needle is a small bar magnet. Its north pole points approximately north and its south pole points approximately south.",
+    "b-01.paragraphs.1": "A magnet affects the space around it. That region is called a magnetic field.",
+    "b-01.paragraphs.2": "Magnetic field lines show the direction and strength of the field. They emerge from the north pole and merge at the south pole. They are closer together where the field is stronger, and they never cross.",
+    "b-02.question": "Why does a compass needle get deflected when brought near a bar magnet?",
+    "b-02.options.0": "The magnet exerts a force on the compass needle.",
+    "b-02.options.1": "The compass needle loses its magnetism.",
+    "b-02.options.2": "The bar magnet becomes an electric wire.",
+    "b-02.options.3": "The needle points only north.",
+    "ui.check_submit": "Check",
+    "ui.check_why": "Why?",
+    "b-02.explanation": "A compass needle is a small magnet, so a nearby bar magnet exerts a force on it and deflects it.",
+    "b-03.paragraphs.0": "An electric current through a metallic conductor produces a magnetic field around it. The field lines form concentric circles around the wire.",
+    "b-03.paragraphs.1": "If the current increases, the field at a given point increases. If you move farther from the wire, the field decreases.",
+    "b-03.paragraphs.2": "Reversing the current reverses the direction of the magnetic field.",
+    "b-04.question": "What happens to the magnetic field at a point if the current in the wire is increased?",
+    "b-04.options.0": "It decreases.",
+    "b-04.options.1": "It increases.",
+    "b-04.options.2": "It becomes zero.",
+    "b-04.options.3": "It does not change.",
+    "b-04.explanation": "The magnetic field produced at a given point increases as the current through the wire increases.",
+    "b-05.paragraphs.0": "Hold the current-carrying conductor in your right hand with your thumb pointing along the current. Your fingers wrap around the conductor in the direction of the magnetic field lines.",
+    "b-05.paragraphs.1": "This rule helps you find the field direction without drawing the whole pattern.",
+    "ui.example_heading": "Worked example",
+    "b-06.problem": "A current through a horizontal power line flows in the east to west direction. What is the direction of the magnetic field at a point directly below it and at a point directly above it?",
+    "b-06.steps.0.title": "Apply the rule",
+    "b-06.steps.0.detail": "Use the right-hand thumb rule with the thumb pointing east to west.",
+    "b-06.steps.1.title": "Find the field direction",
+    "b-06.steps.1.detail": "The magnetic field turns clockwise in a plane perpendicular to the wire when viewed from the east end, and anti-clockwise when viewed from the west end.",
+    "ui.answer_label": "Answer",
+    "b-06.answer": "Clockwise when viewed from the east end and anti-clockwise when viewed from the west end.",
+    "b-15.paragraphs.0": "Electromagnetic induction occurs when a changing magnetic field induces a current in a conductor.",
+    "b-15.paragraphs.1": "Fleming's right-hand rule gives the direction of the induced current.",
+    "b-07.paragraphs.0": "When a straight wire is bent into a circular loop, the field lines become larger circles away from the wire. At the centre they appear as straight lines.",
+    "b-07.paragraphs.1": "A coil with n turns produces a field n times as large as a single turn, because the fields add up.",
+    "b-07.paragraphs.2": "A solenoid is a cylindrical coil. Its magnetic field is similar to that of a bar magnet, and inside a long solenoid the field is the same at all points.",
+    "b-08.question": "The magnetic field inside a long straight solenoid carrying current is",
+    "b-08.options.0": "zero",
+    "b-08.options.1": "decreases towards its end",
+    "b-08.options.2": "increases towards its end",
+    "b-08.options.3": "the same at all points",
+    "b-08.explanation": "Inside a long straight solenoid carrying current, the magnetic field is the same at all points.",
+    "b-16.paragraphs.0": "An electric generator uses a rotating coil to generate AC.",
+    "b-16.paragraphs.1": "A DC generator differs from an AC generator in how the current is taken out of the rotating coil.",
+    "b-09.paragraphs.0": "A current-carrying conductor placed in a magnetic field experiences a force. The force is largest when the current is at right angles to the field.",
+    "b-09.paragraphs.1": "The direction of the force depends on both the current direction and the field direction. Fleming's left-hand rule gives this direction: first finger field, second finger current, thumb force.",
+    "b-10.problem": "An electron enters a magnetic field at right angles to it. What is the direction of force acting on the electron?",
+    "b-10.steps.0.title": "Use Fleming's left-hand rule",
+    "b-10.steps.0.detail": "The force is perpendicular to both the magnetic field and the current.",
+    "b-10.steps.1.title": "Remember current direction",
+    "b-10.steps.1.detail": "The direction of current is taken opposite to the direction of motion of electrons.",
+    "b-10.steps.2.title": "Find the force",
+    "b-10.steps.2.detail": "The force is directed into the page.",
+    "b-10.answer": "Into the page.",
+    "b-11.question": "When is the force on a current-carrying conductor in a magnetic field largest?",
+    "b-11.options.0": "When current is parallel to the field",
+    "b-11.options.1": "When current is at right angles to the field",
+    "b-11.options.2": "When current is zero",
+    "b-11.options.3": "When the conductor is very long",
+    "b-11.explanation": "The force is largest when the direction of current is at right angles to the direction of the magnetic field.",
+    "b-17.paragraphs.0": "An electric motor uses the force on a current-carrying conductor in a magnetic field to turn an armature.",
+    "b-17.paragraphs.1": "The split ring commutator reverses the current in the coil so the motor keeps rotating.",
+    "b-12.paragraphs.0": "Homes receive power through live and neutral wires, with a potential difference of 220 V. Appliances are connected in parallel so each gets the same potential difference.",
+    "b-12.paragraphs.1": "The earth wire is a safety measure for metallic appliances. A fuse stops excessive current during short-circuiting or overloading.",
+    "b-13.question": "What is the function of an earth wire?",
+    "b-13.options.0": "It increases voltage.",
+    "b-13.options.1": "It provides a low-resistance path for leakage current.",
+    "b-13.options.2": "It heats the appliance.",
+    "b-13.options.3": "It replaces the fuse.",
+    "b-13.explanation": "The earth wire provides a low-resistance conducting path and keeps the metallic body at earth potential.",
+    "b-14.question": "An electric oven of 2 kW is operated in a 220 V circuit with a 5 A current rating. What result do you expect?",
+    "b-14.options.0": "It works normally.",
+    "b-14.options.1": "The fuse may melt due to overloading.",
+    "b-14.options.2": "The voltage becomes zero.",
+    "b-14.options.3": "The oven becomes an electromagnet.",
+    "b-14.explanation": "A 2 kW oven draws more current than a 5 A circuit is meant for, so overloading can occur and the fuse can stop the current.",
+    "ui.glossary_heading": "Glossary",
+    "b-00-meta.glossary.0.term": "Magnetic field",
+    "b-00-meta.glossary.0.definition": "The region around a magnet where its force can be detected.",
+    "b-00-meta.glossary.1.term": "Field lines",
+    "b-00-meta.glossary.1.definition": "Lines showing the direction and strength of a magnetic field.",
+    "b-00-meta.glossary.2.term": "Solenoid",
+    "b-00-meta.glossary.2.definition": "A cylindrical coil of many turns of insulated copper wire.",
+    "b-00-meta.glossary.3.term": "Fuse",
+    "b-00-meta.glossary.3.definition": "A safety device that melts and breaks the circuit when current is too high.",
+    "ui.sources_footer": "Generated by the Zivon content factory. Sources are listed in the course index."
+  },
+  "untagged_text": [
+    "class-10-physics"
+  ],
+  "diagrams": []
+}

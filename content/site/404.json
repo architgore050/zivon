@@ -1,0 +1,22 @@
+{
+  "source_html": "frontend/404.html",
+  "title": "Page not found — Zivon",
+  "text": "404 · Field Notes Page not found The lesson or page at this address is not in the published catalogue. It may have been renamed, or the link may be older than the current catalogue. Back to courses Open the catalogue If a link from a Zivon page brought you here, report it on the contact page so the page that points at nothing can be fixed.",
+  "headings": [
+    "Page not found"
+  ],
+  "links": [
+    {
+      "href": "/",
+      "text": "Back to courses"
+    },
+    {
+      "href": "/courses",
+      "text": "Open the catalogue"
+    },
+    {
+      "href": "/contact/",
+      "text": "contact page"
+    }
+  ]
+}
