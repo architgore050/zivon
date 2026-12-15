@@ -1642,7 +1642,8 @@
     "zivon.identity_seen",
     "zivon.evtdebug",
     "zivon.progress",
-    "zivon.bookmarks"
+    "zivon.bookmarks",
+    "zivon.checkpoints.v1"
   ];
 
   async function clearAllDeviceData() {
@@ -5215,6 +5216,7 @@
       skip: "script,style,svg,button,sup,sub,.zn-reveal,.zn-sim,.zn-check,[data-ruled-skip]"
     });
     ZivonShell.mount();
+    try { if (window.ZivonCheckpoints) window.ZivonCheckpoints.mount(); } catch (cpErr) {}
   });
 
   /* --------------- 10. Lesson shell (F4): app bar, chapter drawer, ---------
@@ -6465,6 +6467,1028 @@
     clearAnchor: function () { explicitAnchorBlockId = null; }
   };
   window.ZivonLessonShell = ZivonLessonShell;
+
+  /* ---------------------- 11. Checkpoint Loop -----------------------------
+     Active recall + spaced mastery on top of the generated lesson pages.
+
+     It never changes lesson markup at rest: it attaches to the existing
+     .zn-check fieldsets (wireCheck stays the source of truth for marking),
+     reads the attempt state that wireCheck writes, and adds its own controls
+     around them. Everything it adds is [data-ruled-skip] or lives inside
+     .zn-check (already skipped by LessonKit).
+
+     Data is device-local only, under localStorage["zivon.checkpoints.v1"]:
+       { v:1, settings:{intervals:true}, checks:{ "<lesson>::<check>": {...} },
+         explanations:{ "<lesson>::<check>": {text, ts} } }
+     No network calls, no PII. Storage is probed and every read/write is
+     guarded; when it is blocked the loop still works for this visit and says
+     so. */
+  var CP_KEY = "zivon.checkpoints.v1";
+  var CP_DAY = 24 * 60 * 60 * 1000;
+  var CP_INTERVALS = [1, 3, 7, 21];
+  var CP_WRONG_DELAY = 10 * 60 * 1000;
+  var CP_MAX_INTERLEAVE = 4;
+  var CP_MAX_REVIEW_ITEMS = 8;
+
+  var cpData = null;
+  var cpLessonCache = null;
+  var cpMounted = false;
+  var cpStorageBlocked = false;
+  var cpInjectedIds = {};
+  var cpInterleaveCount = 0;
+  var cpCloneSeq = 0;
+  var cpExplainSeq = 0;
+  var cpLastReviewTrigger = null;
+
+  var CP_STRINGS = {
+    en: {
+      "title": "Checkpoint loop",
+      "due_one": "1 idea due",
+      "due_many": "{n} ideas due",
+      "due_here": "{n} due in this lesson",
+      "due_elsewhere": "{n} more due in other chapters",
+      "open_catalogue": "See them in the catalogue",
+      "review_now": "Review now",
+      "review_none": "Nothing due right now. Answer a check and it will come back here.",
+      "all_done": "All caught up. Next review: {date}",
+      "next_review": "Next review: {date}",
+      "no_review_yet": "No review scheduled yet.",
+      "spacing_off": "Spaced review is off.",
+      "summary_title": "Your checkpoint summary",
+      "summary_lead": "These ideas come back on a schedule: sooner if you missed one, later when it feels solid.",
+      "settings": "Review settings",
+      "settings_intervals": "Spaced review intervals",
+      "settings_intervals_hint": "1, 3, 7 and 21 days. A missed idea comes back sooner.",
+      "export": "Export my review data",
+      "clear": "Clear review data",
+      "clear_confirm": "Tap again to clear",
+      "cleared": "Review data cleared from this device.",
+      "exported": "Exported. Keep the file somewhere safe.",
+      "privacy": "Saved on this device only. No account, no upload.",
+      "storage_blocked": "Your browser is blocking storage, so this visit's reviews will not be kept.",
+      "secure": "Secure",
+      "shaky": "Shaky",
+      "new": "New",
+      "confidence_ask": "Before you check:",
+      "sure": "Sure",
+      "unsure": "Not sure",
+      "explain_label": "Explain it back in one line (optional)",
+      "explain_placeholder": "Why is that the answer?",
+      "explain_save": "Save",
+      "explain_saved": "Saved on this device.",
+      "explain_empty": "Write a line first.",
+      "cal_sure_right": "Sure, and right. It will come back later.",
+      "cal_sure_wrong": "You were sure and wrong - that's the useful one.",
+      "cal_unsure_right": "Not sure, and right. One more look will settle it.",
+      "cal_unsure_wrong": "Not sure and wrong - now you know what to re-read.",
+      "cal_right": "Correct. It will come back in a few days.",
+      "cal_wrong": "Missed. It will come back sooner.",
+      "review_title": "Review: {n} ideas",
+      "review_lead": "Answer from memory. The explanation opens after you check.",
+      "review_item": "From earlier",
+      "review_done": "Done",
+      "close": "Close review",
+      "review_empty": "Nothing from this lesson is due right now.",
+      "interleave_title": "One from earlier",
+      "interleave_lead": "A quick recall before the next section.",
+      "not_now": "Not now"
+    },
+    hi: {
+      "title": "चेकपॉइंट लूप",
+      "due_one": "1 विचार दोहराना बाकी",
+      "due_many": "{n} विचार दोहराने बाकी",
+      "due_here": "इस पाठ में {n} बाकी",
+      "due_elsewhere": "दूसरे अध्यायों में {n} और बाकी",
+      "open_catalogue": "कैटलॉग में देखें",
+      "review_now": "अब दोहराएँ",
+      "review_none": "अभी कुछ बाकी नहीं है। कोई चेक हल करें, वह यहाँ वापस आएगा।",
+      "all_done": "सब हो गया। अगली समीक्षा: {date}",
+      "next_review": "अगली समीक्षा: {date}",
+      "no_review_yet": "अभी कोई समीक्षा तय नहीं है।",
+      "spacing_off": "अंतराल पर समीक्षा बंद है।",
+      "summary_title": "आपका चेकपॉइंट सार",
+      "summary_lead": "ये विचार तय समय पर वापस आते हैं: चूके तो जल्दी, पक्का हो तो देर से।",
+      "settings": "समीक्षा सेटिंग्स",
+      "settings_intervals": "अंतराल पर समीक्षा",
+      "settings_intervals_hint": "1, 3, 7 और 21 दिन। चूका हुआ विचार जल्दी लौटता है।",
+      "export": "मेरा समीक्षा डेटा निर्यात करें",
+      "clear": "समीक्षा डेटा मिटाएँ",
+      "clear_confirm": "मिटाने के लिए फिर दबाएँ",
+      "cleared": "समीक्षा डेटा इस डिवाइस से मिट गया।",
+      "exported": "निर्यात हो गया। फ़ाइल सुरक्षित रखें।",
+      "privacy": "सिर्फ़ इस डिवाइस पर सहेजा गया। कोई खाता नहीं, कोई अपलोड नहीं।",
+      "storage_blocked": "आपका ब्राउज़र स्टोरेज रोक रहा है, इसलिए इस बार की समीक्षा नहीं बचेगी।",
+      "secure": "पक्का",
+      "shaky": "डगमगाता",
+      "new": "नया",
+      "confidence_ask": "जाँचने से पहले:",
+      "sure": "पक्का",
+      "unsure": "पक्का नहीं",
+      "explain_label": "एक पंक्ति में समझाएँ (वैकल्पिक)",
+      "explain_placeholder": "यह उत्तर क्यों है?",
+      "explain_save": "सहेजें",
+      "explain_saved": "इस डिवाइस पर सहेजा गया।",
+      "explain_empty": "पहले एक पंक्ति लिखें।",
+      "cal_sure_right": "पक्का थे, और सही। आगे फिर आएगा।",
+      "cal_sure_wrong": "पक्का थे पर गलत - यही काम का है।",
+      "cal_unsure_right": "पक्का नहीं थे, फिर भी सही। एक बार और देखने से बात बनेगी।",
+      "cal_unsure_wrong": "पक्का नहीं थे और गलत - अब पता है क्या दोबारा पढ़ना है।",
+      "cal_right": "सही। कुछ दिनों में वापस आएगा।",
+      "cal_wrong": "चूक गए। यह जल्दी वापस आएगा।",
+      "review_title": "समीक्षा: {n} विचार",
+      "review_lead": "याद से उत्तर दें। जाँचने के बाद व्याख्या खुलेगी।",
+      "review_item": "पहले से",
+      "review_done": "पूरा",
+      "close": "समीक्षा बंद करें",
+      "review_empty": "इस पाठ से अभी कुछ बाकी नहीं है।",
+      "interleave_title": "पहले वाला एक",
+      "interleave_lead": "अगले भाग से पहले एक झटपट याद।",
+      "not_now": "अभी नहीं"
+    },
+    "hi-Latn": {
+      "title": "Checkpoint loop",
+      "due_one": "1 idea dohrane baaki",
+      "due_many": "{n} ideas dohrane baaki",
+      "due_here": "Is lesson me {n} baaki",
+      "due_elsewhere": "Doosre chapters me {n} aur baaki",
+      "open_catalogue": "Catalogue me dekhein",
+      "review_now": "Ab dohrayein",
+      "review_none": "Abhi kuch baaki nahi. Koi check karein, woh yahan wapas aayega.",
+      "all_done": "Sab ho gaya. Agli review: {date}",
+      "next_review": "Agli review: {date}",
+      "no_review_yet": "Abhi koi review tay nahi hai.",
+      "spacing_off": "Spaced review band hai.",
+      "summary_title": "Aapka checkpoint summary",
+      "summary_lead": "Yeh ideas schedule par wapas aate hain: chhoot gaya to jaldi, pakka ho to der se.",
+      "settings": "Review settings",
+      "settings_intervals": "Spaced review intervals",
+      "settings_intervals_hint": "1, 3, 7 aur 21 din. Chhoota idea jaldi laut-ta hai.",
+      "export": "Mera review data export karein",
+      "clear": "Review data mitaayein",
+      "clear_confirm": "Mitaane ke liye phir dabayein",
+      "cleared": "Review data is device se mit gaya.",
+      "exported": "Export ho gaya. File sambhal ke rakhein.",
+      "privacy": "Sirf is device par saved. Koi account nahi, koi upload nahi.",
+      "storage_blocked": "Aapka browser storage rok raha hai, isliye is baar ki review nahi bachegi.",
+      "secure": "Pakka",
+      "shaky": "Dagmagata",
+      "new": "Naya",
+      "confidence_ask": "Check karne se pehle:",
+      "sure": "Pakka",
+      "unsure": "Pakka nahi",
+      "explain_label": "Ek line me samjhayein (optional)",
+      "explain_placeholder": "Yeh answer kyun hai?",
+      "explain_save": "Save",
+      "explain_saved": "Is device par save ho gaya.",
+      "explain_empty": "Pehle ek line likhein.",
+      "cal_sure_right": "Pakka the, aur sahi. Aage phir aayega.",
+      "cal_sure_wrong": "Pakka the par galat - yahi kaam ka hai.",
+      "cal_unsure_right": "Pakka nahi the, phir bhi sahi. Ek baar aur dekhne se baat banegi.",
+      "cal_unsure_wrong": "Pakka nahi the aur galat - ab pata hai kya dobara padhna hai.",
+      "cal_right": "Sahi. Kuch dino me wapas aayega.",
+      "cal_wrong": "Chook gaye. Yeh jaldi wapas aayega.",
+      "review_title": "Review: {n} ideas",
+      "review_lead": "Yaad se answer dein. Check karne ke baad explanation khulegi.",
+      "review_item": "Pehle se",
+      "review_done": "Pura",
+      "close": "Review band karein",
+      "review_empty": "Is lesson se abhi kuch baaki nahi hai.",
+      "interleave_title": "Pehle wala ek",
+      "interleave_lead": "Agle section se pehle ek jhatpat yaad.",
+      "not_now": "Abhi nahi"
+    }
+  };
+
+  function cpLang() {
+    var lang = String((document.documentElement && document.documentElement.lang) || "en").toLowerCase();
+    if (lang.indexOf("hi-latn") === 0 || lang === "hinglish") return "hi-Latn";
+    if (lang.indexOf("hi") === 0) return "hi";
+    return "en";
+  }
+
+  function cpT(key, vars) {
+    var table = CP_STRINGS[cpLang()] || CP_STRINGS.en;
+    var out = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : CP_STRINGS.en[key];
+    if (out === undefined) return key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        out = out.split("{" + k + "}").join(String(vars[k]));
+      });
+    }
+    return out;
+  }
+
+  function cpReduceMotion() {
+    try { return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+  }
+
+  function cpEl(tag, className, attrs) {
+    var el = document.createElement(tag);
+    if (className) el.className = className;
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        if (attrs[k] === null || attrs[k] === undefined) return;
+        el.setAttribute(k, String(attrs[k]));
+      });
+    }
+    return el;
+  }
+
+  function cpDefaultData() {
+    return { v: 1, updatedAt: 0, settings: { intervals: true }, checks: {}, explanations: {} };
+  }
+
+  function cpRawGet(key) {
+    try { return window.localStorage ? window.localStorage.getItem(key) : null; } catch (e) { return null; }
+  }
+
+  function cpRawSet(key, value) {
+    try {
+      if (!window.localStorage) return false;
+      window.localStorage.setItem(key, value);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function cpStorageAvailable() {
+    try {
+      var probe = "zivon.cp.probe";
+      window.localStorage.setItem(probe, "1");
+      window.localStorage.removeItem(probe);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function cpLoad() {
+    if (cpData) return cpData;
+    cpData = null;
+    var raw = cpRawGet(CP_KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.v === 1 && parsed.checks && typeof parsed.checks === "object") {
+          cpData = parsed;
+        }
+      } catch (e) { cpData = null; }
+    }
+    if (!cpData) cpData = cpDefaultData();
+    if (!cpData.settings || typeof cpData.settings !== "object") cpData.settings = { intervals: true };
+    if (cpData.settings.intervals === undefined) cpData.settings.intervals = true;
+    if (!cpData.explanations || typeof cpData.explanations !== "object") cpData.explanations = {};
+    cpStorageBlocked = !cpStorageAvailable();
+    return cpData;
+  }
+
+  function cpSave() {
+    if (!cpData) return false;
+    cpData.updatedAt = Date.now();
+    var ok = cpRawSet(CP_KEY, JSON.stringify(cpData));
+    if (!ok) cpStorageBlocked = true;
+    cpSyncStorageNotes();
+    return ok;
+  }
+
+  function cpSyncStorageNotes() {
+    var note = cpT(cpStorageBlocked ? "storage_blocked" : "privacy");
+    document.querySelectorAll("[data-zn-cp-storage-note]").forEach(function (el) {
+      el.textContent = note;
+    });
+  }
+
+  function cpLessonInfo() {
+    if (cpLessonCache) return cpLessonCache;
+    var route = {};
+    try { route = window.ZivonRouter ? ZivonRouter.currentRoute() : {}; } catch (e) { route = {}; }
+    var course = route.course_id || "";
+    var slug = route.topic_slug || "";
+    var path = window.location.pathname || "/";
+    if (!course || !slug) {
+      var m = path.match(/\/courses\/([^/]+)\/([^/]+)\//);
+      if (m) { course = course || m[1]; slug = slug || m[2]; }
+    }
+    var key = course && slug ? course + "/" + slug : path.replace(/\/index\.html$/, "/").replace(/\/$/, "");
+    var href = course && slug ? "/courses/" + course + "/" + slug + "/" : path;
+    var titleEl = document.querySelector(".zn-title");
+    cpLessonCache = {
+      key: key,
+      href: href,
+      courseId: course,
+      topicSlug: slug,
+      title: titleEl ? String(titleEl.textContent || "").trim() : key
+    };
+    return cpLessonCache;
+  }
+
+  function cpSectionIdFor(el) {
+    if (!el) return "";
+    var stored = el.getAttribute("data-zn-cp-section");
+    if (stored) return stored;
+    try {
+      var inside = el.closest ? el.closest("[data-section-id]") : null;
+      if (inside) return inside.getAttribute("data-section-id") || "";
+    } catch (e) {}
+    var secs = document.querySelectorAll("[data-section-id]");
+    var last = "";
+    for (var i = 0; i < secs.length; i++) {
+      /* 4 = DOCUMENT_POSITION_FOLLOWING: el comes after this section marker. */
+      if (secs[i].compareDocumentPosition(el) & 4) last = secs[i].getAttribute("data-section-id") || last;
+      else break;
+    }
+    return last;
+  }
+
+  function cpSectionIndex(sectionId) {
+    var m = /(\d+)\s*$/.exec(String(sectionId || ""));
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  function cpSectionLabel(sectionId) {
+    if (!sectionId) return "";
+    try {
+      if (window.ZivonLessonShell && typeof ZivonLessonShell.getSections === "function") {
+        var list = ZivonLessonShell.getSections();
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === sectionId && list[i].title) return String(list[i].title);
+        }
+      }
+    } catch (e) {}
+    return sectionId.replace(/^sec-0*/, "Idea ");
+  }
+
+  function cpFormatDate(ts) {
+    if (!ts) return "";
+    try {
+      var loc = cpLang() === "hi" ? "hi-IN" : "en-IN";
+      return new Intl.DateTimeFormat(loc, { day: "numeric", month: "short" }).format(new Date(ts));
+    } catch (e) {
+      try { return new Date(ts).toLocaleDateString(); } catch (e2) { return ""; }
+    }
+  }
+
+  function cpRecordKey(checkId) {
+    return cpLessonInfo().key + "::" + checkId;
+  }
+
+  function cpSchedule(rec, correct, confidence) {
+    var now = Date.now();
+    if (!cpData.settings || cpData.settings.intervals === false) {
+      rec.intervalDays = 0;
+      rec.dueAt = 0;
+      return;
+    }
+    if (!correct) {
+      rec.streak = 0;
+      rec.intervalDays = 0;
+      rec.dueAt = now + CP_WRONG_DELAY;
+      return;
+    }
+    var idx = Math.max(0, Math.min(rec.streak || 0, CP_INTERVALS.length - 1));
+    if (confidence === "unsure") idx = Math.max(0, idx - 1);
+    rec.intervalDays = CP_INTERVALS[idx];
+    rec.streak = Math.min((rec.streak || 0) + 1, CP_INTERVALS.length);
+    rec.dueAt = now + rec.intervalDays * CP_DAY;
+  }
+
+  function cpDueRecords(lessonOnly) {
+    if (!cpData || !cpData.checks) return [];
+    if (cpData.settings && cpData.settings.intervals === false) return [];
+    var now = Date.now();
+    var lessonKey = lessonOnly ? cpLessonInfo().key : null;
+    var out = [];
+    Object.keys(cpData.checks).forEach(function (k) {
+      var r = cpData.checks[k];
+      if (!r || !r.dueAt || r.dueAt > now) return;
+      if (lessonKey && r.lessonKey !== lessonKey) return;
+      out.push(r);
+    });
+    out.sort(function (a, b) { return (a.dueAt || 0) - (b.dueAt || 0); });
+    return out;
+  }
+
+  function cpCalibration(correct, confidence) {
+    if (confidence === "sure") return cpT(correct ? "cal_sure_right" : "cal_sure_wrong");
+    if (confidence === "unsure") return cpT(correct ? "cal_unsure_right" : "cal_unsure_wrong");
+    return cpT(correct ? "cal_right" : "cal_wrong");
+  }
+
+  function cpBuildConfidence(fieldset) {
+    if (fieldset.querySelector(".zn-cp-confidence")) return;
+    var wrap = cpEl("div", "zn-cp-confidence", { role: "group", "aria-label": cpT("confidence_ask") });
+    var label = cpEl("span", "zn-cp-confidence-label");
+    label.textContent = cpT("confidence_ask");
+    wrap.appendChild(label);
+    ["sure", "unsure"].forEach(function (value) {
+      var btn = cpEl("button", "zn-cp-conf-btn", {
+        type: "button",
+        "data-confidence": value,
+        "aria-pressed": "false"
+      });
+      btn.textContent = cpT(value);
+      wrap.appendChild(btn);
+    });
+    wrap.addEventListener("click", function (ev) {
+      var btn = ev.target.closest ? ev.target.closest(".zn-cp-conf-btn") : null;
+      if (!btn) return;
+      var chosen = btn.getAttribute("data-confidence");
+      var already = fieldset.getAttribute("data-zn-confidence") === chosen;
+      fieldset.setAttribute("data-zn-confidence", already ? "" : chosen);
+      wrap.querySelectorAll(".zn-cp-conf-btn").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(!already && b === btn));
+      });
+    });
+    var button = fieldset.querySelector(".zn-check-btn");
+    if (button && button.parentNode) button.parentNode.insertBefore(wrap, button);
+    else fieldset.appendChild(wrap);
+  }
+
+  function cpShowCalibration(fieldset, correct, confidence) {
+    var cal = fieldset.querySelector(".zn-cp-calibration");
+    if (!cal) {
+      cal = cpEl("p", "zn-cp-calibration", { "aria-live": "polite" });
+      var fb = fieldset.querySelector(".zn-check-feedback");
+      if (fb && fb.parentNode) fb.parentNode.insertBefore(cal, fb.nextSibling);
+      else fieldset.appendChild(cal);
+    }
+    cal.textContent = cpCalibration(correct, confidence);
+  }
+
+  function cpEnsureExplain(fieldset, checkId, key) {
+    if (fieldset.querySelector(".zn-cp-explain")) return;
+    var inputId = "zn-cp-explain-" + (++cpExplainSeq);
+    var box = cpEl("div", "zn-cp-explain");
+    var label = cpEl("label", "zn-cp-explain-label", { "for": inputId });
+    label.textContent = cpT("explain_label");
+    var input = cpEl("input", "zn-cp-explain-input", {
+      id: inputId,
+      type: "text",
+      maxlength: "240",
+      autocomplete: "off",
+      placeholder: cpT("explain_placeholder")
+    });
+    var stored = cpData.explanations[key];
+    if (stored && stored.text) input.value = String(stored.text);
+    var save = cpEl("button", "zn-cp-explain-save", { type: "button" });
+    save.textContent = cpT("explain_save");
+    var status = cpEl("p", "zn-cp-explain-status", { "aria-live": "polite" });
+    save.addEventListener("click", function () {
+      var value = String(input.value || "").trim();
+      if (!value) { status.textContent = cpT("explain_empty"); return; }
+      cpData.explanations[key] = { text: value.slice(0, 240), ts: Date.now() };
+      cpSave();
+      status.textContent = cpT("explain_saved");
+    });
+    box.appendChild(label);
+    box.appendChild(input);
+    box.appendChild(save);
+    box.appendChild(status);
+    var why = fieldset.querySelector(".zn-check-why");
+    if (why && why.parentNode) why.parentNode.insertBefore(box, why);
+    else fieldset.appendChild(box);
+  }
+
+  function cpOnAttempt(fieldset, checkId, correct, attempts, opts) {
+    opts = opts || {};
+    var lesson = cpLessonInfo();
+    var key = lesson.key + "::" + checkId;
+    var confidence = fieldset.getAttribute("data-zn-confidence") || "";
+    var rec = cpData.checks[key];
+    if (!rec) {
+      rec = cpData.checks[key] = {
+        lessonKey: lesson.key,
+        lessonHref: lesson.href,
+        lessonTitle: lesson.title,
+        courseId: lesson.courseId,
+        topicSlug: lesson.topicSlug,
+        checkId: checkId,
+        sectionId: cpSectionIdFor(fieldset),
+        conceptId: fieldset.getAttribute("data-concept-id") || "",
+        attempts: 0,
+        correct: null,
+        confidence: "",
+        lastSeen: 0,
+        dueAt: 0,
+        intervalDays: 0,
+        streak: 0,
+        wrongCount: 0
+      };
+    }
+    rec.lessonHref = lesson.href;
+    rec.courseId = lesson.courseId;
+    rec.topicSlug = lesson.topicSlug;
+    if (!rec.lessonTitle) rec.lessonTitle = lesson.title;
+    if (!rec.sectionId) rec.sectionId = cpSectionIdFor(fieldset);
+    if (!rec.conceptId) rec.conceptId = fieldset.getAttribute("data-concept-id") || "";
+    rec.attempts = (rec.attempts || 0) + 1;
+    rec.correct = Boolean(correct);
+    rec.confidence = confidence;
+    rec.lastSeen = Date.now();
+    if (!correct) rec.wrongCount = (rec.wrongCount || 0) + 1;
+    cpSchedule(rec, Boolean(correct), confidence);
+    cpSave();
+    cpShowCalibration(fieldset, Boolean(correct), confidence);
+    cpEnsureExplain(fieldset, checkId, key);
+    var why = fieldset.querySelector(".zn-check-why");
+    if (why) why.open = true;
+    cpRefreshCards();
+    try { cpMaybeInterleave(fieldset, rec); } catch (e) {}
+  }
+
+  function cpAttach(fieldset, opts) {
+    opts = opts || {};
+    if (!fieldset || fieldset.getAttribute("data-zn-cp-attached") === "true") return;
+    var checkId = opts.checkId || fieldset.id;
+    if (!checkId) return;
+    var button = fieldset.querySelector(".zn-check-btn");
+    if (!button) return;
+    fieldset.setAttribute("data-zn-cp-attached", "true");
+    fieldset.setAttribute("data-zn-cp-check", checkId);
+    if (opts.sectionId) fieldset.setAttribute("data-zn-cp-section", opts.sectionId);
+    cpBuildConfidence(fieldset);
+    var lastAttempts = parseInt(fieldset.getAttribute("data-attempts") || "0", 10) || 0;
+    button.addEventListener("click", function () {
+      var attempts = parseInt(fieldset.getAttribute("data-attempts") || "0", 10) || 0;
+      if (attempts <= lastAttempts) return;
+      lastAttempts = attempts;
+      var correct = fieldset.getAttribute("data-check-state") === "answered-correct";
+      try { cpOnAttempt(fieldset, checkId, correct, attempts, opts); } catch (e) {}
+    });
+  }
+
+  function cpNextSectionAfter(el) {
+    var secs = document.querySelectorAll("[data-section-id]");
+    for (var i = 0; i < secs.length; i++) {
+      /* 4 = DOCUMENT_POSITION_FOLLOWING: this section comes after el. */
+      if (el.compareDocumentPosition(secs[i]) & 4) return secs[i];
+    }
+    return null;
+  }
+
+  function cpBuildReviewItem(rec, mode) {
+    var original = rec && rec.checkId ? document.getElementById(rec.checkId) : null;
+    if (!original || original.getAttribute("data-zn-cp-clone")) return null;
+    var seq = ++cpCloneSeq;
+    var clone = original.cloneNode(true);
+    clone.removeAttribute("id");
+    clone.removeAttribute("data-element-id");
+    clone.removeAttribute("data-attempts");
+    clone.removeAttribute("data-check-state");
+    clone.removeAttribute("data-zn-confidence");
+    clone.removeAttribute("data-zn-cp-attached");
+    clone.setAttribute("data-zn-cp-clone", mode || "review");
+    clone.setAttribute("data-zn-cp-check", rec.checkId);
+    clone.setAttribute("data-block-id", "cp-" + (mode || "review") + "-" + rec.checkId + "-" + seq);
+    clone.querySelectorAll("[id]").forEach(function (n) { n.removeAttribute("id"); });
+    clone.querySelectorAll("[data-element-id]").forEach(function (n) { n.removeAttribute("data-element-id"); });
+    clone.querySelectorAll(".zn-cp-confidence, .zn-cp-explain, .zn-cp-calibration").forEach(function (n) { n.remove(); });
+    clone.querySelectorAll("[name]").forEach(function (n) { n.setAttribute("name", n.getAttribute("name") + "-cp" + seq); });
+    var fb = clone.querySelector(".zn-check-feedback");
+    if (fb) { fb.textContent = ""; fb.className = "zn-check-feedback"; }
+    var why = clone.querySelector(".zn-check-why");
+    if (why) why.open = false;
+    if (!clone.querySelector(".zn-check-btn")) return null;
+    wireCheck(clone);
+    cpAttach(clone, { checkId: rec.checkId, sectionId: rec.sectionId, clone: mode || "review" });
+    var item = cpEl("div", "zn-cp-review-item");
+    var tag = cpEl("p", "zn-cp-review-tag");
+    tag.textContent = cpT("review_item") + (rec.sectionId ? " · " + cpSectionLabel(rec.sectionId) : "");
+    item.appendChild(tag);
+    item.appendChild(clone);
+    return item;
+  }
+
+  function cpMaybeInterleave(fieldset, rec) {
+    if (!rec || cpInterleaveCount >= CP_MAX_INTERLEAVE) return;
+    var nextSec = cpNextSectionAfter(fieldset);
+    if (!nextSec) return;
+    /* One interleaved card per section boundary keeps the page calm. */
+    if (nextSec.previousElementSibling && nextSec.previousElementSibling.classList.contains("zn-cp-interleave")) return;
+    var nextIdx = cpSectionIndex(nextSec.getAttribute("data-section-id"));
+    if (nextIdx <= 1) return;
+    var lessonKey = cpLessonInfo().key;
+    var candidates = [];
+    Object.keys(cpData.checks).forEach(function (k) {
+      var r = cpData.checks[k];
+      if (!r || r.lessonKey !== lessonKey) return;
+      if (cpInjectedIds[r.checkId]) return;
+      if (r.correct && (!r.dueAt || r.dueAt > Date.now())) return;
+      var idx = cpSectionIndex(r.sectionId);
+      if (idx < 1 || idx >= nextIdx) return;
+      var orig = document.getElementById(r.checkId);
+      if (!orig || orig.getAttribute("data-zn-cp-clone")) return;
+      candidates.push(r);
+    });
+    candidates.sort(function (a, b) { return (a.dueAt || a.lastSeen || 0) - (b.dueAt || b.lastSeen || 0); });
+    var take = candidates.slice(0, Math.min(2, CP_MAX_INTERLEAVE - cpInterleaveCount));
+    if (!take.length) return;
+    var titleId = "zn-cp-int-title-" + (cpInterleaveCount + 1);
+    var card = cpEl("section", "zn-cp-card zn-cp-interleave", { "data-ruled-skip": "true", "aria-labelledby": titleId });
+    var kicker = cpEl("p", "zn-cp-kicker");
+    kicker.textContent = cpT("title");
+    var title = cpEl("p", "zn-cp-mini-title", { id: titleId });
+    title.textContent = cpT("interleave_title");
+    var lead = cpEl("p", "zn-cp-mini-lead");
+    lead.textContent = cpT("interleave_lead");
+    card.appendChild(kicker);
+    card.appendChild(title);
+    card.appendChild(lead);
+    var list = cpEl("div", "zn-cp-review-list");
+    var rendered = 0;
+    take.forEach(function (r) {
+      var item = cpBuildReviewItem(r, "interleave");
+      if (!item) return;
+      cpInjectedIds[r.checkId] = true;
+      rendered++;
+      list.appendChild(item);
+    });
+    if (!rendered) return;
+    card.appendChild(list);
+    var notNow = cpEl("button", "zn-cp-link", { type: "button" });
+    notNow.textContent = cpT("not_now");
+    notNow.addEventListener("click", function () { card.remove(); });
+    card.appendChild(notNow);
+    nextSec.parentNode.insertBefore(card, nextSec);
+    cpInterleaveCount += rendered;
+  }
+
+  function cpBuildTopCard() {
+    var page = document.querySelector(".zn-page:not(.zn-home)");
+    if (!page || document.getElementById("zn-cp-top")) return;
+    var card = cpEl("section", "zn-cp-card zn-cp-top", { id: "zn-cp-top", "data-ruled-skip": "true", "aria-labelledby": "zn-cp-top-title" });
+    var kicker = cpEl("p", "zn-cp-kicker");
+    kicker.textContent = cpT("title");
+    var title = cpEl("h2", "zn-cp-title", { id: "zn-cp-top-title" });
+    title.textContent = cpT("title");
+    var count = cpEl("p", "zn-cp-count", { "data-zn-cp-count": "true", role: "status", "aria-live": "polite" });
+    var elsewhere = cpEl("p", "zn-cp-elsewhere", { "data-zn-cp-elsewhere": "true" });
+    var actions = cpEl("div", "zn-cp-actions");
+    var review = cpEl("button", "zn-cp-btn zn-cp-btn-primary", { type: "button", "data-zn-cp-review": "true" });
+    review.textContent = cpT("review_now");
+    review.addEventListener("click", function () { cpOpenReview(review); });
+    actions.appendChild(review);
+    var settingsLink = cpEl("a", "zn-cp-link", { href: "#zn-cp-end" });
+    settingsLink.textContent = cpT("settings");
+    actions.appendChild(settingsLink);
+    card.appendChild(kicker);
+    card.appendChild(title);
+    card.appendChild(count);
+    card.appendChild(elsewhere);
+    card.appendChild(actions);
+    var header = page.querySelector(".zn-header");
+    if (header && header.parentNode) header.parentNode.insertBefore(card, header.nextSibling);
+    else page.insertBefore(card, page.firstChild);
+  }
+
+  function cpConceptSummaries() {
+    var lesson = cpLessonInfo();
+    var byConcept = {};
+    document.querySelectorAll(".zn-check[data-concept-id]").forEach(function (fs) {
+      if (fs.getAttribute("data-zn-cp-clone")) return;
+      var cid = fs.getAttribute("data-concept-id");
+      if (!byConcept[cid]) byConcept[cid] = { conceptId: cid, sectionId: cpSectionIdFor(fs), total: 0, records: [] };
+      byConcept[cid].total += 1;
+    });
+    Object.keys(cpData.checks).forEach(function (k) {
+      var r = cpData.checks[k];
+      if (!r || r.lessonKey !== lesson.key) return;
+      var cid = r.conceptId || "";
+      if (!byConcept[cid]) byConcept[cid] = { conceptId: cid, sectionId: r.sectionId || "", total: 0, records: [] };
+      if (!byConcept[cid].sectionId && r.sectionId) byConcept[cid].sectionId = r.sectionId;
+      byConcept[cid].records.push(r);
+    });
+    return Object.keys(byConcept).map(function (cid) {
+      var b = byConcept[cid];
+      var status = "new";
+      if (b.records.length) {
+        var anyWrong = b.records.some(function (r) { return !r.correct; });
+        var anyDue = b.records.some(function (r) { return r.dueAt && r.dueAt <= Date.now(); });
+        var allDone = b.total > 0 && b.records.length >= b.total;
+        var allCorrect = b.records.every(function (r) { return r.correct; });
+        status = (!anyWrong && !anyDue && allDone && allCorrect) ? "secure" : "shaky";
+      }
+      return { conceptId: cid, sectionId: b.sectionId || "", status: status, total: b.total, seen: b.records.length };
+    }).sort(function (a, b) { return cpSectionIndex(a.sectionId) - cpSectionIndex(b.sectionId); });
+  }
+
+  function cpNextReviewForLesson() {
+    var lesson = cpLessonInfo();
+    var next = 0;
+    Object.keys(cpData.checks).forEach(function (k) {
+      var r = cpData.checks[k];
+      if (!r || r.lessonKey !== lesson.key || !r.dueAt) return;
+      if (!next || r.dueAt < next) next = r.dueAt;
+    });
+    return next;
+  }
+
+  function cpBuildEndCard() {
+    var page = document.querySelector(".zn-page:not(.zn-home)");
+    if (!page || document.getElementById("zn-cp-end")) return;
+    var card = cpEl("section", "zn-cp-card zn-cp-end", { id: "zn-cp-end", "data-ruled-skip": "true", "aria-labelledby": "zn-cp-end-title" });
+    var kicker = cpEl("p", "zn-cp-kicker");
+    kicker.textContent = cpT("title");
+    var title = cpEl("h2", "zn-cp-title", { id: "zn-cp-end-title" });
+    title.textContent = cpT("summary_title");
+    var lead = cpEl("p", "zn-cp-lead");
+    lead.textContent = cpT("summary_lead");
+    var chips = cpEl("ul", "zn-cp-chips", { "data-zn-cp-chips": "true", "aria-label": cpT("summary_title") });
+    var next = cpEl("p", "zn-cp-next", { "data-zn-cp-next": "true" });
+    var actions = cpEl("div", "zn-cp-actions");
+    var exportBtn = cpEl("button", "zn-cp-btn", { type: "button" });
+    exportBtn.textContent = cpT("export");
+    exportBtn.addEventListener("click", function () { cpExport(); });
+    var clearBtn = cpEl("button", "zn-cp-btn zn-cp-btn-quiet", { type: "button", "data-zn-cp-clear": "true" });
+    clearBtn.textContent = cpT("clear");
+    var clearStatus = cpEl("p", "zn-cp-status", { "aria-live": "polite" });
+    clearBtn.addEventListener("click", function () { cpRequestClear(clearBtn, clearStatus); });
+    actions.appendChild(exportBtn);
+    actions.appendChild(clearBtn);
+
+    var settings = cpEl("details", "zn-cp-settings");
+    var summary = cpEl("summary", "zn-cp-settings-summary");
+    summary.textContent = cpT("settings");
+    settings.appendChild(summary);
+    var row = cpEl("label", "zn-cp-setting-row");
+    var cb = cpEl("input", "zn-cp-setting-check", { type: "checkbox", "data-zn-cp-intervals": "true" });
+    var rowText = cpEl("span", "zn-cp-setting-text");
+    rowText.textContent = cpT("settings_intervals");
+    row.appendChild(cb);
+    row.appendChild(rowText);
+    settings.appendChild(row);
+    var hint = cpEl("p", "zn-cp-setting-hint");
+    hint.textContent = cpT("settings_intervals_hint");
+    settings.appendChild(hint);
+    var settingsClear = cpEl("button", "zn-cp-link", { type: "button", "data-zn-cp-clear": "true" });
+    settingsClear.textContent = cpT("clear");
+    var settingsStatus = cpEl("p", "zn-cp-status", { "aria-live": "polite" });
+    settingsClear.addEventListener("click", function () { cpRequestClear(settingsClear, settingsStatus); });
+    settings.appendChild(settingsClear);
+    settings.appendChild(settingsStatus);
+    cb.addEventListener("change", function () {
+      cpData.settings.intervals = Boolean(cb.checked);
+      cpSave();
+      cpRefreshCards();
+    });
+
+    var note = cpEl("p", "zn-cp-privacy", { "data-zn-cp-storage-note": "true" });
+    note.textContent = cpT("privacy");
+
+    card.appendChild(kicker);
+    card.appendChild(title);
+    card.appendChild(lead);
+    card.appendChild(chips);
+    card.appendChild(next);
+    card.appendChild(actions);
+    card.appendChild(clearStatus);
+    card.appendChild(settings);
+    card.appendChild(note);
+
+    var nextSteps = page.querySelector(".zn-lesson-next");
+    var footer = page.querySelector(".zn-footer");
+    if (nextSteps && nextSteps.parentNode) nextSteps.parentNode.insertBefore(card, nextSteps);
+    else if (footer && footer.parentNode === page) page.insertBefore(card, footer);
+    else page.appendChild(card);
+  }
+
+  function cpRefreshCards() {
+    if (!cpData) return;
+    var lesson = cpLessonInfo();
+    var here = cpDueRecords(true);
+    var all = cpDueRecords(false);
+    var elsewhere = Math.max(0, all.length - here.length);
+    var hasLessonData = Object.keys(cpData.checks).some(function (k) {
+      return cpData.checks[k] && cpData.checks[k].lessonKey === lesson.key;
+    });
+
+    var top = document.getElementById("zn-cp-top");
+    if (top) {
+      top.hidden = !(here.length || elsewhere || hasLessonData);
+      var count = top.querySelector("[data-zn-cp-count]");
+      if (count) {
+        if (here.length) count.textContent = cpT("due_here", { n: here.length });
+        else if (hasLessonData) count.textContent = cpT("review_none");
+        else count.textContent = cpT("due_many", { n: 0 });
+      }
+      var elseEl = top.querySelector("[data-zn-cp-elsewhere]");
+      if (elseEl) {
+        if (elsewhere) {
+          elseEl.textContent = "";
+          elseEl.appendChild(document.createTextNode(cpT("due_elsewhere", { n: elsewhere }) + " "));
+          var link = cpEl("a", "zn-cp-link", { href: "/courses" });
+          link.textContent = cpT("open_catalogue");
+          elseEl.appendChild(link);
+          elseEl.hidden = false;
+        } else {
+          elseEl.textContent = "";
+          elseEl.hidden = true;
+        }
+      }
+      var review = top.querySelector("[data-zn-cp-review]");
+      if (review) review.disabled = !here.length;
+    }
+
+    var end = document.getElementById("zn-cp-end");
+    if (end) {
+      var chips = end.querySelector("[data-zn-cp-chips]");
+      if (chips) {
+        chips.textContent = "";
+        cpConceptSummaries().forEach(function (c) {
+          var li = cpEl("li", "zn-cp-chip", { "data-status": c.status });
+          var dot = cpEl("span", "zn-cp-chip-dot", { "aria-hidden": "true" });
+          var label = cpEl("span", "zn-cp-chip-label");
+          label.textContent = cpSectionLabel(c.sectionId) || c.conceptId;
+          var status = cpEl("span", "zn-cp-chip-status");
+          status.textContent = cpT(c.status) + (c.total ? " · " + c.seen + "/" + c.total : "");
+          li.appendChild(dot);
+          li.appendChild(label);
+          li.appendChild(status);
+          chips.appendChild(li);
+        });
+      }
+      var nextEl = end.querySelector("[data-zn-cp-next]");
+      if (nextEl) {
+        if (cpData.settings.intervals === false) nextEl.textContent = cpT("spacing_off");
+        else {
+          var nextTs = cpNextReviewForLesson();
+          nextEl.textContent = nextTs ? cpT("next_review", { date: cpFormatDate(nextTs) }) : cpT("no_review_yet");
+        }
+      }
+      var cb = end.querySelector("[data-zn-cp-intervals]");
+      if (cb) cb.checked = cpData.settings.intervals !== false;
+    }
+    cpSyncStorageNotes();
+  }
+
+  function cpOpenReview(trigger) {
+    var existing = document.getElementById("zn-cp-review-panel");
+    if (existing) { cpCloseReview(); return; }
+    var due = cpDueRecords(true);
+    if (!due.length) return;
+    var top = document.getElementById("zn-cp-top");
+    if (!top) return;
+    var panel = cpEl("section", "zn-cp-card zn-cp-review", {
+      id: "zn-cp-review-panel",
+      "data-ruled-skip": "true",
+      role: "region",
+      "aria-labelledby": "zn-cp-review-title",
+      tabindex: "-1"
+    });
+    var title = cpEl("h2", "zn-cp-title", { id: "zn-cp-review-title" });
+    title.textContent = cpT("review_title", { n: due.length });
+    var lead = cpEl("p", "zn-cp-lead");
+    lead.textContent = cpT("review_lead");
+    var list = cpEl("div", "zn-cp-review-list");
+    var rendered = 0;
+    due.slice(0, CP_MAX_REVIEW_ITEMS).forEach(function (rec) {
+      var item = cpBuildReviewItem(rec, "review");
+      if (!item) return;
+      cpInjectedIds[rec.checkId] = true;
+      rendered++;
+      list.appendChild(item);
+    });
+    var actions = cpEl("div", "zn-cp-actions");
+    var close = cpEl("button", "zn-cp-btn", { type: "button" });
+    close.textContent = cpT("review_done");
+    close.addEventListener("click", cpCloseReview);
+    actions.appendChild(close);
+    panel.appendChild(title);
+    panel.appendChild(lead);
+    if (rendered) panel.appendChild(list);
+    else {
+      var empty = cpEl("p", "zn-cp-lead");
+      empty.textContent = cpT("review_empty");
+      panel.appendChild(empty);
+    }
+    panel.appendChild(actions);
+    panel.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") { ev.preventDefault(); cpCloseReview(); }
+    });
+    top.parentNode.insertBefore(panel, top.nextSibling);
+    cpLastReviewTrigger = trigger || null;
+    try { panel.scrollIntoView({ block: "start", behavior: cpReduceMotion() ? "auto" : "smooth" }); } catch (e) {}
+    var first = panel.querySelector("input, button");
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+    else { try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); } }
+  }
+
+  function cpCloseReview() {
+    var panel = document.getElementById("zn-cp-review-panel");
+    if (!panel) return;
+    panel.remove();
+    if (cpLastReviewTrigger && document.contains(cpLastReviewTrigger)) {
+      try { cpLastReviewTrigger.focus({ preventScroll: true }); } catch (e) { cpLastReviewTrigger.focus(); }
+    }
+    cpLastReviewTrigger = null;
+    cpRefreshCards();
+  }
+
+  function cpExport() {
+    var payload = {
+      app: "zivon",
+      kind: "checkpoint-loop",
+      v: 1,
+      exportedAt: new Date().toISOString(),
+      settings: cpData.settings,
+      checks: cpData.checks,
+      explanations: cpData.explanations
+    };
+    var json = JSON.stringify(payload, null, 2);
+    var name = "zivon-checkpoints-" + new Date().toISOString().slice(0, 10) + ".json";
+    try {
+      var blob = new Blob([json], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.setAttribute("hidden", "hidden");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+      return true;
+    } catch (e) {
+      var end = document.getElementById("zn-cp-end");
+      var host = end ? end.querySelector(".zn-cp-export-fallback") : null;
+      if (!host && end) {
+        host = cpEl("details", "zn-cp-export-fallback");
+        var sum = cpEl("summary");
+        sum.textContent = cpT("export");
+        host.appendChild(sum);
+        var ta = cpEl("textarea", "zn-cp-export-text", { readonly: "readonly", rows: "6", "aria-label": cpT("export") });
+        ta.value = json;
+        host.appendChild(ta);
+        end.appendChild(host);
+      }
+      if (host) {
+        host.open = true;
+        var area = host.querySelector("textarea");
+        if (area) { area.focus(); area.select(); }
+      }
+      return false;
+    }
+  }
+
+  function cpRequestClear(btn, statusEl) {
+    if (!btn) return;
+    if (btn.getAttribute("data-zn-cp-armed") !== "true") {
+      btn.setAttribute("data-zn-cp-armed", "true");
+      btn.textContent = cpT("clear_confirm");
+      if (statusEl) statusEl.textContent = cpT("clear_confirm");
+      window.setTimeout(function () {
+        if (btn.getAttribute("data-zn-cp-armed") === "true") {
+          btn.removeAttribute("data-zn-cp-armed");
+          btn.textContent = cpT("clear");
+        }
+      }, 6000);
+      return;
+    }
+    btn.removeAttribute("data-zn-cp-armed");
+    btn.textContent = cpT("clear");
+    cpClearData();
+    if (statusEl) statusEl.textContent = cpT("cleared");
+  }
+
+  function cpClearData() {
+    try { safeStorageRemove(CP_KEY); } catch (e) {}
+    cpData = cpDefaultData();
+    cpInjectedIds = {};
+    cpInterleaveCount = 0;
+    cpLastReviewTrigger = null;
+    document.querySelectorAll(".zn-cp-review, .zn-cp-interleave, .zn-cp-export-fallback").forEach(function (n) { n.remove(); });
+    document.querySelectorAll(".zn-cp-confidence").forEach(function (n) { n.remove(); });
+    document.querySelectorAll(".zn-cp-explain, .zn-cp-calibration").forEach(function (n) { n.remove(); });
+    document.querySelectorAll(".zn-check[data-zn-cp-attached]").forEach(function (fs) {
+      fs.removeAttribute("data-zn-confidence");
+      cpBuildConfidence(fs);
+    });
+    cpRefreshCards();
+  }
+
+  function cpMount() {
+    if (cpMounted) return { mounted: true, idempotent: true };
+    var page = document.querySelector(".zn-page:not(.zn-home)");
+    if (!page) return { mounted: false, reason: "not_lesson_page" };
+    var checks = page.querySelectorAll(".zn-check");
+    if (!checks.length) return { mounted: false, reason: "no_checks" };
+    cpMounted = true;
+    cpLoad();
+    checks.forEach(function (fs) { cpAttach(fs, {}); });
+    cpBuildTopCard();
+    cpBuildEndCard();
+    cpRefreshCards();
+    return { mounted: true };
+  }
+
+  window.ZivonCheckpoints = {
+    STORAGE_KEY: CP_KEY,
+    INTERVALS: CP_INTERVALS.slice(),
+    mount: cpMount,
+    refresh: cpRefreshCards,
+    getData: function () { cpLoad(); return JSON.parse(JSON.stringify(cpData)); },
+    clear: cpClearData,
+    export: cpExport,
+    openReview: cpOpenReview,
+    closeReview: cpCloseReview
+  };
 
   /* --------------- 9. Shell Injection (shell-injection.md §3) --------------
      Injects product chrome on content-only lesson pages in exact order:
