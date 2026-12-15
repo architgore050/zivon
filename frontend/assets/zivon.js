@@ -5244,12 +5244,17 @@
       var h = parseFloat(p[3]);
       if (w > 0 && h > 0) box.style.setProperty("--dia-ar", (h / w).toFixed(4));
     });
-    window.LessonKit.init({
+    var lessonKit = window.LessonKit.init({
       paper: ".zn-page:not(.zn-home)",
       pen: "h1.zn-title",
       skip: "script,style,svg,button,sup,sub,.zn-reveal,.zn-sim,.zn-check,[data-ruled-skip]"
     });
     ZivonShell.mount();
+    try {
+      ZivonReader.mount({ kit: lessonKit });
+    } catch (e) {
+      /* Fail open: the lesson stays fully readable without the reader layer. */
+    }
   });
 
   /* --------------- 10. Lesson shell (F4): app bar, chapter drawer, ---------
@@ -5951,6 +5956,12 @@
       item.setAttribute("data-current", "true");
       if (link) link.setAttribute("aria-current", "location");
     });
+    /* Calm Reader follows the same "you are here" index (position memory,
+       sticky indicator, mini-TOC). Guarded: the reader mounts after the
+       shell, and a failure in it must never break the drawer. */
+    if (typeof readerOnSectionChange === "function") {
+      try { readerOnSectionChange(currentIndex); } catch (e) {}
+    }
   }
 
   function shellSyncDrawerProgress() {
@@ -6353,6 +6364,9 @@
       clearAskButtons();
       injectAskButtons();
       syncLessonShellConsent();
+      if (typeof readerSyncAskVisibility === "function") {
+        try { readerSyncAskVisibility(); } catch (e) {}
+      }
     });
     shellUpdatePosition();
     return { wired: true };
@@ -6366,6 +6380,9 @@
     renderLessonChapterLinks();
     renderLessonNextChapter();
     shellUpdatePosition();
+    if (typeof readerSyncSections === "function") {
+      try { readerSyncSections(); } catch (e) {}
+    }
     return lessonShellState.sections.length;
   }
 
@@ -6500,6 +6517,650 @@
     clearAnchor: function () { explicitAnchorBlockId = null; }
   };
   window.ZivonLessonShell = ZivonLessonShell;
+
+  /* --------------- 11. Calm Reader (Track C concept: reader shell) ---------
+     A cognitive-load-first reading layer for generated lesson pages. It is
+     additive and idempotent: it never rewrites lesson text, never deletes a
+     block, and every feature is guarded by data-zn-reader-* flags and its own
+     try/catch at the call site. Everything it persists is device-local under
+     localStorage["zivon.reader.*"].
+
+     What it adds on a lesson page:
+       - a skip link as the first focusable element;
+       - a real <h2> per .zn-section (text from the drawer/manifest labels)
+         with aria-labelledby, closing the h1 -> h3 jump;
+       - a sticky "Section N of M" bar with an expandable mini-TOC,
+         Previous/Next controls, a resume chip and a reading-settings panel;
+       - one contextual "Ask about this section" action per section while the
+         45 per-block ask chips stay in the DOM (calm by default, restorable);
+       - step-through disclosure for long worked-example solution lists
+         (every <li> stays in the DOM; short examples are untouched);
+       - text size / focus mode / plain paper preferences, persisted locally.
+
+     The strings are localised here from documentElement.lang (en/hi/hi-Latn)
+     with its own dictionary: new runtime labels must not use data-i18n (that
+     key space belongs to the generated bundles). */
+  var READER_SETTINGS_KEY = "zivon.reader.settings";
+  var READER_POSITION_KEY = "zivon.reader.position";
+  var READER_MOUNTED_ATTR = "data-zn-reader-mounted";
+  var READER_DEFAULTS = { v: 1, size: "m", focus: false, paper: "ruled", tools: "calm" };
+
+  var READER_STRINGS = {
+    en: {
+      skip: "Skip to lesson content",
+      reader: "Lesson reader",
+      section_of: "Section {n} of {m}",
+      contents: "Contents",
+      prev: "Previous section",
+      next: "Next section",
+      settings: "Reading settings",
+      text_size: "Text size",
+      size_s: "Small",
+      size_m: "Medium",
+      size_l: "Large",
+      focus: "Focus mode",
+      plain: "Plain paper (no ruled lines)",
+      tools: "Ask buttons on every block",
+      reset: "Reset reading settings",
+      resume: "Continue: {title}",
+      ask_section: "Ask about this section",
+      step_next: "Next step",
+      step_show_all: "Show all steps",
+      step_count: "{n} of {m} steps",
+      saved: "Reading settings stay on this device.",
+      toc: "Sections in this lesson"
+    },
+    hi: {
+      skip: "पाठ सामग्री पर जाएँ",
+      reader: "पाठ पाठक",
+      section_of: "खंड {n} / {m}",
+      contents: "विषय-सूची",
+      prev: "पिछला खंड",
+      next: "अगला खंड",
+      settings: "पढ़ने की सेटिंग",
+      text_size: "पाठ का आकार",
+      size_s: "छोटा",
+      size_m: "मध्यम",
+      size_l: "बड़ा",
+      focus: "फ़ोकस मोड",
+      plain: "सादा काग़ज़ (बिना रेखाएँ)",
+      tools: "हर ब्लॉक पर Ask बटन",
+      reset: "सेटिंग रीसेट करें",
+      resume: "जारी रखें: {title}",
+      ask_section: "इस खंड के बारे में पूछें",
+      step_next: "अगला चरण",
+      step_show_all: "सभी चरण दिखाएँ",
+      step_count: "{n} / {m} चरण",
+      saved: "पढ़ने की सेटिंग इस डिवाइस पर रहती है।",
+      toc: "इस पाठ के खंड"
+    },
+    "hi-Latn": {
+      skip: "Lesson content par jaayein",
+      reader: "Lesson reader",
+      section_of: "Section {n} of {m}",
+      contents: "Contents",
+      prev: "Pichhla section",
+      next: "Agla section",
+      settings: "Reading settings",
+      text_size: "Text size",
+      size_s: "Chhota",
+      size_m: "Medium",
+      size_l: "Bada",
+      focus: "Focus mode",
+      plain: "Saada kaagaz (bina ruled lines)",
+      tools: "Har block par Ask buttons",
+      reset: "Settings reset karein",
+      resume: "Continue karein: {title}",
+      ask_section: "Is section ke baare mein poochein",
+      step_next: "Agla step",
+      step_show_all: "Saare steps dikhayein",
+      step_count: "{n} / {m} steps",
+      saved: "Reading settings is device par save hoti hain.",
+      toc: "Is lesson ke sections"
+    }
+  };
+
+  var readerState = {
+    mounted: false,
+    ready: false,
+    kit: null,
+    settings: null,
+    positionTimer: 0,
+    lastIndex: -1,
+    lastSavedIndex: -1,
+    resumeIndex: -1,
+    stickyTimer: 0
+  };
+
+  function readerLang() {
+    var lang = String((document.documentElement && document.documentElement.lang) || "").trim();
+    if (lang === "hinglish") lang = "hi-Latn";
+    if (READER_STRINGS[lang]) return lang;
+    var saved = "";
+    try { saved = getSavedLang(); } catch (e) { saved = ""; }
+    if (saved === "hinglish") saved = "hi-Latn";
+    return READER_STRINGS[saved] ? saved : "en";
+  }
+
+  function readerT(key, vars) {
+    var dict = READER_STRINGS[readerLang()] || READER_STRINGS.en;
+    var txt = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (READER_STRINGS.en[key] || key);
+    Object.keys(vars || {}).forEach(function (k) {
+      txt = txt.split("{" + k + "}").join(String(vars[k]));
+    });
+    return txt;
+  }
+
+  function readerSetText(el, key, vars) {
+    if (el) el.textContent = readerT(key, vars);
+    return el;
+  }
+
+  function readerReadJson(key, fallback) {
+    return shellReadJson(key, fallback);
+  }
+
+  function readerWriteJson(key, value) {
+    return shellWriteJson(key, value);
+  }
+
+  function readerHasSaveData() {
+    try {
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      return Boolean(conn && conn.saveData);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function readerLowMemory() {
+    return typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2;
+  }
+
+  function readerReadSettings() {
+    var raw = readerReadJson(READER_SETTINGS_KEY, null);
+    var out = {
+      v: READER_DEFAULTS.v,
+      size: READER_DEFAULTS.size,
+      focus: READER_DEFAULTS.focus,
+      paper: READER_DEFAULTS.paper,
+      tools: READER_DEFAULTS.tools
+    };
+    if (raw && typeof raw === "object") {
+      if (["s", "m", "l"].indexOf(raw.size) !== -1) out.size = raw.size;
+      if (typeof raw.focus === "boolean") out.focus = raw.focus;
+      if (raw.paper === "plain" || raw.paper === "ruled") out.paper = raw.paper;
+      if (raw.tools === "calm" || raw.tools === "all") out.tools = raw.tools;
+    } else if (readerHasSaveData() || readerLowMemory()) {
+      /* No explicit choice yet on a data-saver / low-memory device: start on
+         plain paper. The learner can turn the ruled lines back on. */
+      out.paper = "plain";
+    }
+    return out;
+  }
+
+  function readerWriteSettings() {
+    readerWriteJson(READER_SETTINGS_KEY, readerState.settings || READER_DEFAULTS);
+  }
+
+  function readerPositionStore() {
+    var store = readerReadJson(READER_POSITION_KEY, null);
+    if (!store || typeof store !== "object" || !store.chapters || typeof store.chapters !== "object") {
+      store = { v: 1, chapters: {} };
+    }
+    return store;
+  }
+
+  function readerPositionRecord() {
+    return readerPositionStore().chapters[shellTopicKey()] || null;
+  }
+
+  function readerSavePosition(index) {
+    var section = lessonShellState.sections[index];
+    if (!section) return;
+    var store = readerPositionStore();
+    store.chapters[shellTopicKey()] = {
+      section_id: section.id,
+      index: index,
+      title: section.title,
+      updated_at: Date.now()
+    };
+    var keys = Object.keys(store.chapters);
+    if (keys.length > 50) {
+      keys.sort(function (a, b) {
+        return (store.chapters[a].updated_at || 0) - (store.chapters[b].updated_at || 0);
+      });
+      keys.slice(0, keys.length - 50).forEach(function (k) { delete store.chapters[k]; });
+    }
+    readerWriteJson(READER_POSITION_KEY, store);
+  }
+
+  function readerFindSavedIndex() {
+    var rec = readerPositionRecord();
+    if (!rec) return -1;
+    var sections = lessonShellState.sections || [];
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].id === rec.section_id) return i;
+    }
+    if (typeof rec.index === "number" && rec.index >= 0 && rec.index < sections.length) return rec.index;
+    return -1;
+  }
+
+  function readerApplySettings(persist) {
+    var s = readerState.settings || READER_DEFAULTS;
+    document.documentElement.setAttribute("data-zn-reader-size", s.size);
+    if (document.body) {
+      document.body.setAttribute("data-zn-reader-focus", s.focus ? "true" : "false");
+      document.body.setAttribute("data-zn-reader-paper", s.paper);
+      document.body.setAttribute("data-zn-reader-tools", s.tools);
+    }
+    if (readerState.kit && typeof readerState.kit.setEnabled === "function") {
+      readerState.kit.setEnabled(s.paper !== "plain");
+    }
+    readerUpdateControls();
+    readerUpdateStickyTop();
+    if (persist) readerWriteSettings();
+  }
+
+  function readerUpdateControls() {
+    var s = readerState.settings || READER_DEFAULTS;
+    document.querySelectorAll("[data-reader-size]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-reader-size") === s.size ? "true" : "false");
+    });
+    var focus = document.querySelector("[data-reader-focus]");
+    if (focus) focus.checked = Boolean(s.focus);
+    var paper = document.querySelector("[data-reader-paper]");
+    if (paper) paper.checked = s.paper === "plain";
+    var tools = document.querySelector("[data-reader-tools]");
+    if (tools) tools.checked = s.tools === "all";
+  }
+
+  function readerUpdateStickyTop() {
+    var bar = document.querySelector(".zn-reader-bar");
+    if (!bar) return;
+    var top = 0;
+    var langBar = document.querySelector(".zn-lang-bar");
+    var focus = readerState.settings && readerState.settings.focus;
+    if (langBar && !focus) {
+      var cs = window.getComputedStyle ? window.getComputedStyle(langBar) : null;
+      if (!cs || cs.position === "sticky" || cs.position === "fixed") {
+        top = Math.round(langBar.getBoundingClientRect().height);
+      }
+    }
+    bar.style.setProperty("--zn-reader-top", top + "px");
+    /* Section jumps must clear both sticky bars, not just the language bar. */
+    var page = document.querySelector(".zn-page:not(.zn-home)");
+    if (page) {
+      page.style.setProperty("--zn-reader-scroll-offset", (top + bar.offsetHeight + 8) + "px");
+    }
+  }
+
+  function readerQueueStickyTop() {
+    clearTimeout(readerState.stickyTimer);
+    readerState.stickyTimer = setTimeout(readerUpdateStickyTop, 120);
+  }
+
+  function readerUpdateResume() {
+    var chip = document.querySelector(".zn-reader-resume");
+    if (!chip) return;
+    var idx = readerState.resumeIndex;
+    var sections = lessonShellState.sections || [];
+    var section = idx >= 0 ? sections[idx] : null;
+    if (!section) {
+      chip.hidden = true;
+      chip.textContent = "";
+      return;
+    }
+    chip.hidden = false;
+    chip.textContent = readerT("resume", { title: section.title });
+    chip.setAttribute("title", section.title);
+  }
+
+  function readerUpdateIndicator(index) {
+    var sections = lessonShellState.sections || [];
+    if (!sections.length) return;
+    var total = sections.length;
+    var i = Math.max(0, Math.min(total - 1, typeof index === "number" ? index : 0));
+    var toggle = document.querySelector(".zn-reader-toc-toggle");
+    if (toggle) toggle.textContent = readerT("section_of", { n: i + 1, m: total });
+    var title = document.querySelector(".zn-reader-bar-title");
+    if (title) title.textContent = sections[i] ? sections[i].title : "";
+    var prev = document.querySelector(".zn-reader-prev");
+    var next = document.querySelector(".zn-reader-next");
+    if (prev) prev.disabled = i <= 0;
+    if (next) next.disabled = i >= total - 1;
+    var fill = document.querySelector(".zn-reader-bar-fill");
+    if (fill) fill.style.transform = "scaleX(" + ((i + 1) / total).toFixed(4) + ")";
+    document.querySelectorAll(".zn-reader-toc-link").forEach(function (link) {
+      var li = Number(link.getAttribute("data-index"));
+      if (li === i) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    readerState.lastIndex = i;
+  }
+
+  function readerOnSectionChange(index) {
+    if (!readerState.mounted) return;
+    readerUpdateIndicator(index);
+    if (!readerState.ready) return;
+    if (index === readerState.lastSavedIndex) return;
+    readerState.lastSavedIndex = index;
+    if (readerState.resumeIndex >= 0) {
+      readerState.resumeIndex = -1;
+      readerUpdateResume();
+    }
+    clearTimeout(readerState.positionTimer);
+    readerState.positionTimer = setTimeout(function () { readerSavePosition(index); }, 350);
+  }
+
+  function readerJumpTo(index) {
+    var sections = lessonShellState.sections || [];
+    if (!sections[index]) return;
+    jumpToLessonSection(index);
+    readerState.resumeIndex = -1;
+    readerUpdateResume();
+    readerUpdateIndicator(index);
+  }
+
+  function readerToggleToc(force) {
+    var toc = document.getElementById("zn-reader-toc");
+    var toggle = document.querySelector(".zn-reader-toc-toggle");
+    if (!toc || !toggle) return;
+    var open = typeof force === "boolean" ? force : toc.hidden;
+    toc.hidden = !open;
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function readerRenderToc() {
+    var host = document.querySelector(".zn-reader-toc-list");
+    if (!host) return;
+    var sections = lessonShellState.sections || [];
+    host.textContent = "";
+    sections.forEach(function (section, i) {
+      var li = shellEl("li");
+      var link = shellEl("a", "zn-reader-toc-link", { href: "#" + section.id, "data-index": i });
+      var num = shellEl("span", "zn-reader-toc-num", { "aria-hidden": "true" });
+      num.textContent = shellPad2(i + 1);
+      var label = shellEl("span", "zn-reader-toc-label");
+      label.textContent = section.title;
+      link.appendChild(num);
+      link.appendChild(label);
+      link.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        readerToggleToc(false);
+        readerJumpTo(i);
+      });
+      li.appendChild(link);
+      host.appendChild(li);
+    });
+  }
+
+  function readerSyncSections() {
+    if (!readerState.mounted) return;
+    var sections = lessonShellState.sections || [];
+    sections.forEach(function (section, i) {
+      var el = section.el;
+      if (!el || el.getAttribute("data-zn-reader-section") === "true") {
+        var existing = el && el.querySelector(":scope > .zn-reader-section-head .zn-reader-section-label");
+        if (existing && existing.textContent !== section.title) existing.textContent = section.title;
+        return;
+      }
+      el.setAttribute("data-zn-reader-section", "true");
+      var head = shellEl("div", "zn-reader-section-head");
+      var h2 = shellEl("h2", "zn-reader-section-title", { id: (section.id || ("sec-" + (i + 1))) + "-reader-title" });
+      var num = shellEl("span", "zn-reader-section-num", { "aria-hidden": "true" });
+      num.textContent = shellPad2(i + 1);
+      var label = shellEl("span", "zn-reader-section-label");
+      label.textContent = section.title;
+      h2.appendChild(num);
+      h2.appendChild(label);
+      head.appendChild(h2);
+      var ask = shellEl("button", "zn-reader-ask-section", { type: "button" });
+      ask.textContent = readerT("ask_section");
+      ask.addEventListener("click", function () {
+        var first = el.querySelector("[data-block-type][id]");
+        askAboutLessonBlock(first ? first.id : el.id);
+      });
+      head.appendChild(ask);
+      el.insertBefore(head, el.firstChild);
+      if (!el.getAttribute("aria-labelledby")) el.setAttribute("aria-labelledby", h2.id);
+    });
+    readerRenderToc();
+    readerUpdateIndicator(lessonShellState.currentIndex);
+    readerSyncAskVisibility();
+  }
+
+  function readerSyncAskVisibility() {
+    var declined = getConsentState() === "declined";
+    document.querySelectorAll(".zn-reader-ask-section").forEach(function (btn) {
+      btn.hidden = declined;
+      if (declined) btn.setAttribute("aria-hidden", "true");
+      else btn.removeAttribute("aria-hidden");
+    });
+  }
+
+  function readerEnhanceExamples() {
+    var examples = document.querySelectorAll(".zn-page:not(.zn-home) .zn-example");
+    Array.prototype.forEach.call(examples, function (ex) {
+      if (ex.getAttribute("data-zn-reader-example") === "true") return;
+      var ol = ex.querySelector(":scope > ol");
+      if (!ol) return;
+      var items = Array.prototype.filter.call(ol.children, function (node) { return node.tagName === "LI"; });
+      /* Short examples keep their whole solution visible: disclosure must not
+         add friction where the list already fits in the eye. */
+      if (items.length < 5) return;
+      ex.setAttribute("data-zn-reader-example", "true");
+      ol.classList.add("zn-reader-steps");
+      items.forEach(function (li, i) { if (i > 0) li.hidden = true; });
+      var shown = 1;
+      var controls = shellEl("div", "zn-reader-step-controls", { "data-ruled-skip": "true" });
+      var count = shellEl("span", "zn-reader-step-count", { "aria-live": "polite" });
+      var next = shellEl("button", "zn-reader-step-next", { type: "button" });
+      var all = shellEl("button", "zn-reader-step-all", { type: "button" });
+      next.textContent = readerT("step_next");
+      all.textContent = readerT("step_show_all");
+      function sync() {
+        count.textContent = readerT("step_count", { n: shown, m: items.length });
+        next.disabled = shown >= items.length;
+        all.disabled = shown >= items.length;
+      }
+      next.addEventListener("click", function () {
+        if (shown >= items.length) return;
+        items[shown].hidden = false;
+        shown += 1;
+        sync();
+        try { next.focus({ preventScroll: true }); } catch (e) {}
+      });
+      all.addEventListener("click", function () {
+        items.forEach(function (li) { li.hidden = false; });
+        shown = items.length;
+        sync();
+      });
+      controls.appendChild(count);
+      controls.appendChild(next);
+      controls.appendChild(all);
+      ol.parentNode.insertBefore(controls, ol.nextSibling);
+      sync();
+    });
+  }
+
+  function readerInjectSkipLink(page) {
+    if (document.querySelector(".zn-skip-link")) return;
+    var mainId = page.id || "zn-lesson-main";
+    page.id = mainId;
+    if (!page.hasAttribute("tabindex")) page.setAttribute("tabindex", "-1");
+    var skip = shellEl("a", "zn-skip-link", { href: "#" + mainId });
+    skip.textContent = readerT("skip");
+    document.body.insertBefore(skip, document.body.firstChild);
+  }
+
+  function readerBuildBar() {
+    var bar = shellEl("div", "zn-reader-bar", {
+      "data-ruled-skip": "true",
+      role: "region",
+      "aria-label": readerT("reader")
+    });
+    var row = shellEl("div", "zn-reader-bar-in");
+    var toggle = shellEl("button", "zn-reader-toc-toggle", {
+      type: "button",
+      "aria-expanded": "false",
+      "aria-controls": "zn-reader-toc"
+    });
+    toggle.textContent = readerT("section_of", { n: 1, m: (lessonShellState.sections || []).length || 1 });
+    toggle.addEventListener("click", function () { readerToggleToc(); });
+    row.appendChild(toggle);
+
+    var title = shellEl("span", "zn-reader-bar-title");
+    row.appendChild(title);
+
+    var actions = shellEl("div", "zn-reader-bar-actions");
+    var resume = shellEl("button", "zn-reader-resume", { type: "button", hidden: "" });
+    resume.addEventListener("click", function () { readerJumpTo(readerState.resumeIndex); });
+    actions.appendChild(resume);
+    var prev = shellEl("button", "zn-reader-nav-btn zn-reader-prev", { type: "button", "aria-label": readerT("prev") });
+    prev.textContent = "\u2190";
+    prev.addEventListener("click", function () { readerJumpTo((lessonShellState.currentIndex || 0) - 1); });
+    actions.appendChild(prev);
+    var next = shellEl("button", "zn-reader-nav-btn zn-reader-next", { type: "button", "aria-label": readerT("next") });
+    next.textContent = "\u2192";
+    next.addEventListener("click", function () { readerJumpTo((lessonShellState.currentIndex || 0) + 1); });
+    actions.appendChild(next);
+    actions.appendChild(readerBuildSettings());
+    row.appendChild(actions);
+    bar.appendChild(row);
+
+    var fill = shellEl("span", "zn-reader-bar-fill", { "aria-hidden": "true" });
+    bar.appendChild(fill);
+
+    var toc = shellEl("div", "zn-reader-toc", { id: "zn-reader-toc", hidden: "" });
+    var tocLabel = shellEl("p", "zn-reader-toc-label");
+    tocLabel.textContent = readerT("toc");
+    toc.appendChild(tocLabel);
+    toc.appendChild(shellEl("ol", "zn-reader-toc-list"));
+    bar.appendChild(toc);
+    return bar;
+  }
+
+  function readerBuildSettings() {
+    var wrap = shellEl("details", "zn-reader-settings");
+    var summary = shellEl("summary", null, { "aria-label": readerT("settings"), title: readerT("settings") });
+    summary.textContent = "Aa";
+    wrap.appendChild(summary);
+    var panel = shellEl("div", "zn-reader-settings-panel");
+
+    var sizeField = shellEl("fieldset", "zn-reader-settings-field");
+    var sizeLegend = shellEl("legend");
+    sizeLegend.textContent = readerT("text_size");
+    sizeField.appendChild(sizeLegend);
+    var sizeRow = shellEl("div", "zn-reader-size-row");
+    [["s", "size_s"], ["m", "size_m"], ["l", "size_l"]].forEach(function (pair) {
+      var btn = shellEl("button", "zn-reader-size-btn", { type: "button", "data-reader-size": pair[0], "aria-pressed": "false" });
+      btn.textContent = readerT(pair[1]);
+      btn.addEventListener("click", function () {
+        readerState.settings.size = pair[0];
+        readerApplySettings(true);
+      });
+      sizeRow.appendChild(btn);
+    });
+    sizeField.appendChild(sizeRow);
+    panel.appendChild(sizeField);
+
+    panel.appendChild(readerCheckbox("focus", readerT("focus")));
+    panel.appendChild(readerCheckbox("paper", readerT("plain")));
+    panel.appendChild(readerCheckbox("tools", readerT("tools")));
+
+    var reset = shellEl("button", "zn-reader-reset", { type: "button" });
+    reset.textContent = readerT("reset");
+    reset.addEventListener("click", function () {
+      readerState.settings = {
+        v: READER_DEFAULTS.v,
+        size: READER_DEFAULTS.size,
+        focus: READER_DEFAULTS.focus,
+        paper: READER_DEFAULTS.paper,
+        tools: READER_DEFAULTS.tools
+      };
+      readerApplySettings(true);
+    });
+    panel.appendChild(reset);
+
+    var note = shellEl("p", "zn-reader-note");
+    note.textContent = readerT("saved");
+    panel.appendChild(note);
+
+    wrap.appendChild(panel);
+    return wrap;
+  }
+
+  function readerCheckbox(kind, labelText) {
+    var label = shellEl("label", "zn-reader-check");
+    var attrs = { type: "checkbox" };
+    attrs["data-reader-" + kind] = "";
+    var input = shellEl("input", null, attrs);
+    input.addEventListener("change", function () {
+      if (kind === "focus") readerState.settings.focus = input.checked;
+      if (kind === "paper") readerState.settings.paper = input.checked ? "plain" : "ruled";
+      if (kind === "tools") readerState.settings.tools = input.checked ? "all" : "calm";
+      readerApplySettings(true);
+    });
+    label.appendChild(input);
+    var span = shellEl("span");
+    span.textContent = labelText;
+    label.appendChild(span);
+    return label;
+  }
+
+  function readerMount(options) {
+    var opts = options || {};
+    var page = document.querySelector(".zn-page:not(.zn-home)");
+    if (!page || !page.querySelector(".zn-section")) return { mounted: false, reason: "not_lesson_page" };
+    if (readerState.mounted) return { mounted: true, idempotent: true };
+    readerState.mounted = true;
+    readerState.ready = false;
+    readerState.kit = opts.kit || null;
+    readerState.settings = readerReadSettings();
+    if (document.body) document.body.setAttribute(READER_MOUNTED_ATTR, "true");
+
+    readerInjectSkipLink(page);
+    var bar = readerBuildBar();
+    var header = page.querySelector(".zn-header");
+    if (header && header.parentNode === page) page.insertBefore(bar, header.nextSibling);
+    else page.insertBefore(bar, page.firstChild);
+
+    readerApplySettings(false);
+    readerEnhanceExamples();
+    readerSyncSections();
+
+    readerState.resumeIndex = readerFindSavedIndex();
+    /* Only offer "continue" when the saved place is ahead of where this visit
+       starts (a deep link or a reload already past it needs no chip). */
+    if (readerState.resumeIndex <= lessonShellState.currentIndex) readerState.resumeIndex = -1;
+    readerUpdateResume();
+    readerUpdateIndicator(lessonShellState.currentIndex);
+    readerState.lastSavedIndex = lessonShellState.currentIndex;
+    readerState.ready = true;
+    readerUpdateStickyTop();
+
+    window.addEventListener("resize", readerQueueStickyTop, { passive: true });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Escape") return;
+      var toc = document.getElementById("zn-reader-toc");
+      if (toc && !toc.hidden) {
+        ev.preventDefault();
+        readerToggleToc(false);
+        var toggle = document.querySelector(".zn-reader-toc-toggle");
+        if (toggle) shellFocus(toggle);
+      }
+    });
+    return { mounted: true };
+  }
+
+  var ZivonReader = {
+    mount: readerMount,
+    getSettings: function () { return readerState.settings ? Object.assign({}, readerState.settings) : null; },
+    getPosition: function () { return readerPositionRecord(); },
+    openSection: readerJumpTo
+  };
+  window.ZivonReader = ZivonReader;
 
   /* --------------- 9. Shell Injection (shell-injection.md §3) --------------
      Injects product chrome on content-only lesson pages in exact order:
