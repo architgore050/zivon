@@ -7274,9 +7274,17 @@
       top.hidden = !(here.length || elsewhere || hasLessonData);
       var count = top.querySelector("[data-zn-cp-count]");
       if (count) {
-        if (here.length) count.textContent = cpT("due_here", { n: here.length });
-        else if (hasLessonData) count.textContent = cpT("review_none");
-        else count.textContent = cpT("due_many", { n: 0 });
+        if (here.length) {
+          count.hidden = false;
+          count.textContent = cpT("due_here", { n: here.length });
+        } else if (hasLessonData) {
+          count.hidden = false;
+          count.textContent = cpT("review_none");
+        } else {
+          /* Nothing due here: the "elsewhere" line carries the message. */
+          count.hidden = true;
+          count.textContent = "";
+        }
       }
       var elseEl = top.querySelector("[data-zn-cp-elsewhere]");
       if (elseEl) {

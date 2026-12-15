@@ -22,8 +22,9 @@ interaction into a small, calm loop:
 
 It is deliberately quiet: no points, streaks, loss framing, countdowns or red badges.
 The learner is a school student, often on a weak phone, and all of this stays on the
-device. It does not change the lesson at rest: with JavaScript off, or before any
-interaction, the page is exactly the generated page.
+device. It never removes or rewrites content: with JavaScript off the page is exactly
+the generated page, and with it on the loop only adds controls and cards around the
+existing checks.
 
 ## Principles and sources
 
