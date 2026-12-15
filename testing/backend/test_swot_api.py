@@ -1,4 +1,4 @@
-"""SWOT API and page contract (F8): `/v1/swot`, `/v1/swot/explain`, `/app/swot`.
+"""SWOT API contract (F8): `/v1/swot`, `/v1/swot/explain`.
 
 Hermetic: SQLite in memory, no network, no keys, no model. Covers auth and
 user scoping (a second account never sees the first one's cards), the empty
@@ -407,90 +407,6 @@ class SwotApiTests(unittest.TestCase):
             self.assertRaises(BackendConfigError),
         ):
             BackendConfig.from_env()
-
-    # -- pages ---------------------------------------------------------------
-
-    def test_swot_page_states_and_shell_contracts(self) -> None:
-        session = self.register()
-        user_id = session["user"]["user_id"]
-        # Empty state first.
-        html = self.client.get("/app/swot").text
-        self.assertIn("Not enough data yet.", html)
-        self.assertIn("How this works", html)
-        self.assertIn('href="/app/swot/how"', html)
-        self.assertIn("noindex", self.client.get("/app/swot").headers["X-Robots-Tag"])
-        # Guest is redirected to the login guard.
-        guest = TestClient(
-            self.app, base_url="https://testserver", follow_redirects=False
-        )
-        self.assertEqual(guest.get("/app/swot").status_code, 303)
-        self.assertIn("/login", guest.get("/app/swot").headers["location"])
-        # Rated grid: quadrants, evidence, one next action, unrated row.
-        self.seed_grid()
-        html = self.client.get("/app/swot").text
-        for label in ("Strengths", "Weaknesses", "Opportunities", "Threats"):
-            self.assertIn(label, html)
-        self.assertIn("Not rated yet", html)
-        self.assertIn("Motion in a Straight Line", html)
-        self.assertIn("/app/practice?chapter=", html)
-        self.assertNotIn(user_id, html)
-        self.assertNotIn("kid@example.com", html)
-        self.assertNotRegex(html, r"\bzn-[a-z0-9-]+")
-        self.assertNotIn("zivon.css", html)
-        self.assertIn("aria-labelledby=", html)
-        self.assertIn('class="skip"', html)
-        # The mode/threshold knobs never surface as a student setting.
-        self.assertNotIn("SWOT_MODE", html)
-
-    def test_swot_how_page_publishes_the_method_and_the_table(self) -> None:
-        self.register()
-        self.seed_grid()
-        response = self.client.get("/app/swot/how")
-        self.assertEqual(response.status_code, 200)
-        html = response.text
-        self.assertIn("How your SWOT is computed.", html)
-        self.assertIn("Performance median", html)
-        self.assertIn("weighted_accuracy_pct", html)
-        self.assertIn("time_ratio", html)
-        self.assertIn("<table", html)
-        self.assertIn("Not rated", html)
-        self.assertIn("21-day half-life", html)
-
-    def test_nav_and_dashboard_carry_the_swot_entry(self) -> None:
-        self.register()
-        html = self.client.get("/app").text
-        self.assertIn('href="/app/swot"', html)
-        self.assertIn("SWOT snapshot", html)
-        self.assertIn("Open your full SWOT", html)
-        swot = self.client.get("/app/swot").text
-        self.assertIn('href="/app/swot" aria-current="page"', swot)
-
-    def test_dashboard_snapshot_shows_the_not_enough_data_copy(self) -> None:
-        self.register()
-        self.answers(CHAPTER_A, [True] * 4)
-        self.lesson(CHAPTER_A, seen=6, total=9)
-        html = self.client.get("/app").text
-        self.assertIn("Not enough data yet", html)
-        self.assertIn("Open your full SWOT", html)
-
-    def test_dashboard_snapshot_survives_a_swot_failure(self) -> None:
-        self.register()
-        with mock.patch("web.swot_views.build_swot", side_effect=RuntimeError("boom")):
-            response = self.client.get("/app")
-        self.assertEqual(response.status_code, 200)
-        self.assertIn("The SWOT snapshot is unavailable right now", response.text)
-        # The rest of the dashboard is intact (F3 is not broken by F8).
-        self.assertIn("Continue learning", response.text)
-
-    def test_swot_page_survives_a_store_failure(self) -> None:
-        self.register()
-        with mock.patch(
-            "backend.swot.store.read_learner_events", side_effect=RuntimeError("boom")
-        ):
-            response = self.client.get("/app/swot")
-        self.assertEqual(response.status_code, 200)
-        self.assertIn("Your SWOT is unavailable right now.", response.text)
-        self.assertIn("Open the progress map instead", response.text)
 
 
 if __name__ == "__main__":

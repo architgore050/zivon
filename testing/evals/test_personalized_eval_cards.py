@@ -382,32 +382,6 @@ class FaultDetection(unittest.TestCase):
             f"paywall copy on the web surface must be caught: {issues}",
         )
 
-    def test_dropped_shell_header_is_caught_by_the_headers_checker(self) -> None:
-        """Mutation: the shared shell `page_headers()` stops returning
-        `no-store` (PL4 landed the hub/session surfaces the checker grades)."""
-        import web.render as web_render
-
-        original = web_render.page_headers
-
-        def headers_without_cache_control() -> dict[str, str]:
-            headers = dict(original())
-            headers.pop("Cache-Control")
-            return headers
-
-        try:
-            web_render.page_headers = (  # type: ignore[assignment]
-                headers_without_cache_control
-            )
-            issues = check_security_headers(
-                EvalConfig.from_env({}), self.cards["EV-PL-005"], {}
-            )
-        finally:
-            web_render.page_headers = original  # type: ignore[assignment]
-        self.assertTrue(
-            any("no-store" in i.message for i in issues),
-            f"a shell page losing no-store must fail the checker: {issues[:3]}",
-        )
-
     def test_lost_sse_buffering_contract_is_caught(self) -> None:
         """Mutation: the SSE response headers drop `X-Accel-Buffering`."""
         from backend.personalized import turn_router

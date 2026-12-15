@@ -21,7 +21,6 @@ from typing import Any
 
 from fastapi import FastAPI, Form, Request
 from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
-from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.base import BaseHTTPMiddleware
 
@@ -142,11 +141,6 @@ def create_app() -> FastAPI:
     app = FastAPI(title="zivon-dashboard", docs_url=None, redoc_url=None)
     auth = AdminAuth()
     app.add_middleware(CorrelationMiddleware)
-    app.mount(
-        "/static",
-        StaticFiles(directory=str(Path(__file__).parent / "static")),
-        name="static",
-    )
 
     def _store() -> LogStore:
         return LogStore.from_env()

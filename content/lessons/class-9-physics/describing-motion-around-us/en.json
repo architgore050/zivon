@@ -1,0 +1,595 @@
+{
+  "lesson": {
+    "course_id": "class-9-physics",
+    "topic_slug": "describing-motion-around-us"
+  },
+  "locale": "en",
+  "source_html": "frontend/courses/class-9-physics/describing-motion-around-us/index.html",
+  "title": "Describing Motion Around Us",
+  "kicker": "class-9-physics",
+  "sections": [
+    {
+      "id": "sec-01",
+      "concept_id": "class-9-describing-motion-around-us-sec-01",
+      "blocks": [
+        {
+          "id": "b-01",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-01",
+          "element_id": null,
+          "text": "Everything around us is in motion, from butterflies and horses to clouds and tides. To study this variety simply, scientists first study idealised forms such as linear motion. Linear motion is motion in a straight line. It is the simplest kind of motion. Examples are a ball falling vertically, a car on a straight highway and a train on a straight track."
+        },
+        {
+          "id": "b-02",
+          "type": "diagram",
+          "concept_id": "class-9-describing-motion-around-us-sec-01",
+          "element_id": "EL-LES-01-014",
+          "text": "O 0 mB 40 mA 100 mpositive Reference point O and positions B and A on a straight line. Right of O is positive."
+        },
+        {
+          "id": "b-03",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-01",
+          "element_id": null,
+          "text": "To describe position we first fix a reference point. The distance and direction from that point at any instant describe the position. If position changes with time, the object is in motion. If position does not change with time, the object is at rest. On a straight line, right of O is positive and left of O is negative."
+        },
+        {
+          "id": "b-04",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-01",
+          "element_id": "EL-LES-01-025",
+          "text": "An object is said to be in motion when its position with respect to the reference point changes with time. What does this mean for a truck ahead of you? It is at rest if it is far away It is in motion if its position changes with time It is in motion only if it is fast Distance alone is enough to describe position Check Why?Motion is judged by change of position with respect to a reference point, not by speed alone. Distance and direction together describe position."
+        },
+        {
+          "id": "b-05",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-01",
+          "element_id": null,
+          "text": "An athlete starts at O, reaches B, then A, then runs back to B. Total distance travelled is OA + AB = 100 m + 60 m = 160 m. Displacement between start and stop is OB = 40 m in the positive direction. Total distance and magnitude of displacement are not equal when the object turns back. Displacement needs direction and magnitude. Total distance needs only a number. Both have SI unit metre."
+        },
+        {
+          "id": "b-06",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-01",
+          "element_id": "EL-LES-01-025",
+          "text": "A ball is thrown vertically upwards from O, moves to B and falls back to O. Which statement about displacement is true? It is never zero Its magnitude can be greater than total distance travelled Its magnitude is less than or equal to total distance travelled Its magnitude is less than total distance travelled in all cases Check Why?When the ball returns to O displacement is zero while total distance is not zero. Magnitude of displacement can never exceed total distance, and it equals total distance only when moving in one direction."
+        }
+      ]
+    },
+    {
+      "id": "sec-03",
+      "concept_id": "class-9-describing-motion-around-us-sec-03",
+      "blocks": [
+        {
+          "id": "b-07",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-03",
+          "element_id": null,
+          "text": "Average speed is total distance travelled divided by the time interval. It tells how fast an object moves and has no direction. Equal distances in equal intervals means uniform motion at constant speed. Unequal distances mean non-uniform motion with increasing or decreasing speed."
+        },
+        {
+          "id": "b-08",
+          "type": "worked_example",
+          "concept_id": "class-9-describing-motion-around-us-sec-03",
+          "element_id": null,
+          "text": "Worked example Two postmen start walking towards each other from a distance of 210 yojanas. One travels 9 yojanas per day and the other covers 5 yojanas per day. In how many days will they meet? Distance covered together in one day 9 yojanas + 5 yojanas = 14 yojanas per day. Time to cover 210 yojanas 210 / 14 = 15 days. Check distances First postman 9 x 15 = 135 yojanas. Second postman 5 x 15 = 75 yojanas. Total 210 yojanas. Answer They meet after 15 days."
+        },
+        {
+          "id": "b-09",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-03",
+          "element_id": null,
+          "text": "Average velocity is displacement divided by the time interval. It is written as v_av = s/t. Its direction is the same as displacement and is shown by plus or minus sign. Its SI unit is m s-1, also measured in km h-1. It is the average rate of change of position with time."
+        },
+        {
+          "id": "b-10",
+          "type": "worked_example",
+          "concept_id": "class-9-describing-motion-around-us-sec-03",
+          "element_id": null,
+          "text": "Worked example Sarang takes 50 seconds to swim from one end to the other end and back in a swimming pool. Find his average speed and average velocity in 50 s. Total distance Total distance travelled = 50 m. Displacement He returns to the start, so displacement = 0 m. Average speed 50 m / 50 s = 1 m s-1. Average velocity 0 m / 50 s = 0 m s-1. Answer Average speed 1 m s-1, average velocity 0 m s-1."
+        },
+        {
+          "id": "b-11",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-03",
+          "element_id": "EL-LES-01-025",
+          "text": "You drive 200 km north in three hours, then 200 km south in two hours. What is the average speed for the entire trip? 40 km h-1 80 km h-1 0 km h-1 100 km h-1 Check Why?Total distance = 400 km. Total time = 5 h. Average speed = 400 / 5 = 80 km h-1. Displacement is zero, so average velocity is zero."
+        }
+      ]
+    },
+    {
+      "id": "sec-04",
+      "concept_id": "class-9-describing-motion-around-us-sec-04",
+      "blocks": [
+        {
+          "id": "b-12",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-04",
+          "element_id": null,
+          "text": "Average acceleration is change in velocity divided by the time interval. It is (v - u) / (t2 - t1) with SI unit m s-2. If magnitude of velocity increases, acceleration is in the direction of velocity. If magnitude decreases, acceleration is opposite to velocity. Acceleration can come from change in magnitude, change in direction, or both."
+        },
+        {
+          "id": "b-13",
+          "type": "worked_example",
+          "concept_id": "class-9-describing-motion-around-us-sec-04",
+          "element_id": null,
+          "text": "Worked example A bus moves with velocity 36 km h-1. The driver presses the accelerator for 10 s and velocity increases to 54 km h-1. Then the bus stops in 5 s when brakes are pressed. Find average acceleration in both intervals. Convert velocities 36 km h-1 = 10 m s-1. 54 km h-1 = 15 m s-1. Accelerator interval a = (15 - 10) / 10 = 0.5 m s-2 in the direction of velocity. Brake interval a = (0 - 15) / 5 = -3 m s-2. Minus sign means opposite to velocity. Answer (i) 0.5 m s-2 in direction of velocity. (ii) -3 m s-2 opposite to velocity."
+        },
+        {
+          "id": "b-14",
+          "type": "worked_example",
+          "concept_id": "class-9-describing-motion-around-us-sec-04",
+          "element_id": null,
+          "text": "Worked example An object dropped from a height has velocities 0 m s-1 at 0 s, 9.8 m s-1 at 1 s, 19.6 m s-1 at 2 s, 29.4 m s-1 at 3 s and 39.2 m s-1 at 4 s. Find average acceleration in each 1 s interval. 0 s to 1 s (9.8 - 0) / 1 = 9.8 m s-2. 1 s to 2 s, 2 s to 3 s, 3 s to 4 s Each interval gives (19.6-9.8)/1, (29.4-19.6)/1 and (39.2-29.4)/1 = 9.8 m s-2. Conclusion Acceleration is constant at 9.8 m s-2 in the direction of motion. This is g, acceleration due to gravity. Answer Constant average acceleration 9.8 m s-2 in direction of motion."
+        },
+        {
+          "id": "b-15",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-04",
+          "element_id": "EL-LES-01-025",
+          "text": "A scooter speedometer reading is constant. Can the scooter still be accelerating? No, constant speed means no acceleration Yes, if direction of velocity changes Yes, if it is moving fast No, acceleration needs a change in speed only Check Why?Acceleration occurs when velocity changes in magnitude or direction or both. In circular motion speed is constant but direction changes, so acceleration is non-zero."
+        },
+        {
+          "id": "b-16",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-04",
+          "element_id": null,
+          "text": "Graphs show how position, velocity or acceleration changes with time. They help compare motions and find quantities. To plot, draw X and Y axes from origin O, choose time on X-axis and position on Y-axis, choose a suitable scale, mark points and join them."
+        },
+        {
+          "id": "b-17",
+          "type": "reveal",
+          "concept_id": "class-9-describing-motion-around-us-sec-04",
+          "element_id": null,
+          "text": "Plotting a position-time graph Draw axesDraw perpendicular lines OX and OY meeting at origin O on graph paper. Choose scaleFor Table 4.3 use X-axis 5 divisions = 1 s and Y-axis 5 divisions = 20 m. Mark pointsAt 0 s position 0 m is origin. At 1 s position 20 m, at 2 s 40 m, and so on up to 6 s 120 m. Join pointsJoining the points gives a straight line for constant velocity data."
+        },
+        {
+          "id": "b-18",
+          "type": "worked_example",
+          "concept_id": "class-9-describing-motion-around-us-sec-04",
+          "element_id": null,
+          "text": "Worked example For a vehicle starting from rest and speeding up, positions are 0 m at 0 s, 1 m at 2 s, 4 m at 4 s, 9 m at 6 s, 16 m at 8 s, 25 m at 10 s and 36 m at 12 s. Plot the position-time graph. Choose scale X-axis 5 divisions = 2 s, Y-axis 5 divisions = 5 m. Mark points Mark each time-position pair from the table. Join points Points do not fall on a straight line. Join by a curve. Answer The graph is a curve, showing velocity is increasing."
+        },
+        {
+          "id": "b-19",
+          "type": "simulation",
+          "concept_id": "class-9-describing-motion-around-us-sec-04",
+          "element_id": "EL-LES-01-018",
+          "text": "Position-time graph and velocity Velocity (m/s)20 A position-time graph is drawn from the equation position = velocity x time for constant velocity. Changing the velocity changes the steepness of the line."
+        }
+      ]
+    },
+    {
+      "id": "sec-05",
+      "concept_id": "class-9-describing-motion-around-us-sec-05",
+      "blocks": [
+        {
+          "id": "b-20",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-05",
+          "element_id": null,
+          "text": "A straight line position-time graph means constant velocity. A curved graph means velocity is not constant. A line parallel to the time axis means position is not changing, so the object is at rest. A steeper line means higher velocity."
+        },
+        {
+          "id": "b-21",
+          "type": "worked_example",
+          "concept_id": "class-9-describing-motion-around-us-sec-05",
+          "element_id": null,
+          "text": "Worked example A position-time graph shows a vehicle at 40 m from the origin and position not changing with time. What does it indicate? Read position Position stays at 40 m for all times. Interpret line Line is parallel to time axis. Answer The vehicle is at rest at 40 m from the origin."
+        },
+        {
+          "id": "b-22",
+          "type": "worked_example",
+          "concept_id": "class-9-describing-motion-around-us-sec-05",
+          "element_id": null,
+          "text": "Worked example Position-time graphs of two objects A and B are given. Which object has higher magnitude of average velocity? Compare displacement in same time Draw lines parallel to axes for the same time interval. Compare slopes Displacement of B is more than A in the same time, so slope of B is steeper. Answer Velocity of B is higher than velocity of A."
+        },
+        {
+          "id": "b-23",
+          "type": "reveal",
+          "concept_id": "class-9-describing-motion-around-us-sec-05",
+          "element_id": null,
+          "text": "Velocity from position-time slope Take part AB of graphDraw lines parallel to axes from A and B to form triangle ABC. Identify sidesBC is change in position s2 - s1. CA is change in time t2 - t1. DivideVelocity = BC / CA = (s2 - s1)/(t2 - t1). Example (80 - 40)/(4 - 2) = 20 m s-1."
+        }
+      ]
+    },
+    {
+      "id": "sec-06",
+      "concept_id": "class-9-describing-motion-around-us-sec-06",
+      "blocks": [
+        {
+          "id": "b-24",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-06",
+          "element_id": null,
+          "text": "A velocity-time graph shows change in velocity with time. Constant velocity gives a line parallel to X-axis and zero acceleration. Increasing velocity with a straight line gives constant acceleration in the direction of velocity. Decreasing velocity gives constant acceleration opposite to velocity."
+        },
+        {
+          "id": "b-25",
+          "type": "simulation",
+          "concept_id": "class-9-describing-motion-around-us-sec-06",
+          "element_id": "EL-LES-01-018",
+          "text": "Velocity-time graph slope and area Initial velocity (m/s)0 Acceleration (m/s2)0.5 A velocity-time graph is computed from initial velocity and constant acceleration. Slope gives acceleration and area under the line gives displacement."
+        },
+        {
+          "id": "b-26",
+          "type": "reveal",
+          "concept_id": "class-9-describing-motion-around-us-sec-06",
+          "element_id": null,
+          "text": "Slope and area from velocity-time graph Slope for accelerationAcceleration = change in velocity / change in time. Between 10 s and 20 s, (10 - 5)/10 = 0.5 m s-2. For decreasing graph it is -0.5 m s-2. Area for displacement, constant velocityArea of rectangle = velocity x time. 20 m s-1 x 6 s = 120 m. Area for displacement, changing velocityBetween 10 s and 20 s area = rectangle + triangle = 50 m + 25 m = 75 m."
+        }
+      ]
+    },
+    {
+      "id": "sec-07",
+      "concept_id": "class-9-describing-motion-around-us-sec-07",
+      "blocks": [
+        {
+          "id": "b-27",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-07",
+          "element_id": null,
+          "text": "Kinematic equations describe motion with constant acceleration. Acceleration at each instant equals average acceleration. The five quantities are displacement s, time t, initial velocity u, final velocity v and acceleration a. Choose the equation that fits the known quantities."
+        },
+        {
+          "id": "b-28",
+          "type": "reveal",
+          "concept_id": "class-9-describing-motion-around-us-sec-07",
+          "element_id": null,
+          "text": "Deriving kinematic equations Velocity equationFrom a = (v - u)/t we get at = v - u, so v = u + at. Displacement equationDisplacement is area under velocity-time graph: rectangle + triangle gives s = ut + 1/2 at^2. Velocity squared equationEliminate t between the two equations to get v^2 = u^2 + 2as."
+        },
+        {
+          "id": "b-29",
+          "type": "worked_example",
+          "concept_id": "class-9-describing-motion-around-us-sec-07",
+          "element_id": null,
+          "text": "Worked example A car brakes with acceleration -4 m s-2. How much distance before stopping if it was moving at (i) 54 km h-1 and (ii) 108 km h-1? Convert velocities (i) 54 km h-1 = 15 m s-1. (ii) 108 km h-1 = 30 m s-1. Final velocity v = 0. Use v^2 = u^2 + 2as 0 = u^2 + 2 x (-4) x s, so s = u^2 / 8. Calculate (i) 225/8 = 28.1 m. (ii) 900/8 = 112.5 m. Answer (i) 28.1 m (ii) 112.5 m. Higher initial speed needs much larger stopping distance."
+        },
+        {
+          "id": "b-30",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-07",
+          "element_id": "EL-LES-01-025",
+          "text": "Which pair are the remaining two kinematic equations derived from v = u + at and s = ut + 1/2 at^2? s = vt - 1/2 at^2 and s = (u + v)/2 t v = u - at and s = ut - at^2 s = vt + 1/2 at^2 and v^2 = u^2 - 2as a = (u - v)/t and s = (u - v) t Check Why?The second equation comes from area of a trapezium under the velocity-time graph, giving s = (u + v)/2 t. The first follows by substitution."
+        }
+      ]
+    },
+    {
+      "id": "sec-08",
+      "concept_id": "class-9-describing-motion-around-us-sec-08",
+      "blocks": [
+        {
+          "id": "b-31",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": null,
+          "text": "Motion in a plane is motion in two dimensions. Examples are a kicked ball, a satellite and a vehicle overtaking another. Uniform circular motion is motion in a circular path with constant speed. One revolution distance is the circumference, displacement is zero, average speed is 2 pi R / T and average velocity is zero."
+        },
+        {
+          "id": "b-32",
+          "type": "diagram",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": "EL-LES-01-014",
+          "text": "ABCtangent at Bcentre Circular path A to B to C. Velocity at B is along the tangent in the direction of motion."
+        },
+        {
+          "id": "b-33",
+          "type": "simulation",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": "EL-LES-01-018",
+          "text": "Uniform circular motion Radius (m)5 Time for one revolution (s)10 A point moves on a circle at constant speed. Its velocity arrow is always along the tangent and changes direction continuously."
+        },
+        {
+          "id": "b-34",
+          "type": "text",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": null,
+          "text": "Velocity at a point is along the tangent to the circle in the direction of motion. A tangent meets the circle at only one point. When a marble moving inside a ring is released, it moves in a straight line in the direction at the instant of release. Uniform circular motion is an idealised model. It is useful for planets around the Sun and vehicles making circular turns."
+        },
+        {
+          "id": "b-35",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "A man goes from home to a shop 250 m away, returns home, goes to the shop again and returns home. What are total distance and displacement from home? Total distance 250 m, displacement 250 m Total distance 1000 m, displacement 0 m Total distance 500 m, displacement 250 m Total distance 0 m, displacement 1000 m Check Why?Four journeys of 250 m give total distance 1000 m. He ends at home, so net change in position is zero."
+        },
+        {
+          "id": "b-36",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "A car starts from rest and its velocity reaches 24 m s-1 in 6 s. Find average acceleration and distance travelled in 6 s. 4 m s-2 and 72 m 2 m s-2 and 36 m 6 m s-2 and 108 m 4 m s-2 and 36 m Check Why?a = (24 - 0)/6 = 4 m s-2. s = ut + 1/2 at^2 = 0 + 0.5 x 4 x 36 = 72 m."
+        },
+        {
+          "id": "b-37",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "A motorbike moving with initial velocity 28 m s-1 and constant acceleration stops after travelling 98 m. Find acceleration and time to stop. -4 m s-2 and 7 s -2 m s-2 and 14 s -7 m s-2 and 4 s 4 m s-2 and 7 s Check Why?0 = 28^2 + 2 x a x 98 gives a = -4 m s-2. Time = (0 - 28)/(-4) = 7 s."
+        },
+        {
+          "id": "b-38",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "A truck at 54 km h-1 slows to 36 km h-1 in 36 s with constant acceleration. What distance does it travel? 360 m 450 m 540 m 720 m Check Why?Convert to 15 m s-1 and 10 m s-1. Average velocity = 12.5 m s-1. Distance = 12.5 x 36 = 450 m."
+        },
+        {
+          "id": "b-39",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "A car accelerates uniformly from rest to 20 m s-1 in 5 s, travels at 20 m s-1 for 10 s, then brakes uniformly to stop in 6 s. Find total distance. 310 m 250 m 360 m 200 m Check Why?Phase 1: a = 4 m s-2, s = 50 m. Phase 2: s = 200 m. Phase 3: a = -3.33 m s-2, s = 60 m. Total = 310 m."
+        },
+        {
+          "id": "b-40",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "On a velocity-time graph, what does the area between the graph and the time axis represent? Acceleration Displacement Velocity at an instant Total distance in all cases Check Why?Area = velocity x time for constant velocity and area of the shape for changing velocity. Both give displacement in that time interval."
+        },
+        {
+          "id": "b-41",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "The Earth moves around the Sun. Can an object kept on the Earth be considered at rest? No, nothing on Earth can ever be at rest Yes, with respect to the Earth as reference point its position does not change Yes, because Earth does not move No, because displacement is always zero on Earth Check Why?Rest and motion depend on the reference point. With respect to Earth the object is at rest, even though Earth moves around the Sun."
+        },
+        {
+          "id": "b-42",
+          "type": "check",
+          "concept_id": "class-9-describing-motion-around-us-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "Two objects have the same initial and final positions over 10 s on position-time graphs. What can you say about their average velocity over 10 s? Average velocities are equal because displacement and time are equal Average speeds are always equal Average velocity of the curved graph is always higher No conclusion is possible Check Why?Average velocity = displacement / time. Same initial and final positions give same displacement, and time is the same, so average velocities are equal. Average speed depends on total distance, which may differ."
+        }
+      ]
+    }
+  ],
+  "i18n_rendered": {
+    "b-00-meta.title": "Describing Motion Around Us",
+    "ui.objectives_heading": "After this lesson you can:",
+    "b-00-meta.objectives.0": "After this lesson you can describe position, distance and displacement of an object moving in a straight line.",
+    "b-00-meta.objectives.1": "After this lesson you can calculate average speed, average velocity and average acceleration and use graphs to find them.",
+    "b-00-meta.objectives.2": "After this lesson you can use the kinematic equations for constant acceleration and explain uniform circular motion.",
+    "b-01.paragraphs.0": "Everything around us is in motion, from butterflies and horses to clouds and tides. To study this variety simply, scientists first study idealised forms such as linear motion.",
+    "b-01.paragraphs.1": "Linear motion is motion in a straight line. It is the simplest kind of motion. Examples are a ball falling vertically, a car on a straight highway and a train on a straight track.",
+    "b-02.caption": "Reference point O and positions B and A on a straight line. Right of O is positive.",
+    "b-03.paragraphs.0": "To describe position we first fix a reference point. The distance and direction from that point at any instant describe the position.",
+    "b-03.paragraphs.1": "If position changes with time, the object is in motion. If position does not change with time, the object is at rest. On a straight line, right of O is positive and left of O is negative.",
+    "b-04.question": "An object is said to be in motion when its position with respect to the reference point changes with time. What does this mean for a truck ahead of you?",
+    "b-04.options.0": "It is at rest if it is far away",
+    "b-04.options.1": "It is in motion if its position changes with time",
+    "b-04.options.2": "It is in motion only if it is fast",
+    "b-04.options.3": "Distance alone is enough to describe position",
+    "ui.check_submit": "Check",
+    "ui.check_why": "Why?",
+    "b-04.explanation": "Motion is judged by change of position with respect to a reference point, not by speed alone. Distance and direction together describe position.",
+    "b-05.paragraphs.0": "An athlete starts at O, reaches B, then A, then runs back to B. Total distance travelled is OA + AB = 100 m + 60 m = 160 m.",
+    "b-05.paragraphs.1": "Displacement between start and stop is OB = 40 m in the positive direction. Total distance and magnitude of displacement are not equal when the object turns back.",
+    "b-05.paragraphs.2": "Displacement needs direction and magnitude. Total distance needs only a number. Both have SI unit metre.",
+    "b-06.question": "A ball is thrown vertically upwards from O, moves to B and falls back to O. Which statement about displacement is true?",
+    "b-06.options.0": "It is never zero",
+    "b-06.options.1": "Its magnitude can be greater than total distance travelled",
+    "b-06.options.2": "Its magnitude is less than or equal to total distance travelled",
+    "b-06.options.3": "Its magnitude is less than total distance travelled in all cases",
+    "b-06.explanation": "When the ball returns to O displacement is zero while total distance is not zero. Magnitude of displacement can never exceed total distance, and it equals total distance only when moving in one direction.",
+    "b-07.paragraphs.0": "Average speed is total distance travelled divided by the time interval. It tells how fast an object moves and has no direction.",
+    "b-07.paragraphs.1": "Equal distances in equal intervals means uniform motion at constant speed. Unequal distances mean non-uniform motion with increasing or decreasing speed.",
+    "ui.example_heading": "Worked example",
+    "b-08.problem": "Two postmen start walking towards each other from a distance of 210 yojanas. One travels 9 yojanas per day and the other covers 5 yojanas per day. In how many days will they meet?",
+    "b-08.steps.0.title": "Distance covered together in one day",
+    "b-08.steps.0.detail": "9 yojanas + 5 yojanas = 14 yojanas per day.",
+    "b-08.steps.1.title": "Time to cover 210 yojanas",
+    "b-08.steps.1.detail": "210 / 14 = 15 days.",
+    "b-08.steps.2.title": "Check distances",
+    "b-08.steps.2.detail": "First postman 9 x 15 = 135 yojanas. Second postman 5 x 15 = 75 yojanas. Total 210 yojanas.",
+    "ui.answer_label": "Answer",
+    "b-08.answer": "They meet after 15 days.",
+    "b-09.paragraphs.0": "Average velocity is displacement divided by the time interval. It is written as v_av = s/t.",
+    "b-09.paragraphs.1": "Its direction is the same as displacement and is shown by plus or minus sign. Its SI unit is m s-1, also measured in km h-1. It is the average rate of change of position with time.",
+    "b-10.problem": "Sarang takes 50 seconds to swim from one end to the other end and back in a swimming pool. Find his average speed and average velocity in 50 s.",
+    "b-10.steps.0.title": "Total distance",
+    "b-10.steps.0.detail": "Total distance travelled = 50 m.",
+    "b-10.steps.1.title": "Displacement",
+    "b-10.steps.1.detail": "He returns to the start, so displacement = 0 m.",
+    "b-10.steps.2.title": "Average speed",
+    "b-10.steps.2.detail": "50 m / 50 s = 1 m s-1.",
+    "b-10.steps.3.title": "Average velocity",
+    "b-10.steps.3.detail": "0 m / 50 s = 0 m s-1.",
+    "b-10.answer": "Average speed 1 m s-1, average velocity 0 m s-1.",
+    "b-11.question": "You drive 200 km north in three hours, then 200 km south in two hours. What is the average speed for the entire trip?",
+    "b-11.options.0": "40 km h-1",
+    "b-11.options.1": "80 km h-1",
+    "b-11.options.2": "0 km h-1",
+    "b-11.options.3": "100 km h-1",
+    "b-11.explanation": "Total distance = 400 km. Total time = 5 h. Average speed = 400 / 5 = 80 km h-1. Displacement is zero, so average velocity is zero.",
+    "b-12.paragraphs.0": "Average acceleration is change in velocity divided by the time interval. It is (v - u) / (t2 - t1) with SI unit m s-2.",
+    "b-12.paragraphs.1": "If magnitude of velocity increases, acceleration is in the direction of velocity. If magnitude decreases, acceleration is opposite to velocity.",
+    "b-12.paragraphs.2": "Acceleration can come from change in magnitude, change in direction, or both.",
+    "b-13.problem": "A bus moves with velocity 36 km h-1. The driver presses the accelerator for 10 s and velocity increases to 54 km h-1. Then the bus stops in 5 s when brakes are pressed. Find average acceleration in both intervals.",
+    "b-13.steps.0.title": "Convert velocities",
+    "b-13.steps.0.detail": "36 km h-1 = 10 m s-1. 54 km h-1 = 15 m s-1.",
+    "b-13.steps.1.title": "Accelerator interval",
+    "b-13.steps.1.detail": "a = (15 - 10) / 10 = 0.5 m s-2 in the direction of velocity.",
+    "b-13.steps.2.title": "Brake interval",
+    "b-13.steps.2.detail": "a = (0 - 15) / 5 = -3 m s-2. Minus sign means opposite to velocity.",
+    "b-13.answer": "(i) 0.5 m s-2 in direction of velocity. (ii) -3 m s-2 opposite to velocity.",
+    "b-14.problem": "An object dropped from a height has velocities 0 m s-1 at 0 s, 9.8 m s-1 at 1 s, 19.6 m s-1 at 2 s, 29.4 m s-1 at 3 s and 39.2 m s-1 at 4 s. Find average acceleration in each 1 s interval.",
+    "b-14.steps.0.title": "0 s to 1 s",
+    "b-14.steps.0.detail": "(9.8 - 0) / 1 = 9.8 m s-2.",
+    "b-14.steps.1.title": "1 s to 2 s, 2 s to 3 s, 3 s to 4 s",
+    "b-14.steps.1.detail": "Each interval gives (19.6-9.8)/1, (29.4-19.6)/1 and (39.2-29.4)/1 = 9.8 m s-2.",
+    "b-14.steps.2.title": "Conclusion",
+    "b-14.steps.2.detail": "Acceleration is constant at 9.8 m s-2 in the direction of motion. This is g, acceleration due to gravity.",
+    "b-14.answer": "Constant average acceleration 9.8 m s-2 in direction of motion.",
+    "b-15.question": "A scooter speedometer reading is constant. Can the scooter still be accelerating?",
+    "b-15.options.0": "No, constant speed means no acceleration",
+    "b-15.options.1": "Yes, if direction of velocity changes",
+    "b-15.options.2": "Yes, if it is moving fast",
+    "b-15.options.3": "No, acceleration needs a change in speed only",
+    "b-15.explanation": "Acceleration occurs when velocity changes in magnitude or direction or both. In circular motion speed is constant but direction changes, so acceleration is non-zero.",
+    "b-16.paragraphs.0": "Graphs show how position, velocity or acceleration changes with time. They help compare motions and find quantities.",
+    "b-16.paragraphs.1": "To plot, draw X and Y axes from origin O, choose time on X-axis and position on Y-axis, choose a suitable scale, mark points and join them.",
+    "b-17.title": "Plotting a position-time graph",
+    "b-17.steps.0.title": "Draw axes",
+    "b-17.steps.0.detail": "Draw perpendicular lines OX and OY meeting at origin O on graph paper.",
+    "b-17.steps.1.title": "Choose scale",
+    "b-17.steps.1.detail": "For Table 4.3 use X-axis 5 divisions = 1 s and Y-axis 5 divisions = 20 m.",
+    "b-17.steps.2.title": "Mark points",
+    "b-17.steps.2.detail": "At 0 s position 0 m is origin. At 1 s position 20 m, at 2 s 40 m, and so on up to 6 s 120 m.",
+    "b-17.steps.3.title": "Join points",
+    "b-17.steps.3.detail": "Joining the points gives a straight line for constant velocity data.",
+    "b-18.problem": "For a vehicle starting from rest and speeding up, positions are 0 m at 0 s, 1 m at 2 s, 4 m at 4 s, 9 m at 6 s, 16 m at 8 s, 25 m at 10 s and 36 m at 12 s. Plot the position-time graph.",
+    "b-18.steps.0.title": "Choose scale",
+    "b-18.steps.0.detail": "X-axis 5 divisions = 2 s, Y-axis 5 divisions = 5 m.",
+    "b-18.steps.1.title": "Mark points",
+    "b-18.steps.1.detail": "Mark each time-position pair from the table.",
+    "b-18.steps.2.title": "Join points",
+    "b-18.steps.2.detail": "Points do not fall on a straight line. Join by a curve.",
+    "b-18.answer": "The graph is a curve, showing velocity is increasing.",
+    "b-19.title": "Position-time graph and velocity",
+    "b-19.controls.velocity.label": "Velocity (m/s)",
+    "b-19.description": "A position-time graph is drawn from the equation position = velocity x time for constant velocity. Changing the velocity changes the steepness of the line.",
+    "b-20.paragraphs.0": "A straight line position-time graph means constant velocity. A curved graph means velocity is not constant.",
+    "b-20.paragraphs.1": "A line parallel to the time axis means position is not changing, so the object is at rest. A steeper line means higher velocity.",
+    "b-21.problem": "A position-time graph shows a vehicle at 40 m from the origin and position not changing with time. What does it indicate?",
+    "b-21.steps.0.title": "Read position",
+    "b-21.steps.0.detail": "Position stays at 40 m for all times.",
+    "b-21.steps.1.title": "Interpret line",
+    "b-21.steps.1.detail": "Line is parallel to time axis.",
+    "b-21.answer": "The vehicle is at rest at 40 m from the origin.",
+    "b-22.problem": "Position-time graphs of two objects A and B are given. Which object has higher magnitude of average velocity?",
+    "b-22.steps.0.title": "Compare displacement in same time",
+    "b-22.steps.0.detail": "Draw lines parallel to axes for the same time interval.",
+    "b-22.steps.1.title": "Compare slopes",
+    "b-22.steps.1.detail": "Displacement of B is more than A in the same time, so slope of B is steeper.",
+    "b-22.answer": "Velocity of B is higher than velocity of A.",
+    "b-23.title": "Velocity from position-time slope",
+    "b-23.steps.0.title": "Take part AB of graph",
+    "b-23.steps.0.detail": "Draw lines parallel to axes from A and B to form triangle ABC.",
+    "b-23.steps.1.title": "Identify sides",
+    "b-23.steps.1.detail": "BC is change in position s2 - s1. CA is change in time t2 - t1.",
+    "b-23.steps.2.title": "Divide",
+    "b-23.steps.2.detail": "Velocity = BC / CA = (s2 - s1)/(t2 - t1). Example (80 - 40)/(4 - 2) = 20 m s-1.",
+    "b-24.paragraphs.0": "A velocity-time graph shows change in velocity with time. Constant velocity gives a line parallel to X-axis and zero acceleration.",
+    "b-24.paragraphs.1": "Increasing velocity with a straight line gives constant acceleration in the direction of velocity. Decreasing velocity gives constant acceleration opposite to velocity.",
+    "b-25.title": "Velocity-time graph slope and area",
+    "b-25.controls.initial_velocity.label": "Initial velocity (m/s)",
+    "b-25.controls.acceleration.label": "Acceleration (m/s2)",
+    "b-25.description": "A velocity-time graph is computed from initial velocity and constant acceleration. Slope gives acceleration and area under the line gives displacement.",
+    "b-26.title": "Slope and area from velocity-time graph",
+    "b-26.steps.0.title": "Slope for acceleration",
+    "b-26.steps.0.detail": "Acceleration = change in velocity / change in time. Between 10 s and 20 s, (10 - 5)/10 = 0.5 m s-2. For decreasing graph it is -0.5 m s-2.",
+    "b-26.steps.1.title": "Area for displacement, constant velocity",
+    "b-26.steps.1.detail": "Area of rectangle = velocity x time. 20 m s-1 x 6 s = 120 m.",
+    "b-26.steps.2.title": "Area for displacement, changing velocity",
+    "b-26.steps.2.detail": "Between 10 s and 20 s area = rectangle + triangle = 50 m + 25 m = 75 m.",
+    "b-27.paragraphs.0": "Kinematic equations describe motion with constant acceleration. Acceleration at each instant equals average acceleration.",
+    "b-27.paragraphs.1": "The five quantities are displacement s, time t, initial velocity u, final velocity v and acceleration a. Choose the equation that fits the known quantities.",
+    "b-28.title": "Deriving kinematic equations",
+    "b-28.steps.0.title": "Velocity equation",
+    "b-28.steps.0.detail": "From a = (v - u)/t we get at = v - u, so v = u + at.",
+    "b-28.steps.1.title": "Displacement equation",
+    "b-28.steps.1.detail": "Displacement is area under velocity-time graph: rectangle + triangle gives s = ut + 1/2 at^2.",
+    "b-28.steps.2.title": "Velocity squared equation",
+    "b-28.steps.2.detail": "Eliminate t between the two equations to get v^2 = u^2 + 2as.",
+    "b-29.problem": "A car brakes with acceleration -4 m s-2. How much distance before stopping if it was moving at (i) 54 km h-1 and (ii) 108 km h-1?",
+    "b-29.steps.0.title": "Convert velocities",
+    "b-29.steps.0.detail": "(i) 54 km h-1 = 15 m s-1. (ii) 108 km h-1 = 30 m s-1. Final velocity v = 0.",
+    "b-29.steps.1.title": "Use v^2 = u^2 + 2as",
+    "b-29.steps.1.detail": "0 = u^2 + 2 x (-4) x s, so s = u^2 / 8.",
+    "b-29.steps.2.title": "Calculate",
+    "b-29.steps.2.detail": "(i) 225/8 = 28.1 m. (ii) 900/8 = 112.5 m.",
+    "b-29.answer": "(i) 28.1 m (ii) 112.5 m. Higher initial speed needs much larger stopping distance.",
+    "b-30.question": "Which pair are the remaining two kinematic equations derived from v = u + at and s = ut + 1/2 at^2?",
+    "b-30.options.0": "s = vt - 1/2 at^2 and s = (u + v)/2 t",
+    "b-30.options.1": "v = u - at and s = ut - at^2",
+    "b-30.options.2": "s = vt + 1/2 at^2 and v^2 = u^2 - 2as",
+    "b-30.options.3": "a = (u - v)/t and s = (u - v) t",
+    "b-30.explanation": "The second equation comes from area of a trapezium under the velocity-time graph, giving s = (u + v)/2 t. The first follows by substitution.",
+    "b-31.paragraphs.0": "Motion in a plane is motion in two dimensions. Examples are a kicked ball, a satellite and a vehicle overtaking another.",
+    "b-31.paragraphs.1": "Uniform circular motion is motion in a circular path with constant speed. One revolution distance is the circumference, displacement is zero, average speed is 2 pi R / T and average velocity is zero.",
+    "b-32.caption": "Circular path A to B to C. Velocity at B is along the tangent in the direction of motion.",
+    "b-33.title": "Uniform circular motion",
+    "b-33.controls.radius.label": "Radius (m)",
+    "b-33.controls.period.label": "Time for one revolution (s)",
+    "b-33.description": "A point moves on a circle at constant speed. Its velocity arrow is always along the tangent and changes direction continuously.",
+    "b-34.paragraphs.0": "Velocity at a point is along the tangent to the circle in the direction of motion. A tangent meets the circle at only one point.",
+    "b-34.paragraphs.1": "When a marble moving inside a ring is released, it moves in a straight line in the direction at the instant of release.",
+    "b-34.paragraphs.2": "Uniform circular motion is an idealised model. It is useful for planets around the Sun and vehicles making circular turns.",
+    "b-35.question": "A man goes from home to a shop 250 m away, returns home, goes to the shop again and returns home. What are total distance and displacement from home?",
+    "b-35.options.0": "Total distance 250 m, displacement 250 m",
+    "b-35.options.1": "Total distance 1000 m, displacement 0 m",
+    "b-35.options.2": "Total distance 500 m, displacement 250 m",
+    "b-35.options.3": "Total distance 0 m, displacement 1000 m",
+    "b-35.explanation": "Four journeys of 250 m give total distance 1000 m. He ends at home, so net change in position is zero.",
+    "b-36.question": "A car starts from rest and its velocity reaches 24 m s-1 in 6 s. Find average acceleration and distance travelled in 6 s.",
+    "b-36.options.0": "4 m s-2 and 72 m",
+    "b-36.options.1": "2 m s-2 and 36 m",
+    "b-36.options.2": "6 m s-2 and 108 m",
+    "b-36.options.3": "4 m s-2 and 36 m",
+    "b-36.explanation": "a = (24 - 0)/6 = 4 m s-2. s = ut + 1/2 at^2 = 0 + 0.5 x 4 x 36 = 72 m.",
+    "b-37.question": "A motorbike moving with initial velocity 28 m s-1 and constant acceleration stops after travelling 98 m. Find acceleration and time to stop.",
+    "b-37.options.0": "-4 m s-2 and 7 s",
+    "b-37.options.1": "-2 m s-2 and 14 s",
+    "b-37.options.2": "-7 m s-2 and 4 s",
+    "b-37.options.3": "4 m s-2 and 7 s",
+    "b-37.explanation": "0 = 28^2 + 2 x a x 98 gives a = -4 m s-2. Time = (0 - 28)/(-4) = 7 s.",
+    "b-38.question": "A truck at 54 km h-1 slows to 36 km h-1 in 36 s with constant acceleration. What distance does it travel?",
+    "b-38.options.0": "360 m",
+    "b-38.options.1": "450 m",
+    "b-38.options.2": "540 m",
+    "b-38.options.3": "720 m",
+    "b-38.explanation": "Convert to 15 m s-1 and 10 m s-1. Average velocity = 12.5 m s-1. Distance = 12.5 x 36 = 450 m.",
+    "b-39.question": "A car accelerates uniformly from rest to 20 m s-1 in 5 s, travels at 20 m s-1 for 10 s, then brakes uniformly to stop in 6 s. Find total distance.",
+    "b-39.options.0": "310 m",
+    "b-39.options.1": "250 m",
+    "b-39.options.2": "360 m",
+    "b-39.options.3": "200 m",
+    "b-39.explanation": "Phase 1: a = 4 m s-2, s = 50 m. Phase 2: s = 200 m. Phase 3: a = -3.33 m s-2, s = 60 m. Total = 310 m.",
+    "b-40.question": "On a velocity-time graph, what does the area between the graph and the time axis represent?",
+    "b-40.options.0": "Acceleration",
+    "b-40.options.1": "Displacement",
+    "b-40.options.2": "Velocity at an instant",
+    "b-40.options.3": "Total distance in all cases",
+    "b-40.explanation": "Area = velocity x time for constant velocity and area of the shape for changing velocity. Both give displacement in that time interval.",
+    "b-41.question": "The Earth moves around the Sun. Can an object kept on the Earth be considered at rest?",
+    "b-41.options.0": "No, nothing on Earth can ever be at rest",
+    "b-41.options.1": "Yes, with respect to the Earth as reference point its position does not change",
+    "b-41.options.2": "Yes, because Earth does not move",
+    "b-41.options.3": "No, because displacement is always zero on Earth",
+    "b-41.explanation": "Rest and motion depend on the reference point. With respect to Earth the object is at rest, even though Earth moves around the Sun.",
+    "b-42.question": "Two objects have the same initial and final positions over 10 s on position-time graphs. What can you say about their average velocity over 10 s?",
+    "b-42.options.0": "Average velocities are equal because displacement and time are equal",
+    "b-42.options.1": "Average speeds are always equal",
+    "b-42.options.2": "Average velocity of the curved graph is always higher",
+    "b-42.options.3": "No conclusion is possible",
+    "b-42.explanation": "Average velocity = displacement / time. Same initial and final positions give same displacement, and time is the same, so average velocities are equal. Average speed depends on total distance, which may differ.",
+    "ui.glossary_heading": "Glossary",
+    "b-00-meta.glossary.0.term": "displacement",
+    "b-00-meta.glossary.0.definition": "Net change in position between two instants, with magnitude and direction.",
+    "b-00-meta.glossary.1.term": "average velocity",
+    "b-00-meta.glossary.1.definition": "Displacement divided by the time interval.",
+    "b-00-meta.glossary.2.term": "average acceleration",
+    "b-00-meta.glossary.2.definition": "Change in velocity divided by the time interval.",
+    "b-00-meta.glossary.3.term": "slope",
+    "b-00-meta.glossary.3.definition": "Steepness of a graph line, giving a rate of change.",
+    "b-00-meta.glossary.4.term": "uniform circular motion",
+    "b-00-meta.glossary.4.definition": "Motion in a circle at constant speed with changing velocity direction.",
+    "b-00-meta.glossary.5.term": "tangent",
+    "b-00-meta.glossary.5.definition": "A line touching a circle at only one point.",
+    "ui.sources_footer": "Generated by the Zivon content factory. Sources are listed in the course index."
+  },
+  "untagged_text": [
+    "class-9-physics",
+    "20",
+    "0",
+    "0.5",
+    "5",
+    "10"
+  ],
+  "diagrams": [
+    "content/diagrams/class-9-physics/describing-motion-around-us/en/b-02-00.svg",
+    "content/diagrams/class-9-physics/describing-motion-around-us/en/b-32-01.svg"
+  ]
+}
