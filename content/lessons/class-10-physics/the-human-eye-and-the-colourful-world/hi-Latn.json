@@ -1,0 +1,620 @@
+{
+  "lesson": {
+    "course_id": "class-10-physics",
+    "topic_slug": "the-human-eye-and-the-colourful-world"
+  },
+  "locale": "hi-Latn",
+  "source_html": "frontend/courses/class-10-physics/the-human-eye-and-the-colourful-world/hi-Latn/index.html",
+  "title": "The Human Eye and the Colourful World",
+  "kicker": "class-10-physics",
+  "sections": [
+    {
+      "id": "sec-01",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+      "blocks": [
+        {
+          "id": "b-01",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+          "element_id": null,
+          "text": "Hamare sabhi sense organs mein, eye hi ek aisa organ hai jo humein duniya aur uske colours dekhne deta hai. Aankhein band karke aap smell, taste, sound ya touch se kaafi cheezein pehchan sakte hain, lekin kisi bhi cheez ka colour nahi bata sakte. Human eye lagbhag camera ki tarah kaam karta hai. Iska lens system eye ke andar ek light-sensitive screen par image banata hai, aur woh screen retina (aankh ke andar ki light-sensitive membrane) hoti hai. Eyeball lagbhag spherical hota hai, jiska diameter about 2.3 cm hai. Light isme front side ki ek thin membrane se enter karti hai jise cornea (aankh ke front ki transparent membrane) kehte hain, jo eyeball ki front surface par ek transparent bulge banati hai."
+        },
+        {
+          "id": "b-02",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+          "element_id": "EL-LES-01-014",
+          "text": "corneaeye lensciliary musclesretinaoptic nervepupilirisroshni Manav aankh. Light cornea aur pupil ke through andar aati hai; eye lens retina par ek inverted real image banata hai, aur optic nerve signals ko brain tak pahunchata hai."
+        },
+        {
+          "id": "b-03",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+          "element_id": null,
+          "text": "Aankh mein pravesh karne wali light ka zyadatar refraction (apvartan) cornea ke bahari surface par hota hai. Aankh ke andar ka crystalline lens sirf focal length ka finer adjustment karta hai jo different distances par objects ko retina par focus karne ke liye zaroori hai. Cornea ke peeche iris hota hai, ek dark muscular diaphragm. Yeh pupil ke size ko control karta hai, jo uske centre par opening hai, aur pupil aankh mein pravesh karne wali light ki matra ko regulate aur control karta hai. Aankh ke peeche, retina ek delicate membrane hai jismein bahut zyada number mein light-sensitive cells hote hain. Jab light un par padti hai to woh activate ho jate hain aur electrical signals generate karte hain. Yeh signals optic nerves ke saath brain tak travel karte hain. Brain unko interpret karta hai aur information ko process karta hai, taaki hum objects ko waise perceive karein jaise woh hain. Eye lens object ka inverted real image retina par banata hai. Brain hi hai jo is image ko humare liye samajhne layak banata hai."
+        },
+        {
+          "id": "b-04",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+          "element_id": "EL-LES-01-025",
+          "text": "Manav aankh kisi object ka image apne kis part par banati hai? cornea iris pupil retina Check karein Kyon?Aankh camera jaisi hoti hai: iska lens system aankh ke peeche wali light-sensitive screen par image banata hai, aur woh screen retina hoti hai."
+        },
+        {
+          "id": "b-05",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+          "element_id": "EL-LES-01-025",
+          "text": "Human eye mein entering light ka zyada tar refraction (apvartan) kahan hota hai? cornea ki outer surface par crystalline lens ke andar retina par iris par Check karein Kyon?Zyada tar refraction cornea ki outer surface par hota hai. Crystalline lens sirf focal length ka finer adjustment karta hai jo alag-alag distances par objects ko retina par focus karne ke liye zaroori hai."
+        }
+      ]
+    },
+    {
+      "id": "sec-02",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+      "blocks": [
+        {
+          "id": "b-06",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": null,
+          "text": "Eye lens ek fibrous, jelly-like material se bana hota hai. Iski curvature ko ciliary muscles kuch had tak change kar sakti hain, aur curvature badalne se lens ki focal length badal jaati hai. Jab ciliary muscles relaxed hoti hain, to lens patla ho jaata hai. Iski focal length badh jaati hai, aur isse hum door ke objects ko clearly dekh paate hain. Jab aap eye ke closer kisi object ko dekhte hain, to ciliary muscles contract karti hain. Eye lens ki curvature badh jaati hai, lens mota ho jaata hai, aur iski focal length kam ho jaati hai. Isse hum paas ke objects ko clearly dekh paate hain. Eye lens ki apni focal length adjust karne ki ability ko Accommodation (samayojan) kaha jaata hai."
+        },
+        {
+          "id": "b-07",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": null,
+          "text": "Accommodation ki ek limit hoti hai. Eye lens ki focal length ko ek certain minimum se neeche nahi kam kiya ja sakta. Koi printed page aapki aankhon ke bahut paas rakh kar padhne ki koshish kijiye: image blur ho jaati hai aur aankh par strain mehsoos hota hai. Kisi object ko comfortably aur distinctly dekhne ke liye use aankhon se lagbhag 25 cm door hold kijiye. Minimum distance (doori) jis par objects bina strain ke sabse distinctly dekhe ja sakte hain, use least distance of distinct vision, ya eye ka near point kehte hain. Normal vision wale young adult ke liye near point lagbhag 25 cm hota hai. Sabse door point jahan tak eye objects ko clearly dekh sakti hai, use eye ka far point kehte hain. Normal eye ke liye far point infinity hota hai. Isliye ek normal eye 25 cm aur infinity ke beech kahin bhi rakhe objects ko clearly dekh sakti hai. Kabhi-kabhi old age mein logon ka crystalline lens milky aur cloudy ho jaata hai. Is condition ko cataract kehte hain. Isse partial ya complete loss of vision ho sakta hai, aur cataract surgery ke through vision restore kiya ja sakta hai."
+        },
+        {
+          "id": "b-08",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "Aankh ki power of accommodation ka kya matlab hai? Aankh ki apni pupil ka size badalne ki ability Eye lens ki apni focal length adjust karne ki ability Retina ki apni sensitivity badalne ki ability Aankh ka apne socket ke andar move karne ki ability Check karein Kyon?Accommodation eye lens ki focal length adjust karne ki ability hai, taaki different distances par rakhe objects retina par focus ho jaayein. Ciliary muscles lens ki curvature badal kar ye adjustment karte hain."
+        },
+        {
+          "id": "b-09",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "Manav aankh eye lens ki focal length ko adjust karke different distances (dooriyon) par sthit objects par focus kar sakti hai. Yeh kis karan se hota hai? presbyopia accommodation near-sightedness far-sightedness Check karein Kyon?Eye lens ki focal length ko adjust karna hi accommodation ka matlab hai. Presbyopia, myopia aur hypermetropia defects hain, normal ability nahi."
+        },
+        {
+          "id": "b-10",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "Aankh ke lens ki focal length mein change kiski action se hota hai? pupil retina ciliary muscles iris Check karein Kyon?Ciliary muscles eye lens ki curvature ko change karti hain. Zyada curvature ka matlab thicker lens aur shorter focal length; relaxed muscles ka matlab thin lens aur longer focal length."
+        },
+        {
+          "id": "b-11",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "Normal vision wale young adult ke liye least distance of distinct vision lagbhag kitni hoti hai? 25 m 2.5 cm 25 cm 2.5 m Check karein Kyon?Near point, ya least distance of distinct vision, normal vision wale young adult ke liye lagbhag 25 cm hota hai."
+        },
+        {
+          "id": "b-12",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "Normal vision wali human eye ka far point aur near point kya hote hain? Far point 25 cm, near point infinity Far point infinity, near point 25 cm Far point 2.5 cm, near point infinity Far point infinity, near point 2.3 cm Check karein Kyon?Normal eye ke liye far point infinity hota hai aur near point lagbhag 25 cm hota hai, isliye eye 25 cm aur infinity ke beech ki har cheez saaf dekh sakti hai."
+        },
+        {
+          "id": "b-13",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "Normal eye 25 cm se paas rakhe gaye objects ko clearly kyun nahi dekh pati? Pupil itna zyada khul nahi sakta Eye lens ki focal length ek certain minimum limit se neeche nahi kam ho sakti Retina electrical signals bhejna band kar deti hai Iris light ko poori tarah block kar deta hai Check karein Kyon?Ciliary muscles eye lens ki curvature sirf ek had tak badha sakti hain, isliye focal length minimum se neeche nahi kam ho sakti. Isliye lagbhag 25 cm se paas ke objects blurred image dete hain aur eye par strain daalte hain."
+        },
+        {
+          "id": "b-14",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "Jab hum object ki eye se distance (doori) badhate hain, to eye mein image distance ka kya hota hai? Yeh badh jata hai Yeh kam ho jata hai Yeh same rehta hai, kyunki image hamesha retina par hi banti hai Yeh zero ho jata hai Check karein Kyon?Retina eye ke back par fixed hoti hai, isliye image ko hamesha usi par fall karna chahiye. Jab object aur door jata hai, eye image ko move nahi karti; balki ciliary muscles eye lens ki curvature badalti hain aur isse focal length badalta hai, taki image phir bhi retina par hi banti rahe."
+        }
+      ]
+    },
+    {
+      "id": "sec-03",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+      "blocks": [
+        {
+          "id": "b-15",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Kabhi-kabhi aankh dheere-dheere apni power of accommodation kho deti hai. Uske baad vyakti objects ko distinctly aur comfortably nahi dekh pata, aur eye ke refractive defects ki wajah se vision blurred ho jata hai. Vision ke mainly teen common refractive defects hote hain: myopia ya near-sightedness, hypermetropia ya far-sightedness, aur presbyopia. Inhe suitable spherical lenses ka use karke correct kiya ja sakta hai."
+        },
+        {
+          "id": "b-16",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Myopia ko near-sightedness bhi kaha jata hai. Myopia wala vyakti paas ke objects ko clearly dekh sakta hai, lekin door ke objects ko distinctly nahi dekh pata. Aise vyakti ka far point infinity se nazdeek hota hai; vyakti kuch metres ki distance (doori) tak hi clearly dekh sakta hai. Myopic eye mein, door ke object ka image retina ke saamne banta hai, retina par nahi. Ye defect eye lens ki excessive curvature ki wajah se ho sakta hai, ya kyunki eyeball elongated ho gaya hai. Myopia ko suitable power ke concave lens se correct kiya jata hai. Concave lens image ko wapas retina par le aata hai."
+        },
+        {
+          "id": "b-17",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": "EL-LES-01-014",
+          "text": "concave lensF(a) myopic eye(b) corrected Myopia aur uski correction. Myopic eye (left) mein, door ke object se aane wali parallel rays retina ke aage point F par milti hain. Suitable power ka concave lens (right) rays ko eye mein enter hone se pehle thoda spread kar deta hai, jisse eye lens unhe exactly retina par ek saath laata hai."
+        },
+        {
+          "id": "b-18",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Hypermetropia ko far-sightedness bhi kaha jata hai. Hypermetropia wale vyakti door ke objects ko saaf dekh sakte hain, lekin paas ke objects unhe clearly nahi dikhte. Aise vyakti ka near point (paas ka point) normal 25 cm se zyada door hota hai, isliye vyakti ko reading material eye se 25 cm se kaafi zyada door rakhna padta hai. Yeh isliye hota hai kyunki paas ke object se aane wali light rays retina ke peeche ek point par focus hoti hain. Yeh defect ya to eye lens ki focal length bahut zyada hone se hota hai, ya eyeball bahut chhota ho jane se. Hypermetropia ko appropriate power ke convex lens ka use karke correct kiya jata hai. Converging lenses wale eye-glasses wo additional focussing power dete hain jo image ko retina par banane ke liye zaroori hoti hai."
+        },
+        {
+          "id": "b-19",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": "EL-LES-01-014",
+          "text": "convex lensF(a) hypermetropic eye(b) sahi kiya gaya Hypermetropia aur uska correction. Hypermetropic eye (left) mein paas ke object se aane wali rays point F par milengi, jo retina ke peeche hai. Appropriate power ka convex lens (right) extra converging power add karta hai, isliye rays retina par milti hain."
+        },
+        {
+          "id": "b-20",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Eye ki power of accommodation usually ageing ke saath kam ho jaati hai, aur near point dheere-dheere door chala jaata hai. Phir log bina corrective eye-glasses ke paas ke objects ko comfortably aur distinctly dekhna mushkil paate hain. Is defect ko presbyopia kaha jaata hai. Yeh ciliary muscles ke gradually weak hone aur eye lens ki flexibility kam hone ki wajah se hota hai. Kabhi-kabhi ek person ko myopia aur hypermetropia dono ho sakte hain. Aise logon ko often bi-focal lenses chahiye hote hain, jo concave aur convex lenses dono se milke bante hain: upper portion distant vision ke liye concave lens hota hai, aur lower part near vision ke liye convex lens hota hai. Aaj-kal refractive defects ko contact lenses se ya surgical interventions ke through bhi correct kiya ja sakta hai."
+        },
+        {
+          "id": "b-21",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": "EL-LES-01-025",
+          "text": "Myopic eye (myopia) wale person ko 1.2 m se door ke objects distinctly nahi dikhte. Proper vision restore karne ke liye kis type ka corrective lens use karna chahiye? ek convex lens ek concave lens ek plane glass plate koi lens nahi Check karein Kyon?Myopia ko suitable power ke concave lens se correct kiya jaata hai. Is person ka Far point sirf 1.2 m hai, isliye concave lens ko distant object ka image retina ke aage se wapas retina par laana hoga."
+        },
+        {
+          "id": "b-22",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": "EL-LES-01-025",
+          "text": "Ek student ko last row mein baithkar blackboard padhne mein difficulty hoti hai. Bachche ko kaun sa defect ho sakta hai, aur usse kaise correct kiya ja sakta hai? Hypermetropia, convex lens se corrected Myopia, concave lens se corrected Presbyopia, bi-focal lens se corrected Cataract, sirf surgery se corrected Check karein Kyon?Blackboard door hota hai, aur jo bachcha last row se use padh nahi sakta, wo distant objects ko distinctly nahi dekh sakta. Yah myopia hai, aur ise suitable power ke concave lens se correct kiya jata hai."
+        },
+        {
+          "id": "b-23",
+          "type": "reveal",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Lens power aur focal length Power dioptres mein measure hoti haiLens power dioptres mein quote ki jaati hai, jise D likha jaata hai. Is chapter ke numerical problems mein distant vision ke liye -5.5 D aur near vision ke liye +1.5 D jaise values use hote hain. Power aur focal lengthLens ki power P aur uski focal length f (metres mein) ke beech sambandh P = 1/f hai, isliye f = 1/P. f ko metres mein rakho to power dioptres mein aati hai. Power ka sign batata hai kaun sa lensMyopia correct karne ke liye jo lens use hota hai, jo ki concave lens hai, wahi hai jise chapter minus sign (-5.5 D) ke saath quote karta hai. Hypermetropia correct karne ke liye jo lens use hota hai, jo ki convex lens hai, wahi hai jise plus sign (+1.5 D) ke saath quote kiya jaata hai."
+        },
+        {
+          "id": "b-24",
+          "type": "worked_example",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Solved example (Worked example) Ek person ko apni distant vision correct karne ke liye -5.5 dioptres power ka lens chahiye. Near vision correct karne ke liye usko +1.5 dioptre power ka lens chahiye. (i) distant vision aur (ii) near vision correct karne ke liye required lens ki focal length kya hai? Jo diya gaya hai use likhiye Distant vision ke liye lens ki power P = -5.5 D. Near vision ke liye lens ki power P = +1.5 D. Relation choose kijiye Power aur focal length ka relation P = 1/f hai, jahan f metres mein hai, isliye f = 1/P. Answer metres mein aata hai. Distant vision f = 1/(-5.5) = -0.18 m, yani lagbhag -18 cm. Negative sign batata hai ki ye concave lens hai. Near vision f = 1/(+1.5) = +0.67 m, yani lagbhag +67 cm. Positive sign batata hai ki ye convex lens hai. Uttar (Answer) Distant vision: focal length lagbhag -0.18 m (lagbhag -18 cm), ek concave lens. Near vision: focal length lagbhag +0.67 m (lagbhag +67 cm), ek convex lens."
+        },
+        {
+          "id": "b-25",
+          "type": "worked_example",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Solved example (Worked example) Ek myopic person ka far point eye ke saamne 80 cm par hai. Problem ko correct karne ke liye required lens ki nature aur power kya hai? Lens ka kaam kya hai Person ko distant objects clearly dikhne chahiye. Isliye corrective lens ko ek very distant object ka image person ke apne far point par banana hoga, jo eye ke saamne 80 cm par hai. Required lens ki focal length Infinity par object ke liye image lens ke focal point par banti hai, isliye focal length 80 cm honi chahiye: f = -80 cm = -0.8 m. Minus sign isliye use hota hai kyunki ye image lens ke usi side par hai jis side object hai. Lens ki power P = 1/f = 1/(-0.8) = -1.25 D. Lens ki nature Negative power ka matlab concave lens hota hai, aur myopia ko exactly yahi chahiye. Uttar (Answer) Power -1.25 D wala concave lens."
+        },
+        {
+          "id": "b-26",
+          "type": "worked_example",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Solved example (Worked example) Ek diagram banao jo dikhaye ki hypermetropia kaise correct hota hai. Ek hypermetropic eye ka near point 1 m hai. Is defect ko correct karne ke liye required lens ki power kya hai? Assume karo ki normal eye ka near point 25 cm hai. Lens ko kya karna hai Person ko normal near point 25 cm par padhne ke liye able hona chahiye. Isliye 25 cm par rakha gaya object lens ke same side par person ke apne near point, 1 m, par image produce kare. Object distance u = -25 cm = -0.25 m. Object lens ke near side par hai, isliye iski distance (doori) negative li jati hai. Image distance v = -1 m. Image virtual hai aur object ke same side par hai, isliye ye bhi negative hai. Lens formula apply karo 1/v - 1/u = 1/f se 1/f = 1/(-1) - 1/(-0.25) = -1 + 4 = 3 per metre milta hai. Focal length aur power f = 1/3 m = +0.33 m, aur P = 1/f = +3.0 D. Positive sign batata hai ki lens convex hai. Uttar (Answer) Ek convex lens jiski power +3.0 D hai (focal length lagbhag +0.33 m). Ray diagram wahi hai jo upar figure mein dikhaya gaya hai: convex lens 25 cm par rakhe object se aayi rays ko retina par milata hai."
+        }
+      ]
+    },
+    {
+      "id": "sec-04",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-04",
+      "blocks": [
+        {
+          "id": "b-27",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-04",
+          "element_id": null,
+          "text": "Rectangular glass slab se guzarne wala light usi direction ke parallel bahar nikalta hai jis direction mein woh andar aaya tha, bas thoda sideways displaced hota hai, kyunki slab ki dono refracting surfaces parallel hoti hain. Ek triangular glass prism alag hota hai. Iske do triangular bases aur teen rectangular lateral surfaces hote hain, aur ye surfaces ek doosre ke inclined hote hain. Iske do lateral faces ke beech ke angle ko angle of the prism kehte hain. Jab light ki ek ray PE prism ke ek refracting face par girti hai, toh glass mein enter karte waqt woh normal ki taraf bend hoti hai aur andar refracted ray EF ke roop mein travel karti hai. Doosre face par woh glass se air mein jaati hai, isliye normal se door bend hoti hai aur emergent ray FS ke roop mein bahar nikal jaati hai. Prism ki peculiar shape emergent ray ko incident ray ki direction ke saath ek angle par bend kar deti hai. Is angle ko angle of deviation kehte hain."
+        },
+        {
+          "id": "b-28",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-04",
+          "element_id": "EL-LES-01-014",
+          "text": "PEFSAireDincident rayemergent ray Triangular glass prism se light ka refraction (apvartan). PE incident ray hai, EF refracted ray hai aur FS emergent ray hai. Angle of incidence i hai, angle of refraction r hai, angle of emergence e hai, prism ka angle A hai, aur D extended incident ray (dashed) aur emergent ray ke beech angle of deviation hai."
+        },
+        {
+          "id": "b-29",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-04",
+          "element_id": "EL-LES-01-025",
+          "text": "Ek triangular glass prism mein, uske do lateral faces ke beech ke angle ko kya kehte hain? angle of incidence angle of deviation angle of prism angle of emergence Check karein Kyon?Ek triangular prism ke do triangular bases aur teen rectangular lateral surfaces hote hain. Uske do lateral faces ke beech ka angle prism ka angle hota hai, jo ray diagram mein A se marked hai."
+        }
+      ]
+    },
+    {
+      "id": "sec-05",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-05",
+      "blocks": [
+        {
+          "id": "b-30",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-05",
+          "element_id": null,
+          "text": "Jab Sun se aayi white light ki ek narrow beam ko glass prism par girne diya jata hai aur nikalne wali light ko paas ke screen par roka jata hai, to colours ka ek sundar band dikhta hai. Prism ne white light ko colours ke band mein split kar diya hai. Jo colours aap dekhte hain, order mein, violet, indigo, blue, green, yellow, orange aur red hain. VIBGYOR acronym aapko sequence yaad rakhne mein madad karta hai. Light beam ke coloured components ke band ko uska spectrum kaha jata hai. Light ka apne component colours mein split hone ko dispersion kaha jata hai. Ye colours humein kyun milte hain? Light ke different colours incident ray ke respect mein different angles se bend hote hain jab wo prism se pass hote hain. Red light sabse kam bend hoti hai aur violet sabse zyada bend hoti hai. Isliye har colour ki rays different paths par emerge hoti hain aur distinct ho jati hain."
+        },
+        {
+          "id": "b-31",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-05",
+          "element_id": "EL-LES-01-014",
+          "text": "white lightspectrumROYGBIV Glass prism dwara white light ka dispersion. White light ki beam apne saat components mein split ho jati hai, jo screen par spectrum ke roop mein pahunchte hain: red (R) sabse kam deviate hota hai aur violet (V) sabse zyada, isliye top se bottom tak order R, O, Y, G, B, I, V hai."
+        },
+        {
+          "id": "b-32",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-05",
+          "element_id": null,
+          "text": "Isaac Newton pehle vyakti the jinhone sunlight ka spectrum obtain karne ke liye glass prism ka use kiya. Jab unhone colours ko another similar prism se further split karne ki koshish ki, to unhe koi aur colours nahi mile. Jab unhone second identical prism ko inverted position mein rakha, to saare colours uske through pass ho gaye aur doosri side par white light ki beam nikli. Isse Newton ko idea aaya ki sunlight saat colours se milti hai. Jo bhi light sunlight jaisa spectrum deti hai, use aksar white light kaha jata hai. Rainbow ek natural spectrum hai jo rain shower ke baad sky mein dikhta hai. Yeh atmosphere mein present tiny water droplets dwara sunlight ke dispersion (bikharna) ki wajah se hota hai. Rainbow hamesha Sun ke opposite direction mein form hota hai. Water droplets chhote prisms ki tarah act karte hain. Yeh incident sunlight ko refract aur disperse karte hain, phir ise internally reflect karte hain, aur finally jab yeh raindrop se bahar aati hai to ise dobara refract karte hain. Is dispersion aur internal reflection ki wajah se different colours observer ki eye tak pahunchte hain. Aap sunny day par rainbow tab bhi dekh sakte hain jab aap Sun ko apne peeche rakh kar waterfall ya water fountain ke through sky ko dekhte hain."
+        },
+        {
+          "id": "b-33",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-05",
+          "element_id": "EL-LES-01-025",
+          "text": "Jab white light glass prism se guzarti hai, to kaunsa colour sabse zyada bend hota hai aur kaunsa sabse kam? Red sabse zyada bend hota hai, violet sabse kam Violet sabse zyada bend hota hai, red sabse kam Saare colours same angle se bend hote hain Green sabse zyada bend hota hai, orange sabse kam Check karein Kyon?Prism se guzarte waqt different colours different angles se bend hote hain. Red light sabse kam bend hoti hai aur violet sabse zyada, isi wajah se colours alag-alag paths par nikalte hain aur ek spectrum banate hain."
+        }
+      ]
+    },
+    {
+      "id": "sec-06",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+      "blocks": [
+        {
+          "id": "b-34",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+          "element_id": null,
+          "text": "Aapne aisa dekha hoga ki jab aap fire ya radiator ke upar uth rahi hot air ke through kisi object ko dekhte hain, to woh object wavering ya flickering sa lagta hai. Fire ke thik upar ki air us air se hotter hoti hai jo thodi aur upar hai. Hotter air lighter hoti hai, yaani ki upar ki cooler air se less dense hoti hai, aur uska refractive index cooler air ke refractive index se thoda kam hota hai. Kyunki air ki physical conditions stationary nahi hoti, hot air ke through dikhne wale object ki apparent position lagatar fluctuate karti rehti hai. Yeh hamare local environment me small scale par atmospheric refraction hai. Stars ka twinkling isi tarah ka phenomenon hai, lekin bahut bade scale par. Starlight earth ke atmosphere me enter karte hi earth tak pahunchne se pehle continuously refraction se guzarti hai. Atmosphere starlight ko normal ki taraf bend karta hai, isliye star ki apparent position uski actual position se thodi different hoti hai. Horizon ke paas ka star apni actual position se thoda higher dikhta hai. Uski apparent position stationary nahi hoti, balki thodi-thodi badalti rehti hai, kyunki atmosphere ki physical conditions stationary nahi hoti. Jaise-jaise light rays ka path badalta rehta hai, star ki apparent position fluctuate karti hai aur eye me enter hone wali starlight ki amount flicker karti hai; isliye star kabhi brighter aur kabhi fainter dikhta hai. Yahi twinkling effect hai."
+        },
+        {
+          "id": "b-35",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+          "element_id": null,
+          "text": "Planets twinkle nahi karte. Ye earth ke kaafi kareeb hote hain aur extended sources ke roop mein dikhte hain. Agar hum ek planet ko bahut saare point-sized sources of light ka collection maanein, to un sabhi sources se hamari aankh mein aane wali light ki total variation average out ho kar zero ho jaati hai, jisse twinkling effect khatam ho jaata hai. Atmospheric refraction ki wajah se, Sun humein actual sunrise se lagbhag 2 minute pehle aur actual sunset ke lagbhag 2 minute baad dikhta hai. Actual sunrise ka matlab hai Sun dwara horizon ko actual cross karna. Sunrise aur sunset ke samay Sun ke disc ka apparent flattening bhi isi phenomenon ki wajah se hota hai."
+        },
+        {
+          "id": "b-36",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+          "element_id": "EL-LES-01-014",
+          "text": "asli positiondikhti positionatmosphereaankh Atmospheric refraction ki wajah se star ki apparent position. Starlight atmosphere se guzarte waqt bend hoti hai aur aankh tak pahunchti hai, isliye star dashed line ke along dikhta hai, apni actual position se thodi higher position par."
+        },
+        {
+          "id": "b-37",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+          "element_id": "EL-LES-01-025",
+          "text": "Stars twinkle kyun karte hain? Kyunki stars apni brightness khud badal lete hain Kyunki starlight ka atmospheric refraction lagatar badalta rehta hai Kyunki stars sky mein bahut tezi se move karte hain Kyunki dust particles starlight ko scatter karte hain Check karein Kyon?Atmosphere starlight ko normal ki taraf bend karta hai, isliye star ki apparent position uski actual position se alag hoti hai. Kyunki atmosphere ki physical conditions stationary nahi rehti hain, apparent position lagatar fluctuate karti rehti hai, aankh mein entering starlight ki amount flicker hoti hai, aur star twinkle karta hua dikhta hai."
+        },
+        {
+          "id": "b-38",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+          "element_id": "EL-LES-01-025",
+          "text": "Planets twinkle kyun nahi karte? Ve kaafi zyada paas hote hain aur extended sources ke roop mein dikhte hain, isliye variations average hokar zero ho jaate hain Ve apni koi light emit nahi karte Ve itne zyada door hain ki unhe clearly dekhna possible nahi Unki light earth ke atmosphere mein enter nahi karti Check karein Kyon?Ek planet star ki tulna mein earth ke kaafi zyada paas hota hai aur extended source ke roop mein dikhta hai. Ise point-sized sources ka ek bada collection maanenge to un sabse aane wali light ka total variation average hokar zero ho jaata hai, jisse twinkling effect nullify ho jaata hai."
+        }
+      ]
+    },
+    {
+      "id": "sec-07",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-07",
+      "blocks": [
+        {
+          "id": "b-39",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-07",
+          "element_id": null,
+          "text": "True solution (asli solution) se guzarte hue light beam ka path visible nahi hota. Ye visible ho jata hai jab wo colloidal solution se guzarta hai, jahan particles ka size relatively larger hota hai. Earth ka atmosphere minute particles ka heterogeneous mixture hai: smoke, tiny water droplets, suspended dust particles aur air ke molecules. Jab light ki beam aise fine particles par padti hai, to beam ka path visible ho jata hai, kyunki light in particles se diffusely reflected hone ke baad ham tak pahunchti hai. Colloidal particles dwara light ke is scattering se Tyndall effect hota hai. Tyndall effect tab dikhta hai jab sunlight ki fine beam ek small hole se smoke-filled room mein enter karti hai, aur tab bhi jab sunlight dense forest ke canopy se guzarti hai, jahan mist mein tiny water droplets light ko scatter karte hain. Scattered light ka colour scattering particles ke size par depend karta hai. Very fine particles mainly blue light scatter karte hain, jabki larger size ke particles longer wavelengths ki light scatter karte hain. Agar particles kaafi large hon, to scattered light white bhi appear kar sakti hai."
+        },
+        {
+          "id": "b-40",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-07",
+          "element_id": null,
+          "text": "Atmosphere mein air ke molecules aur doosre fine particles visible light ke wavelength se chhote hote hain. Ye blue end par shorter wavelengths ki light ko scatter karne mein red end par longer wavelengths ki light se zyada effective hote hain. Red light ka wavelength blue light se lagbhag 1.8 guna zyada hota hai. Isliye jab sunlight atmosphere se guzarta hai, toh air ke fine particles blue colour ko red se zyada strongly scatter karte hain, aur scattered blue light hamari aankhon mein pravesh karti hai. Agar earth ka atmosphere nahi hota toh koi scattering nahi hoti, aur sky dark dikhta. Isliye sky un passengers ko dark dikhta hai jo bahut high altitudes par udte hain, jahan scattering prominent nahi hoti. Aapne notice kiya hoga ki danger signal lights red hoti hain. Red colour fog ya smoke se sabse kam scatter hota hai, isliye ek red light distance (doori) se same colour mein dikh sakti hai."
+        },
+        {
+          "id": "b-41",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-07",
+          "element_id": "EL-LES-01-025",
+          "text": "Ek astronaut ko aasman blue ke bajaye dark kyun dikhta hai? Us height par atmosphere nahi hai, isliye scattering nahi hoti Wahan Sun ki light bahut weak hai Astronaut ki aankhen blue colour detect nahi kar sakti Us height par atmosphere zyada thick hota hai Check karein Kyon?Aasman ka blue colour atmosphere mein fine particles dwara sunlight ke scattering se aata hai. Atmosphere na hone par scattering nahi hoti, isliye aasman dark dikhta hai. Isi karan se bahut high altitudes par udne wale passengers ko bhi aasman dark dikhta hai."
+        }
+      ]
+    },
+    {
+      "id": "sec-08",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-08",
+      "blocks": [
+        {
+          "id": "b-42",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-08",
+          "element_id": null,
+          "text": "Hamari aankhen hamari maut ke baad bhi zinda reh sakti hain. Marne ke baad apni aankhen donate karke hum ek blind person ki life mein light la sakte hain. Developing world mein lagbhag 35 million log blind hain, aur unmein se zyadatar cure ho sakte hain. Corneal blindness wale lagbhag 4.5 million log donated eyes ki corneal transplantation ke through cure ho sakte hain, aur unmein se 60% bachche 12 saal se kam umar ke hain. Eye donors kisi bhi age group ya sex ke ho sakte hain. Jo log spectacles use karte hain, ya jinka cataract ke liye operation ho chuka hai, wo bhi apni aankhen donate kar sakte hain. Death ke baad 4-6 hours ke andar aankhen nikalni hoti hain, aur nearest eye bank ko turant inform karna chahiye. Eye removal mein sirf 10-15 minutes lagte hain aur isse koi disfigurement nahi hota. Aankhon ka ek pair up to four corneal blind people ko vision de sakta hai."
+        },
+        {
+          "id": "b-43",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "Donate ki gayi eyes ka ek pair kitne corneal blind logon ko vision de sakta hai? ek do char das Check karein Kyon?Eyes ka ek pair up to char corneal blind logon ko vision de sakta hai. Death ke baad 4-6 hours ke andar eyes nikalni hoti hain, aur jo log spectacles use karte hain ya cataract ke liye operated hue hain, woh bhi apni eyes donate kar sakte hain."
+        }
+      ]
+    }
+  ],
+  "i18n_rendered": {
+    "b-00-meta.title": "The Human Eye and the Colourful World",
+    "ui.objectives_heading": "Is lesson ke baad aap seekhenge:",
+    "b-00-meta.objectives.0": "Is lesson ke baad aap human eye ke parts describe kar sakte hain aur bata sakte hain ki light andar jaate waqt har part kya karta hai.",
+    "b-00-meta.objectives.1": "Is lesson ke baad aap accommodation explain kar sakte hain aur normal eye ka near point aur far point bata sakte hain.",
+    "b-00-meta.objectives.2": "Is lesson ke baad aap myopia, hypermetropia aur presbyopia identify kar sakte hain aur bata sakte hain ki kaunsa lens kaunsa defect correct karta hai.",
+    "b-00-meta.objectives.3": "Is lesson ke baad aap prism se refraction, dispersion aur rainbow, stars kyun twinkle karte hain, aur sky blue kyun hota hai, yeh explain kar sakte hain.",
+    "b-01.paragraphs.0": "Hamare sabhi sense organs mein, eye hi ek aisa organ hai jo humein duniya aur uske colours dekhne deta hai. Aankhein band karke aap smell, taste, sound ya touch se kaafi cheezein pehchan sakte hain, lekin kisi bhi cheez ka colour nahi bata sakte.",
+    "b-01.paragraphs.1": "Human eye lagbhag camera ki tarah kaam karta hai. Iska lens system eye ke andar ek light-sensitive screen par image banata hai, aur woh screen retina (aankh ke andar ki light-sensitive membrane) hoti hai.",
+    "b-01.paragraphs.2": "Eyeball lagbhag spherical hota hai, jiska diameter about 2.3 cm hai. Light isme front side ki ek thin membrane se enter karti hai jise cornea (aankh ke front ki transparent membrane) kehte hain, jo eyeball ki front surface par ek transparent bulge banati hai.",
+    "b-02.caption": "Manav aankh. Light cornea aur pupil ke through andar aati hai; eye lens retina par ek inverted real image banata hai, aur optic nerve signals ko brain tak pahunchata hai.",
+    "b-03.paragraphs.0": "Aankh mein pravesh karne wali light ka zyadatar refraction (apvartan) cornea ke bahari surface par hota hai. Aankh ke andar ka crystalline lens sirf focal length ka finer adjustment karta hai jo different distances par objects ko retina par focus karne ke liye zaroori hai.",
+    "b-03.paragraphs.1": "Cornea ke peeche iris hota hai, ek dark muscular diaphragm. Yeh pupil ke size ko control karta hai, jo uske centre par opening hai, aur pupil aankh mein pravesh karne wali light ki matra ko regulate aur control karta hai.",
+    "b-03.paragraphs.2": "Aankh ke peeche, retina ek delicate membrane hai jismein bahut zyada number mein light-sensitive cells hote hain. Jab light un par padti hai to woh activate ho jate hain aur electrical signals generate karte hain.",
+    "b-03.paragraphs.3": "Yeh signals optic nerves ke saath brain tak travel karte hain. Brain unko interpret karta hai aur information ko process karta hai, taaki hum objects ko waise perceive karein jaise woh hain.",
+    "b-03.paragraphs.4": "Eye lens object ka inverted real image retina par banata hai. Brain hi hai jo is image ko humare liye samajhne layak banata hai.",
+    "b-04.question": "Manav aankh kisi object ka image apne kis part par banati hai?",
+    "b-04.options.0": "cornea",
+    "b-04.options.1": "iris",
+    "b-04.options.2": "pupil",
+    "b-04.options.3": "retina",
+    "ui.check_submit": "Check karein",
+    "ui.check_why": "Kyon?",
+    "b-04.explanation": "Aankh camera jaisi hoti hai: iska lens system aankh ke peeche wali light-sensitive screen par image banata hai, aur woh screen retina hoti hai.",
+    "b-05.question": "Human eye mein entering light ka zyada tar refraction (apvartan) kahan hota hai?",
+    "b-05.options.0": "cornea ki outer surface par",
+    "b-05.options.1": "crystalline lens ke andar",
+    "b-05.options.2": "retina par",
+    "b-05.options.3": "iris par",
+    "b-05.explanation": "Zyada tar refraction cornea ki outer surface par hota hai. Crystalline lens sirf focal length ka finer adjustment karta hai jo alag-alag distances par objects ko retina par focus karne ke liye zaroori hai.",
+    "b-06.paragraphs.0": "Eye lens ek fibrous, jelly-like material se bana hota hai. Iski curvature ko ciliary muscles kuch had tak change kar sakti hain, aur curvature badalne se lens ki focal length badal jaati hai.",
+    "b-06.paragraphs.1": "Jab ciliary muscles relaxed hoti hain, to lens patla ho jaata hai. Iski focal length badh jaati hai, aur isse hum door ke objects ko clearly dekh paate hain.",
+    "b-06.paragraphs.2": "Jab aap eye ke closer kisi object ko dekhte hain, to ciliary muscles contract karti hain. Eye lens ki curvature badh jaati hai, lens mota ho jaata hai, aur iski focal length kam ho jaati hai. Isse hum paas ke objects ko clearly dekh paate hain.",
+    "b-06.paragraphs.3": "Eye lens ki apni focal length adjust karne ki ability ko Accommodation (samayojan) kaha jaata hai.",
+    "b-07.paragraphs.0": "Accommodation ki ek limit hoti hai. Eye lens ki focal length ko ek certain minimum se neeche nahi kam kiya ja sakta. Koi printed page aapki aankhon ke bahut paas rakh kar padhne ki koshish kijiye: image blur ho jaati hai aur aankh par strain mehsoos hota hai.",
+    "b-07.paragraphs.1": "Kisi object ko comfortably aur distinctly dekhne ke liye use aankhon se lagbhag 25 cm door hold kijiye. Minimum distance (doori) jis par objects bina strain ke sabse distinctly dekhe ja sakte hain, use least distance of distinct vision, ya eye ka near point kehte hain. Normal vision wale young adult ke liye near point lagbhag 25 cm hota hai.",
+    "b-07.paragraphs.2": "Sabse door point jahan tak eye objects ko clearly dekh sakti hai, use eye ka far point kehte hain. Normal eye ke liye far point infinity hota hai. Isliye ek normal eye 25 cm aur infinity ke beech kahin bhi rakhe objects ko clearly dekh sakti hai.",
+    "b-07.paragraphs.3": "Kabhi-kabhi old age mein logon ka crystalline lens milky aur cloudy ho jaata hai. Is condition ko cataract kehte hain. Isse partial ya complete loss of vision ho sakta hai, aur cataract surgery ke through vision restore kiya ja sakta hai.",
+    "b-08.question": "Aankh ki power of accommodation ka kya matlab hai?",
+    "b-08.options.0": "Aankh ki apni pupil ka size badalne ki ability",
+    "b-08.options.1": "Eye lens ki apni focal length adjust karne ki ability",
+    "b-08.options.2": "Retina ki apni sensitivity badalne ki ability",
+    "b-08.options.3": "Aankh ka apne socket ke andar move karne ki ability",
+    "b-08.explanation": "Accommodation eye lens ki focal length adjust karne ki ability hai, taaki different distances par rakhe objects retina par focus ho jaayein. Ciliary muscles lens ki curvature badal kar ye adjustment karte hain.",
+    "b-09.question": "Manav aankh eye lens ki focal length ko adjust karke different distances (dooriyon) par sthit objects par focus kar sakti hai. Yeh kis karan se hota hai?",
+    "b-09.options.0": "presbyopia",
+    "b-09.options.1": "accommodation",
+    "b-09.options.2": "near-sightedness",
+    "b-09.options.3": "far-sightedness",
+    "b-09.explanation": "Eye lens ki focal length ko adjust karna hi accommodation ka matlab hai. Presbyopia, myopia aur hypermetropia defects hain, normal ability nahi.",
+    "b-10.question": "Aankh ke lens ki focal length mein change kiski action se hota hai?",
+    "b-10.options.0": "pupil",
+    "b-10.options.1": "retina",
+    "b-10.options.2": "ciliary muscles",
+    "b-10.options.3": "iris",
+    "b-10.explanation": "Ciliary muscles eye lens ki curvature ko change karti hain. Zyada curvature ka matlab thicker lens aur shorter focal length; relaxed muscles ka matlab thin lens aur longer focal length.",
+    "b-11.question": "Normal vision wale young adult ke liye least distance of distinct vision lagbhag kitni hoti hai?",
+    "b-11.options.0": "25 m",
+    "b-11.options.1": "2.5 cm",
+    "b-11.options.2": "25 cm",
+    "b-11.options.3": "2.5 m",
+    "b-11.explanation": "Near point, ya least distance of distinct vision, normal vision wale young adult ke liye lagbhag 25 cm hota hai.",
+    "b-12.question": "Normal vision wali human eye ka far point aur near point kya hote hain?",
+    "b-12.options.0": "Far point 25 cm, near point infinity",
+    "b-12.options.1": "Far point infinity, near point 25 cm",
+    "b-12.options.2": "Far point 2.5 cm, near point infinity",
+    "b-12.options.3": "Far point infinity, near point 2.3 cm",
+    "b-12.explanation": "Normal eye ke liye far point infinity hota hai aur near point lagbhag 25 cm hota hai, isliye eye 25 cm aur infinity ke beech ki har cheez saaf dekh sakti hai.",
+    "b-13.question": "Normal eye 25 cm se paas rakhe gaye objects ko clearly kyun nahi dekh pati?",
+    "b-13.options.0": "Pupil itna zyada khul nahi sakta",
+    "b-13.options.1": "Eye lens ki focal length ek certain minimum limit se neeche nahi kam ho sakti",
+    "b-13.options.2": "Retina electrical signals bhejna band kar deti hai",
+    "b-13.options.3": "Iris light ko poori tarah block kar deta hai",
+    "b-13.explanation": "Ciliary muscles eye lens ki curvature sirf ek had tak badha sakti hain, isliye focal length minimum se neeche nahi kam ho sakti. Isliye lagbhag 25 cm se paas ke objects blurred image dete hain aur eye par strain daalte hain.",
+    "b-14.question": "Jab hum object ki eye se distance (doori) badhate hain, to eye mein image distance ka kya hota hai?",
+    "b-14.options.0": "Yeh badh jata hai",
+    "b-14.options.1": "Yeh kam ho jata hai",
+    "b-14.options.2": "Yeh same rehta hai, kyunki image hamesha retina par hi banti hai",
+    "b-14.options.3": "Yeh zero ho jata hai",
+    "b-14.explanation": "Retina eye ke back par fixed hoti hai, isliye image ko hamesha usi par fall karna chahiye. Jab object aur door jata hai, eye image ko move nahi karti; balki ciliary muscles eye lens ki curvature badalti hain aur isse focal length badalta hai, taki image phir bhi retina par hi banti rahe.",
+    "b-15.paragraphs.0": "Kabhi-kabhi aankh dheere-dheere apni power of accommodation kho deti hai. Uske baad vyakti objects ko distinctly aur comfortably nahi dekh pata, aur eye ke refractive defects ki wajah se vision blurred ho jata hai.",
+    "b-15.paragraphs.1": "Vision ke mainly teen common refractive defects hote hain: myopia ya near-sightedness, hypermetropia ya far-sightedness, aur presbyopia. Inhe suitable spherical lenses ka use karke correct kiya ja sakta hai.",
+    "b-16.paragraphs.0": "Myopia ko near-sightedness bhi kaha jata hai. Myopia wala vyakti paas ke objects ko clearly dekh sakta hai, lekin door ke objects ko distinctly nahi dekh pata. Aise vyakti ka far point infinity se nazdeek hota hai; vyakti kuch metres ki distance (doori) tak hi clearly dekh sakta hai.",
+    "b-16.paragraphs.1": "Myopic eye mein, door ke object ka image retina ke saamne banta hai, retina par nahi. Ye defect eye lens ki excessive curvature ki wajah se ho sakta hai, ya kyunki eyeball elongated ho gaya hai.",
+    "b-16.paragraphs.2": "Myopia ko suitable power ke concave lens se correct kiya jata hai. Concave lens image ko wapas retina par le aata hai.",
+    "b-17.caption": "Myopia aur uski correction. Myopic eye (left) mein, door ke object se aane wali parallel rays retina ke aage point F par milti hain. Suitable power ka concave lens (right) rays ko eye mein enter hone se pehle thoda spread kar deta hai, jisse eye lens unhe exactly retina par ek saath laata hai.",
+    "b-18.paragraphs.0": "Hypermetropia ko far-sightedness bhi kaha jata hai. Hypermetropia wale vyakti door ke objects ko saaf dekh sakte hain, lekin paas ke objects unhe clearly nahi dikhte. Aise vyakti ka near point (paas ka point) normal 25 cm se zyada door hota hai, isliye vyakti ko reading material eye se 25 cm se kaafi zyada door rakhna padta hai.",
+    "b-18.paragraphs.1": "Yeh isliye hota hai kyunki paas ke object se aane wali light rays retina ke peeche ek point par focus hoti hain. Yeh defect ya to eye lens ki focal length bahut zyada hone se hota hai, ya eyeball bahut chhota ho jane se.",
+    "b-18.paragraphs.2": "Hypermetropia ko appropriate power ke convex lens ka use karke correct kiya jata hai. Converging lenses wale eye-glasses wo additional focussing power dete hain jo image ko retina par banane ke liye zaroori hoti hai.",
+    "b-19.caption": "Hypermetropia aur uska correction. Hypermetropic eye (left) mein paas ke object se aane wali rays point F par milengi, jo retina ke peeche hai. Appropriate power ka convex lens (right) extra converging power add karta hai, isliye rays retina par milti hain.",
+    "b-20.paragraphs.0": "Eye ki power of accommodation usually ageing ke saath kam ho jaati hai, aur near point dheere-dheere door chala jaata hai. Phir log bina corrective eye-glasses ke paas ke objects ko comfortably aur distinctly dekhna mushkil paate hain. Is defect ko presbyopia kaha jaata hai. Yeh ciliary muscles ke gradually weak hone aur eye lens ki flexibility kam hone ki wajah se hota hai.",
+    "b-20.paragraphs.1": "Kabhi-kabhi ek person ko myopia aur hypermetropia dono ho sakte hain. Aise logon ko often bi-focal lenses chahiye hote hain, jo concave aur convex lenses dono se milke bante hain: upper portion distant vision ke liye concave lens hota hai, aur lower part near vision ke liye convex lens hota hai.",
+    "b-20.paragraphs.2": "Aaj-kal refractive defects ko contact lenses se ya surgical interventions ke through bhi correct kiya ja sakta hai.",
+    "b-21.question": "Myopic eye (myopia) wale person ko 1.2 m se door ke objects distinctly nahi dikhte. Proper vision restore karne ke liye kis type ka corrective lens use karna chahiye?",
+    "b-21.options.0": "ek convex lens",
+    "b-21.options.1": "ek concave lens",
+    "b-21.options.2": "ek plane glass plate",
+    "b-21.options.3": "koi lens nahi",
+    "b-21.explanation": "Myopia ko suitable power ke concave lens se correct kiya jaata hai. Is person ka Far point sirf 1.2 m hai, isliye concave lens ko distant object ka image retina ke aage se wapas retina par laana hoga.",
+    "b-22.question": "Ek student ko last row mein baithkar blackboard padhne mein difficulty hoti hai. Bachche ko kaun sa defect ho sakta hai, aur usse kaise correct kiya ja sakta hai?",
+    "b-22.options.0": "Hypermetropia, convex lens se corrected",
+    "b-22.options.1": "Myopia, concave lens se corrected",
+    "b-22.options.2": "Presbyopia, bi-focal lens se corrected",
+    "b-22.options.3": "Cataract, sirf surgery se corrected",
+    "b-22.explanation": "Blackboard door hota hai, aur jo bachcha last row se use padh nahi sakta, wo distant objects ko distinctly nahi dekh sakta. Yah myopia hai, aur ise suitable power ke concave lens se correct kiya jata hai.",
+    "b-23.title": "Lens power aur focal length",
+    "b-23.steps.0.title": "Power dioptres mein measure hoti hai",
+    "b-23.steps.0.detail": "Lens power dioptres mein quote ki jaati hai, jise D likha jaata hai. Is chapter ke numerical problems mein distant vision ke liye -5.5 D aur near vision ke liye +1.5 D jaise values use hote hain.",
+    "b-23.steps.1.title": "Power aur focal length",
+    "b-23.steps.1.detail": "Lens ki power P aur uski focal length f (metres mein) ke beech sambandh P = 1/f hai, isliye f = 1/P. f ko metres mein rakho to power dioptres mein aati hai.",
+    "b-23.steps.2.title": "Power ka sign batata hai kaun sa lens",
+    "b-23.steps.2.detail": "Myopia correct karne ke liye jo lens use hota hai, jo ki concave lens hai, wahi hai jise chapter minus sign (-5.5 D) ke saath quote karta hai. Hypermetropia correct karne ke liye jo lens use hota hai, jo ki convex lens hai, wahi hai jise plus sign (+1.5 D) ke saath quote kiya jaata hai.",
+    "ui.example_heading": "Solved example (Worked example)",
+    "b-24.problem": "Ek person ko apni distant vision correct karne ke liye -5.5 dioptres power ka lens chahiye. Near vision correct karne ke liye usko +1.5 dioptre power ka lens chahiye. (i) distant vision aur (ii) near vision correct karne ke liye required lens ki focal length kya hai?",
+    "b-24.steps.0.title": "Jo diya gaya hai use likhiye",
+    "b-24.steps.0.detail": "Distant vision ke liye lens ki power P = -5.5 D. Near vision ke liye lens ki power P = +1.5 D.",
+    "b-24.steps.1.title": "Relation choose kijiye",
+    "b-24.steps.1.detail": "Power aur focal length ka relation P = 1/f hai, jahan f metres mein hai, isliye f = 1/P. Answer metres mein aata hai.",
+    "b-24.steps.2.title": "Distant vision",
+    "b-24.steps.2.detail": "f = 1/(-5.5) = -0.18 m, yani lagbhag -18 cm. Negative sign batata hai ki ye concave lens hai.",
+    "b-24.steps.3.title": "Near vision",
+    "b-24.steps.3.detail": "f = 1/(+1.5) = +0.67 m, yani lagbhag +67 cm. Positive sign batata hai ki ye convex lens hai.",
+    "ui.answer_label": "Uttar (Answer)",
+    "b-24.answer": "Distant vision: focal length lagbhag -0.18 m (lagbhag -18 cm), ek concave lens. Near vision: focal length lagbhag +0.67 m (lagbhag +67 cm), ek convex lens.",
+    "b-25.problem": "Ek myopic person ka far point eye ke saamne 80 cm par hai. Problem ko correct karne ke liye required lens ki nature aur power kya hai?",
+    "b-25.steps.0.title": "Lens ka kaam kya hai",
+    "b-25.steps.0.detail": "Person ko distant objects clearly dikhne chahiye. Isliye corrective lens ko ek very distant object ka image person ke apne far point par banana hoga, jo eye ke saamne 80 cm par hai.",
+    "b-25.steps.1.title": "Required lens ki focal length",
+    "b-25.steps.1.detail": "Infinity par object ke liye image lens ke focal point par banti hai, isliye focal length 80 cm honi chahiye: f = -80 cm = -0.8 m. Minus sign isliye use hota hai kyunki ye image lens ke usi side par hai jis side object hai.",
+    "b-25.steps.2.title": "Lens ki power",
+    "b-25.steps.2.detail": "P = 1/f = 1/(-0.8) = -1.25 D.",
+    "b-25.steps.3.title": "Lens ki nature",
+    "b-25.steps.3.detail": "Negative power ka matlab concave lens hota hai, aur myopia ko exactly yahi chahiye.",
+    "b-25.answer": "Power -1.25 D wala concave lens.",
+    "b-26.problem": "Ek diagram banao jo dikhaye ki hypermetropia kaise correct hota hai. Ek hypermetropic eye ka near point 1 m hai. Is defect ko correct karne ke liye required lens ki power kya hai? Assume karo ki normal eye ka near point 25 cm hai.",
+    "b-26.steps.0.title": "Lens ko kya karna hai",
+    "b-26.steps.0.detail": "Person ko normal near point 25 cm par padhne ke liye able hona chahiye. Isliye 25 cm par rakha gaya object lens ke same side par person ke apne near point, 1 m, par image produce kare.",
+    "b-26.steps.1.title": "Object distance",
+    "b-26.steps.1.detail": "u = -25 cm = -0.25 m. Object lens ke near side par hai, isliye iski distance (doori) negative li jati hai.",
+    "b-26.steps.2.title": "Image distance",
+    "b-26.steps.2.detail": "v = -1 m. Image virtual hai aur object ke same side par hai, isliye ye bhi negative hai.",
+    "b-26.steps.3.title": "Lens formula apply karo",
+    "b-26.steps.3.detail": "1/v - 1/u = 1/f se 1/f = 1/(-1) - 1/(-0.25) = -1 + 4 = 3 per metre milta hai.",
+    "b-26.steps.4.title": "Focal length aur power",
+    "b-26.steps.4.detail": "f = 1/3 m = +0.33 m, aur P = 1/f = +3.0 D. Positive sign batata hai ki lens convex hai.",
+    "b-26.answer": "Ek convex lens jiski power +3.0 D hai (focal length lagbhag +0.33 m). Ray diagram wahi hai jo upar figure mein dikhaya gaya hai: convex lens 25 cm par rakhe object se aayi rays ko retina par milata hai.",
+    "b-27.paragraphs.0": "Rectangular glass slab se guzarne wala light usi direction ke parallel bahar nikalta hai jis direction mein woh andar aaya tha, bas thoda sideways displaced hota hai, kyunki slab ki dono refracting surfaces parallel hoti hain.",
+    "b-27.paragraphs.1": "Ek triangular glass prism alag hota hai. Iske do triangular bases aur teen rectangular lateral surfaces hote hain, aur ye surfaces ek doosre ke inclined hote hain. Iske do lateral faces ke beech ke angle ko angle of the prism kehte hain.",
+    "b-27.paragraphs.2": "Jab light ki ek ray PE prism ke ek refracting face par girti hai, toh glass mein enter karte waqt woh normal ki taraf bend hoti hai aur andar refracted ray EF ke roop mein travel karti hai. Doosre face par woh glass se air mein jaati hai, isliye normal se door bend hoti hai aur emergent ray FS ke roop mein bahar nikal jaati hai.",
+    "b-27.paragraphs.3": "Prism ki peculiar shape emergent ray ko incident ray ki direction ke saath ek angle par bend kar deti hai. Is angle ko angle of deviation kehte hain.",
+    "b-28.caption": "Triangular glass prism se light ka refraction (apvartan). PE incident ray hai, EF refracted ray hai aur FS emergent ray hai. Angle of incidence i hai, angle of refraction r hai, angle of emergence e hai, prism ka angle A hai, aur D extended incident ray (dashed) aur emergent ray ke beech angle of deviation hai.",
+    "b-29.question": "Ek triangular glass prism mein, uske do lateral faces ke beech ke angle ko kya kehte hain?",
+    "b-29.options.0": "angle of incidence",
+    "b-29.options.1": "angle of deviation",
+    "b-29.options.2": "angle of prism",
+    "b-29.options.3": "angle of emergence",
+    "b-29.explanation": "Ek triangular prism ke do triangular bases aur teen rectangular lateral surfaces hote hain. Uske do lateral faces ke beech ka angle prism ka angle hota hai, jo ray diagram mein A se marked hai.",
+    "b-30.paragraphs.0": "Jab Sun se aayi white light ki ek narrow beam ko glass prism par girne diya jata hai aur nikalne wali light ko paas ke screen par roka jata hai, to colours ka ek sundar band dikhta hai. Prism ne white light ko colours ke band mein split kar diya hai.",
+    "b-30.paragraphs.1": "Jo colours aap dekhte hain, order mein, violet, indigo, blue, green, yellow, orange aur red hain. VIBGYOR acronym aapko sequence yaad rakhne mein madad karta hai.",
+    "b-30.paragraphs.2": "Light beam ke coloured components ke band ko uska spectrum kaha jata hai. Light ka apne component colours mein split hone ko dispersion kaha jata hai.",
+    "b-30.paragraphs.3": "Ye colours humein kyun milte hain? Light ke different colours incident ray ke respect mein different angles se bend hote hain jab wo prism se pass hote hain. Red light sabse kam bend hoti hai aur violet sabse zyada bend hoti hai. Isliye har colour ki rays different paths par emerge hoti hain aur distinct ho jati hain.",
+    "b-31.caption": "Glass prism dwara white light ka dispersion. White light ki beam apne saat components mein split ho jati hai, jo screen par spectrum ke roop mein pahunchte hain: red (R) sabse kam deviate hota hai aur violet (V) sabse zyada, isliye top se bottom tak order R, O, Y, G, B, I, V hai.",
+    "b-32.paragraphs.0": "Isaac Newton pehle vyakti the jinhone sunlight ka spectrum obtain karne ke liye glass prism ka use kiya. Jab unhone colours ko another similar prism se further split karne ki koshish ki, to unhe koi aur colours nahi mile. Jab unhone second identical prism ko inverted position mein rakha, to saare colours uske through pass ho gaye aur doosri side par white light ki beam nikli. Isse Newton ko idea aaya ki sunlight saat colours se milti hai.",
+    "b-32.paragraphs.1": "Jo bhi light sunlight jaisa spectrum deti hai, use aksar white light kaha jata hai.",
+    "b-32.paragraphs.2": "Rainbow ek natural spectrum hai jo rain shower ke baad sky mein dikhta hai. Yeh atmosphere mein present tiny water droplets dwara sunlight ke dispersion (bikharna) ki wajah se hota hai. Rainbow hamesha Sun ke opposite direction mein form hota hai.",
+    "b-32.paragraphs.3": "Water droplets chhote prisms ki tarah act karte hain. Yeh incident sunlight ko refract aur disperse karte hain, phir ise internally reflect karte hain, aur finally jab yeh raindrop se bahar aati hai to ise dobara refract karte hain. Is dispersion aur internal reflection ki wajah se different colours observer ki eye tak pahunchte hain.",
+    "b-32.paragraphs.4": "Aap sunny day par rainbow tab bhi dekh sakte hain jab aap Sun ko apne peeche rakh kar waterfall ya water fountain ke through sky ko dekhte hain.",
+    "b-33.question": "Jab white light glass prism se guzarti hai, to kaunsa colour sabse zyada bend hota hai aur kaunsa sabse kam?",
+    "b-33.options.0": "Red sabse zyada bend hota hai, violet sabse kam",
+    "b-33.options.1": "Violet sabse zyada bend hota hai, red sabse kam",
+    "b-33.options.2": "Saare colours same angle se bend hote hain",
+    "b-33.options.3": "Green sabse zyada bend hota hai, orange sabse kam",
+    "b-33.explanation": "Prism se guzarte waqt different colours different angles se bend hote hain. Red light sabse kam bend hoti hai aur violet sabse zyada, isi wajah se colours alag-alag paths par nikalte hain aur ek spectrum banate hain.",
+    "b-34.paragraphs.0": "Aapne aisa dekha hoga ki jab aap fire ya radiator ke upar uth rahi hot air ke through kisi object ko dekhte hain, to woh object wavering ya flickering sa lagta hai. Fire ke thik upar ki air us air se hotter hoti hai jo thodi aur upar hai.",
+    "b-34.paragraphs.1": "Hotter air lighter hoti hai, yaani ki upar ki cooler air se less dense hoti hai, aur uska refractive index cooler air ke refractive index se thoda kam hota hai. Kyunki air ki physical conditions stationary nahi hoti, hot air ke through dikhne wale object ki apparent position lagatar fluctuate karti rehti hai. Yeh hamare local environment me small scale par atmospheric refraction hai.",
+    "b-34.paragraphs.2": "Stars ka twinkling isi tarah ka phenomenon hai, lekin bahut bade scale par. Starlight earth ke atmosphere me enter karte hi earth tak pahunchne se pehle continuously refraction se guzarti hai. Atmosphere starlight ko normal ki taraf bend karta hai, isliye star ki apparent position uski actual position se thodi different hoti hai.",
+    "b-34.paragraphs.3": "Horizon ke paas ka star apni actual position se thoda higher dikhta hai. Uski apparent position stationary nahi hoti, balki thodi-thodi badalti rehti hai, kyunki atmosphere ki physical conditions stationary nahi hoti. Jaise-jaise light rays ka path badalta rehta hai, star ki apparent position fluctuate karti hai aur eye me enter hone wali starlight ki amount flicker karti hai; isliye star kabhi brighter aur kabhi fainter dikhta hai. Yahi twinkling effect hai.",
+    "b-35.paragraphs.0": "Planets twinkle nahi karte. Ye earth ke kaafi kareeb hote hain aur extended sources ke roop mein dikhte hain. Agar hum ek planet ko bahut saare point-sized sources of light ka collection maanein, to un sabhi sources se hamari aankh mein aane wali light ki total variation average out ho kar zero ho jaati hai, jisse twinkling effect khatam ho jaata hai.",
+    "b-35.paragraphs.1": "Atmospheric refraction ki wajah se, Sun humein actual sunrise se lagbhag 2 minute pehle aur actual sunset ke lagbhag 2 minute baad dikhta hai. Actual sunrise ka matlab hai Sun dwara horizon ko actual cross karna.",
+    "b-35.paragraphs.2": "Sunrise aur sunset ke samay Sun ke disc ka apparent flattening bhi isi phenomenon ki wajah se hota hai.",
+    "b-36.caption": "Atmospheric refraction ki wajah se star ki apparent position. Starlight atmosphere se guzarte waqt bend hoti hai aur aankh tak pahunchti hai, isliye star dashed line ke along dikhta hai, apni actual position se thodi higher position par.",
+    "b-37.question": "Stars twinkle kyun karte hain?",
+    "b-37.options.0": "Kyunki stars apni brightness khud badal lete hain",
+    "b-37.options.1": "Kyunki starlight ka atmospheric refraction lagatar badalta rehta hai",
+    "b-37.options.2": "Kyunki stars sky mein bahut tezi se move karte hain",
+    "b-37.options.3": "Kyunki dust particles starlight ko scatter karte hain",
+    "b-37.explanation": "Atmosphere starlight ko normal ki taraf bend karta hai, isliye star ki apparent position uski actual position se alag hoti hai. Kyunki atmosphere ki physical conditions stationary nahi rehti hain, apparent position lagatar fluctuate karti rehti hai, aankh mein entering starlight ki amount flicker hoti hai, aur star twinkle karta hua dikhta hai.",
+    "b-38.question": "Planets twinkle kyun nahi karte?",
+    "b-38.options.0": "Ve kaafi zyada paas hote hain aur extended sources ke roop mein dikhte hain, isliye variations average hokar zero ho jaate hain",
+    "b-38.options.1": "Ve apni koi light emit nahi karte",
+    "b-38.options.2": "Ve itne zyada door hain ki unhe clearly dekhna possible nahi",
+    "b-38.options.3": "Unki light earth ke atmosphere mein enter nahi karti",
+    "b-38.explanation": "Ek planet star ki tulna mein earth ke kaafi zyada paas hota hai aur extended source ke roop mein dikhta hai. Ise point-sized sources ka ek bada collection maanenge to un sabse aane wali light ka total variation average hokar zero ho jaata hai, jisse twinkling effect nullify ho jaata hai.",
+    "b-39.paragraphs.0": "True solution (asli solution) se guzarte hue light beam ka path visible nahi hota. Ye visible ho jata hai jab wo colloidal solution se guzarta hai, jahan particles ka size relatively larger hota hai.",
+    "b-39.paragraphs.1": "Earth ka atmosphere minute particles ka heterogeneous mixture hai: smoke, tiny water droplets, suspended dust particles aur air ke molecules. Jab light ki beam aise fine particles par padti hai, to beam ka path visible ho jata hai, kyunki light in particles se diffusely reflected hone ke baad ham tak pahunchti hai. Colloidal particles dwara light ke is scattering se Tyndall effect hota hai.",
+    "b-39.paragraphs.2": "Tyndall effect tab dikhta hai jab sunlight ki fine beam ek small hole se smoke-filled room mein enter karti hai, aur tab bhi jab sunlight dense forest ke canopy se guzarti hai, jahan mist mein tiny water droplets light ko scatter karte hain.",
+    "b-39.paragraphs.3": "Scattered light ka colour scattering particles ke size par depend karta hai. Very fine particles mainly blue light scatter karte hain, jabki larger size ke particles longer wavelengths ki light scatter karte hain. Agar particles kaafi large hon, to scattered light white bhi appear kar sakti hai.",
+    "b-40.paragraphs.0": "Atmosphere mein air ke molecules aur doosre fine particles visible light ke wavelength se chhote hote hain. Ye blue end par shorter wavelengths ki light ko scatter karne mein red end par longer wavelengths ki light se zyada effective hote hain.",
+    "b-40.paragraphs.1": "Red light ka wavelength blue light se lagbhag 1.8 guna zyada hota hai. Isliye jab sunlight atmosphere se guzarta hai, toh air ke fine particles blue colour ko red se zyada strongly scatter karte hain, aur scattered blue light hamari aankhon mein pravesh karti hai.",
+    "b-40.paragraphs.2": "Agar earth ka atmosphere nahi hota toh koi scattering nahi hoti, aur sky dark dikhta. Isliye sky un passengers ko dark dikhta hai jo bahut high altitudes par udte hain, jahan scattering prominent nahi hoti.",
+    "b-40.paragraphs.3": "Aapne notice kiya hoga ki danger signal lights red hoti hain. Red colour fog ya smoke se sabse kam scatter hota hai, isliye ek red light distance (doori) se same colour mein dikh sakti hai.",
+    "b-41.question": "Ek astronaut ko aasman blue ke bajaye dark kyun dikhta hai?",
+    "b-41.options.0": "Us height par atmosphere nahi hai, isliye scattering nahi hoti",
+    "b-41.options.1": "Wahan Sun ki light bahut weak hai",
+    "b-41.options.2": "Astronaut ki aankhen blue colour detect nahi kar sakti",
+    "b-41.options.3": "Us height par atmosphere zyada thick hota hai",
+    "b-41.explanation": "Aasman ka blue colour atmosphere mein fine particles dwara sunlight ke scattering se aata hai. Atmosphere na hone par scattering nahi hoti, isliye aasman dark dikhta hai. Isi karan se bahut high altitudes par udne wale passengers ko bhi aasman dark dikhta hai.",
+    "b-42.paragraphs.0": "Hamari aankhen hamari maut ke baad bhi zinda reh sakti hain. Marne ke baad apni aankhen donate karke hum ek blind person ki life mein light la sakte hain.",
+    "b-42.paragraphs.1": "Developing world mein lagbhag 35 million log blind hain, aur unmein se zyadatar cure ho sakte hain. Corneal blindness wale lagbhag 4.5 million log donated eyes ki corneal transplantation ke through cure ho sakte hain, aur unmein se 60% bachche 12 saal se kam umar ke hain.",
+    "b-42.paragraphs.2": "Eye donors kisi bhi age group ya sex ke ho sakte hain. Jo log spectacles use karte hain, ya jinka cataract ke liye operation ho chuka hai, wo bhi apni aankhen donate kar sakte hain.",
+    "b-42.paragraphs.3": "Death ke baad 4-6 hours ke andar aankhen nikalni hoti hain, aur nearest eye bank ko turant inform karna chahiye. Eye removal mein sirf 10-15 minutes lagte hain aur isse koi disfigurement nahi hota. Aankhon ka ek pair up to four corneal blind people ko vision de sakta hai.",
+    "b-43.question": "Donate ki gayi eyes ka ek pair kitne corneal blind logon ko vision de sakta hai?",
+    "b-43.options.0": "ek",
+    "b-43.options.1": "do",
+    "b-43.options.2": "char",
+    "b-43.options.3": "das",
+    "b-43.explanation": "Eyes ka ek pair up to char corneal blind logon ko vision de sakta hai. Death ke baad 4-6 hours ke andar eyes nikalni hoti hain, aur jo log spectacles use karte hain ya cataract ke liye operated hue hain, woh bhi apni eyes donate kar sakte hain.",
+    "ui.glossary_heading": "Glossary (Shabdavali)",
+    "b-00-meta.glossary.0.term": "Cornea",
+    "b-00-meta.glossary.0.definition": "Woh patli transparent membrane jo eyeball ke front par bulge banati hai; aankh mein enter hone wali light ka zyada refraction iski outer surface par hota hai.",
+    "b-00-meta.glossary.1.term": "Iris",
+    "b-00-meta.glossary.1.definition": "Cornea ke peeche dark muscular diaphragm jo pupil ka size control karti hai.",
+    "b-00-meta.glossary.2.term": "Pupil",
+    "b-00-meta.glossary.2.definition": "Iris ke centre par opening; yeh aankh mein enter hone wali light ki amount ko regulate aur control karta hai.",
+    "b-00-meta.glossary.3.term": "Retina",
+    "b-00-meta.glossary.3.definition": "Aankh ke back par light-sensitive screen jis par eye lens inverted real image banata hai.",
+    "b-00-meta.glossary.4.term": "Accommodation",
+    "b-00-meta.glossary.4.definition": "Eye lens ki apni focal length adjust karne ki ability, jo ciliary muscles se iski curvature badal kar hoti hai.",
+    "b-00-meta.glossary.5.term": "Near point",
+    "b-00-meta.glossary.5.definition": "Least distance of distinct vision: sabse kareeb ki distance jis par object bina strain ke sabse distinctly dekh sakte hain, normal young adult ke liye about 25 cm.",
+    "b-00-meta.glossary.6.term": "Far point",
+    "b-00-meta.glossary.6.definition": "Sabse door ki distance jahan tak aankh objects ko clearly dekh sakti hai; normal eye ke liye infinity.",
+    "b-00-meta.glossary.7.term": "Myopia",
+    "b-00-meta.glossary.7.definition": "Near-sightedness: nearby objects clear hote hain lekin distant nahi, kyunki distant object ka image retina ke aage banata hai; concave lens se corrected.",
+    "b-00-meta.glossary.8.term": "Hypermetropia",
+    "b-00-meta.glossary.8.definition": "Far-sightedness: distant objects clear hote hain lekin nearby nahi, kyunki nearby object ka image retina ke peeche banata hai; convex lens se corrected.",
+    "b-00-meta.glossary.9.term": "Presbyopia",
+    "b-00-meta.glossary.9.definition": "Woh defect jisme ageing ke saath near point door hota jaata hai kyunki ciliary muscles weak hote hain aur eye lens flexibility kho deta hai.",
+    "b-00-meta.glossary.10.term": "Dispersion",
+    "b-00-meta.glossary.10.definition": "White light ka prism dwara apne seven component colours mein split hona.",
+    "b-00-meta.glossary.11.term": "Spectrum",
+    "b-00-meta.glossary.11.definition": "Light beam ke coloured components ka band, order mein violet, indigo, blue, green, yellow, orange, red.",
+    "b-00-meta.glossary.12.term": "Angle of deviation",
+    "b-00-meta.glossary.12.definition": "Woh angle jis par prism emergent ray ko incident ray ki direction se bend karta hai.",
+    "b-00-meta.glossary.13.term": "Tyndall effect",
+    "b-00-meta.glossary.13.definition": "Colloidal particles dwara light ka scattering, jisse beam ka path visible ho jaata hai.",
+    "ui.sources_footer": "Zivon content factory dwara nirmit. Sources course index mein listed hain."
+  },
+  "untagged_text": [
+    "class-10-physics"
+  ],
+  "diagrams": [
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/hi-Latn/b-02-00.svg",
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/hi-Latn/b-17-01.svg",
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/hi-Latn/b-19-02.svg",
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/hi-Latn/b-28-03.svg",
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/hi-Latn/b-31-04.svg",
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/hi-Latn/b-36-05.svg"
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "lesson": {
+    "course_id": "class-10-physics",
+    "topic_slug": "magnetic-effects-of-electric-current"
+  },
+  "locale": "hi-Latn",
+  "source_html": "frontend/courses/class-10-physics/magnetic-effects-of-electric-current/hi-Latn/index.html",
+  "title": "Magnetic Effects of Electric Current",
+  "kicker": "class-10-physics",
+  "sections": [
+    {
+      "id": "sec-01",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01",
+      "blocks": [
+        {
+          "id": "b-01",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01",
+          "element_id": null,
+          "text": "Compass needle ek chhota bar magnet hai. Iska north pole approximately north ki taraf point karta hai aur south pole approximately south ki taraf point karta hai. A magnet apne aas-paas ka space affect karta hai. Us region ko magnetic field kaha jata hai. Magnetic field lines field ki direction aur strength dikhate hain. Ye north pole se emerge hote hain aur south pole par merge hote hain. Jahan field stronger hota hai, wahan ye closer together hote hain, aur ye kabhi cross nahi hote."
+        },
+        {
+          "id": "b-02",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01",
+          "element_id": "EL-LES-01-025",
+          "text": "Jab compass needle ko bar magnet ke paas laaya jata hai, toh woh kyun deflect hoti hai? Magnet compass needle par force (bal) exert karta hai. Compass needle apni magnetism kho deti hai. Bar magnet electric wire ban jata hai. Needle sirf north ki taraf point karti hai. Check karein Kyon?Compass needle ek chhota magnet hai, isliye paas ka bar magnet us par force (bal) exert karta hai aur usse deflect karta hai."
+        }
+      ]
+    },
+    {
+      "id": "sec-02",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02",
+      "blocks": [
+        {
+          "id": "b-03",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02",
+          "element_id": null,
+          "text": "Ek metallic conductor se electric current guzarne par uske aas-paas magnetic field banta hai. Field lines wire ke aas-paas concentric circles form karti hain. Agar current badhta hai, toh given point par field badhta hai. Agar aap wire se door jaate ho, toh field kam hota hai. Current reverse karne par magnetic field ka direction reverse ho jata hai."
+        },
+        {
+          "id": "b-04",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "Agar wire mein current badhaya jaye, toh kisi point par magnetic field kya hota hai? Yeh kam ho jata hai. Yeh badh jata hai. Yeh zero ho jata hai. Yeh nahi badalta. Check karein Kyon?Kisi given point par bana magnetic field wire mein current badhne ke saath badh jata hai."
+        }
+      ]
+    },
+    {
+      "id": "sec-03",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03",
+      "blocks": [
+        {
+          "id": "b-05",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03",
+          "element_id": null,
+          "text": "Current-carrying conductor ko apne right hand mein hold karo, thumb current ke direction mein point kare. Aapke fingers conductor ke around wrap hote hain magnetic field lines ke direction mein. Yeh rule aapko field direction find karne mein help karta hai bina poora pattern draw kiye."
+        },
+        {
+          "id": "b-06",
+          "type": "worked_example",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03",
+          "element_id": null,
+          "text": "Solved example (Worked example) Ek horizontal power line mein current east se west direction mein flow karta hai. Directly below aur directly above point par magnetic field ka direction kya hai? Rule apply karo Right-hand thumb rule use karo, thumb east se west direction mein point kare. Field direction find karo Magnetic field wire ke perpendicular plane mein east end se dekhne par clockwise aur west end se dekhne par anti-clockwise turn karta hai. Uttar (Answer) East end se dekhne par clockwise aur west end se dekhne par anti-clockwise."
+        },
+        {
+          "id": "b-15",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03",
+          "element_id": null,
+          "text": "Electromagnetic induction tab hota hai jab changing magnetic field ek conductor mein current induce karta hai. Fleming's right-hand rule induced current ki direction batata hai."
+        }
+      ]
+    },
+    {
+      "id": "sec-04",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04",
+      "blocks": [
+        {
+          "id": "b-07",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04",
+          "element_id": null,
+          "text": "Jab ek straight wire ko circular loop mein bend kiya jata hai, to field lines wire se door larger circles ban jate hain. Centre par ye straight lines ke roop mein dikhte hain. n turns wali coil ek single turn se n times bada field produce karti hai, kyunki fields add up hote hain. Solenoid ek cylindrical coil hai. Iska magnetic field bar magnet ke similar hota hai, aur long solenoid ke andar field all points par same hota hai."
+        },
+        {
+          "id": "b-08",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04",
+          "element_id": "EL-LES-01-025",
+          "text": "Ek long straight solenoid carrying current ke andar magnetic field hai zero apne end ki taraf decrease hota hai apne end ki taraf increase hota hai sabhi points par same Check karein Kyon?Ek long straight solenoid carrying current ke andar, magnetic field sabhi points par same hota hai."
+        },
+        {
+          "id": "b-16",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04",
+          "element_id": null,
+          "text": "An electric generator rotating coil ka use karke AC generate karta hai. A DC generator AC generator se is baat mein alag hota hai ki rotating coil se current kaise nikala jata hai."
+        }
+      ]
+    },
+    {
+      "id": "sec-05",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
+      "blocks": [
+        {
+          "id": "b-09",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
+          "element_id": null,
+          "text": "Magnetic field mein rakha current-carrying conductor par force (bal) lagta hai. Jab current field ke right angles par hota hai, tab force sabse bada hota hai. Force (bal) ki direction current direction aur field direction dono par depend karti hai. Fleming's left-hand rule yeh direction batata hai: first finger field, second finger current, thumb force."
+        },
+        {
+          "id": "b-10",
+          "type": "worked_example",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
+          "element_id": null,
+          "text": "Solved example (Worked example) Ek electron magnetic field mein right angles par enter karta hai. Electron par lagne wala force (bal) ka direction kya hai? Fleming ka left-hand rule use karo Force (bal) magnetic field aur current dono ke perpendicular hota hai. Current direction yaad rakho Current ka direction electrons ke motion ke opposite liya jata hai. Force (bal) find karo Force page ke andar ki taraf directed hai. Uttar (Answer) Page ke andar ki taraf."
+        },
+        {
+          "id": "b-11",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
+          "element_id": "EL-LES-01-025",
+          "text": "Current-carrying conductor par magnetic field mein force (bal) kab sabse bada hota hai? Jab current field ke parallel ho Jab current field ke right angles par ho Jab current zero ho Jab conductor bahut lamba ho Check karein Kyon?Force (bal) sabse bada hota hai jab current ka direction magnetic field ke direction ke right angles par hota hai."
+        },
+        {
+          "id": "b-17",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
+          "element_id": null,
+          "text": "An electric motor current-carrying conductor par Magnetic field mein force (bal) ka use karke armature ko rotate karta hai. The split ring commutator coil mein current reverse karta hai taaki motor rotate hota rahe."
+        }
+      ]
+    },
+    {
+      "id": "sec-06",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06",
+      "blocks": [
+        {
+          "id": "b-12",
+          "type": "text",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06",
+          "element_id": null,
+          "text": "Gharo ko power live aur neutral wires ke through milta hai, jisme potential difference 220 V hota hai. Appliances parallel mein connected hote hain taaki har ek ko same potential difference mile. Earth wire metallic appliances ke liye safety measure hai. Fuse short-circuiting ya overloading ke time excessive current ko rokta hai."
+        },
+        {
+          "id": "b-13",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06",
+          "element_id": "EL-LES-01-025",
+          "text": "Earth wire ka function kya hai? Yeh voltage increase karta hai. Yeh leakage current ke liye low-resistance path provide karta hai. Yeh appliance ko heat karta hai. Yeh fuse ko replace karta hai. Check karein Kyon?Earth wire low-resistance conducting path provide karta hai aur metallic body ko earth potential par rakhta hai."
+        },
+        {
+          "id": "b-14",
+          "type": "check",
+          "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06",
+          "element_id": "EL-LES-01-025",
+          "text": "2 kW ka electric oven 220 V circuit mein 5 A current rating ke saath operate kiya jata hai. Aap kya result expect karte ho? Yeh normally kaam karta hai. Overloading ki wajah se fuse melt ho sakta hai. Voltage zero ho jata hai. Oven electromagnet ban jata hai. Check karein Kyon?2 kW ka oven 5 A circuit ke liye meant se zyada current draw karta hai, isliye overloading ho sakta hai aur fuse current ko stop kar sakta hai."
+        }
+      ]
+    }
+  ],
+  "i18n_rendered": {
+    "b-00-meta.title": "Magnetic Effects of Electric Current",
+    "ui.objectives_heading": "Is lesson ke baad aap seekhenge:",
+    "b-00-meta.objectives.0": "Is lesson ke baad aap explain kar sakte ho ki electric current kaise magnetic field produce karta hai.",
+    "b-00-meta.objectives.1": "Is lesson ke baad aap right-hand thumb rule aur Fleming's left-hand rule use kar sakte ho.",
+    "b-00-meta.objectives.2": "Is lesson ke baad aap solenoid ka magnetic field aur domestic circuits ki safety features describe kar sakte ho.",
+    "b-01.paragraphs.0": "Compass needle ek chhota bar magnet hai. Iska north pole approximately north ki taraf point karta hai aur south pole approximately south ki taraf point karta hai.",
+    "b-01.paragraphs.1": "A magnet apne aas-paas ka space affect karta hai. Us region ko magnetic field kaha jata hai.",
+    "b-01.paragraphs.2": "Magnetic field lines field ki direction aur strength dikhate hain. Ye north pole se emerge hote hain aur south pole par merge hote hain. Jahan field stronger hota hai, wahan ye closer together hote hain, aur ye kabhi cross nahi hote.",
+    "b-02.question": "Jab compass needle ko bar magnet ke paas laaya jata hai, toh woh kyun deflect hoti hai?",
+    "b-02.options.0": "Magnet compass needle par force (bal) exert karta hai.",
+    "b-02.options.1": "Compass needle apni magnetism kho deti hai.",
+    "b-02.options.2": "Bar magnet electric wire ban jata hai.",
+    "b-02.options.3": "Needle sirf north ki taraf point karti hai.",
+    "ui.check_submit": "Check karein",
+    "ui.check_why": "Kyon?",
+    "b-02.explanation": "Compass needle ek chhota magnet hai, isliye paas ka bar magnet us par force (bal) exert karta hai aur usse deflect karta hai.",
+    "b-03.paragraphs.0": "Ek metallic conductor se electric current guzarne par uske aas-paas magnetic field banta hai. Field lines wire ke aas-paas concentric circles form karti hain.",
+    "b-03.paragraphs.1": "Agar current badhta hai, toh given point par field badhta hai. Agar aap wire se door jaate ho, toh field kam hota hai.",
+    "b-03.paragraphs.2": "Current reverse karne par magnetic field ka direction reverse ho jata hai.",
+    "b-04.question": "Agar wire mein current badhaya jaye, toh kisi point par magnetic field kya hota hai?",
+    "b-04.options.0": "Yeh kam ho jata hai.",
+    "b-04.options.1": "Yeh badh jata hai.",
+    "b-04.options.2": "Yeh zero ho jata hai.",
+    "b-04.options.3": "Yeh nahi badalta.",
+    "b-04.explanation": "Kisi given point par bana magnetic field wire mein current badhne ke saath badh jata hai.",
+    "b-05.paragraphs.0": "Current-carrying conductor ko apne right hand mein hold karo, thumb current ke direction mein point kare. Aapke fingers conductor ke around wrap hote hain magnetic field lines ke direction mein.",
+    "b-05.paragraphs.1": "Yeh rule aapko field direction find karne mein help karta hai bina poora pattern draw kiye.",
+    "ui.example_heading": "Solved example (Worked example)",
+    "b-06.problem": "Ek horizontal power line mein current east se west direction mein flow karta hai. Directly below aur directly above point par magnetic field ka direction kya hai?",
+    "b-06.steps.0.title": "Rule apply karo",
+    "b-06.steps.0.detail": "Right-hand thumb rule use karo, thumb east se west direction mein point kare.",
+    "b-06.steps.1.title": "Field direction find karo",
+    "b-06.steps.1.detail": "Magnetic field wire ke perpendicular plane mein east end se dekhne par clockwise aur west end se dekhne par anti-clockwise turn karta hai.",
+    "ui.answer_label": "Uttar (Answer)",
+    "b-06.answer": "East end se dekhne par clockwise aur west end se dekhne par anti-clockwise.",
+    "b-15.paragraphs.0": "Electromagnetic induction tab hota hai jab changing magnetic field ek conductor mein current induce karta hai.",
+    "b-15.paragraphs.1": "Fleming's right-hand rule induced current ki direction batata hai.",
+    "b-07.paragraphs.0": "Jab ek straight wire ko circular loop mein bend kiya jata hai, to field lines wire se door larger circles ban jate hain. Centre par ye straight lines ke roop mein dikhte hain.",
+    "b-07.paragraphs.1": "n turns wali coil ek single turn se n times bada field produce karti hai, kyunki fields add up hote hain.",
+    "b-07.paragraphs.2": "Solenoid ek cylindrical coil hai. Iska magnetic field bar magnet ke similar hota hai, aur long solenoid ke andar field all points par same hota hai.",
+    "b-08.question": "Ek long straight solenoid carrying current ke andar magnetic field hai",
+    "b-08.options.0": "zero",
+    "b-08.options.1": "apne end ki taraf decrease hota hai",
+    "b-08.options.2": "apne end ki taraf increase hota hai",
+    "b-08.options.3": "sabhi points par same",
+    "b-08.explanation": "Ek long straight solenoid carrying current ke andar, magnetic field sabhi points par same hota hai.",
+    "b-16.paragraphs.0": "An electric generator rotating coil ka use karke AC generate karta hai.",
+    "b-16.paragraphs.1": "A DC generator AC generator se is baat mein alag hota hai ki rotating coil se current kaise nikala jata hai.",
+    "b-09.paragraphs.0": "Magnetic field mein rakha current-carrying conductor par force (bal) lagta hai. Jab current field ke right angles par hota hai, tab force sabse bada hota hai.",
+    "b-09.paragraphs.1": "Force (bal) ki direction current direction aur field direction dono par depend karti hai. Fleming's left-hand rule yeh direction batata hai: first finger field, second finger current, thumb force.",
+    "b-10.problem": "Ek electron magnetic field mein right angles par enter karta hai. Electron par lagne wala force (bal) ka direction kya hai?",
+    "b-10.steps.0.title": "Fleming ka left-hand rule use karo",
+    "b-10.steps.0.detail": "Force (bal) magnetic field aur current dono ke perpendicular hota hai.",
+    "b-10.steps.1.title": "Current direction yaad rakho",
+    "b-10.steps.1.detail": "Current ka direction electrons ke motion ke opposite liya jata hai.",
+    "b-10.steps.2.title": "Force (bal) find karo",
+    "b-10.steps.2.detail": "Force page ke andar ki taraf directed hai.",
+    "b-10.answer": "Page ke andar ki taraf.",
+    "b-11.question": "Current-carrying conductor par magnetic field mein force (bal) kab sabse bada hota hai?",
+    "b-11.options.0": "Jab current field ke parallel ho",
+    "b-11.options.1": "Jab current field ke right angles par ho",
+    "b-11.options.2": "Jab current zero ho",
+    "b-11.options.3": "Jab conductor bahut lamba ho",
+    "b-11.explanation": "Force (bal) sabse bada hota hai jab current ka direction magnetic field ke direction ke right angles par hota hai.",
+    "b-17.paragraphs.0": "An electric motor current-carrying conductor par Magnetic field mein force (bal) ka use karke armature ko rotate karta hai.",
+    "b-17.paragraphs.1": "The split ring commutator coil mein current reverse karta hai taaki motor rotate hota rahe.",
+    "b-12.paragraphs.0": "Gharo ko power live aur neutral wires ke through milta hai, jisme potential difference 220 V hota hai. Appliances parallel mein connected hote hain taaki har ek ko same potential difference mile.",
+    "b-12.paragraphs.1": "Earth wire metallic appliances ke liye safety measure hai. Fuse short-circuiting ya overloading ke time excessive current ko rokta hai.",
+    "b-13.question": "Earth wire ka function kya hai?",
+    "b-13.options.0": "Yeh voltage increase karta hai.",
+    "b-13.options.1": "Yeh leakage current ke liye low-resistance path provide karta hai.",
+    "b-13.options.2": "Yeh appliance ko heat karta hai.",
+    "b-13.options.3": "Yeh fuse ko replace karta hai.",
+    "b-13.explanation": "Earth wire low-resistance conducting path provide karta hai aur metallic body ko earth potential par rakhta hai.",
+    "b-14.question": "2 kW ka electric oven 220 V circuit mein 5 A current rating ke saath operate kiya jata hai. Aap kya result expect karte ho?",
+    "b-14.options.0": "Yeh normally kaam karta hai.",
+    "b-14.options.1": "Overloading ki wajah se fuse melt ho sakta hai.",
+    "b-14.options.2": "Voltage zero ho jata hai.",
+    "b-14.options.3": "Oven electromagnet ban jata hai.",
+    "b-14.explanation": "2 kW ka oven 5 A circuit ke liye meant se zyada current draw karta hai, isliye overloading ho sakta hai aur fuse current ko stop kar sakta hai.",
+    "ui.glossary_heading": "Glossary (Shabdavali)",
+    "b-00-meta.glossary.0.term": "Magnetic field",
+    "b-00-meta.glossary.0.definition": "Region around a magnet jahan uska force detect kiya ja sakta hai.",
+    "b-00-meta.glossary.1.term": "Field lines",
+    "b-00-meta.glossary.1.definition": "Lines jo magnetic field ki direction aur strength show karti hain.",
+    "b-00-meta.glossary.2.term": "Solenoid",
+    "b-00-meta.glossary.2.definition": "Insulated copper wire ke many turns ka cylindrical coil.",
+    "b-00-meta.glossary.3.term": "Fuse",
+    "b-00-meta.glossary.3.definition": "Safety device jo current too high hone par melt karke circuit break karta hai.",
+    "ui.sources_footer": "Zivon content factory dwara nirmit. Sources course index mein listed hain."
+  },
+  "untagged_text": [
+    "class-10-physics"
+  ],
+  "diagrams": []
+}

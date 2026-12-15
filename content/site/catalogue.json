@@ -1,0 +1,28 @@
+{
+  "source_html": "frontend/catalogue/index.html",
+  "title": "Physics catalogue — Zivon",
+  "text": "Catalogue · Physics · Class 9–12 Find your chapter. Every chapter here has a published lesson you can open now. A class with no published chapter says so; nothing is hidden behind a dead link. No account. Live lessons are in English, हिन्दी and Hinglish. Search and filter the catalogue Search chapters and concepts Clear search All Class 9 Class 10 Class 11 Class 12 The catalogue status appears with JavaScript. The catalogue did not load. The page reads the same generated courses.js file the lessons use. If it is missing, this deployment has no published catalogue yet. Nothing is hidden behind this message. Open the sitemap Some catalogue entries could not be shown. 0 entries are missing a title, target or class. The rest of the list is unaffected. No chapter matches. Try a different word, or clear the search. Each class page lists every live chapter for one class. Search and filtering need JavaScript. Every published chapter is listed in the sitemap, and each class page links its own chapters. The lessons themselves are plain pages and need no JavaScript to read. Not sure where to start? Class 9, forces, one page. The strongest first chapter is Class 9 · How Forces Affect Motion. Read the paragraph on net force, answer the check, then ask the page your own version of the doubt. Open How Forces Affect Motion Or see every Class 9 chapter.",
+  "headings": [
+    "Find your chapter.",
+    "Search and filter the catalogue",
+    "Class 9, forces, one page."
+  ],
+  "links": [
+    {
+      "href": "/sitemap.xml",
+      "text": "Open the sitemap"
+    },
+    {
+      "href": "/sitemap.xml",
+      "text": "sitemap"
+    },
+    {
+      "href": "/courses/class-9-physics/how-forces-affect-motion/",
+      "text": "Open How Forces Affect Motion"
+    },
+    {
+      "href": "/class-9-physics/",
+      "text": "see every Class 9 chapter"
+    }
+  ]
+}

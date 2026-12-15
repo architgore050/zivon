@@ -1,0 +1,620 @@
+{
+  "lesson": {
+    "course_id": "class-10-physics",
+    "topic_slug": "the-human-eye-and-the-colourful-world"
+  },
+  "locale": "en",
+  "source_html": "frontend/courses/class-10-physics/the-human-eye-and-the-colourful-world/index.html",
+  "title": "The Human Eye and the Colourful World",
+  "kicker": "class-10-physics",
+  "sections": [
+    {
+      "id": "sec-01",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+      "blocks": [
+        {
+          "id": "b-01",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+          "element_id": null,
+          "text": "Of all our sense organs, the eye is the one that lets us see the world and its colours. Close your eyes and you can still recognise many things by smell, taste, sound or touch, but you cannot tell what colour anything is. The human eye works very much like a camera. Its lens system forms an image on a light-sensitive screen inside the eye, and that screen is a membrane called the retina. The eyeball is roughly spherical, with a diameter of about 2.3 cm. Light enters it through a thin membrane at the front called the cornea, which forms a transparent bulge on the front surface of the eyeball."
+        },
+        {
+          "id": "b-02",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+          "element_id": "EL-LES-01-014",
+          "text": "corneaeye lensciliary musclesretinaoptic nervepupilirislight The human eye. Light enters through the cornea and the pupil; the eye lens forms an inverted real image on the retina, and the optic nerve carries the signals to the brain."
+        },
+        {
+          "id": "b-03",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+          "element_id": null,
+          "text": "Most of the refraction of the light entering the eye happens at the outer surface of the cornea. The crystalline lens inside the eye only makes the finer adjustment of focal length needed to focus objects at different distances on the retina. Behind the cornea sits the iris, a dark muscular diaphragm. It controls the size of the pupil, the opening at its centre, and the pupil regulates and controls the amount of light entering the eye. At the back of the eye, the retina is a delicate membrane packed with an enormous number of light-sensitive cells. When light falls on them they get activated and generate electrical signals. These signals travel along the optic nerves to the brain. The brain interprets them and processes the information, so that we perceive objects as they are. The eye lens forms an inverted real image of the object on the retina. It is the brain that makes sense of this image for us."
+        },
+        {
+          "id": "b-04",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+          "element_id": "EL-LES-01-025",
+          "text": "The human eye forms the image of an object at its cornea iris pupil retina Check Why?The eye is like a camera: its lens system forms an image on the light-sensitive screen at the back of the eye, and that screen is the retina."
+        },
+        {
+          "id": "b-05",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-01",
+          "element_id": "EL-LES-01-025",
+          "text": "Where does most of the refraction of light entering the human eye take place? at the outer surface of the cornea inside the crystalline lens at the retina at the iris Check Why?Most of the refraction happens at the outer surface of the cornea. The crystalline lens only provides the finer adjustment of focal length needed to focus objects at different distances on the retina."
+        }
+      ]
+    },
+    {
+      "id": "sec-02",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+      "blocks": [
+        {
+          "id": "b-06",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": null,
+          "text": "The eye lens is made of a fibrous, jelly-like material. Its curvature can be changed to some extent by the ciliary muscles, and changing the curvature changes the focal length of the lens. When the ciliary muscles are relaxed, the lens becomes thin. Its focal length increases, and this lets us see distant objects clearly. When you look at an object closer to the eye, the ciliary muscles contract. The curvature of the eye lens increases, the lens becomes thicker, and its focal length decreases. This lets us see nearby objects clearly. The ability of the eye lens to adjust its focal length is called accommodation."
+        },
+        {
+          "id": "b-07",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": null,
+          "text": "There is a limit to accommodation. The focal length of the eye lens cannot be decreased below a certain minimum. Try reading a printed page held very close to your eyes: the image blurs and the eye feels strained. To see an object comfortably and distinctly, hold it about 25 cm from the eyes. The minimum distance at which objects can be seen most distinctly without strain is called the least distance of distinct vision, or the near point of the eye. For a young adult with normal vision the near point is about 25 cm. The farthest point up to which the eye can see objects clearly is called the far point of the eye. For a normal eye the far point is infinity. So a normal eye can see clearly objects that are anywhere between 25 cm and infinity. Sometimes the crystalline lens of people at old age becomes milky and cloudy. This condition is called cataract. It causes partial or complete loss of vision, and vision can be restored through a cataract surgery."
+        },
+        {
+          "id": "b-08",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "What is meant by the power of accommodation of the eye? The ability of the eye to change the size of its pupil The ability of the eye lens to adjust its focal length The ability of the retina to change its sensitivity The ability of the eye to move inside its socket Check Why?Accommodation is the ability of the eye lens to adjust its focal length, so that objects at different distances are focussed on the retina. The ciliary muscles do the adjusting by changing the curvature of the lens."
+        },
+        {
+          "id": "b-09",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "The human eye can focus on objects at different distances by adjusting the focal length of the eye lens. This is due to presbyopia accommodation near-sightedness far-sightedness Check Why?Adjusting the focal length of the eye lens is exactly what accommodation means. Presbyopia, myopia and hypermetropia are defects, not the normal ability."
+        },
+        {
+          "id": "b-10",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "The change in focal length of an eye lens is caused by the action of the pupil retina ciliary muscles iris Check Why?The ciliary muscles change the curvature of the eye lens. More curvature means a thicker lens and a shorter focal length; relaxed muscles mean a thin lens and a longer focal length."
+        },
+        {
+          "id": "b-11",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "The least distance of distinct vision for a young adult with normal vision is about 25 m 2.5 cm 25 cm 2.5 m Check Why?The near point, or least distance of distinct vision, is about 25 cm for a young adult with normal vision."
+        },
+        {
+          "id": "b-12",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "What are the far point and the near point of a human eye with normal vision? Far point 25 cm, near point infinity Far point infinity, near point 25 cm Far point 2.5 cm, near point infinity Far point infinity, near point 2.3 cm Check Why?For a normal eye the far point is infinity and the near point is about 25 cm, so the eye can see clearly anything between 25 cm and infinity."
+        },
+        {
+          "id": "b-13",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "Why is a normal eye not able to see clearly the objects placed closer than 25 cm? The pupil cannot open wide enough The focal length of the eye lens cannot be decreased below a certain minimum limit The retina stops sending electrical signals The iris blocks the light completely Check Why?The ciliary muscles can increase the curvature of the eye lens only up to a point, so the focal length cannot be reduced below a minimum. Objects closer than about 25 cm therefore give a blurred image and strain the eye."
+        },
+        {
+          "id": "b-14",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-02",
+          "element_id": "EL-LES-01-025",
+          "text": "What happens to the image distance in the eye when we increase the distance of an object from the eye? It increases It decreases It stays the same, because the image is always formed on the retina It becomes zero Check Why?The retina is fixed at the back of the eye, so the image must always fall on it. When the object moves farther away, the eye does not move the image; instead the ciliary muscles change the curvature of the eye lens and hence its focal length, so that the image still lands on the retina."
+        }
+      ]
+    },
+    {
+      "id": "sec-03",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+      "blocks": [
+        {
+          "id": "b-15",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Sometimes the eye gradually loses its power of accommodation. The person then cannot see objects distinctly and comfortably, and vision becomes blurred because of refractive defects of the eye. There are mainly three common refractive defects of vision: myopia or near-sightedness, hypermetropia or far-sightedness, and presbyopia. They can be corrected by using suitable spherical lenses."
+        },
+        {
+          "id": "b-16",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Myopia is also known as near-sightedness. A person with myopia can see nearby objects clearly but cannot see distant objects distinctly. The far point of such a person is nearer than infinity; the person may see clearly only up to a distance of a few metres. In a myopic eye, the image of a distant object is formed in front of the retina and not at the retina itself. This defect may arise because of excessive curvature of the eye lens, or because the eyeball has become elongated. Myopia is corrected by using a concave lens of suitable power. The concave lens brings the image back on to the retina."
+        },
+        {
+          "id": "b-17",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": "EL-LES-01-014",
+          "text": "concave lensF(a) myopic eye(b) corrected Myopia and its correction. In the myopic eye (left) the parallel rays from a distant object meet at the point F in front of the retina. A concave lens of suitable power (right) spreads the rays slightly before they enter the eye, so the eye lens brings them together exactly on the retina."
+        },
+        {
+          "id": "b-18",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Hypermetropia is also known as far-sightedness. A person with hypermetropia can see distant objects clearly but cannot see nearby objects distinctly. The near point of such a person is farther away than the normal 25 cm, so the person has to keep reading material much beyond 25 cm from the eye. This happens because light rays from a close by object are focussed at a point behind the retina. The defect arises either because the focal length of the eye lens is too long, or because the eyeball has become too small. Hypermetropia is corrected by using a convex lens of appropriate power. Eye-glasses with converging lenses provide the additional focussing power needed to form the image on the retina."
+        },
+        {
+          "id": "b-19",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": "EL-LES-01-014",
+          "text": "convex lensF(a) hypermetropic eye(b) corrected Hypermetropia and its correction. In the hypermetropic eye (left) the rays from a nearby object would meet at the point F behind the retina. A convex lens of appropriate power (right) adds the extra converging power, so the rays meet on the retina."
+        },
+        {
+          "id": "b-20",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "The power of accommodation of the eye usually decreases with ageing, and the near point gradually recedes. People then find it difficult to see nearby objects comfortably and distinctly without corrective eye-glasses. This defect is called presbyopia. It arises due to the gradual weakening of the ciliary muscles and diminishing flexibility of the eye lens. Sometimes a person may suffer from both myopia and hypermetropia. Such people often require bi-focal lenses, which consist of both concave and convex lenses: the upper portion is a concave lens for distant vision, and the lower part is a convex lens for near vision. These days refractive defects can also be corrected with contact lenses or through surgical interventions."
+        },
+        {
+          "id": "b-21",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": "EL-LES-01-025",
+          "text": "A person with a myopic eye cannot see objects beyond 1.2 m distinctly. What should be the type of the corrective lens used to restore proper vision? a convex lens a concave lens a plane glass plate no lens at all Check Why?Myopia is corrected by a concave lens of suitable power. The person's far point is only 1.2 m, so the concave lens must bring the image of a distant object back from in front of the retina on to the retina."
+        },
+        {
+          "id": "b-22",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": "EL-LES-01-025",
+          "text": "A student has difficulty reading the blackboard while sitting in the last row. What could be the defect the child is suffering from, and how can it be corrected? Hypermetropia, corrected by a convex lens Myopia, corrected by a concave lens Presbyopia, corrected by a bi-focal lens Cataract, corrected only by surgery Check Why?The blackboard is far away, and a child who cannot read it from the last row cannot see distant objects distinctly. That is myopia, and it is corrected with a concave lens of suitable power."
+        },
+        {
+          "id": "b-23",
+          "type": "reveal",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Lens power and focal length Power is measured in dioptresLens power is quoted in dioptres, written D. The numerical problems in this chapter use values such as -5.5 D for distant vision and +1.5 D for near vision. Power and focal lengthThe power P of a lens and its focal length f in metres are related by P = 1/f, so f = 1/P. Work with f in metres and the power comes out in dioptres. The sign of the power tells you which lensThe lens used to correct myopia, which is a concave lens, is the one the chapter quotes with a minus sign (-5.5 D). The lens used to correct hypermetropia, which is a convex lens, is the one quoted with a plus sign (+1.5 D)."
+        },
+        {
+          "id": "b-24",
+          "type": "worked_example",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Worked example A person needs a lens of power -5.5 dioptres for correcting his distant vision. For correcting his near vision he needs a lens of power +1.5 dioptre. What is the focal length of the lens required for correcting (i) distant vision, and (ii) near vision? Write down what is given Power of the lens for distant vision P = -5.5 D. Power of the lens for near vision P = +1.5 D. Choose the relation Power and focal length are related by P = 1/f with f in metres, so f = 1/P. The answer comes out in metres. Distant vision f = 1/(-5.5) = -0.18 m, that is about -18 cm. The negative sign shows it is a concave lens. Near vision f = 1/(+1.5) = +0.67 m, that is about +67 cm. The positive sign shows it is a convex lens. Answer Distant vision: focal length about -0.18 m (about -18 cm), a concave lens. Near vision: focal length about +0.67 m (about +67 cm), a convex lens."
+        },
+        {
+          "id": "b-25",
+          "type": "worked_example",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Worked example The far point of a myopic person is 80 cm in front of the eye. What is the nature and power of the lens required to correct the problem? What the lens has to do The person must be able to see distant objects clearly. The corrective lens must therefore form the image of a very distant object at the person's own far point, 80 cm in front of the eye. Focal length of the required lens For an object at infinity the image forms at the focal point of the lens, so the focal length must be 80 cm: f = -80 cm = -0.8 m. The minus sign is used because this image is on the same side of the lens as the object. Power of the lens P = 1/f = 1/(-0.8) = -1.25 D. Nature of the lens A negative power means a concave lens, which is exactly what myopia needs. Answer A concave lens of power -1.25 D."
+        },
+        {
+          "id": "b-26",
+          "type": "worked_example",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-03",
+          "element_id": null,
+          "text": "Worked example Make a diagram to show how hypermetropia is corrected. The near point of a hypermetropic eye is 1 m. What is the power of the lens required to correct this defect? Assume that the near point of the normal eye is 25 cm. What the lens has to do The person must be able to read at the normal near point of 25 cm. So an object placed at 25 cm must produce an image at the person's own near point, 1 m, on the same side of the lens. Object distance u = -25 cm = -0.25 m. The object is on the near side of the lens, so its distance is taken as negative. Image distance v = -1 m. The image is virtual and on the same side as the object, so it is also negative. Apply the lens formula 1/v - 1/u = 1/f gives 1/f = 1/(-1) - 1/(-0.25) = -1 + 4 = 3 per metre. Focal length and power f = 1/3 m = +0.33 m, and P = 1/f = +3.0 D. The positive sign tells us the lens is convex. Answer A convex lens of power +3.0 D (focal length about +0.33 m). The ray diagram is the one shown in the figure above: the convex lens makes the rays from the object at 25 cm meet on the retina."
+        }
+      ]
+    },
+    {
+      "id": "sec-04",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-04",
+      "blocks": [
+        {
+          "id": "b-27",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-04",
+          "element_id": null,
+          "text": "Light passing through a rectangular glass slab comes out parallel to the direction in which it entered, only slightly displaced sideways, because the slab's two refracting surfaces are parallel. A triangular glass prism is different. It has two triangular bases and three rectangular lateral surfaces, and these surfaces are inclined to each other. The angle between its two lateral faces is called the angle of the prism. When a ray of light PE falls on one refracting face of the prism, it bends towards the normal as it enters the glass and travels inside as the refracted ray EF. At the second face it passes from glass to air, so it bends away from the normal and leaves as the emergent ray FS. The peculiar shape of the prism makes the emergent ray bend at an angle to the direction of the incident ray. This angle is called the angle of deviation."
+        },
+        {
+          "id": "b-28",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-04",
+          "element_id": "EL-LES-01-014",
+          "text": "PEFSAireDincident rayemergent ray Refraction of light through a triangular glass prism. PE is the incident ray, EF the refracted ray and FS the emergent ray. The angle of incidence is i, the angle of refraction is r, the angle of emergence is e, the angle of the prism is A, and D is the angle of deviation between the extended incident ray (dashed) and the emergent ray."
+        },
+        {
+          "id": "b-29",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-04",
+          "element_id": "EL-LES-01-025",
+          "text": "In a triangular glass prism, the angle between its two lateral faces is called the angle of incidence the angle of deviation the angle of the prism the angle of emergence Check Why?A triangular prism has two triangular bases and three rectangular lateral surfaces. The angle between its two lateral faces is the angle of the prism, marked A in the ray diagram."
+        }
+      ]
+    },
+    {
+      "id": "sec-05",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-05",
+      "blocks": [
+        {
+          "id": "b-30",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-05",
+          "element_id": null,
+          "text": "When a narrow beam of white light from the Sun is allowed to fall on a glass prism and the emerging light is caught on a nearby screen, a beautiful band of colours appears. The prism has split the white light into a band of colours. The colours you see, in order, are violet, indigo, blue, green, yellow, orange and red. The acronym VIBGYOR helps you remember the sequence. The band of the coloured components of a light beam is called its spectrum. The splitting of light into its component colours is called dispersion. Why do we get these colours? Different colours of light bend through different angles with respect to the incident ray as they pass through a prism. Red light bends the least and violet bends the most. So the rays of each colour emerge along different paths and become distinct."
+        },
+        {
+          "id": "b-31",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-05",
+          "element_id": "EL-LES-01-014",
+          "text": "white lightspectrumROYGBIV Dispersion of white light by a glass prism. The beam of white light is split into its seven components, which reach the screen as the spectrum: red (R) is deviated least and violet (V) the most, so the order from top to bottom is R, O, Y, G, B, I, V."
+        },
+        {
+          "id": "b-32",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-05",
+          "element_id": null,
+          "text": "Isaac Newton was the first to use a glass prism to obtain the spectrum of sunlight. When he tried to split the colours further with another similar prism, he could not get any more colours. When he placed a second identical prism in an inverted position, all the colours passed through it and a beam of white light emerged on the other side. This gave Newton the idea that sunlight is made up of seven colours. Any light that gives a spectrum similar to that of sunlight is often referred to as white light. A rainbow is a natural spectrum appearing in the sky after a rain shower. It is caused by dispersion of sunlight by the tiny water droplets present in the atmosphere. A rainbow is always formed in a direction opposite to that of the Sun. The water droplets act like small prisms. They refract and disperse the incident sunlight, then reflect it internally, and finally refract it again as it comes out of the raindrop. Because of this dispersion and internal reflection, different colours reach the observer's eye. You can also see a rainbow on a sunny day by looking at the sky through a waterfall or a water fountain with the Sun behind you."
+        },
+        {
+          "id": "b-33",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-05",
+          "element_id": "EL-LES-01-025",
+          "text": "When white light passes through a glass prism, which colour bends the most and which the least? Red bends the most, violet the least Violet bends the most, red the least All colours bend by the same angle Green bends the most, orange the least Check Why?Different colours bend through different angles as they pass through the prism. Red light bends the least and violet the most, which is why the colours come out along separate paths and form a spectrum."
+        }
+      ]
+    },
+    {
+      "id": "sec-06",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+      "blocks": [
+        {
+          "id": "b-34",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+          "element_id": null,
+          "text": "You may have seen objects wavering or flickering when you look at them through the hot air rising above a fire or a radiator. The air just above the fire is hotter than the air further up. Hotter air is lighter, that is, less dense, than the cooler air above it, and its refractive index is slightly less than that of the cooler air. Since the physical conditions of the air are not stationary, the apparent position of the object seen through the hot air keeps fluctuating. This is atmospheric refraction on a small scale in our local environment. The twinkling of stars is a similar phenomenon on a much larger scale. Starlight, on entering the earth's atmosphere, undergoes refraction continuously before it reaches the earth. The atmosphere bends starlight towards the normal, so the apparent position of the star is slightly different from its actual position. A star near the horizon appears slightly higher than its actual position. Its apparent position is not stationary but keeps changing slightly, because the physical conditions of the atmosphere are not stationary. As the path of the light rays keeps varying, the apparent position of the star fluctuates and the amount of starlight entering the eye flickers, so the star sometimes appears brighter and at other times fainter. That is the twinkling effect."
+        },
+        {
+          "id": "b-35",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+          "element_id": null,
+          "text": "The planets do not twinkle. They are much closer to the earth and are seen as extended sources. If we think of a planet as a collection of a large number of point-sized sources of light, the total variation in the amount of light entering our eye from all those sources averages out to zero, which nullifies the twinkling effect. Because of atmospheric refraction, the Sun is visible to us about 2 minutes before the actual sunrise and about 2 minutes after the actual sunset. By actual sunrise we mean the actual crossing of the horizon by the Sun. The apparent flattening of the Sun's disc at sunrise and sunset is also due to the same phenomenon."
+        },
+        {
+          "id": "b-36",
+          "type": "diagram",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+          "element_id": "EL-LES-01-014",
+          "text": "actual positionapparent positionatmosphereeye Apparent star position due to atmospheric refraction. The starlight bends as it passes through the atmosphere and reaches the eye, so the star appears along the dashed line, at a position slightly higher than its actual position."
+        },
+        {
+          "id": "b-37",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+          "element_id": "EL-LES-01-025",
+          "text": "Why do stars twinkle? Because stars change their brightness on their own Because of atmospheric refraction of starlight that keeps changing Because stars move very rapidly across the sky Because dust particles scatter starlight Check Why?The atmosphere bends starlight towards the normal, so the apparent position of the star differs from its actual position. Since the physical conditions of the atmosphere are not stationary, the apparent position keeps fluctuating, the amount of starlight entering the eye flickers, and the star seems to twinkle."
+        },
+        {
+          "id": "b-38",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-06",
+          "element_id": "EL-LES-01-025",
+          "text": "Why do the planets not twinkle? They are much closer and are seen as extended sources, so the variations average out to zero They do not emit any light of their own They are too far away to be seen clearly Their light does not enter the earth's atmosphere Check Why?A planet is much closer to the earth than a star and is seen as an extended source. Treating it as a large collection of point-sized sources, the total variation in light from all of them averages out to zero, which nullifies the twinkling effect."
+        }
+      ]
+    },
+    {
+      "id": "sec-07",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-07",
+      "blocks": [
+        {
+          "id": "b-39",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-07",
+          "element_id": null,
+          "text": "The path of a beam of light passing through a true solution is not visible. It becomes visible when it passes through a colloidal solution, where the size of the particles is relatively larger. The earth's atmosphere is a heterogeneous mixture of minute particles: smoke, tiny water droplets, suspended particles of dust and molecules of air. When a beam of light strikes such fine particles, the path of the beam becomes visible, because the light reaches us after being reflected diffusely by these particles. This scattering of light by colloidal particles gives rise to the Tyndall effect. The Tyndall effect is seen when a fine beam of sunlight enters a smoke-filled room through a small hole, and also when sunlight passes through the canopy of a dense forest, where tiny water droplets in the mist scatter the light. The colour of the scattered light depends on the size of the scattering particles. Very fine particles scatter mainly blue light, while particles of larger size scatter light of longer wavelengths. If the particles are large enough, the scattered light may even appear white."
+        },
+        {
+          "id": "b-40",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-07",
+          "element_id": null,
+          "text": "The molecules of air and other fine particles in the atmosphere are smaller than the wavelength of visible light. They are more effective in scattering light of shorter wavelengths at the blue end than light of longer wavelengths at the red end. Red light has a wavelength about 1.8 times greater than blue light. So when sunlight passes through the atmosphere, the fine particles in the air scatter the blue colour more strongly than the red, and the scattered blue light enters our eyes. If the earth had no atmosphere there would be no scattering at all, and the sky would look dark. That is why the sky appears dark to passengers flying at very high altitudes, where scattering is not prominent. You may have noticed that danger signal lights are red. Red is the least scattered by fog or smoke, so a red light can be seen in the same colour from a distance."
+        },
+        {
+          "id": "b-41",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-07",
+          "element_id": "EL-LES-01-025",
+          "text": "Why does the sky appear dark instead of blue to an astronaut? There is no atmosphere at that height, so there is no scattering The Sun's light is too weak up there The astronaut's eyes cannot detect the colour blue The atmosphere is thicker at that height Check Why?The blue colour of the sky comes from the scattering of sunlight by fine particles in the atmosphere. With no atmosphere there is no scattering, so the sky looks dark. For the same reason the sky appears dark to passengers flying at very high altitudes."
+        }
+      ]
+    },
+    {
+      "id": "sec-08",
+      "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-08",
+      "blocks": [
+        {
+          "id": "b-42",
+          "type": "text",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-08",
+          "element_id": null,
+          "text": "Our eyes can live even after our death. By donating our eyes after we die, we can light the life of a blind person. About 35 million people in the developing world are blind, and most of them can be cured. About 4.5 million people with corneal blindness can be cured through corneal transplantation of donated eyes, and 60% of them are children below the age of 12. Eye donors can belong to any age group or sex. People who use spectacles, or who have been operated on for cataract, can still donate their eyes. Eyes must be removed within 4-6 hours after death, and the nearest eye bank should be informed immediately. Eye removal takes only 10-15 minutes and does not lead to any disfigurement. One pair of eyes gives vision to up to four corneal blind people."
+        },
+        {
+          "id": "b-43",
+          "type": "check",
+          "concept_id": "class-10-the-human-eye-and-the-colourful-world-sec-08",
+          "element_id": "EL-LES-01-025",
+          "text": "One pair of donated eyes can give vision to how many corneal blind people? one two four ten Check Why?One pair of eyes gives vision to up to four corneal blind people. Eyes must be removed within 4-6 hours after death, and people who use spectacles or have been operated on for cataract can still donate their eyes."
+        }
+      ]
+    }
+  ],
+  "i18n_rendered": {
+    "b-00-meta.title": "The Human Eye and the Colourful World",
+    "ui.objectives_heading": "After this lesson you can:",
+    "b-00-meta.objectives.0": "After this lesson you can describe the parts of the human eye and explain what each part does as light travels into it.",
+    "b-00-meta.objectives.1": "After this lesson you can explain accommodation and state the near point and the far point of a normal eye.",
+    "b-00-meta.objectives.2": "After this lesson you can identify myopia, hypermetropia and presbyopia and say which lens corrects each defect.",
+    "b-00-meta.objectives.3": "After this lesson you can explain refraction through a prism, dispersion and the rainbow, why stars twinkle, and why the sky is blue.",
+    "b-01.paragraphs.0": "Of all our sense organs, the eye is the one that lets us see the world and its colours. Close your eyes and you can still recognise many things by smell, taste, sound or touch, but you cannot tell what colour anything is.",
+    "b-01.paragraphs.1": "The human eye works very much like a camera. Its lens system forms an image on a light-sensitive screen inside the eye, and that screen is a membrane called the retina.",
+    "b-01.paragraphs.2": "The eyeball is roughly spherical, with a diameter of about 2.3 cm. Light enters it through a thin membrane at the front called the cornea, which forms a transparent bulge on the front surface of the eyeball.",
+    "b-02.caption": "The human eye. Light enters through the cornea and the pupil; the eye lens forms an inverted real image on the retina, and the optic nerve carries the signals to the brain.",
+    "b-03.paragraphs.0": "Most of the refraction of the light entering the eye happens at the outer surface of the cornea. The crystalline lens inside the eye only makes the finer adjustment of focal length needed to focus objects at different distances on the retina.",
+    "b-03.paragraphs.1": "Behind the cornea sits the iris, a dark muscular diaphragm. It controls the size of the pupil, the opening at its centre, and the pupil regulates and controls the amount of light entering the eye.",
+    "b-03.paragraphs.2": "At the back of the eye, the retina is a delicate membrane packed with an enormous number of light-sensitive cells. When light falls on them they get activated and generate electrical signals.",
+    "b-03.paragraphs.3": "These signals travel along the optic nerves to the brain. The brain interprets them and processes the information, so that we perceive objects as they are.",
+    "b-03.paragraphs.4": "The eye lens forms an inverted real image of the object on the retina. It is the brain that makes sense of this image for us.",
+    "b-04.question": "The human eye forms the image of an object at its",
+    "b-04.options.0": "cornea",
+    "b-04.options.1": "iris",
+    "b-04.options.2": "pupil",
+    "b-04.options.3": "retina",
+    "ui.check_submit": "Check",
+    "ui.check_why": "Why?",
+    "b-04.explanation": "The eye is like a camera: its lens system forms an image on the light-sensitive screen at the back of the eye, and that screen is the retina.",
+    "b-05.question": "Where does most of the refraction of light entering the human eye take place?",
+    "b-05.options.0": "at the outer surface of the cornea",
+    "b-05.options.1": "inside the crystalline lens",
+    "b-05.options.2": "at the retina",
+    "b-05.options.3": "at the iris",
+    "b-05.explanation": "Most of the refraction happens at the outer surface of the cornea. The crystalline lens only provides the finer adjustment of focal length needed to focus objects at different distances on the retina.",
+    "b-06.paragraphs.0": "The eye lens is made of a fibrous, jelly-like material. Its curvature can be changed to some extent by the ciliary muscles, and changing the curvature changes the focal length of the lens.",
+    "b-06.paragraphs.1": "When the ciliary muscles are relaxed, the lens becomes thin. Its focal length increases, and this lets us see distant objects clearly.",
+    "b-06.paragraphs.2": "When you look at an object closer to the eye, the ciliary muscles contract. The curvature of the eye lens increases, the lens becomes thicker, and its focal length decreases. This lets us see nearby objects clearly.",
+    "b-06.paragraphs.3": "The ability of the eye lens to adjust its focal length is called accommodation.",
+    "b-07.paragraphs.0": "There is a limit to accommodation. The focal length of the eye lens cannot be decreased below a certain minimum. Try reading a printed page held very close to your eyes: the image blurs and the eye feels strained.",
+    "b-07.paragraphs.1": "To see an object comfortably and distinctly, hold it about 25 cm from the eyes. The minimum distance at which objects can be seen most distinctly without strain is called the least distance of distinct vision, or the near point of the eye. For a young adult with normal vision the near point is about 25 cm.",
+    "b-07.paragraphs.2": "The farthest point up to which the eye can see objects clearly is called the far point of the eye. For a normal eye the far point is infinity. So a normal eye can see clearly objects that are anywhere between 25 cm and infinity.",
+    "b-07.paragraphs.3": "Sometimes the crystalline lens of people at old age becomes milky and cloudy. This condition is called cataract. It causes partial or complete loss of vision, and vision can be restored through a cataract surgery.",
+    "b-08.question": "What is meant by the power of accommodation of the eye?",
+    "b-08.options.0": "The ability of the eye to change the size of its pupil",
+    "b-08.options.1": "The ability of the eye lens to adjust its focal length",
+    "b-08.options.2": "The ability of the retina to change its sensitivity",
+    "b-08.options.3": "The ability of the eye to move inside its socket",
+    "b-08.explanation": "Accommodation is the ability of the eye lens to adjust its focal length, so that objects at different distances are focussed on the retina. The ciliary muscles do the adjusting by changing the curvature of the lens.",
+    "b-09.question": "The human eye can focus on objects at different distances by adjusting the focal length of the eye lens. This is due to",
+    "b-09.options.0": "presbyopia",
+    "b-09.options.1": "accommodation",
+    "b-09.options.2": "near-sightedness",
+    "b-09.options.3": "far-sightedness",
+    "b-09.explanation": "Adjusting the focal length of the eye lens is exactly what accommodation means. Presbyopia, myopia and hypermetropia are defects, not the normal ability.",
+    "b-10.question": "The change in focal length of an eye lens is caused by the action of the",
+    "b-10.options.0": "pupil",
+    "b-10.options.1": "retina",
+    "b-10.options.2": "ciliary muscles",
+    "b-10.options.3": "iris",
+    "b-10.explanation": "The ciliary muscles change the curvature of the eye lens. More curvature means a thicker lens and a shorter focal length; relaxed muscles mean a thin lens and a longer focal length.",
+    "b-11.question": "The least distance of distinct vision for a young adult with normal vision is about",
+    "b-11.options.0": "25 m",
+    "b-11.options.1": "2.5 cm",
+    "b-11.options.2": "25 cm",
+    "b-11.options.3": "2.5 m",
+    "b-11.explanation": "The near point, or least distance of distinct vision, is about 25 cm for a young adult with normal vision.",
+    "b-12.question": "What are the far point and the near point of a human eye with normal vision?",
+    "b-12.options.0": "Far point 25 cm, near point infinity",
+    "b-12.options.1": "Far point infinity, near point 25 cm",
+    "b-12.options.2": "Far point 2.5 cm, near point infinity",
+    "b-12.options.3": "Far point infinity, near point 2.3 cm",
+    "b-12.explanation": "For a normal eye the far point is infinity and the near point is about 25 cm, so the eye can see clearly anything between 25 cm and infinity.",
+    "b-13.question": "Why is a normal eye not able to see clearly the objects placed closer than 25 cm?",
+    "b-13.options.0": "The pupil cannot open wide enough",
+    "b-13.options.1": "The focal length of the eye lens cannot be decreased below a certain minimum limit",
+    "b-13.options.2": "The retina stops sending electrical signals",
+    "b-13.options.3": "The iris blocks the light completely",
+    "b-13.explanation": "The ciliary muscles can increase the curvature of the eye lens only up to a point, so the focal length cannot be reduced below a minimum. Objects closer than about 25 cm therefore give a blurred image and strain the eye.",
+    "b-14.question": "What happens to the image distance in the eye when we increase the distance of an object from the eye?",
+    "b-14.options.0": "It increases",
+    "b-14.options.1": "It decreases",
+    "b-14.options.2": "It stays the same, because the image is always formed on the retina",
+    "b-14.options.3": "It becomes zero",
+    "b-14.explanation": "The retina is fixed at the back of the eye, so the image must always fall on it. When the object moves farther away, the eye does not move the image; instead the ciliary muscles change the curvature of the eye lens and hence its focal length, so that the image still lands on the retina.",
+    "b-15.paragraphs.0": "Sometimes the eye gradually loses its power of accommodation. The person then cannot see objects distinctly and comfortably, and vision becomes blurred because of refractive defects of the eye.",
+    "b-15.paragraphs.1": "There are mainly three common refractive defects of vision: myopia or near-sightedness, hypermetropia or far-sightedness, and presbyopia. They can be corrected by using suitable spherical lenses.",
+    "b-16.paragraphs.0": "Myopia is also known as near-sightedness. A person with myopia can see nearby objects clearly but cannot see distant objects distinctly. The far point of such a person is nearer than infinity; the person may see clearly only up to a distance of a few metres.",
+    "b-16.paragraphs.1": "In a myopic eye, the image of a distant object is formed in front of the retina and not at the retina itself. This defect may arise because of excessive curvature of the eye lens, or because the eyeball has become elongated.",
+    "b-16.paragraphs.2": "Myopia is corrected by using a concave lens of suitable power. The concave lens brings the image back on to the retina.",
+    "b-17.caption": "Myopia and its correction. In the myopic eye (left) the parallel rays from a distant object meet at the point F in front of the retina. A concave lens of suitable power (right) spreads the rays slightly before they enter the eye, so the eye lens brings them together exactly on the retina.",
+    "b-18.paragraphs.0": "Hypermetropia is also known as far-sightedness. A person with hypermetropia can see distant objects clearly but cannot see nearby objects distinctly. The near point of such a person is farther away than the normal 25 cm, so the person has to keep reading material much beyond 25 cm from the eye.",
+    "b-18.paragraphs.1": "This happens because light rays from a close by object are focussed at a point behind the retina. The defect arises either because the focal length of the eye lens is too long, or because the eyeball has become too small.",
+    "b-18.paragraphs.2": "Hypermetropia is corrected by using a convex lens of appropriate power. Eye-glasses with converging lenses provide the additional focussing power needed to form the image on the retina.",
+    "b-19.caption": "Hypermetropia and its correction. In the hypermetropic eye (left) the rays from a nearby object would meet at the point F behind the retina. A convex lens of appropriate power (right) adds the extra converging power, so the rays meet on the retina.",
+    "b-20.paragraphs.0": "The power of accommodation of the eye usually decreases with ageing, and the near point gradually recedes. People then find it difficult to see nearby objects comfortably and distinctly without corrective eye-glasses. This defect is called presbyopia. It arises due to the gradual weakening of the ciliary muscles and diminishing flexibility of the eye lens.",
+    "b-20.paragraphs.1": "Sometimes a person may suffer from both myopia and hypermetropia. Such people often require bi-focal lenses, which consist of both concave and convex lenses: the upper portion is a concave lens for distant vision, and the lower part is a convex lens for near vision.",
+    "b-20.paragraphs.2": "These days refractive defects can also be corrected with contact lenses or through surgical interventions.",
+    "b-21.question": "A person with a myopic eye cannot see objects beyond 1.2 m distinctly. What should be the type of the corrective lens used to restore proper vision?",
+    "b-21.options.0": "a convex lens",
+    "b-21.options.1": "a concave lens",
+    "b-21.options.2": "a plane glass plate",
+    "b-21.options.3": "no lens at all",
+    "b-21.explanation": "Myopia is corrected by a concave lens of suitable power. The person's far point is only 1.2 m, so the concave lens must bring the image of a distant object back from in front of the retina on to the retina.",
+    "b-22.question": "A student has difficulty reading the blackboard while sitting in the last row. What could be the defect the child is suffering from, and how can it be corrected?",
+    "b-22.options.0": "Hypermetropia, corrected by a convex lens",
+    "b-22.options.1": "Myopia, corrected by a concave lens",
+    "b-22.options.2": "Presbyopia, corrected by a bi-focal lens",
+    "b-22.options.3": "Cataract, corrected only by surgery",
+    "b-22.explanation": "The blackboard is far away, and a child who cannot read it from the last row cannot see distant objects distinctly. That is myopia, and it is corrected with a concave lens of suitable power.",
+    "b-23.title": "Lens power and focal length",
+    "b-23.steps.0.title": "Power is measured in dioptres",
+    "b-23.steps.0.detail": "Lens power is quoted in dioptres, written D. The numerical problems in this chapter use values such as -5.5 D for distant vision and +1.5 D for near vision.",
+    "b-23.steps.1.title": "Power and focal length",
+    "b-23.steps.1.detail": "The power P of a lens and its focal length f in metres are related by P = 1/f, so f = 1/P. Work with f in metres and the power comes out in dioptres.",
+    "b-23.steps.2.title": "The sign of the power tells you which lens",
+    "b-23.steps.2.detail": "The lens used to correct myopia, which is a concave lens, is the one the chapter quotes with a minus sign (-5.5 D). The lens used to correct hypermetropia, which is a convex lens, is the one quoted with a plus sign (+1.5 D).",
+    "ui.example_heading": "Worked example",
+    "b-24.problem": "A person needs a lens of power -5.5 dioptres for correcting his distant vision. For correcting his near vision he needs a lens of power +1.5 dioptre. What is the focal length of the lens required for correcting (i) distant vision, and (ii) near vision?",
+    "b-24.steps.0.title": "Write down what is given",
+    "b-24.steps.0.detail": "Power of the lens for distant vision P = -5.5 D. Power of the lens for near vision P = +1.5 D.",
+    "b-24.steps.1.title": "Choose the relation",
+    "b-24.steps.1.detail": "Power and focal length are related by P = 1/f with f in metres, so f = 1/P. The answer comes out in metres.",
+    "b-24.steps.2.title": "Distant vision",
+    "b-24.steps.2.detail": "f = 1/(-5.5) = -0.18 m, that is about -18 cm. The negative sign shows it is a concave lens.",
+    "b-24.steps.3.title": "Near vision",
+    "b-24.steps.3.detail": "f = 1/(+1.5) = +0.67 m, that is about +67 cm. The positive sign shows it is a convex lens.",
+    "ui.answer_label": "Answer",
+    "b-24.answer": "Distant vision: focal length about -0.18 m (about -18 cm), a concave lens. Near vision: focal length about +0.67 m (about +67 cm), a convex lens.",
+    "b-25.problem": "The far point of a myopic person is 80 cm in front of the eye. What is the nature and power of the lens required to correct the problem?",
+    "b-25.steps.0.title": "What the lens has to do",
+    "b-25.steps.0.detail": "The person must be able to see distant objects clearly. The corrective lens must therefore form the image of a very distant object at the person's own far point, 80 cm in front of the eye.",
+    "b-25.steps.1.title": "Focal length of the required lens",
+    "b-25.steps.1.detail": "For an object at infinity the image forms at the focal point of the lens, so the focal length must be 80 cm: f = -80 cm = -0.8 m. The minus sign is used because this image is on the same side of the lens as the object.",
+    "b-25.steps.2.title": "Power of the lens",
+    "b-25.steps.2.detail": "P = 1/f = 1/(-0.8) = -1.25 D.",
+    "b-25.steps.3.title": "Nature of the lens",
+    "b-25.steps.3.detail": "A negative power means a concave lens, which is exactly what myopia needs.",
+    "b-25.answer": "A concave lens of power -1.25 D.",
+    "b-26.problem": "Make a diagram to show how hypermetropia is corrected. The near point of a hypermetropic eye is 1 m. What is the power of the lens required to correct this defect? Assume that the near point of the normal eye is 25 cm.",
+    "b-26.steps.0.title": "What the lens has to do",
+    "b-26.steps.0.detail": "The person must be able to read at the normal near point of 25 cm. So an object placed at 25 cm must produce an image at the person's own near point, 1 m, on the same side of the lens.",
+    "b-26.steps.1.title": "Object distance",
+    "b-26.steps.1.detail": "u = -25 cm = -0.25 m. The object is on the near side of the lens, so its distance is taken as negative.",
+    "b-26.steps.2.title": "Image distance",
+    "b-26.steps.2.detail": "v = -1 m. The image is virtual and on the same side as the object, so it is also negative.",
+    "b-26.steps.3.title": "Apply the lens formula",
+    "b-26.steps.3.detail": "1/v - 1/u = 1/f gives 1/f = 1/(-1) - 1/(-0.25) = -1 + 4 = 3 per metre.",
+    "b-26.steps.4.title": "Focal length and power",
+    "b-26.steps.4.detail": "f = 1/3 m = +0.33 m, and P = 1/f = +3.0 D. The positive sign tells us the lens is convex.",
+    "b-26.answer": "A convex lens of power +3.0 D (focal length about +0.33 m). The ray diagram is the one shown in the figure above: the convex lens makes the rays from the object at 25 cm meet on the retina.",
+    "b-27.paragraphs.0": "Light passing through a rectangular glass slab comes out parallel to the direction in which it entered, only slightly displaced sideways, because the slab's two refracting surfaces are parallel.",
+    "b-27.paragraphs.1": "A triangular glass prism is different. It has two triangular bases and three rectangular lateral surfaces, and these surfaces are inclined to each other. The angle between its two lateral faces is called the angle of the prism.",
+    "b-27.paragraphs.2": "When a ray of light PE falls on one refracting face of the prism, it bends towards the normal as it enters the glass and travels inside as the refracted ray EF. At the second face it passes from glass to air, so it bends away from the normal and leaves as the emergent ray FS.",
+    "b-27.paragraphs.3": "The peculiar shape of the prism makes the emergent ray bend at an angle to the direction of the incident ray. This angle is called the angle of deviation.",
+    "b-28.caption": "Refraction of light through a triangular glass prism. PE is the incident ray, EF the refracted ray and FS the emergent ray. The angle of incidence is i, the angle of refraction is r, the angle of emergence is e, the angle of the prism is A, and D is the angle of deviation between the extended incident ray (dashed) and the emergent ray.",
+    "b-29.question": "In a triangular glass prism, the angle between its two lateral faces is called",
+    "b-29.options.0": "the angle of incidence",
+    "b-29.options.1": "the angle of deviation",
+    "b-29.options.2": "the angle of the prism",
+    "b-29.options.3": "the angle of emergence",
+    "b-29.explanation": "A triangular prism has two triangular bases and three rectangular lateral surfaces. The angle between its two lateral faces is the angle of the prism, marked A in the ray diagram.",
+    "b-30.paragraphs.0": "When a narrow beam of white light from the Sun is allowed to fall on a glass prism and the emerging light is caught on a nearby screen, a beautiful band of colours appears. The prism has split the white light into a band of colours.",
+    "b-30.paragraphs.1": "The colours you see, in order, are violet, indigo, blue, green, yellow, orange and red. The acronym VIBGYOR helps you remember the sequence.",
+    "b-30.paragraphs.2": "The band of the coloured components of a light beam is called its spectrum. The splitting of light into its component colours is called dispersion.",
+    "b-30.paragraphs.3": "Why do we get these colours? Different colours of light bend through different angles with respect to the incident ray as they pass through a prism. Red light bends the least and violet bends the most. So the rays of each colour emerge along different paths and become distinct.",
+    "b-31.caption": "Dispersion of white light by a glass prism. The beam of white light is split into its seven components, which reach the screen as the spectrum: red (R) is deviated least and violet (V) the most, so the order from top to bottom is R, O, Y, G, B, I, V.",
+    "b-32.paragraphs.0": "Isaac Newton was the first to use a glass prism to obtain the spectrum of sunlight. When he tried to split the colours further with another similar prism, he could not get any more colours. When he placed a second identical prism in an inverted position, all the colours passed through it and a beam of white light emerged on the other side. This gave Newton the idea that sunlight is made up of seven colours.",
+    "b-32.paragraphs.1": "Any light that gives a spectrum similar to that of sunlight is often referred to as white light.",
+    "b-32.paragraphs.2": "A rainbow is a natural spectrum appearing in the sky after a rain shower. It is caused by dispersion of sunlight by the tiny water droplets present in the atmosphere. A rainbow is always formed in a direction opposite to that of the Sun.",
+    "b-32.paragraphs.3": "The water droplets act like small prisms. They refract and disperse the incident sunlight, then reflect it internally, and finally refract it again as it comes out of the raindrop. Because of this dispersion and internal reflection, different colours reach the observer's eye.",
+    "b-32.paragraphs.4": "You can also see a rainbow on a sunny day by looking at the sky through a waterfall or a water fountain with the Sun behind you.",
+    "b-33.question": "When white light passes through a glass prism, which colour bends the most and which the least?",
+    "b-33.options.0": "Red bends the most, violet the least",
+    "b-33.options.1": "Violet bends the most, red the least",
+    "b-33.options.2": "All colours bend by the same angle",
+    "b-33.options.3": "Green bends the most, orange the least",
+    "b-33.explanation": "Different colours bend through different angles as they pass through the prism. Red light bends the least and violet the most, which is why the colours come out along separate paths and form a spectrum.",
+    "b-34.paragraphs.0": "You may have seen objects wavering or flickering when you look at them through the hot air rising above a fire or a radiator. The air just above the fire is hotter than the air further up.",
+    "b-34.paragraphs.1": "Hotter air is lighter, that is, less dense, than the cooler air above it, and its refractive index is slightly less than that of the cooler air. Since the physical conditions of the air are not stationary, the apparent position of the object seen through the hot air keeps fluctuating. This is atmospheric refraction on a small scale in our local environment.",
+    "b-34.paragraphs.2": "The twinkling of stars is a similar phenomenon on a much larger scale. Starlight, on entering the earth's atmosphere, undergoes refraction continuously before it reaches the earth. The atmosphere bends starlight towards the normal, so the apparent position of the star is slightly different from its actual position.",
+    "b-34.paragraphs.3": "A star near the horizon appears slightly higher than its actual position. Its apparent position is not stationary but keeps changing slightly, because the physical conditions of the atmosphere are not stationary. As the path of the light rays keeps varying, the apparent position of the star fluctuates and the amount of starlight entering the eye flickers, so the star sometimes appears brighter and at other times fainter. That is the twinkling effect.",
+    "b-35.paragraphs.0": "The planets do not twinkle. They are much closer to the earth and are seen as extended sources. If we think of a planet as a collection of a large number of point-sized sources of light, the total variation in the amount of light entering our eye from all those sources averages out to zero, which nullifies the twinkling effect.",
+    "b-35.paragraphs.1": "Because of atmospheric refraction, the Sun is visible to us about 2 minutes before the actual sunrise and about 2 minutes after the actual sunset. By actual sunrise we mean the actual crossing of the horizon by the Sun.",
+    "b-35.paragraphs.2": "The apparent flattening of the Sun's disc at sunrise and sunset is also due to the same phenomenon.",
+    "b-36.caption": "Apparent star position due to atmospheric refraction. The starlight bends as it passes through the atmosphere and reaches the eye, so the star appears along the dashed line, at a position slightly higher than its actual position.",
+    "b-37.question": "Why do stars twinkle?",
+    "b-37.options.0": "Because stars change their brightness on their own",
+    "b-37.options.1": "Because of atmospheric refraction of starlight that keeps changing",
+    "b-37.options.2": "Because stars move very rapidly across the sky",
+    "b-37.options.3": "Because dust particles scatter starlight",
+    "b-37.explanation": "The atmosphere bends starlight towards the normal, so the apparent position of the star differs from its actual position. Since the physical conditions of the atmosphere are not stationary, the apparent position keeps fluctuating, the amount of starlight entering the eye flickers, and the star seems to twinkle.",
+    "b-38.question": "Why do the planets not twinkle?",
+    "b-38.options.0": "They are much closer and are seen as extended sources, so the variations average out to zero",
+    "b-38.options.1": "They do not emit any light of their own",
+    "b-38.options.2": "They are too far away to be seen clearly",
+    "b-38.options.3": "Their light does not enter the earth's atmosphere",
+    "b-38.explanation": "A planet is much closer to the earth than a star and is seen as an extended source. Treating it as a large collection of point-sized sources, the total variation in light from all of them averages out to zero, which nullifies the twinkling effect.",
+    "b-39.paragraphs.0": "The path of a beam of light passing through a true solution is not visible. It becomes visible when it passes through a colloidal solution, where the size of the particles is relatively larger.",
+    "b-39.paragraphs.1": "The earth's atmosphere is a heterogeneous mixture of minute particles: smoke, tiny water droplets, suspended particles of dust and molecules of air. When a beam of light strikes such fine particles, the path of the beam becomes visible, because the light reaches us after being reflected diffusely by these particles. This scattering of light by colloidal particles gives rise to the Tyndall effect.",
+    "b-39.paragraphs.2": "The Tyndall effect is seen when a fine beam of sunlight enters a smoke-filled room through a small hole, and also when sunlight passes through the canopy of a dense forest, where tiny water droplets in the mist scatter the light.",
+    "b-39.paragraphs.3": "The colour of the scattered light depends on the size of the scattering particles. Very fine particles scatter mainly blue light, while particles of larger size scatter light of longer wavelengths. If the particles are large enough, the scattered light may even appear white.",
+    "b-40.paragraphs.0": "The molecules of air and other fine particles in the atmosphere are smaller than the wavelength of visible light. They are more effective in scattering light of shorter wavelengths at the blue end than light of longer wavelengths at the red end.",
+    "b-40.paragraphs.1": "Red light has a wavelength about 1.8 times greater than blue light. So when sunlight passes through the atmosphere, the fine particles in the air scatter the blue colour more strongly than the red, and the scattered blue light enters our eyes.",
+    "b-40.paragraphs.2": "If the earth had no atmosphere there would be no scattering at all, and the sky would look dark. That is why the sky appears dark to passengers flying at very high altitudes, where scattering is not prominent.",
+    "b-40.paragraphs.3": "You may have noticed that danger signal lights are red. Red is the least scattered by fog or smoke, so a red light can be seen in the same colour from a distance.",
+    "b-41.question": "Why does the sky appear dark instead of blue to an astronaut?",
+    "b-41.options.0": "There is no atmosphere at that height, so there is no scattering",
+    "b-41.options.1": "The Sun's light is too weak up there",
+    "b-41.options.2": "The astronaut's eyes cannot detect the colour blue",
+    "b-41.options.3": "The atmosphere is thicker at that height",
+    "b-41.explanation": "The blue colour of the sky comes from the scattering of sunlight by fine particles in the atmosphere. With no atmosphere there is no scattering, so the sky looks dark. For the same reason the sky appears dark to passengers flying at very high altitudes.",
+    "b-42.paragraphs.0": "Our eyes can live even after our death. By donating our eyes after we die, we can light the life of a blind person.",
+    "b-42.paragraphs.1": "About 35 million people in the developing world are blind, and most of them can be cured. About 4.5 million people with corneal blindness can be cured through corneal transplantation of donated eyes, and 60% of them are children below the age of 12.",
+    "b-42.paragraphs.2": "Eye donors can belong to any age group or sex. People who use spectacles, or who have been operated on for cataract, can still donate their eyes.",
+    "b-42.paragraphs.3": "Eyes must be removed within 4-6 hours after death, and the nearest eye bank should be informed immediately. Eye removal takes only 10-15 minutes and does not lead to any disfigurement. One pair of eyes gives vision to up to four corneal blind people.",
+    "b-43.question": "One pair of donated eyes can give vision to how many corneal blind people?",
+    "b-43.options.0": "one",
+    "b-43.options.1": "two",
+    "b-43.options.2": "four",
+    "b-43.options.3": "ten",
+    "b-43.explanation": "One pair of eyes gives vision to up to four corneal blind people. Eyes must be removed within 4-6 hours after death, and people who use spectacles or have been operated on for cataract can still donate their eyes.",
+    "ui.glossary_heading": "Glossary",
+    "b-00-meta.glossary.0.term": "Cornea",
+    "b-00-meta.glossary.0.definition": "The thin transparent membrane forming the bulge on the front of the eyeball; most of the refraction of light entering the eye happens at its outer surface.",
+    "b-00-meta.glossary.1.term": "Iris",
+    "b-00-meta.glossary.1.definition": "The dark muscular diaphragm behind the cornea that controls the size of the pupil.",
+    "b-00-meta.glossary.2.term": "Pupil",
+    "b-00-meta.glossary.2.definition": "The opening at the centre of the iris; it regulates and controls the amount of light entering the eye.",
+    "b-00-meta.glossary.3.term": "Retina",
+    "b-00-meta.glossary.3.definition": "The light-sensitive screen at the back of the eye on which the eye lens forms an inverted real image.",
+    "b-00-meta.glossary.4.term": "Accommodation",
+    "b-00-meta.glossary.4.definition": "The ability of the eye lens to adjust its focal length, done by changing its curvature with the ciliary muscles.",
+    "b-00-meta.glossary.5.term": "Near point",
+    "b-00-meta.glossary.5.definition": "The least distance of distinct vision: the closest distance at which an object can be seen most distinctly without strain, about 25 cm for a normal young adult.",
+    "b-00-meta.glossary.6.term": "Far point",
+    "b-00-meta.glossary.6.definition": "The farthest distance up to which the eye can see objects clearly; infinity for a normal eye.",
+    "b-00-meta.glossary.7.term": "Myopia",
+    "b-00-meta.glossary.7.definition": "Near-sightedness: nearby objects are clear but distant ones are not, because the image of a distant object forms in front of the retina; corrected by a concave lens.",
+    "b-00-meta.glossary.8.term": "Hypermetropia",
+    "b-00-meta.glossary.8.definition": "Far-sightedness: distant objects are clear but nearby ones are not, because the image of a nearby object forms behind the retina; corrected by a convex lens.",
+    "b-00-meta.glossary.9.term": "Presbyopia",
+    "b-00-meta.glossary.9.definition": "The defect in which the near point recedes with ageing because the ciliary muscles weaken and the eye lens loses flexibility.",
+    "b-00-meta.glossary.10.term": "Dispersion",
+    "b-00-meta.glossary.10.definition": "The splitting of white light into its seven component colours by a prism.",
+    "b-00-meta.glossary.11.term": "Spectrum",
+    "b-00-meta.glossary.11.definition": "The band of coloured components of a light beam, in the order violet, indigo, blue, green, yellow, orange, red.",
+    "b-00-meta.glossary.12.term": "Angle of deviation",
+    "b-00-meta.glossary.12.definition": "The angle at which a prism makes the emergent ray bend away from the direction of the incident ray.",
+    "b-00-meta.glossary.13.term": "Tyndall effect",
+    "b-00-meta.glossary.13.definition": "The scattering of light by colloidal particles, which makes the path of the beam visible.",
+    "ui.sources_footer": "Generated by the Zivon content factory. Sources are listed in the course index."
+  },
+  "untagged_text": [
+    "class-10-physics"
+  ],
+  "diagrams": [
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/en/b-02-00.svg",
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/en/b-17-01.svg",
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/en/b-19-02.svg",
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/en/b-28-03.svg",
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/en/b-31-04.svg",
+    "content/diagrams/class-10-physics/the-human-eye-and-the-colourful-world/en/b-36-05.svg"
+  ]
+}
