@@ -510,7 +510,8 @@
 
   /* ---------- tool 1: ruled paper ---------- */
   function ruledPaper(o) {
-    const paper = document.querySelector(o.paper); if (!paper) return { refresh() {} };
+    const paper = document.querySelector(o.paper);
+    if (!paper) return { refresh() {}, setEnabled() {} };
     Object.assign(paper.style, { position: "relative", isolation: "isolate" });   /* rules sit behind content, above the paper colour */
     const svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
     svg.setAttribute("aria-hidden", "true"); svg.classList.add("rules");
@@ -520,6 +521,7 @@
     const skipShift = "script,style,svg,button,sup,sub,[data-ruled-skip]";
 
     function draw() {
+      if (!enabled || !visible) return;
       o.beforeDraw && o.beforeDraw();
       const row = px(paper, "var(--row)");
       normalize(paper, o.ref || "p", skipShift, row);
@@ -547,19 +549,52 @@
       path.setAttribute("d", ys.map((y) => { y = snap(y); return `M0 ${y}H${W}V${y + th}H0Z`; }).join(""));
       mo.takeRecords();                                                           /* ignore our own DOM writes */
     }
-    const refresh = () => raf(draw);
+    /* Calm-Reader performance guard: this page can be 1,000+ elements and
+       42,000 px tall, so never re-measure more often than the learner can
+       perceive, never draw while the paper is off-screen, and back off on
+       Save-Data / low-memory devices. The rules still come from real text
+       baselines on every pass - only the cadence changes. */
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = Boolean(conn && conn.saveData);
+    const lowMemory = typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 2;
+    const slow = saveData || lowMemory;
+    let enabled = o.enabled !== false, visible = true, timer = 0;
+    const run = () => raf(draw);
+    const refresh = (delay) => {
+      clearTimeout(timer);
+      /* A zero delay runs on the next frame immediately (initial draw,
+         re-enable); real delays debounce the expensive observers. */
+      if (!delay) { run(); return; }
+      timer = setTimeout(run, delay);
+    };
+    const settle = slow ? 260 : 110;
     const mo = new MutationObserver((records) => {
       const relevant = records.some((r) => {
         const el = r.target.nodeType === 1 ? r.target : r.target.parentElement;
-        return !el || !el.closest(".zn-sim-read, .zn-voice-dock-region, .zn-consent-sheet, .zn-report-wrap, .zn-read-aloud-wrap, .zn-read-aloud-progress, .zn-footer-links, .zn-status-chip");
+        return !el || !el.closest(".zn-sim-read, .zn-voice-dock-region, .zn-consent-sheet, .zn-report-wrap, .zn-read-aloud-wrap, .zn-read-aloud-progress, .zn-footer-links, .zn-status-chip, .zn-reader-bar");
       });
-      if (relevant) refresh();
+      if (relevant) refresh(80);
     });
     mo.observe(paper, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["open", "hidden", "class", "aria-checked"] });
-    new ResizeObserver(refresh).observe(paper);
-    document.addEventListener("toggle", refresh, true);                           /* <details> open/close */
-    document.fonts && (document.fonts.ready.then(refresh), document.fonts.addEventListener("loadingdone", refresh));
-    refresh(); return { refresh, row: () => px(paper, "var(--row)") };
+    new ResizeObserver(() => refresh(settle)).observe(paper);
+    document.addEventListener("toggle", () => refresh(60), true);               /* <details> open/close */
+    document.fonts && (document.fonts.ready.then(() => refresh(settle)), document.fonts.addEventListener("loadingdone", () => refresh(settle)));
+    if (typeof IntersectionObserver === "function") {
+      new IntersectionObserver((entries) => {
+        visible = entries.some((e) => e.isIntersecting);
+        if (visible) refresh(0);
+      }, { rootMargin: "240px 0px" }).observe(paper);
+    }
+    refresh(0);
+    return {
+      refresh: () => refresh(0),
+      row: () => px(paper, "var(--row)"),
+      setEnabled(value) {
+        enabled = Boolean(value);
+        if (!enabled) { svg.setAttribute("height", 0); path.setAttribute("d", ""); }
+        else refresh(0);
+      }
+    };
   }
 
   /* ---------- tool 2: pen underline for key statements ---------- */
