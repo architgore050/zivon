@@ -10,6 +10,7 @@ from __future__ import annotations
 from . import data
 from .chrome import Page, esc, eyebrow, url_for
 
+
 def demo_banner(route: str) -> str:
     return (
         '<div class="demo-banner"><strong>Demo</strong>'
@@ -333,7 +334,7 @@ def progress(ctx) -> Page:
 # --------------------------------------------------------------------------
 
 def settings(ctx) -> Page:
-    main = f"""
+    main = """
 <form class="pref-form" data-prefs>
   <fieldset class="field" style="border:0;padding:0;margin:0">
     <legend style="font-family:var(--font-sans);font-size:var(--fs-caption);font-weight:600;margin-bottom:0.35rem">Reading language</legend>

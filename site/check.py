@@ -13,17 +13,16 @@ Exit code 0 = no findings. Standard library only.
 
 from __future__ import annotations
 
-import json
 import posixpath
 import re
 import sys
-from collections import Counter, defaultdict
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from gen import data  # noqa: E402
+from gen import data
 
 DIST = HERE / "dist"
 CSS = HERE / "assets" / "style.css"
@@ -62,8 +61,9 @@ class Doc(HTMLParser):
         self._svg = 0
         self._text: list[str] = []
 
-    BLOCK = {"div", "dl", "p", "ul", "ol", "figure", "section", "table", "h1", "h2", "h3",
-             "h4", "h5", "h6", "form", "fieldset", "details", "aside", "header", "footer", "main"}
+    BLOCK = frozenset({"div", "dl", "p", "ul", "ol", "figure", "section", "table", "h1", "h2",
+                       "h3", "h4", "h5", "h6", "form", "fieldset", "details", "aside", "header",
+                       "footer", "main"})
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -94,7 +94,7 @@ class Doc(HTMLParser):
         if tag == "meta" and a.get("name") == "viewport":
             self.viewport = True
         for attr in ("href", "src", "poster", "data-audio"):
-            if attr in a and a[attr]:
+            if a.get(attr):
                 self.links.append((attr, a[attr]))
         if "srcset" in a:
             for part in a["srcset"].split(","):

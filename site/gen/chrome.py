@@ -11,7 +11,7 @@ import html
 import posixpath
 from dataclasses import dataclass, field
 
-from .data import LOCALE_LABELS, LOCALE_SHORT
+from .data import LOCALE_SHORT
 
 
 def esc(value) -> str:
@@ -181,7 +181,6 @@ def shell(page: Page) -> str:
         scripts.append(page.url(f"assets/{name}.js"))
     script_tags = "".join(f'<script src="{s}" defer></script>' for s in scripts)
     body_class = f"page page--{page.kind} {page.body_class}".strip()
-    nav_more = ""
     return f"""<!doctype html>
 <html lang="{esc(page.lang)}" class="no-js">
 <head>

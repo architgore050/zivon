@@ -260,7 +260,6 @@ def build_essay(
     numbered: bool = False,
     title_override: str | None = None,
 ) -> Page:
-    src = ctx.site[slug]
     title, intro, sections = extract(ctx, slug)
     title = title_override or title
     head = essay_head(kicker, title, lede=intro)
@@ -271,9 +270,8 @@ def build_essay(
         f'<dl class="margin-fact"><dt>Last checked</dt><dd>16 November 2026</dd></dl>'
     )
     body = head + essay_spread(main, margin)
-    out_route = route if route.endswith("/") else route
     return public_page(
-        out_route + "index.html" if out_route.endswith("/") else out_route,
+        route + "index.html" if route.endswith("/") else route,
         title=f"{title} · Zivon Field Notes",
         description=intro[:180],
         body=body,
@@ -328,14 +326,12 @@ def build_privacy(ctx: Context) -> Page:
 
     # Replace the "What is stored" section with the structured table.
     main_sections = []
-    inserted = False
     for heading, body in sections:
         if heading.lower().startswith("what is stored"):
             tail = ""
             if "90 days (usage/telemetry class)" in body:
                 tail = body.split("90 days (usage/telemetry class)", 1)[1].strip()
             main_sections.append((heading, tail))
-            inserted = True
         else:
             main_sections.append((heading, body))
     blocks = []
@@ -441,7 +437,7 @@ def build_contact(ctx: Context) -> Page:
 def build_pricing(ctx: Context) -> Page:
     src = ctx.site["pricing"]
     title, intro, sections = extract(ctx, "pricing")
-    slips = f"""
+    slips = """
 <div class="price-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1.25rem;margin:1.5rem 0 2rem">
   <div class="price-slip">
     <p class="eyebrow">Launch</p>
@@ -491,7 +487,6 @@ def build_pricing(ctx: Context) -> Page:
 
 
 def build_404(ctx: Context) -> Page:
-    src = ctx.site["404"]
     title, intro, sections = extract(ctx, "404")
     main = (
         '<div class="not-found">'
@@ -542,7 +537,7 @@ def lesson_card(lesson, route: str, base_route: str) -> str:
 
 def build_catalogue(ctx: Context) -> Page:
     src = ctx.site["catalogue"]
-    title, intro, sections = extract(ctx, "catalogue")
+    title, intro, _sections = extract(ctx, "catalogue")
     groups = []
     for klass in data.CLASSES:
         items = [l for l in ctx.lessons if l.klass == klass]
@@ -645,7 +640,7 @@ def build_class_page(ctx: Context, klass: int) -> Page:
         f'<header class="class-head">{eyebrow("Course", "Physics", f"Class {klass}")}'
         f"<h1>{esc(title)}</h1><p class=\"lede\">{inline(intro)}</p></header>"
         f"{strip}"
-        f'<h2 class="class-list-head">Class {klass} chapters</h2>'
+        f'<h2 class="class-list-head">{esc(list_heading)}</h2>'
         f'<div class="card-field">{cards}</div>{empty if not lessons else ""}'
         f'<div class="essay-block" style="margin-top:2rem">{section_blocks(sections)}</div>'
     )

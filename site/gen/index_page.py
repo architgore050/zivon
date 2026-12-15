@@ -40,7 +40,6 @@ def cover(ctx) -> str:
     if check_block is None:
         check_block = next((b for b in lesson.blocks("en") if b.get("type") == "check"), None)
     lesson_href = url_for(data.lesson_route(lesson, "en"), "index.html")
-    doc = lesson.doc("en")
 
     figure = ""
     if diagram_block:
@@ -57,8 +56,6 @@ def cover(ctx) -> str:
     </span>
   </figcaption>
 </figure>"""
-
-    check_html = lessons.render_check(check_block, doc, scope="home-") if check_block else ""
 
     return f"""
 <section class="cover">

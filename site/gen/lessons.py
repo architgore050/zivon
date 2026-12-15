@@ -301,7 +301,6 @@ def block_shell(block: dict, inner: str, kind: str, extra: str = "", margin: str
 
 def render_block(block: dict, lesson, locale: str, doc: dict, *, fig_no: int, audio: dict, route: str) -> str:
     kind = block.get("type")
-    bid = block.get("id", "")
     if kind == "text":
         return block_shell(block, f'<div class="block-prose">{render_text(block)}</div>', kind)
     if kind == "diagram":
@@ -423,9 +422,13 @@ def build_lesson_page(ctx, lesson, locale: str) -> Page:
                 fig_no += 1
             audio_src = ""
             entry = narration.get(b.get("id", "")) or {}
-            if locale == "en" and entry.get("available") and entry.get("path"):
-                if data.audio_file(entry["path"]).exists():
-                    audio_src = url_for(entry["path"], route)
+            if (
+                locale == "en"
+                and entry.get("available")
+                and entry.get("path")
+                and data.audio_file(entry["path"]).exists()
+            ):
+                audio_src = url_for(entry["path"], route)
             html = render_block(b, lesson, locale, doc, fig_no=fig_no, audio={}, route=route)
             if first_text and b.get("type") == "text":
                 html = html.replace('class="block block--text"', 'class="block block--text block--lede"', 1)

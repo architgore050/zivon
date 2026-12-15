@@ -21,8 +21,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from gen import app, data, lessons, pages  # noqa: E402
-from gen.chrome import shell  # noqa: E402
+from gen import app, data, lessons, pages
+from gen.chrome import shell
 
 DIST = HERE / "dist"
 
