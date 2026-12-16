@@ -136,7 +136,9 @@ catcher** — no new stage, no whole-pipeline re-run path:
 - **The offline checkpoint shares the checker.**
   `scripts/verify_magnetic_manifest.py` stays a thin CLI over the same
   function (exit 1 = findings, 0 = pass, 2 = missing inputs) — no
-  test-specific fork, no weakened copy.
+  test-specific fork, no weakened copy. It reads the rendered lesson page for
+  keyword coverage because the published manifest's block map carries no
+  block text.
 
 ### The assessment pipeline is a separate entrypoint (2026-11-17, Q-1)
 
