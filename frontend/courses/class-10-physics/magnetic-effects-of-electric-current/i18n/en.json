@@ -22,259 +22,242 @@
     "ui.report_issue": "Report issue",
     "ui.trans_badge": "Original English",
     "b-00-meta.title": "Magnetic Effects of Electric Current",
-    "b-00-meta.objectives.0": "After this lesson you can explain how an electric current produces a magnetic field and how a compass needle shows it.",
-    "b-00-meta.objectives.1": "After this lesson you can describe magnetic field lines and use the right-hand thumb rule for a straight current-carrying conductor.",
-    "b-00-meta.objectives.2": "After this lesson you can explain the fields of a circular loop, a solenoid and an electromagnet.",
-    "b-00-meta.objectives.3": "After this lesson you can use Fleming's left-hand rule for the force on a current-carrying conductor and explain the safety parts of a domestic circuit.",
+    "b-00-meta.objectives.0": "After this lesson you can explain what a magnetic field and magnetic field lines are, and describe their properties.",
+    "b-00-meta.objectives.1": "After this lesson you can use the right-hand thumb rule to find the magnetic field direction around a straight current-carrying conductor.",
+    "b-00-meta.objectives.2": "After this lesson you can describe the magnetic fields of a circular loop and a solenoid, and explain what an electromagnet is.",
+    "b-00-meta.objectives.3": "After this lesson you can use Fleming's left-hand rule to find the direction of force on a current-carrying conductor in a magnetic field.",
+    "b-00-meta.objectives.4": "After this lesson you can identify the live, neutral and earth wires in a domestic circuit and explain the safety roles of a fuse and earth wire.",
     "b-00-meta.glossary.0.term": "magnetic field",
-    "b-00-meta.glossary.0.definition": "The region around a magnet where its force can be detected.",
+    "b-00-meta.glossary.0.definition": "The region around a magnet or current-carrying conductor where its magnetic force can be detected.",
     "b-00-meta.glossary.1.term": "magnetic field line",
-    "b-00-meta.glossary.1.definition": "A line that shows the path a hypothetical free north pole would tend to move along; it represents a magnetic field.",
+    "b-00-meta.glossary.1.definition": "A line that represents a magnetic field; its direction is the direction a north pole would move, and closer lines mean a stronger field.",
     "b-00-meta.glossary.2.term": "right-hand thumb rule",
-    "b-00-meta.glossary.2.definition": "A rule for the direction of the field around a straight current-carrying wire: thumb along the current, curled fingers along the field lines.",
-    "b-00-meta.glossary.3.term": "Fleming's left-hand rule",
-    "b-00-meta.glossary.3.definition": "A rule for the force on a current-carrying conductor: forefinger along the field, middle finger along the current, thumb along the force.",
-    "b-00-meta.glossary.4.term": "solenoid",
-    "b-00-meta.glossary.4.definition": "A cylindrical coil with many turns of wire; its field is like that of a bar magnet.",
-    "b-00-meta.glossary.5.term": "electromagnet",
-    "b-00-meta.glossary.5.definition": "A soft iron core wrapped with a coil of insulated copper wire, which becomes magnetic when current flows.",
+    "b-00-meta.glossary.2.definition": "A rule for the direction of the magnetic field around a straight current-carrying wire: thumb along the current, curled fingers along the field.",
+    "b-00-meta.glossary.3.term": "solenoid",
+    "b-00-meta.glossary.3.definition": "A cylindrical coil of many turns of insulated copper wire.",
+    "b-00-meta.glossary.4.term": "electromagnet",
+    "b-00-meta.glossary.4.definition": "A soft iron core wrapped with a coil of insulated copper wire; it becomes magnetic when current flows.",
+    "b-00-meta.glossary.5.term": "Fleming's left-hand rule",
+    "b-00-meta.glossary.5.definition": "A rule for the force direction on a current-carrying conductor: forefinger along the field, middle finger along the current, thumb along the force.",
     "b-00-meta.glossary.6.term": "live wire",
-    "b-00-meta.glossary.6.definition": "The red-insulated domestic supply wire, called positive.",
+    "b-00-meta.glossary.6.definition": "The domestic supply wire usually with red insulation, at a potential different from the neutral wire.",
     "b-00-meta.glossary.7.term": "neutral wire",
-    "b-00-meta.glossary.7.definition": "The black-insulated domestic supply wire, called negative.",
+    "b-00-meta.glossary.7.definition": "The domestic supply wire usually with black insulation; the potential difference between it and the live wire is 220 V in India.",
     "b-00-meta.glossary.8.term": "earth wire",
-    "b-00-meta.glossary.8.definition": "The green-insulated safety wire connected to a metal plate deep in the earth.",
+    "b-00-meta.glossary.8.definition": "The green-insulated safety wire connected to the earth and to metallic appliance bodies.",
     "b-00-meta.glossary.9.term": "fuse",
-    "b-00-meta.glossary.9.definition": "A safety device that melts and breaks the circuit when current becomes too high.",
-    "b-00-meta.glossary.10.term": "short circuit",
-    "b-00-meta.glossary.10.definition": "A direct contact between live and neutral wires that makes current increase abruptly.",
-    "b-00-meta.glossary.11.term": "MRI",
-    "b-00-meta.glossary.11.definition": "Magnetic Resonance Imaging, a technique that uses the body's magnetic field to make images for diagnosis.",
-    "b-01.paragraphs.0": "Hold a small compass near a straight copper wire. Before current flows, the needle rests in one direction. When you pass current through the wire, the needle deflects. This simple observation is the door into this chapter.",
-    "b-01.paragraphs.1": "The deflection means that the electric current through the copper wire has produced a magnetic effect. Electricity and magnetism are linked. A current-carrying wire behaves like a magnet.",
-    "b-01.paragraphs.2": "In 1820 Hans Christian Oersted accidentally found that a compass needle got deflected when an electric current passed through a metallic wire placed nearby. This showed that electricity and magnetism were related phenomena.",
-    "b-01.paragraphs.3": "Oersted's name is used for the unit of magnetic field strength, the oersted.",
-    "b-02.question": "A compass needle placed near a straight copper wire deflects when current is passed through the wire. What does this show?",
-    "b-02.options.0": "The wire has become a permanent magnet.",
-    "b-02.options.1": "The electric current has produced a magnetic effect.",
-    "b-02.options.2": "The compass needle has lost its magnetism.",
-    "b-02.options.3": "The current has stopped.",
-    "b-02.explanation": "The deflection of the compass needle shows that the current through the copper wire has produced a magnetic effect.",
-    "b-03.paragraphs.0": "A compass needle is a small bar magnet. Its north-seeking end points approximately north and is called the north pole; its south-seeking end points approximately south and is called the south pole. Like poles repel, while unlike poles attract.",
-    "b-03.paragraphs.1": "Bring a magnet near iron filings and the filings arrange in a pattern. The magnet exerts a force in the region around it. That region is said to have a magnetic field.",
-    "b-03.paragraphs.2": "The lines along which the iron filings align are magnetic field lines. The direction of the magnetic field at a point is the direction in which a north pole of a compass needle moves there.",
-    "b-03.paragraphs.3": "Field lines emerge from the north pole and merge at the south pole. Inside the magnet, they run from south pole to north pole, so field lines are closed curves.",
-    "b-03.paragraphs.4": "The closeness of field lines shows strength: crowded lines mean a stronger field. No two field lines cross, because at a crossing a compass needle would have to point in two directions at once, which is impossible.",
-    "b-04.caption": "Field lines around a bar magnet. They leave the north pole and enter the south pole.",
-    "b-04.svg_texts.t-0": "field lines",
-    "b-05.question": "Why does a compass needle get deflected when brought near a bar magnet?",
-    "b-05.options.0": "The magnet's magnetic field exerts a force on the small magnet that is the compass needle.",
-    "b-05.options.1": "The compass needle becomes electrically charged.",
-    "b-05.options.2": "The bar magnet removes the needle's magnetism.",
-    "b-05.options.3": "The air between them pushes the needle.",
-    "b-05.explanation": "A compass needle is a small bar magnet, so a nearby magnet's field exerts a force on it and turns it.",
-    "b-06.title": "How to draw magnetic field lines around a bar magnet",
-    "b-06.steps.0.title": "Fix the paper and magnet",
-    "b-06.steps.0.detail": "Fix a sheet of white paper on a drawing board and place a bar magnet in the centre. Mark the boundary of the magnet.",
-    "b-06.steps.1.title": "Start near the north pole",
-    "b-06.steps.1.detail": "Place a small compass near the north pole of the magnet. The south pole of the needle points towards the north pole of the magnet, and the north pole of the compass is directed away from the magnet's north pole.",
-    "b-06.steps.2.title": "Mark and step forward",
-    "b-06.steps.2.detail": "Mark the position of the two ends of the needle. Move the compass to a new position so that its south pole occupies the position previously occupied by its north pole.",
-    "b-06.steps.3.title": "Continue to the south pole",
-    "b-06.steps.3.detail": "Proceed step by step until you reach the south pole of the magnet. Join the points marked on the paper by a smooth curve. This curve represents a field line.",
-    "b-06.steps.4.title": "Draw more lines",
-    "b-06.steps.4.detail": "Repeat the procedure and draw as many lines as you can. You get a pattern of magnetic field lines around the magnet.",
-    "b-07.question": "Which of the following is a property of magnetic field lines?",
-    "b-07.options.0": "They emerge from the south pole and merge at the north pole outside the magnet.",
-    "b-07.options.1": "They are closed curves and do not cross one another.",
-    "b-07.options.2": "They cross at the poles.",
-    "b-07.options.3": "They exist only inside the magnet.",
-    "b-07.explanation": "Field lines emerge from the north pole and merge at the south pole; inside the magnet they run from south to north, so they form closed curves. No two field lines cross.",
-    "b-08.question": "Why don't two magnetic field lines intersect each other?",
-    "b-08.options.0": "Because at the point of intersection the compass needle would point towards two directions, which is not possible.",
-    "b-08.options.1": "Because magnetic field lines are always straight.",
-    "b-08.options.2": "Because the field is zero everywhere.",
-    "b-08.options.3": "Because iron filings cannot cross.",
-    "b-08.explanation": "At a crossing, the field would have two directions at the same point, so a compass needle would have to point in two directions at once.",
-    "b-09.question": "Which two methods can produce a magnetic field?",
-    "b-09.options.0": "By a permanent magnet and by an electric current.",
-    "b-09.options.1": "By heating a wire and by cooling a magnet.",
-    "b-09.options.2": "By a fuse and by an earth wire.",
-    "b-09.options.3": "By a neutral wire and by a live wire.",
-    "b-09.explanation": "A magnet has a magnetic field around it, and a current-carrying conductor also produces a magnetic field.",
-    "b-10.paragraphs.0": "Pass current through a long straight copper wire. Sprinkle iron filings on a cardboard through which the wire passes. The filings form concentric circles around the wire. These circles are the magnetic field lines.",
-    "b-10.paragraphs.1": "If you reverse the current, the direction of the field lines reverses. If you increase the current, the compass deflection increases, so the field is stronger. If you move the compass farther from the wire, the deflection decreases, so the field is weaker.",
-    "b-10.paragraphs.2": "The field lines around a straight current-carrying wire are concentric circles centred on the wire.",
-    "b-11.question": "Which of the following correctly describes the magnetic field near a long straight wire?",
-    "b-11.options.0": "The field consists of straight lines perpendicular to the wire.",
-    "b-11.options.1": "The field consists of straight lines parallel to the wire.",
-    "b-11.options.2": "The field consists of radial lines originating from the wire.",
-    "b-11.options.3": "The field consists of concentric circles centred on the wire.",
-    "b-11.explanation": "Iron filings around a straight current-carrying wire arrange themselves in concentric circles centred on the wire.",
-    "b-12.title": "Using the right-hand thumb rule",
-    "b-12.steps.0.title": "Hold the conductor",
-    "b-12.steps.0.detail": "Imagine holding the current-carrying straight conductor in your right hand.",
-    "b-12.steps.1.title": "Point the thumb",
-    "b-12.steps.1.detail": "Point your thumb towards the direction of the current.",
-    "b-12.steps.2.title": "Curl the fingers",
-    "b-12.steps.2.detail": "Your fingers wrap around the conductor in the direction of the field lines of the magnetic field.",
-    "b-12.steps.3.title": "Remember the other name",
-    "b-12.steps.3.detail": "This rule is also called Maxwell's corkscrew rule.",
-    "b-13.problem": "A current through a horizontal power line flows in east to west direction. What is the direction of magnetic field at a point directly below it and at a point directly above it?",
-    "b-13.steps.0.title": "Identify the current direction",
-    "b-13.steps.0.detail": "The current is in the east-west direction.",
-    "b-13.steps.1.title": "Apply the right-hand thumb rule",
-    "b-13.steps.1.detail": "Point the thumb of the right hand along the current; the fingers curl around the wire in the direction of the magnetic field.",
-    "b-13.steps.2.title": "View from the east end",
-    "b-13.steps.2.detail": "Viewed from the east end, the magnetic field at any point below or above the wire turns clockwise in a plane perpendicular to the wire.",
-    "b-13.steps.3.title": "View from the west end",
-    "b-13.steps.3.detail": "Viewed from the west end, the same field turns anti-clockwise.",
-    "b-13.answer": "The magnetic field at any point below or above the wire turns clockwise when viewed from the east end, and anti-clockwise when viewed from the west end.",
-    "b-14.caption": "Concentric circular field lines around a straight wire whose current comes out of the page. The arrows show the field direction.",
-    "b-14.svg_texts.t-0": "wire",
-    "b-14.svg_texts.t-1": "current out of page",
-    "b-15.question": "If the current in a straight wire is reversed, what happens to the magnetic field lines around it?",
-    "b-15.options.0": "Their direction reverses.",
-    "b-15.options.1": "They disappear.",
-    "b-15.options.2": "They become straight lines parallel to the wire.",
-    "b-15.options.3": "They become stronger but keep the same direction.",
-    "b-15.explanation": "Reversing the current reverses the direction of the magnetic field produced by the current.",
-    "b-16.paragraphs.0": "Bend the straight wire into a circular loop. At every point of the loop, the field lines are circles around the wire. As you move away from the wire, these circles become larger. At the centre of the loop, the arcs of these large circles appear as straight lines. Every section of the wire adds its field in the same direction inside the loop.",
-    "b-16.paragraphs.1": "If the coil has n turns, the field is n times as large as that of a single turn, because each turn carries current in the same direction and the fields add up.",
-    "b-17.question": "A circular loop of wire lies in the plane of a table. The current in the loop is clockwise when viewed from above. Using the right-hand rule, what is the direction of the magnetic field inside the loop?",
-    "b-17.options.0": "Into the table.",
-    "b-17.options.1": "Out of the table.",
-    "b-17.options.2": "Along the table towards north.",
-    "b-17.options.3": "The field inside is zero.",
-    "b-17.explanation": "Curl the fingers of the right hand in the clockwise direction of the current; the thumb points into the table. Outside the loop the field lines return in the opposite direction.",
-    "b-18.paragraphs.0": "A solenoid is a coil with many circular turns wound in the shape of a cylinder. Its field lines are similar to those of a bar magnet. Inside the solenoid the field lines are straight and the field is uniform. One end acts as a north pole and the other as a south pole.",
-    "b-18.paragraphs.1": "An electromagnet is made of a soft iron core wrapped with a coil of insulated copper wire. A current-carrying solenoid can magnetise a steel rod placed inside it.",
-    "b-19.question": "The magnetic field inside a long straight solenoid-carrying current",
-    "b-19.options.0": "is zero.",
+    "b-00-meta.glossary.9.definition": "A safety device that melts and breaks the circuit when the current is too high.",
+    "b-01.paragraphs.0": "Bring a compass near a bar magnet and its needle turns. A compass needle is itself a small bar magnet: one end points roughly north and is called the north-seeking or north pole, and the other end points roughly south and is called the south-seeking or south pole. Like poles repel each other, and unlike poles attract each other.",
+    "b-01.paragraphs.1": "The space around a magnet where its force can be detected is called a magnetic field. You can make the field visible by sprinkling iron filings around a magnet and tapping the board gently: the filings line up in a pattern. The lines along which they line up are magnetic field lines.",
+    "b-01.paragraphs.2": "By convention, field lines leave the north pole and enter the south pole outside the magnet. Inside the magnet they run from the south pole to the north pole, so the lines form closed curves. The direction of the field at a point is the direction in which a north pole of a compass needle would move there.",
+    "b-01.paragraphs.3": "The field is stronger where the field lines are crowded together, and weaker where they are spread out. No two field lines cross: if they did, a compass needle at the crossing would have to point in two directions at once, which is impossible.",
+    "b-02.caption": "Field lines around a bar magnet. Outside the magnet they leave the north pole and enter the south pole; the lines are closer near the poles, where the field is stronger.",
+    "b-02.svg_texts.t-0": "magnetic field lines",
+    "b-03.question": "Why does a compass needle get deflected when brought near a bar magnet?",
+    "b-03.options.0": "The magnet pulls only the iron casing of the compass.",
+    "b-03.options.1": "The compass needle is a small magnet, so its poles are pushed or pulled by the bar magnet's poles.",
+    "b-03.options.2": "The magnet makes the air around it charged.",
+    "b-03.options.3": "The needle is made of copper and carries a current.",
+    "b-03.explanation": "A compass needle is a small bar magnet. Its north and south poles interact with the magnet: like poles repel and unlike poles attract, so the needle turns.",
+    "b-04.question": "Which description matches the magnetic field-line pattern around a bar magnet?",
+    "b-04.options.0": "Field lines start at the south pole and end at the north pole outside the magnet.",
+    "b-04.options.1": "Field lines are closed curves that leave the north pole and enter the south pole outside the magnet.",
+    "b-04.options.2": "Field lines are always straight and never curve.",
+    "b-04.options.3": "Field lines cross one another near the poles.",
+    "b-04.explanation": "Outside the magnet the lines go from north to south; inside they go from south to north. Together they form closed curves.",
+    "b-05.question": "Which of these is NOT a property of magnetic field lines?",
+    "b-05.options.0": "They are closed curves.",
+    "b-05.options.1": "They are closer together where the field is stronger.",
+    "b-05.options.2": "They may cross at the poles.",
+    "b-05.options.3": "Their direction at a point is the direction a north pole would move.",
+    "b-05.explanation": "Field lines never cross. The other three statements are properties of field lines.",
+    "b-06.question": "Why don't two magnetic field lines intersect each other?",
+    "b-06.options.0": "Because the magnet would lose its field.",
+    "b-06.options.1": "Because at the crossing a compass needle would have to point in two directions at once.",
+    "b-06.options.2": "Because field lines are always straight.",
+    "b-06.options.3": "Because the current would stop.",
+    "b-06.explanation": "The field direction at a point is the direction of the compass needle's north pole. Two crossing lines would mean two directions at the same point, which is impossible.",
+    "b-07.paragraphs.0": "In 1820, Oersted noticed that a compass needle was deflected when a current passed through a metallic wire nearby. This showed that electricity and magnetism are linked. A current-carrying wire behaves like a magnet.",
+    "b-07.paragraphs.1": "For a straight wire, the magnetic field lines are concentric circles centred on the wire. If you reverse the current, the field direction reverses. If you increase the current, the compass deflection increases, so the field at a given point is stronger. If you move the compass farther from the wire, the deflection decreases, so the field is weaker.",
+    "b-07.paragraphs.2": "The circles become larger as you move away from the wire. The pattern depends on the shape of the conductor, so bending the wire changes the field pattern.",
+    "b-08.caption": "Concentric circles show the magnetic field lines around a straight wire seen end-on. The dot is the wire with current coming out of the page; the arrows show the field direction.",
+    "b-09.question": "Which of the following correctly describes the magnetic field near a long straight wire?",
+    "b-09.options.0": "The field consists of straight lines perpendicular to the wire.",
+    "b-09.options.1": "The field consists of straight lines parallel to the wire.",
+    "b-09.options.2": "The field consists of radial lines originating from the wire.",
+    "b-09.options.3": "The field consists of concentric circles centred on the wire.",
+    "b-09.explanation": "Around a straight current-carrying wire, the field lines are concentric circles.",
+    "b-10.question": "Which two methods can produce a magnetic field?",
+    "b-10.options.0": "A permanent magnet and an electric current",
+    "b-10.options.1": "A glass rod and a wooden stick",
+    "b-10.options.2": "A charged capacitor and a resistor",
+    "b-10.options.3": "A fuse and an earth wire",
+    "b-10.explanation": "A bar magnet has a magnetic field, and a current-carrying wire also produces a magnetic field.",
+    "b-11.paragraphs.0": "The right-hand thumb rule is a quick way to find the field direction. Hold the current-carrying straight conductor in your right hand with your thumb pointing along the current. Your curled fingers then show the direction of the magnetic field lines.",
+    "b-11.paragraphs.1": "The same rule is also called Maxwell's corkscrew rule: if a corkscrew is driven in the direction of the current, its rotation gives the field direction. When the current is horizontal from east to west, the field in a perpendicular plane is clockwise seen from the east end and anticlockwise seen from the west end.",
+    "b-12.problem": "A current through a horizontal power line flows in east to west direction. What is the direction of magnetic field at a point directly below it and at a point directly above it?",
+    "b-12.steps.0.title": "Note the current direction",
+    "b-12.steps.0.detail": "The current in the horizontal power line is from east to west.",
+    "b-12.steps.1.title": "Apply the right-hand thumb rule",
+    "b-12.steps.1.detail": "Hold the wire in your right hand with the thumb pointing west, along the current. Your fingers curl around the wire in the direction of the magnetic field.",
+    "b-12.steps.2.title": "View from each end",
+    "b-12.steps.2.detail": "Looking from the east end, the field turns clockwise in a plane perpendicular to the wire. Looking from the west end, it turns anticlockwise.",
+    "b-12.answer": "At any point below or above the wire, the magnetic field turns clockwise in a plane perpendicular to the wire when viewed from the east end, and anticlockwise when viewed from the west end.",
+    "b-13.title": "Using the right-hand thumb rule",
+    "b-13.steps.0.title": "Hold the wire",
+    "b-13.steps.0.detail": "Hold the current-carrying straight conductor in your right hand.",
+    "b-13.steps.1.title": "Point the thumb",
+    "b-13.steps.1.detail": "Point your thumb in the direction of the current.",
+    "b-13.steps.2.title": "Curl the fingers",
+    "b-13.steps.2.detail": "Your fingers wrap around the conductor in the direction of the magnetic field lines.",
+    "b-14.question": "Which rule gives the direction of the magnetic field produced around a straight current-carrying conductor?",
+    "b-14.options.0": "Fleming's left-hand rule",
+    "b-14.options.1": "Right-hand thumb rule",
+    "b-14.options.2": "Fleming's right-hand rule",
+    "b-14.options.3": "None of these",
+    "b-14.explanation": "The right-hand thumb rule uses the thumb along the current and curled fingers along the field lines.",
+    "b-15.paragraphs.0": "Bend a straight current-carrying wire into a circular loop. At every point of the loop the field circles become larger as you move away. At the centre of the loop, the arcs of these large circles look like straight lines. Every section of the loop adds to the field in the same direction inside the loop.",
+    "b-15.paragraphs.1": "If the coil has n turns, the field is n times as large as that of a single turn, because each turn carries current in the same direction and the fields add. A solenoid is a coil of many circular turns of insulated copper wire wound in the shape of a cylinder. Inside a long solenoid the field lines are parallel straight lines, so the field is the same at all points there.",
+    "b-15.paragraphs.2": "The field of a current-carrying solenoid is similar to that of a bar magnet: one end behaves as a north pole and the other as a south pole. Placing a soft iron piece inside the coil magnetises it, making an electromagnet. An electromagnet is a soft iron core wrapped with a coil of insulated copper wire.",
+    "b-16.caption": "Left: a clockwise current loop. Inside the loop the field is into the page (cross); outside it returns out of the page (dot). Right: inside a solenoid the field lines are parallel straight lines, so the field is uniform there.",
+    "b-16.svg_texts.t-0": "clockwise current loop",
+    "b-16.svg_texts.t-1": "solenoid",
+    "b-17.question": "A circular loop of wire lies in the plane of the table. The current passes through the loop clockwise. Applying the right-hand rule, what is the direction of the magnetic field inside and outside the loop?",
+    "b-17.options.0": "Inside: into the table; outside: out of the table.",
+    "b-17.options.1": "Inside: out of the table; outside: into the table.",
+    "b-17.options.2": "Both inside and outside: into the table.",
+    "b-17.options.3": "Both inside and outside: out of the table.",
+    "b-17.explanation": "For clockwise current, the right-hand rule gives the field into the table inside the loop. The field lines are closed, so outside the loop they return in the opposite direction, out of the table.",
+    "b-18.question": "In a region where the magnetic field is uniform, how should the field lines be drawn?",
+    "b-18.options.0": "Parallel and equally spaced.",
+    "b-18.options.1": "Converging to a point.",
+    "b-18.options.2": "Crossing one another.",
+    "b-18.options.3": "Randomly scattered.",
+    "b-18.explanation": "Uniform field means the same strength and direction everywhere, so the lines are parallel and equally spaced. This is like the inside of a long solenoid.",
+    "b-19.question": "The magnetic field inside a long straight solenoid-carrying current is",
+    "b-19.options.0": "zero.",
     "b-19.options.1": "decreases as we move towards its end.",
     "b-19.options.2": "increases as we move towards its end.",
-    "b-19.options.3": "is the same at all points.",
-    "b-19.explanation": "Inside a long current-carrying solenoid the field lines are straight and the field is uniform, so it is the same at all points inside.",
-    "b-20.question": "The magnetic field in a given region is uniform. How is it represented by field lines?",
-    "b-20.options.0": "By parallel straight lines equally spaced.",
-    "b-20.options.1": "By concentric circles.",
-    "b-20.options.2": "By radial lines from one point.",
-    "b-20.options.3": "By lines that cross one another.",
-    "b-20.explanation": "A uniform field has the same strength and direction everywhere, so its field lines are parallel and equally spaced straight lines.",
-    "b-21.paragraphs.0": "A current-carrying conductor placed in a magnetic field experiences a force. Suspend a small aluminium rod horizontally between the poles of a strong horse-shoe magnet and pass current through it. The rod is displaced. Reverse the current and the displacement reverses. Reverse the magnetic field and the force reverses again.",
-    "b-21.paragraphs.1": "The force is largest when the current is at right angles to the magnetic field. Devices that use current-carrying conductors and magnetic fields include electric motors, electric generators, loudspeakers, microphones and measuring instruments.",
-    "b-22.title": "Using Fleming's left-hand rule",
-    "b-22.steps.0.title": "Stretch the fingers",
-    "b-22.steps.0.detail": "Stretch the thumb, forefinger and middle finger of your left hand so that they are mutually perpendicular.",
-    "b-22.steps.1.title": "Point the first finger",
-    "b-22.steps.1.detail": "Point the first finger in the direction of the magnetic field.",
-    "b-22.steps.2.title": "Point the second finger",
-    "b-22.steps.2.detail": "Point the second finger in the direction of the current.",
-    "b-22.steps.3.title": "Read the thumb",
-    "b-22.steps.3.detail": "The thumb then points in the direction of motion or the force acting on the conductor.",
-    "b-23.problem": "In Activity 12.7, a small aluminium rod AB is suspended horizontally from a stand. A strong horse-shoe magnet is placed so that its north pole is vertically below and its south pole is vertically above the rod. A current is passed through the rod from end B to end A, and the rod is displaced towards the left. Explain why the rod is displaced, and state what is observed if the direction of the current through the rod is reversed.",
-    "b-23.steps.0.title": "Note the direction of the magnetic field",
-    "b-23.steps.0.detail": "The north pole of the magnet is vertically below the rod and the south pole is vertically above it, so the magnetic field between the poles is directed upwards.",
-    "b-23.steps.1.title": "Note the direction of the current",
-    "b-23.steps.1.detail": "The current is passed through the rod from end B to end A.",
-    "b-23.steps.2.title": "Apply the force rule",
-    "b-23.steps.2.detail": "A current-carrying conductor placed in a magnetic field experiences a force. The force is perpendicular to both the direction of the current and the direction of the magnetic field, so we use Fleming's left-hand rule to find its direction.",
-    "b-23.steps.3.title": "Read the direction with Fleming's left-hand rule",
-    "b-23.steps.3.detail": "Point the first finger along the magnetic field (upwards) and the second finger along the current (from B to A). The thumb then gives the direction of the force on the rod, which is why the rod is displaced towards the left.",
-    "b-23.steps.4.title": "Reverse the current",
-    "b-23.steps.4.detail": "The direction of the force is reversed when the direction of current through the conductor is reversed. So the displacement is now towards the right. (The force is largest when the current is at right angles to the magnetic field, as it is here.)",
-    "b-23.answer": "The rod is displaced towards the left because the current-carrying rod experiences a force in the magnetic field, with direction given by Fleming's left-hand rule. Reversing the current reverses the direction of the force, so the rod is then displaced towards the right.",
-    "b-24.question": "In Activity 12.7, a small aluminium rod AB is suspended between the poles of a strong horse-shoe magnet and a current is passed through it. The rod gets displaced. What does this show?",
-    "b-24.options.0": "A current-carrying conductor placed in a magnetic field experiences a force.",
-    "b-24.options.1": "The aluminium rod has become a permanent magnet.",
-    "b-24.options.2": "The horse-shoe magnet has lost its magnetism.",
-    "b-24.options.3": "The current in the rod has stopped.",
-    "b-24.explanation": "The displacement of the rod suggests that a force is exerted on the current-carrying aluminium rod when it is placed in a magnetic field.",
-    "b-25.question": "In Activity 12.7, the direction of current through the rod AB is reversed. What is observed?",
-    "b-25.options.0": "The rod is now displaced in the opposite direction.",
-    "b-25.options.1": "The rod is displaced in the same direction as before.",
-    "b-25.options.2": "The rod is not displaced at all.",
-    "b-25.options.3": "The rod becomes a magnet and stays still.",
-    "b-25.explanation": "The direction of the force is reversed when the direction of current through the conductor is reversed. Changing the direction of the magnetic field by interchanging the poles also reverses the force.",
-    "b-26.question": "A positively-charged particle (alpha-particle) projected towards west is deflected towards north by a magnetic field. What is the direction of the magnetic field?",
-    "b-26.options.0": "Towards south",
-    "b-26.options.1": "Towards east",
-    "b-26.options.2": "Downward",
-    "b-26.options.3": "Upward",
-    "b-26.explanation": "Use Fleming's left-hand rule. The current is towards west and the force is towards north; the magnetic field must be upward.",
-    "b-27.question": "When is the force experienced by a current-carrying conductor placed in a magnetic field largest?",
-    "b-27.options.0": "When the current is parallel to the magnetic field.",
-    "b-27.options.1": "When the current is at right angles to the magnetic field.",
-    "b-27.options.2": "When the current is zero.",
-    "b-27.options.3": "When the conductor is outside the field.",
-    "b-27.explanation": "The displacement of the rod is largest when the direction of current is at right angles to the direction of the magnetic field.",
-    "b-28.question": "An electron beam moves horizontally from the back wall towards the front wall of a chamber. It is deflected by a strong magnetic field to your right side. What is the direction of the magnetic field?",
-    "b-28.options.0": "Upward",
-    "b-28.options.1": "Downward",
-    "b-28.options.2": "Towards the front wall",
-    "b-28.options.3": "Towards the back wall",
-    "b-28.explanation": "The electron current is opposite to the electron motion. Using Fleming's left-hand rule with the force to the right gives a downward magnetic field.",
-    "b-29.question": "Which rule gives the direction of the magnetic field around a straight current-carrying conductor, and which rule gives the direction of force on a current-carrying conductor in a magnetic field?",
-    "b-29.options.0": "Fleming's left-hand rule; right-hand thumb rule",
-    "b-29.options.1": "Right-hand thumb rule; Fleming's left-hand rule",
-    "b-29.options.2": "Right-hand thumb rule; right-hand thumb rule",
-    "b-29.options.3": "Fleming's left-hand rule; Fleming's left-hand rule",
-    "b-29.explanation": "The right-hand thumb rule gives the field around a straight conductor, and Fleming's left-hand rule gives the force on a current-carrying conductor. The chapter does not state a rule for current induced by rotation; it only names electric generator as a device.",
-    "b-30.paragraphs.0": "In homes, electric power comes through mains, either by overhead poles or underground cables. The live wire usually has red insulation and is positive. The neutral wire has black insulation and is negative. In our country the potential difference between them is 220 V. The supply is AC at 220 V with a frequency of 50 Hz.",
-    "b-30.paragraphs.1": "At the meter-board, the wires pass through an electricity meter and a main fuse. Through the main switch they connect to line wires. Often two circuits are used: a 15 A circuit for high-power appliances such as geysers and air coolers, and a 5 A circuit for bulbs and fans.",
-    "b-30.paragraphs.2": "The earth wire has green insulation and is connected to a metal plate deep in the earth. It is a safety measure for appliances with metallic bodies. It provides a low-resistance path so that any leakage of current to the metallic body does not give the user a severe shock.",
-    "b-30.paragraphs.3": "Appliances are connected in parallel across live and neutral so that each gets the same potential difference. Each appliance has its own switch. A fuse prevents damage due to overloading. The Joule heating in the fuse melts it and breaks the circuit.",
-    "b-30.paragraphs.4": "Short-circuiting occurs when the live and neutral wires touch directly; the current increases abruptly. Overloading can also occur from an accidental hike in supply voltage or by connecting too many appliances to one socket.",
-    "b-31.question": "Name two safety measures commonly used in electric circuits and appliances.",
-    "b-31.options.0": "Fuse and earth wire",
-    "b-31.options.1": "Live wire and neutral wire",
-    "b-31.options.2": "Red insulation and black insulation",
-    "b-31.options.3": "5 A and 15 A",
-    "b-31.explanation": "A fuse protects against overloading by melting, and the earth wire provides a safety path for leakage current.",
-    "b-32.question": "How does an electric fuse protect a domestic circuit?",
-    "b-32.options.0": "The Joule heating that takes place in the fuse melts it and breaks the electric circuit.",
-    "b-32.options.1": "The fuse stores the extra current and supplies it later.",
-    "b-32.options.2": "The fuse raises the supply voltage.",
-    "b-32.options.3": "The fuse connects the live wire to the earth wire.",
-    "b-32.explanation": "A fuse prevents damage to the appliances and the circuit due to overloading by stopping the flow of unduly high electric current; the Joule heating in the fuse melts it to break the circuit.",
-    "b-33.question": "What precaution should be taken to avoid the overloading of domestic electric circuits?",
-    "b-33.options.0": "Connect too many appliances to a single socket.",
-    "b-33.options.1": "Avoid connecting too many appliances to a single socket and use a fuse of proper rating.",
-    "b-33.options.2": "Replace the earth wire with a live wire.",
-    "b-33.options.3": "Use only 15 A circuits for bulbs.",
-    "b-33.explanation": "Overloading can be caused by connecting too many appliances to a single socket; a fuse protects the circuit if current becomes too high.",
-    "b-34.question": "At the time of short circuit, the current in the circuit",
-    "b-34.options.0": "reduces substantially.",
-    "b-34.options.1": "does not change.",
-    "b-34.options.2": "increases heavily.",
-    "b-34.options.3": "vary continuously.",
-    "b-34.explanation": "When live and neutral wires touch directly, the current in the circuit abruptly increases.",
-    "b-35.question": "When does an electric short circuit occur?",
-    "b-35.options.0": "When the live wire and neutral wire come into direct contact.",
-    "b-35.options.1": "When the fuse melts.",
-    "b-35.options.2": "When the earth wire is connected to a metal plate.",
-    "b-35.options.3": "When the main switch is off.",
-    "b-35.explanation": "Direct contact between live and neutral wires is short-circuiting; this can happen when insulation is damaged or an appliance has a fault.",
-    "b-36.question": "What is the function of an earth wire, and why is it necessary to earth metallic appliances?",
-    "b-36.options.0": "It carries the normal current and increases the supply voltage.",
-    "b-36.options.1": "It provides a low-resistance path for leakage current so the user may not get a severe shock.",
-    "b-36.options.2": "It melts when current is too high.",
-    "b-36.options.3": "It makes the appliance live.",
-    "b-36.explanation": "The metallic body is connected to the earth wire. If current leaks to the body, the earth wire keeps its potential at that of the earth and protects the user.",
-    "b-37.question": "Which statement is true?",
-    "b-37.options.0": "The field at the centre of a long circular coil carrying current will be parallel straight lines.",
-    "b-37.options.1": "A wire with green insulation is usually the live wire of an electric supply.",
-    "b-37.options.2": "Both statements are true.",
-    "b-37.options.3": "Neither statement is true.",
-    "b-37.explanation": "At the centre of a current-carrying circular coil the field lines appear as parallel straight lines. The green-insulated wire is the earth wire, not the live wire.",
-    "b-38.paragraphs.0": "Electric currents in the body, even weak ion currents along nerve cells, produce magnetic fields. These fields are very weak, about one-billionth of the earth's magnetic field. The heart and the brain are two main organs where the magnetic field produced is significant.",
-    "b-38.paragraphs.1": "The magnetic field inside the body is used in Magnetic Resonance Imaging (MRI) to obtain images of different body parts. Analysis of these images helps in medical diagnosis.",
-    "b-39.question": "Which technique uses the magnetic field inside the body to obtain images of different body parts for medical diagnosis?",
-    "b-39.options.0": "Magnetic Resonance Imaging (MRI)",
-    "b-39.options.1": "Electric fuse",
-    "b-39.options.2": "Solenoid",
-    "b-39.options.3": "Oersted unit",
-    "b-39.explanation": "MRI uses the magnetic field inside the body to obtain images; analysis of these images helps in medical diagnosis."
+    "b-19.options.3": "the same at all points.",
+    "b-19.explanation": "Inside a long solenoid the field lines are parallel straight lines, so the field is the same at all points inside.",
+    "b-20.question": "The field at the centre of a long circular coil carrying current will be parallel straight lines. True or false?",
+    "b-20.options.0": "True",
+    "b-20.options.1": "False",
+    "b-20.explanation": "At the centre of a long circular coil, the arcs of the field circles appear as parallel straight lines.",
+    "b-21.paragraphs.0": "A current-carrying conductor placed in a magnetic field experiences a force. Suspend a small aluminium rod between the poles of a strong horseshoe magnet and pass current through it: the rod is displaced. Reverse the current and it moves the other way; reverse the magnetic field and it again reverses. So the force direction depends on both the current direction and the field direction.",
+    "b-21.paragraphs.1": "The force is largest when the current is at right angles to the magnetic field. To find its direction, use Fleming's left-hand rule. Stretch the thumb, forefinger and middle finger of your left hand so they are mutually perpendicular. Point the forefinger along the magnetic field and the middle finger along the current; the thumb then points along the motion or force.",
+    "b-21.paragraphs.2": "Devices that use current-carrying conductors and magnetic fields include electric motors, electric generators, loudspeakers, microphones and measuring instruments. For a moving electron, remember that conventional current is taken opposite to the electron's motion.",
+    "b-21.paragraphs.3": "An electric motor converts electrical energy into mechanical energy. In a simple motor a rectangular coil ABCD of insulated wire sits between the poles of a magnet, and the two ends of the coil are joined to the two halves of a split ring (commutator) that press against brushes. When current passes through the coil, its two sides carry current in opposite directions. In the magnetic field each side feels a force; because the currents are opposite, the forces are opposite too - one side is pushed up and the other down - and the pair turns the coil about its axis.",
+    "b-21.paragraphs.4": "After half a revolution the split ring reverses the connections, so the current in each side reverses. The forces swap and the coil keeps turning in the same direction instead of stopping. Fleming's left-hand rule gives the force on each side, and the pair of forces gives the turning effect. A commercial motor uses many turns of wire on a soft iron core and an electromagnet in place of the permanent magnet, which makes the field stronger.",
+    "b-22.problem": "An electron enters a magnetic field at right angles to it. The electron moves towards the north, and the magnetic field points towards the east. In which direction is the force on the electron?",
+    "b-22.steps.0.title": "Find the conventional current direction",
+    "b-22.steps.0.detail": "The electron moves north. Conventional current is taken opposite to electron motion, so the current direction is south.",
+    "b-22.steps.1.title": "Apply Fleming's left-hand rule",
+    "b-22.steps.1.detail": "Point the forefinger east, along the magnetic field. Point the middle finger south, along the conventional current. The thumb then points upward.",
+    "b-22.steps.2.title": "Check the force direction",
+    "b-22.steps.2.detail": "The force is perpendicular to both the field and the current. For these directions it is upward.",
+    "b-22.answer": "Upward.",
+    "b-23.question": "Which property of a proton can change while it moves freely in a magnetic field? There may be more than one correct answer.",
+    "b-23.options.0": "Mass and speed",
+    "b-23.options.1": "Velocity and momentum",
+    "b-23.options.2": "Mass and velocity",
+    "b-23.options.3": "Speed and momentum",
+    "b-23.explanation": "The magnetic force changes the direction of motion, so velocity and momentum change. Mass does not change.",
+    "b-24.question": "In Activity 12.7, the rod AB is displaced. Which change is shown by the chapter to reverse the direction of displacement?",
+    "b-24.options.0": "Increasing the current",
+    "b-24.options.1": "Reversing the current",
+    "b-24.options.2": "Using a stronger horseshoe magnet",
+    "b-24.options.3": "Increasing the length of the rod",
+    "b-24.explanation": "The chapter shows that reversing the current reverses the force, and reversing the magnetic field also reverses it. It does not give a size rule for changing the rod length.",
+    "b-25.question": "A positively charged alpha-particle projected towards west is deflected towards north by a magnetic field. What is the direction of the magnetic field?",
+    "b-25.options.0": "Towards south",
+    "b-25.options.1": "Towards east",
+    "b-25.options.2": "Downward",
+    "b-25.options.3": "Upward",
+    "b-25.explanation": "The current is west. The force is north. By Fleming's left-hand rule, the magnetic field must point upward.",
+    "b-26.question": "When is the force experienced by a current-carrying conductor placed in a magnetic field largest?",
+    "b-26.options.0": "When the current is parallel to the magnetic field",
+    "b-26.options.1": "When the current is at right angles to the magnetic field",
+    "b-26.options.2": "When the current is zero",
+    "b-26.options.3": "When the magnetic field is zero",
+    "b-26.explanation": "The displacement of the rod is largest when the current is at right angles to the magnetic field.",
+    "b-27.question": "You are sitting in a chamber with your back to one wall. An electron beam moves horizontally from the back wall towards the front wall and is deflected by a strong magnetic field to your right side. What is the direction of the magnetic field?",
+    "b-27.options.0": "Towards south",
+    "b-27.options.1": "Towards east",
+    "b-27.options.2": "Downward",
+    "b-27.options.3": "Upward",
+    "b-27.explanation": "The electron moves away from you, so conventional current is towards you. The force is to your right. Applying Fleming's left-hand rule gives the magnetic field downward.",
+    "b-28.question": "Which rule gives the direction of force experienced by a current-carrying straight conductor placed in a magnetic field perpendicular to it?",
+    "b-28.options.0": "Right-hand thumb rule",
+    "b-28.options.1": "Fleming's left-hand rule",
+    "b-28.options.2": "Fleming's right-hand rule",
+    "b-28.options.3": "None of these",
+    "b-28.explanation": "Fleming's left-hand rule relates the magnetic field, current and force directions.",
+    "b-29.paragraphs.0": "In a domestic supply, electric power comes through mains. The live wire usually has red insulation, and the neutral wire has black insulation; in India the potential difference between them is 220 V. The earth wire has green insulation and is connected to a metal plate deep in the earth. It gives a low-resistance path and keeps a metallic appliance body at earth potential, so a leakage does not give a severe shock.",
+    "b-29.paragraphs.1": "A 15 A circuit is used for high-power appliances such as geysers and air coolers, while a 5 A circuit is used for bulbs and fans. Appliances are connected in parallel so each gets the same potential difference, and each has its own switch.",
+    "b-29.paragraphs.2": "A fuse protects the circuit and appliances from overloading. If the live and neutral wires touch directly, the current increases abruptly; this is short-circuiting. The fuse's Joule heating melts it and breaks the circuit. Overloading can also happen from a sudden rise in supply voltage or from connecting too many appliances to one socket.",
+    "b-30.question": "Name two safety measures commonly used in electric circuits and appliances.",
+    "b-30.options.0": "Fuse and earth wire",
+    "b-30.options.1": "Live wire and neutral wire",
+    "b-30.options.2": "Ammeter and rheostat",
+    "b-30.options.3": "Compass and magnet",
+    "b-30.explanation": "A fuse protects against overloading, and the earth wire protects the user from shock from a metallic body.",
+    "b-31.question": "An electric oven of 2 kW power rating is operated in a domestic electric circuit of 220 V that has a current rating of 5 A. What result do you expect?",
+    "b-31.options.0": "It works safely because 5 A is enough.",
+    "b-31.options.1": "The circuit is overloaded; the fuse may melt.",
+    "b-31.options.2": "The oven produces no heat.",
+    "b-31.options.3": "The voltage becomes zero.",
+    "b-31.explanation": "A 5 A circuit is meant for low-power appliances such as bulbs and fans; high-power appliances need a 15 A circuit. The 2 kW oven is too much for the 5 A circuit, so it is overloaded and the fuse may melt.",
+    "b-32.question": "What precaution should be taken to avoid overloading of domestic electric circuits?",
+    "b-32.options.0": "Connect many appliances to one socket.",
+    "b-32.options.1": "Use a fuse and avoid connecting too many appliances to one socket; do not let live and neutral touch.",
+    "b-32.options.2": "Remove the earth wire.",
+    "b-32.options.3": "Use only a 5 A circuit for all appliances.",
+    "b-32.explanation": "Overloading can come from too many appliances on one socket, a voltage hike, or short-circuiting. A fuse protects the circuit.",
+    "b-33.question": "At the time of short circuit, the current in the circuit",
+    "b-33.options.0": "reduces substantially.",
+    "b-33.options.1": "does not change.",
+    "b-33.options.2": "increases heavily.",
+    "b-33.options.3": "varies continuously.",
+    "b-33.explanation": "When live and neutral touch directly, the current increases abruptly.",
+    "b-34.question": "When does an electric short circuit occur?",
+    "b-34.options.0": "When live and neutral wires come into direct contact",
+    "b-34.options.1": "When the earth wire is connected",
+    "b-34.options.2": "When the current is small",
+    "b-34.options.3": "When the fuse is removed",
+    "b-34.explanation": "Direct contact between live and neutral, often from damaged insulation or a fault, causes a sudden large current.",
+    "b-35.question": "What is the function of an earth wire, and why is it necessary to earth metallic appliances?",
+    "b-35.options.0": "It carries normal current to appliances.",
+    "b-35.options.1": "It provides a low-resistance path so a metallic body stays at earth potential and the user does not get a severe shock.",
+    "b-35.options.2": "It increases the current in the circuit.",
+    "b-35.options.3": "It makes the appliance heavier.",
+    "b-35.explanation": "The metallic body is connected to the earth wire, so any leakage keeps the body at earth potential.",
+    "b-36.question": "A wire with green insulation is usually the live wire of an electric supply. True or false?",
+    "b-36.options.0": "True",
+    "b-36.options.1": "False",
+    "b-36.explanation": "A green-insulated wire is the earth wire. The live wire usually has red insulation.",
+    "b-37.paragraphs.0": "The electric generator turns mechanical energy into electrical energy by electromagnetic induction. In its simplest form a rectangular coil ABCD is rotated in a magnetic field between the poles of a magnet. As the coil turns, its sides cut the field lines, the magnetic field through the coil changes, and an induced current flows in the coil. After every half rotation the sides swap places, so the current reverses direction: the output is alternating current (AC). Two slip rings with brushes carry the current out without twisting the wires.",
+    "b-37.paragraphs.1": "In a DC generator a split ring commutator replaces the two slip rings, so the current in the external circuit always flows the same way. Fleming's right-hand rule gives the direction of the induced current: hold the thumb, forefinger and middle finger of the right hand mutually perpendicular, point the forefinger along the magnetic field and the thumb along the motion of the conductor; the middle finger then gives the induced current. The mains supply in India is AC at 50 Hz, so the current reverses 100 times every second.",
+    "b-38.question": "In an AC electric generator, what is the purpose of the slip rings?",
+    "b-38.options.0": "They reverse the current every half rotation.",
+    "b-38.options.1": "They let the coil rotate while carrying the current out to the external circuit without twisting the wires.",
+    "b-38.options.2": "They magnetise the coil.",
+    "b-38.options.3": "They store electrical energy.",
+    "b-38.explanation": "The coil turns, so its ends cannot be joined by fixed wires. Each end is joined to a slip ring that turns with the coil, and a brush presses on each ring to carry the current out. The output reverses because the coil sides swap position every half turn.",
+    "b-39.paragraphs.0": "Electromagnetic induction is the production of a current in a coil when the magnetic field through it changes. Push a bar magnet into a coil joined to a galvanometer: the needle deflects. Hold the magnet still inside the coil: the needle returns to zero. Pull the magnet out: the needle deflects the other way. The induced current flows only while the field through the coil is changing - moving the magnet, moving the coil, or changing the current in a nearby coil all work.",
+    "b-39.paragraphs.1": "Fleming's right-hand rule gives the direction of the induced current: stretch the thumb, forefinger and middle finger of the right hand mutually perpendicular; the forefinger points along the magnetic field, the thumb along the motion of the conductor, and the middle finger gives the induced current. Electromagnetic induction is the principle of the electric generator.",
+    "b-40.question": "A bar magnet is pushed into a coil connected to a galvanometer and is then held still inside it. What does the galvanometer show while the magnet is held still?",
+    "b-40.options.0": "A steady current in one direction.",
+    "b-40.options.1": "No current - the needle returns to zero.",
+    "b-40.options.2": "A current that keeps reversing.",
+    "b-40.options.3": "A larger current than while moving.",
+    "b-40.explanation": "A current is induced only while the magnetic field through the coil changes. With the magnet held still, the field is constant, so no current is induced.",
+    "b-41.question": "In a simple electric motor, why is a split ring (commutator) used?",
+    "b-41.options.0": "To increase the current in the coil.",
+    "b-41.options.1": "To reverse the current in the coil every half rotation so the coil keeps turning the same way.",
+    "b-41.options.2": "To stop the coil from turning.",
+    "b-41.options.3": "To magnetise the coil.",
+    "b-41.explanation": "After half a turn the coil sides swap positions. The split ring reverses the current, so each side is again pushed in the direction that keeps the coil turning."
   },
   "ui_strings": {
     "lesson.lang.label": "Language",
@@ -298,132 +281,108 @@
   "lesson": {
     "title": "Magnetic Effects of Electric Current",
     "objectives": [
-      "After this lesson you can explain how an electric current produces a magnetic field and how a compass needle shows it.",
-      "After this lesson you can describe magnetic field lines and use the right-hand thumb rule for a straight current-carrying conductor.",
-      "After this lesson you can explain the fields of a circular loop, a solenoid and an electromagnet.",
-      "After this lesson you can use Fleming's left-hand rule for the force on a current-carrying conductor and explain the safety parts of a domestic circuit."
+      "After this lesson you can explain what a magnetic field and magnetic field lines are, and describe their properties.",
+      "After this lesson you can use the right-hand thumb rule to find the magnetic field direction around a straight current-carrying conductor.",
+      "After this lesson you can describe the magnetic fields of a circular loop and a solenoid, and explain what an electromagnet is.",
+      "After this lesson you can use Fleming's left-hand rule to find the direction of force on a current-carrying conductor in a magnetic field.",
+      "After this lesson you can identify the live, neutral and earth wires in a domestic circuit and explain the safety roles of a fuse and earth wire."
     ],
     "sections": [
       {
         "id": "sec-01",
-        "title": "A current can act like a magnet",
+        "title": "Magnetic Field and Field Lines",
         "paragraphs": [
-          "Hold a small compass near a straight copper wire. Before current flows, the needle rests in one direction. When you pass current through the wire, the needle deflects. This simple observation is the door into this chapter.",
-          "The deflection means that the electric current through the copper wire has produced a magnetic effect. Electricity and magnetism are linked. A current-carrying wire behaves like a magnet.",
-          "In 1820 Hans Christian Oersted accidentally found that a compass needle got deflected when an electric current passed through a metallic wire placed nearby. This showed that electricity and magnetism were related phenomena.",
-          "Oersted's name is used for the unit of magnetic field strength, the oersted. In this chapter you will study magnetic fields and electromagnets, which use the magnetic effect of current."
+          "Bring a compass near a bar magnet and its needle turns. A compass needle is itself a small bar magnet: one end points roughly north and is called the north-seeking or north pole, and the other end points roughly south and is called the south-seeking or south pole. Like poles repel each other, and unlike poles attract each other.",
+          "The space around a magnet where its force can be detected is called a magnetic field. You can make the field visible by sprinkling iron filings around a magnet and tapping the board gently: the filings line up in a pattern. The lines along which they line up are magnetic field lines.",
+          "By convention, field lines leave the north pole and enter the south pole outside the magnet. Inside the magnet they run from the south pole to the north pole, so the lines form closed curves. The direction of the field at a point is the direction in which a north pole of a compass needle would move there.",
+          "The field is stronger where the field lines are crowded together, and weaker where they are spread out. No two field lines cross: if they did, a compass needle at the crossing would have to point in two directions at once, which is impossible."
         ]
       },
       {
         "id": "sec-02",
-        "title": "Magnetic field and field lines",
+        "title": "Magnetic Field due to a Current through a Straight Conductor",
         "paragraphs": [
-          "A compass needle is a small bar magnet. Its north-seeking end points approximately north and is called the north pole; its south-seeking end points approximately south and is called the south pole. Like poles repel, while unlike poles attract.",
-          "Bring a magnet near iron filings and the filings arrange in a pattern. The magnet exerts a force in the region around it. That region is said to have a magnetic field.",
-          "The lines along which the iron filings align are magnetic field lines. You can draw them with a compass: place the compass near the north pole, mark the needle direction, move the compass so its south pole takes the old north-pole position, and continue step by step to the south pole; join the points smoothly.",
-          "The direction of the magnetic field at a point is the direction in which a north pole of a compass needle moves there. Field lines emerge from the north pole and merge at the south pole. Inside the magnet, they run from south pole to north pole, so field lines are closed curves.",
-          "The closeness of field lines shows strength: crowded lines mean a stronger field. No two field lines cross, because at a crossing a compass needle would have to point in two directions at once, which is impossible.",
-          "A magnetic field can be produced by a permanent magnet or by an electric current."
+          "In 1820, Oersted noticed that a compass needle was deflected when a current passed through a metallic wire nearby. This showed that electricity and magnetism are linked. A current-carrying wire behaves like a magnet.",
+          "For a straight wire, the magnetic field lines are concentric circles centred on the wire. If you reverse the current, the field direction reverses. If you increase the current, the compass deflection increases, so the field at a given point is stronger. If you move the compass farther from the wire, the deflection decreases, so the field is weaker.",
+          "The circles become larger as you move away from the wire. The pattern depends on the shape of the conductor, so bending the wire changes the field pattern."
         ]
       },
       {
         "id": "sec-03",
-        "title": "Magnetic field around a straight current-carrying wire",
+        "title": "Right-Hand Thumb Rule",
         "paragraphs": [
-          "Pass current through a long straight copper wire. Sprinkle iron filings on a cardboard through which the wire passes. The filings form concentric circles around the wire. These circles are the magnetic field lines.",
-          "If you reverse the current, the direction of the field lines reverses. If you increase the current, the compass deflection increases, so the field is stronger. If you move the compass farther from the wire, the deflection decreases, so the field is weaker.",
-          "To find the direction, use the right-hand thumb rule. Hold the current-carrying straight conductor in your right hand so that your thumb points along the current. Your fingers wrap around the conductor in the direction of the field lines. This is also called Maxwell's corkscrew rule.",
-          "For a horizontal power line carrying current from east to west, the field at a point directly below or above the line turns clockwise when viewed from the east end and anti-clockwise when viewed from the west end."
+          "The right-hand thumb rule is a quick way to find the field direction. Hold the current-carrying straight conductor in your right hand with your thumb pointing along the current. Your curled fingers then show the direction of the magnetic field lines.",
+          "The same rule is also called Maxwell's corkscrew rule: if a corkscrew is driven in the direction of the current, its rotation gives the field direction. When the current is horizontal from east to west, the field in a perpendicular plane is clockwise seen from the east end and anticlockwise seen from the west end."
         ]
       },
       {
         "id": "sec-04",
-        "title": "Circular loop, solenoid and electromagnet",
+        "title": "Magnetic Field due to a Current through a Circular Loop and a Solenoid",
         "paragraphs": [
-          "Bend the straight wire into a circular loop. At every point of the loop, the field lines are circles around the wire. As you move away from the wire, these circles become larger. At the centre of the loop, the arcs of these large circles appear as straight lines. Every section of the wire adds its field in the same direction inside the loop.",
-          "If the coil has n turns, the field is n times as large as that of a single turn, because each turn carries current in the same direction and the fields add up.",
-          "A solenoid is a coil with many circular turns wound in the shape of a cylinder. Its field lines are similar to those of a bar magnet. Inside the solenoid the field lines are straight and the field is uniform. One end acts as a north pole and the other as a south pole.",
-          "An electromagnet is made of a soft iron core wrapped with a coil of insulated copper wire. A current-carrying solenoid can magnetise a steel rod placed inside it."
+          "Bend a straight current-carrying wire into a circular loop. At every point of the loop the field circles become larger as you move away. At the centre of the loop, the arcs of these large circles look like straight lines. Every section of the loop adds to the field in the same direction inside the loop.",
+          "If the coil has n turns, the field is n times as large as that of a single turn, because each turn carries current in the same direction and the fields add. A solenoid is a coil of many circular turns of insulated copper wire wound in the shape of a cylinder. Inside a long solenoid the field lines are parallel straight lines, so the field is the same at all points there.",
+          "The field of a current-carrying solenoid is similar to that of a bar magnet: one end behaves as a north pole and the other as a south pole. Placing a soft iron piece inside the coil magnetises it, making an electromagnet. An electromagnet is a soft iron core wrapped with a coil of insulated copper wire."
         ]
       },
       {
         "id": "sec-05",
-        "title": "Force on a current-carrying conductor in a magnetic field",
+        "title": "Force on a Current-Carrying Conductor in a Magnetic Field",
         "paragraphs": [
-          "A current-carrying conductor placed in a magnetic field experiences a force. Suspend a small aluminium rod horizontally between the poles of a strong horse-shoe magnet and pass current through it. The rod is displaced. Reverse the current and the displacement reverses. Reverse the magnetic field and the force reverses again.",
-          "The force is largest when the current is at right angles to the magnetic field. In that case, use Fleming's left-hand rule: stretch the thumb, forefinger and middle finger of your left hand mutually perpendicular. Point the first finger along the magnetic field and the second finger along the current; the thumb points along the force or motion of the conductor.",
-          "An electron entering a magnetic field at right angles also experiences a force. The current direction is taken opposite to the electron's motion. In the given case, the force is directed into the page.",
-          "Devices that use current-carrying conductors and magnetic fields include electric motors, electric generators, loudspeakers, microphones and measuring instruments."
+          "A current-carrying conductor placed in a magnetic field experiences a force. Suspend a small aluminium rod between the poles of a strong horseshoe magnet and pass current through it: the rod is displaced. Reverse the current and it moves the other way; reverse the magnetic field and it again reverses. So the force direction depends on both the current direction and the field direction.",
+          "The force is largest when the current is at right angles to the magnetic field. To find its direction, use Fleming's left-hand rule. Stretch the thumb, forefinger and middle finger of your left hand so they are mutually perpendicular. Point the forefinger along the magnetic field and the middle finger along the current; the thumb then points along the motion or force.",
+          "Devices that use current-carrying conductors and magnetic fields include electric motors, electric generators, loudspeakers, microphones and measuring instruments. For a moving electron, remember that conventional current is taken opposite to the electron's motion."
         ]
       },
       {
         "id": "sec-06",
-        "title": "Domestic electric circuits and safety",
+        "title": "Domestic Electric Circuits",
         "paragraphs": [
-          "In homes, electric power comes through mains, either by overhead poles or underground cables. The live wire usually has red insulation and is positive. The neutral wire has black insulation and is negative. In our country the potential difference between them is 220 V. The supply is AC at 220 V with a frequency of 50 Hz.",
-          "At the meter-board, the wires pass through an electricity meter and a main fuse. Through the main switch they connect to line wires. Often two circuits are used: a 15 A circuit for high-power appliances such as geysers and air coolers, and a 5 A circuit for bulbs and fans.",
-          "The earth wire has green insulation and is connected to a metal plate deep in the earth. It is a safety measure for appliances with metallic bodies. It provides a low-resistance path so that any leakage of current to the metallic body does not give the user a severe shock.",
-          "Appliances are connected in parallel across live and neutral so that each gets the same potential difference. Each appliance has its own switch. A fuse prevents damage due to overloading. The Joule heating in the fuse melts it and breaks the circuit.",
-          "Short-circuiting occurs when the live and neutral wires touch directly; the current increases abruptly. Overloading can also occur from an accidental hike in supply voltage or by connecting too many appliances to one socket."
-        ]
-      },
-      {
-        "id": "sec-07",
-        "title": "Magnetism in medicine",
-        "paragraphs": [
-          "Electric currents in the body, even weak ion currents along nerve cells, produce magnetic fields. These fields are very weak, about one-billionth of the earth's magnetic field. The heart and the brain are two main organs where the magnetic field produced is significant.",
-          "The magnetic field inside the body is used in Magnetic Resonance Imaging (MRI) to obtain images of different body parts. Analysis of these images helps in medical diagnosis."
+          "In a domestic supply, electric power comes through mains. The live wire usually has red insulation, and the neutral wire has black insulation; in India the potential difference between them is 220 V. The earth wire has green insulation and is connected to a metal plate deep in the earth. It gives a low-resistance path and keeps a metallic appliance body at earth potential, so a leakage does not give a severe shock.",
+          "A 15 A circuit is used for high-power appliances such as geysers and air coolers, while a 5 A circuit is used for bulbs and fans. Appliances are connected in parallel so each gets the same potential difference, and each has its own switch.",
+          "A fuse protects the circuit and appliances from overloading. If the live and neutral wires touch directly, the current increases abruptly; this is short-circuiting. The fuse's Joule heating melts it and breaks the circuit. Overloading can also happen from a sudden rise in supply voltage or from connecting too many appliances to one socket."
         ]
       }
     ],
     "glossary": [
       {
         "term": "magnetic field",
-        "definition": "The region around a magnet where its force can be detected."
+        "definition": "The region around a magnet or current-carrying conductor where its magnetic force can be detected."
       },
       {
         "term": "magnetic field line",
-        "definition": "A line that shows the path a hypothetical free north pole would tend to move along; it represents a magnetic field."
+        "definition": "A line that represents a magnetic field; its direction is the direction a north pole would move, and closer lines mean a stronger field."
       },
       {
         "term": "right-hand thumb rule",
-        "definition": "A rule for the direction of the field around a straight current-carrying wire: thumb along the current, curled fingers along the field lines."
-      },
-      {
-        "term": "Fleming's left-hand rule",
-        "definition": "A rule for the force on a current-carrying conductor: forefinger along the field, middle finger along the current, thumb along the force."
+        "definition": "A rule for the direction of the magnetic field around a straight current-carrying wire: thumb along the current, curled fingers along the field."
       },
       {
         "term": "solenoid",
-        "definition": "A cylindrical coil with many turns of wire; its field is like that of a bar magnet."
+        "definition": "A cylindrical coil of many turns of insulated copper wire."
       },
       {
         "term": "electromagnet",
-        "definition": "A soft iron core wrapped with a coil of insulated copper wire, which becomes magnetic when current flows."
+        "definition": "A soft iron core wrapped with a coil of insulated copper wire; it becomes magnetic when current flows."
+      },
+      {
+        "term": "Fleming's left-hand rule",
+        "definition": "A rule for the force direction on a current-carrying conductor: forefinger along the field, middle finger along the current, thumb along the force."
       },
       {
         "term": "live wire",
-        "definition": "The red-insulated domestic supply wire, called positive."
+        "definition": "The domestic supply wire usually with red insulation, at a potential different from the neutral wire."
       },
       {
         "term": "neutral wire",
-        "definition": "The black-insulated domestic supply wire, called negative."
+        "definition": "The domestic supply wire usually with black insulation; the potential difference between it and the live wire is 220 V in India."
       },
       {
         "term": "earth wire",
-        "definition": "The green-insulated safety wire connected to a metal plate deep in the earth."
+        "definition": "The green-insulated safety wire connected to the earth and to metallic appliance bodies."
       },
       {
         "term": "fuse",
-        "definition": "A safety device that melts and breaks the circuit when current becomes too high."
-      },
-      {
-        "term": "short circuit",
-        "definition": "A direct contact between live and neutral wires that makes current increase abruptly."
-      },
-      {
-        "term": "MRI",
-        "definition": "Magnetic Resonance Imaging, a technique that uses the body's magnetic field to make images for diagnosis."
+        "definition": "A safety device that melts and breaks the circuit when the current is too high."
       }
     ]
   },
@@ -434,10 +393,10 @@
       "section_id": "sec-01",
       "spec": {
         "paragraphs": [
-          "Hold a small compass near a straight copper wire. Before current flows, the needle rests in one direction. When you pass current through the wire, the needle deflects. This simple observation is the door into this chapter.",
-          "The deflection means that the electric current through the copper wire has produced a magnetic effect. Electricity and magnetism are linked. A current-carrying wire behaves like a magnet.",
-          "In 1820 Hans Christian Oersted accidentally found that a compass needle got deflected when an electric current passed through a metallic wire placed nearby. This showed that electricity and magnetism were related phenomena.",
-          "Oersted's name is used for the unit of magnetic field strength, the oersted."
+          "Bring a compass near a bar magnet and its needle turns. A compass needle is itself a small bar magnet: one end points roughly north and is called the north-seeking or north pole, and the other end points roughly south and is called the south-seeking or south pole. Like poles repel each other, and unlike poles attract each other.",
+          "The space around a magnet where its force can be detected is called a magnetic field. You can make the field visible by sprinkling iron filings around a magnet and tapping the board gently: the filings line up in a pattern. The lines along which they line up are magnetic field lines.",
+          "By convention, field lines leave the north pole and enter the south pole outside the magnet. Inside the magnet they run from the south pole to the north pole, so the lines form closed curves. The direction of the field at a point is the direction in which a north pole of a compass needle would move there.",
+          "The field is stronger where the field lines are crowded together, and weaker where they are spread out. No two field lines cross: if they did, a compass needle at the crossing would have to point in two directions at once, which is impossible."
         ]
       },
       "citations": [
@@ -449,53 +408,7 @@
         },
         {
           "claim_id": "claim-03"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
-    },
-    {
-      "id": "b-02",
-      "type": "check",
-      "section_id": "sec-01",
-      "difficulty": "easy",
-      "spec": {
-        "question": "A compass needle placed near a straight copper wire deflects when current is passed through the wire. What does this show?",
-        "format": "mcq",
-        "options": [
-          "The wire has become a permanent magnet.",
-          "The electric current has produced a magnetic effect.",
-          "The compass needle has lost its magnetism.",
-          "The current has stopped."
-        ],
-        "answer_index": 1,
-        "answer": "The electric current has produced a magnetic effect.",
-        "explanation": "The deflection of the compass needle shows that the current through the copper wire has produced a magnetic effect.",
-        "expected_understanding": "Link a current-carrying wire with a magnetic effect."
-      },
-      "citations": [
-        {
-          "claim_id": "claim-01"
         },
-        {
-          "claim_id": "claim-02"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
-    },
-    {
-      "id": "b-03",
-      "type": "text",
-      "section_id": "sec-02",
-      "spec": {
-        "paragraphs": [
-          "A compass needle is a small bar magnet. Its north-seeking end points approximately north and is called the north pole; its south-seeking end points approximately south and is called the south pole. Like poles repel, while unlike poles attract.",
-          "Bring a magnet near iron filings and the filings arrange in a pattern. The magnet exerts a force in the region around it. That region is said to have a magnetic field.",
-          "The lines along which the iron filings align are magnetic field lines. The direction of the magnetic field at a point is the direction in which a north pole of a compass needle moves there.",
-          "Field lines emerge from the north pole and merge at the south pole. Inside the magnet, they run from south pole to north pole, so field lines are closed curves.",
-          "The closeness of field lines shows strength: crowded lines mean a stronger field. No two field lines cross, because at a crossing a compass needle would have to point in two directions at once, which is impossible."
-        ]
-      },
-      "citations": [
         {
           "claim_id": "claim-04"
         },
@@ -507,165 +420,179 @@
         },
         {
           "claim_id": "claim-07"
-        },
-        {
-          "claim_id": "claim-08"
-        },
-        {
-          "claim_id": "claim-09"
-        },
-        {
-          "claim_id": "claim-10"
-        },
-        {
-          "claim_id": "claim-11"
         }
       ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
     },
     {
-      "id": "b-04",
+      "id": "b-02",
       "type": "diagram",
-      "section_id": "sec-02",
+      "section_id": "sec-01",
       "spec": {
-        "svg": "<svg viewBox='0 0 480 300' role='img' aria-label='Bar magnet with field lines emerging from the north pole and merging at the south pole'><rect x='200' y='120' width='80' height='60' fill='#F6F0CF' stroke='#1C1B18' stroke-width='2.5'/><text x='220' y='156' font-family='Bricolage Grotesque, Arial, sans-serif' font-size='22' font-weight='700' fill='#1C1B18' text-anchor='middle'>N</text><text x='260' y='156' font-family='Bricolage Grotesque, Arial, sans-serif' font-size='22' font-weight='700' fill='#1C1B18' text-anchor='middle'>S</text><path d='M 200 120 C 120 20, 360 20, 280 120' fill='none' stroke='#1C1B18' stroke-width='2.5'/><path d='M 200 180 C 120 280, 360 280, 280 180' fill='none' stroke='#1C1B18' stroke-width='2.5'/><polygon points='248,45 238,40 238,50' fill='#1F3A9E'/><polygon points='248,255 238,250 238,260' fill='#1F3A9E'/><text x='240' y='18' font-family='Caveat, Segoe Print, Bradley Hand, cursive' font-size='22' font-weight='700' fill='#1F3A9E' text-anchor='middle'>field lines</text></svg>",
-        "caption": "Field lines around a bar magnet. They leave the north pole and enter the south pole."
+        "svg": "<svg viewBox='0 0 420 240'><rect x='170' y='108' width='80' height='24' fill='#F6F0CF' stroke='#1C1B18' stroke-width='2.6'/><text x='185' y='125' font-family='Courier Prime, monospace' font-size='14' font-weight='700' fill='#1C1B18'>N</text><text x='232' y='125' font-family='Courier Prime, monospace' font-size='14' font-weight='700' fill='#1C1B18'>S</text><path d='M170 108 C140 50 280 50 250 108' fill='none' stroke='#1C1B18' stroke-width='2.6'/><polygon points='210,64.5 200,59.5 200,69.5' fill='#1C1B18'/><path d='M170 132 C140 190 280 190 250 132' fill='none' stroke='#1C1B18' stroke-width='2.6'/><polygon points='210,175.5 200,170.5 200,180.5' fill='#1C1B18'/><text x='20' y='30' font-family='Caveat, cursive' font-size='22' font-weight='700' fill='#1C1B18'>magnetic field lines</text></svg>",
+        "caption": "Field lines around a bar magnet. Outside the magnet they leave the north pole and enter the south pole; the lines are closer near the poles, where the field is stronger."
       },
       "citations": [
         {
-          "claim_id": "claim-07"
+          "claim_id": "claim-03"
         },
         {
-          "claim_id": "claim-09"
-        },
-        {
-          "claim_id": "claim-10"
+          "claim_id": "claim-05"
         }
       ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
     },
     {
-      "id": "b-05",
+      "id": "b-03",
       "type": "check",
-      "section_id": "sec-02",
+      "section_id": "sec-01",
       "difficulty": "easy",
       "spec": {
         "question": "Why does a compass needle get deflected when brought near a bar magnet?",
         "format": "mcq",
         "options": [
-          "The magnet's magnetic field exerts a force on the small magnet that is the compass needle.",
-          "The compass needle becomes electrically charged.",
-          "The bar magnet removes the needle's magnetism.",
-          "The air between them pushes the needle."
+          "The magnet pulls only the iron casing of the compass.",
+          "The compass needle is a small magnet, so its poles are pushed or pulled by the bar magnet's poles.",
+          "The magnet makes the air around it charged.",
+          "The needle is made of copper and carries a current."
         ],
-        "answer_index": 0,
-        "answer": "The magnet's magnetic field exerts a force on the small magnet that is the compass needle.",
-        "explanation": "A compass needle is a small bar magnet, so a nearby magnet's field exerts a force on it and turns it.",
-        "expected_understanding": "Explain compass deflection using the magnetic field of a magnet."
+        "answer_index": 1,
+        "answer": "The compass needle is a small magnet, so its poles are pushed or pulled by the bar magnet's poles.",
+        "explanation": "A compass needle is a small bar magnet. Its north and south poles interact with the magnet: like poles repel and unlike poles attract, so the needle turns.",
+        "expected_understanding": "Recognise that the compass needle itself is a magnet and that pole interactions cause the deflection."
       },
       "citations": [
         {
-          "claim_id": "claim-04"
+          "claim_id": "claim-01"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
+    },
+    {
+      "id": "b-04",
+      "type": "check",
+      "section_id": "sec-01",
+      "difficulty": "easy",
+      "spec": {
+        "question": "Which description matches the magnetic field-line pattern around a bar magnet?",
+        "format": "mcq",
+        "options": [
+          "Field lines start at the south pole and end at the north pole outside the magnet.",
+          "Field lines are closed curves that leave the north pole and enter the south pole outside the magnet.",
+          "Field lines are always straight and never curve.",
+          "Field lines cross one another near the poles."
+        ],
+        "answer_index": 1,
+        "answer": "Field lines are closed curves that leave the north pole and enter the south pole outside the magnet.",
+        "explanation": "Outside the magnet the lines go from north to south; inside they go from south to north. Together they form closed curves.",
+        "expected_understanding": "Describe the direction and closed shape of field lines around a bar magnet."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-03"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
+    },
+    {
+      "id": "b-05",
+      "type": "check",
+      "section_id": "sec-01",
+      "difficulty": "medium",
+      "spec": {
+        "question": "Which of these is NOT a property of magnetic field lines?",
+        "format": "mcq",
+        "options": [
+          "They are closed curves.",
+          "They are closer together where the field is stronger.",
+          "They may cross at the poles.",
+          "Their direction at a point is the direction a north pole would move."
+        ],
+        "answer_index": 2,
+        "answer": "They may cross at the poles.",
+        "explanation": "Field lines never cross. The other three statements are properties of field lines.",
+        "expected_understanding": "List the properties of magnetic field lines and identify a false property."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-03"
         },
+        {
+          "claim_id": "claim-05"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
+    },
+    {
+      "id": "b-06",
+      "type": "check",
+      "section_id": "sec-01",
+      "difficulty": "easy",
+      "spec": {
+        "question": "Why don't two magnetic field lines intersect each other?",
+        "format": "mcq",
+        "options": [
+          "Because the magnet would lose its field.",
+          "Because at the crossing a compass needle would have to point in two directions at once.",
+          "Because field lines are always straight.",
+          "Because the current would stop."
+        ],
+        "answer_index": 1,
+        "answer": "Because at the crossing a compass needle would have to point in two directions at once.",
+        "explanation": "The field direction at a point is the direction of the compass needle's north pole. Two crossing lines would mean two directions at the same point, which is impossible.",
+        "expected_understanding": "Explain the non-crossing property from the meaning of field direction."
+      },
+      "citations": [
         {
           "claim_id": "claim-06"
         }
       ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
     },
     {
-      "id": "b-06",
-      "type": "reveal",
+      "id": "b-07",
+      "type": "text",
       "section_id": "sec-02",
       "spec": {
-        "title": "How to draw magnetic field lines around a bar magnet",
-        "steps": [
-          {
-            "title": "Fix the paper and magnet",
-            "detail": "Fix a sheet of white paper on a drawing board and place a bar magnet in the centre. Mark the boundary of the magnet."
-          },
-          {
-            "title": "Start near the north pole",
-            "detail": "Place a small compass near the north pole of the magnet. The south pole of the needle points towards the north pole of the magnet, and the north pole of the compass is directed away from the magnet's north pole."
-          },
-          {
-            "title": "Mark and step forward",
-            "detail": "Mark the position of the two ends of the needle. Move the compass to a new position so that its south pole occupies the position previously occupied by its north pole."
-          },
-          {
-            "title": "Continue to the south pole",
-            "detail": "Proceed step by step until you reach the south pole of the magnet. Join the points marked on the paper by a smooth curve. This curve represents a field line."
-          },
-          {
-            "title": "Draw more lines",
-            "detail": "Repeat the procedure and draw as many lines as you can. You get a pattern of magnetic field lines around the magnet."
-          }
+        "paragraphs": [
+          "In 1820, Oersted noticed that a compass needle was deflected when a current passed through a metallic wire nearby. This showed that electricity and magnetism are linked. A current-carrying wire behaves like a magnet.",
+          "For a straight wire, the magnetic field lines are concentric circles centred on the wire. If you reverse the current, the field direction reverses. If you increase the current, the compass deflection increases, so the field at a given point is stronger. If you move the compass farther from the wire, the deflection decreases, so the field is weaker.",
+          "The circles become larger as you move away from the wire. The pattern depends on the shape of the conductor, so bending the wire changes the field pattern."
         ]
       },
       "citations": [
-        {
-          "claim_id": "claim-07"
-        },
         {
           "claim_id": "claim-08"
         },
         {
           "claim_id": "claim-09"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
-    },
-    {
-      "id": "b-07",
-      "type": "check",
-      "section_id": "sec-02",
-      "difficulty": "easy",
-      "spec": {
-        "question": "Which of the following is a property of magnetic field lines?",
-        "format": "mcq",
-        "options": [
-          "They emerge from the south pole and merge at the north pole outside the magnet.",
-          "They are closed curves and do not cross one another.",
-          "They cross at the poles.",
-          "They exist only inside the magnet."
-        ],
-        "answer_index": 1,
-        "answer": "They are closed curves and do not cross one another.",
-        "explanation": "Field lines emerge from the north pole and merge at the south pole; inside the magnet they run from south to north, so they form closed curves. No two field lines cross.",
-        "expected_understanding": "List the properties of magnetic field lines."
-      },
-      "citations": [
+        },
         {
-          "claim_id": "claim-09"
+          "claim_id": "claim-10"
         },
         {
           "claim_id": "claim-11"
+        },
+        {
+          "claim_id": "claim-12"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
     },
     {
       "id": "b-08",
-      "type": "check",
+      "type": "diagram",
       "section_id": "sec-02",
-      "difficulty": "medium",
       "spec": {
-        "question": "Why don't two magnetic field lines intersect each other?",
-        "format": "mcq",
-        "options": [
-          "Because at the point of intersection the compass needle would point towards two directions, which is not possible.",
-          "Because magnetic field lines are always straight.",
-          "Because the field is zero everywhere.",
-          "Because iron filings cannot cross."
-        ],
-        "answer_index": 0,
-        "answer": "Because at the point of intersection the compass needle would point towards two directions, which is not possible.",
-        "explanation": "At a crossing, the field would have two directions at the same point, so a compass needle would have to point in two directions at once.",
-        "expected_understanding": "Give the reason field lines cannot cross."
+        "svg": "<svg viewBox='0 0 360 260'><circle cx='180' cy='130' r='120' fill='none' stroke='#1C1B18' stroke-width='2'/><circle cx='180' cy='130' r='90' fill='none' stroke='#1C1B18' stroke-width='2'/><circle cx='180' cy='130' r='60' fill='none' stroke='#1C1B18' stroke-width='2'/><circle cx='180' cy='130' r='30' fill='none' stroke='#1C1B18' stroke-width='2'/><circle cx='180' cy='130' r='6' fill='#1C1B18'/><polygon points='180,10 186,15 186,5' fill='#1F3A9E'/><polygon points='180,40 186,45 186,35' fill='#1F3A9E'/><polygon points='180,70 186,75 186,65' fill='#1F3A9E'/><polygon points='180,100 186,105 186,95' fill='#1F3A9E'/><text x='195' y='128' font-family='Caveat, cursive' font-size='22' font-weight='700' fill='#1C1B18'>I</text></svg>",
+        "caption": "Concentric circles show the magnetic field lines around a straight wire seen end-on. The dot is the wire with current coming out of the page; the arrows show the field direction."
       },
       "citations": [
         {
-          "claim_id": "claim-11"
+          "claim_id": "claim-09"
+        },
+        {
+          "claim_id": "claim-10"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
@@ -674,59 +601,6 @@
       "id": "b-09",
       "type": "check",
       "section_id": "sec-02",
-      "difficulty": "easy",
-      "spec": {
-        "question": "Which two methods can produce a magnetic field?",
-        "format": "mcq",
-        "options": [
-          "By a permanent magnet and by an electric current.",
-          "By heating a wire and by cooling a magnet.",
-          "By a fuse and by an earth wire.",
-          "By a neutral wire and by a live wire."
-        ],
-        "answer_index": 0,
-        "answer": "By a permanent magnet and by an electric current.",
-        "explanation": "A magnet has a magnetic field around it, and a current-carrying conductor also produces a magnetic field.",
-        "expected_understanding": "Name two ways of producing magnetic fields."
-      },
-      "citations": [
-        {
-          "claim_id": "claim-01"
-        },
-        {
-          "claim_id": "claim-06"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
-    },
-    {
-      "id": "b-10",
-      "type": "text",
-      "section_id": "sec-03",
-      "spec": {
-        "paragraphs": [
-          "Pass current through a long straight copper wire. Sprinkle iron filings on a cardboard through which the wire passes. The filings form concentric circles around the wire. These circles are the magnetic field lines.",
-          "If you reverse the current, the direction of the field lines reverses. If you increase the current, the compass deflection increases, so the field is stronger. If you move the compass farther from the wire, the deflection decreases, so the field is weaker.",
-          "The field lines around a straight current-carrying wire are concentric circles centred on the wire."
-        ]
-      },
-      "citations": [
-        {
-          "claim_id": "claim-12"
-        },
-        {
-          "claim_id": "claim-13"
-        },
-        {
-          "claim_id": "claim-14"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
-    },
-    {
-      "id": "b-11",
-      "type": "check",
-      "section_id": "sec-03",
       "difficulty": "easy",
       "spec": {
         "question": "Which of the following correctly describes the magnetic field near a long straight wire?",
@@ -739,191 +613,178 @@
         ],
         "answer_index": 3,
         "answer": "The field consists of concentric circles centred on the wire.",
-        "explanation": "Iron filings around a straight current-carrying wire arrange themselves in concentric circles centred on the wire.",
-        "expected_understanding": "Recognise the shape of the field around a straight current-carrying wire."
+        "explanation": "Around a straight current-carrying wire, the field lines are concentric circles.",
+        "expected_understanding": "Recall the shape of the field around a straight current-carrying wire."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-09"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
+    },
+    {
+      "id": "b-10",
+      "type": "check",
+      "section_id": "sec-02",
+      "difficulty": "easy",
+      "spec": {
+        "question": "Which two methods can produce a magnetic field?",
+        "format": "mcq",
+        "options": [
+          "A permanent magnet and an electric current",
+          "A glass rod and a wooden stick",
+          "A charged capacitor and a resistor",
+          "A fuse and an earth wire"
+        ],
+        "answer_index": 0,
+        "answer": "A permanent magnet and an electric current",
+        "explanation": "A bar magnet has a magnetic field, and a current-carrying wire also produces a magnetic field.",
+        "expected_understanding": "Identify two sources of magnetic fields described in the chapter."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-36"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
+    },
+    {
+      "id": "b-11",
+      "type": "text",
+      "section_id": "sec-03",
+      "spec": {
+        "paragraphs": [
+          "The right-hand thumb rule is a quick way to find the field direction. Hold the current-carrying straight conductor in your right hand with your thumb pointing along the current. Your curled fingers then show the direction of the magnetic field lines.",
+          "The same rule is also called Maxwell's corkscrew rule: if a corkscrew is driven in the direction of the current, its rotation gives the field direction. When the current is horizontal from east to west, the field in a perpendicular plane is clockwise seen from the east end and anticlockwise seen from the west end."
+        ]
       },
       "citations": [
         {
           "claim_id": "claim-13"
+        },
+        {
+          "claim_id": "claim-14"
+        },
+        {
+          "claim_id": "claim-15"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
     },
     {
       "id": "b-12",
-      "type": "reveal",
-      "section_id": "sec-03",
-      "spec": {
-        "title": "Using the right-hand thumb rule",
-        "steps": [
-          {
-            "title": "Hold the conductor",
-            "detail": "Imagine holding the current-carrying straight conductor in your right hand."
-          },
-          {
-            "title": "Point the thumb",
-            "detail": "Point your thumb towards the direction of the current."
-          },
-          {
-            "title": "Curl the fingers",
-            "detail": "Your fingers wrap around the conductor in the direction of the field lines of the magnetic field."
-          },
-          {
-            "title": "Remember the other name",
-            "detail": "This rule is also called Maxwell's corkscrew rule."
-          }
-        ]
-      },
-      "citations": [
-        {
-          "claim_id": "claim-15"
-        },
-        {
-          "claim_id": "claim-16"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
-    },
-    {
-      "id": "b-13",
       "type": "worked_example",
       "section_id": "sec-03",
       "spec": {
         "problem": "A current through a horizontal power line flows in east to west direction. What is the direction of magnetic field at a point directly below it and at a point directly above it?",
         "steps": [
           {
-            "title": "Identify the current direction",
-            "detail": "The current is in the east-west direction."
+            "title": "Note the current direction",
+            "detail": "The current in the horizontal power line is from east to west."
           },
           {
             "title": "Apply the right-hand thumb rule",
-            "detail": "Point the thumb of the right hand along the current; the fingers curl around the wire in the direction of the magnetic field."
+            "detail": "Hold the wire in your right hand with the thumb pointing west, along the current. Your fingers curl around the wire in the direction of the magnetic field."
           },
           {
-            "title": "View from the east end",
-            "detail": "Viewed from the east end, the magnetic field at any point below or above the wire turns clockwise in a plane perpendicular to the wire."
-          },
-          {
-            "title": "View from the west end",
-            "detail": "Viewed from the west end, the same field turns anti-clockwise."
+            "title": "View from each end",
+            "detail": "Looking from the east end, the field turns clockwise in a plane perpendicular to the wire. Looking from the west end, it turns anticlockwise."
           }
         ],
-        "answer": "The magnetic field at any point below or above the wire turns clockwise when viewed from the east end, and anti-clockwise when viewed from the west end."
+        "answer": "At any point below or above the wire, the magnetic field turns clockwise in a plane perpendicular to the wire when viewed from the east end, and anticlockwise when viewed from the west end."
       },
       "citations": [
         {
-          "claim_id": "claim-17"
+          "claim_id": "claim-15"
+        },
+        {
+          "claim_id": "claim-13"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
     },
     {
-      "id": "b-14",
-      "type": "diagram",
+      "id": "b-13",
+      "type": "reveal",
       "section_id": "sec-03",
       "spec": {
-        "svg": "<svg viewBox='0 0 360 360' role='img' aria-label='Cross-section of a straight wire with current out of the page and concentric circular magnetic field lines'><circle cx='180' cy='180' r='6' fill='#1C1B18'/><text x='180' y='210' font-family='Bricolage Grotesque, Arial, sans-serif' font-size='16' font-weight='700' fill='#1C1B18' text-anchor='middle'>wire</text><circle cx='180' cy='180' r='40' fill='none' stroke='#1C1B18' stroke-width='2.5'/><circle cx='180' cy='180' r='80' fill='none' stroke='#1C1B18' stroke-width='2.5'/><circle cx='180' cy='180' r='120' fill='none' stroke='#1C1B18' stroke-width='2.5'/><circle cx='180' cy='180' r='160' fill='none' stroke='#1C1B18' stroke-width='2.5'/><polygon points='172,140 182,135 182,145' fill='#1F3A9E'/><polygon points='172,100 182,95 182,105' fill='#1F3A9E'/><polygon points='172,60 182,55 182,65' fill='#1F3A9E'/><polygon points='172,20 182,15 182,25' fill='#1F3A9E'/><text x='180' y='330' font-family='Caveat, Segoe Print, Bradley Hand, cursive' font-size='22' font-weight='700' fill='#1F3A9E' text-anchor='middle'>current out of page</text></svg>",
-        "caption": "Concentric circular field lines around a straight wire whose current comes out of the page. The arrows show the field direction."
+        "title": "Using the right-hand thumb rule",
+        "steps": [
+          {
+            "title": "Hold the wire",
+            "detail": "Hold the current-carrying straight conductor in your right hand."
+          },
+          {
+            "title": "Point the thumb",
+            "detail": "Point your thumb in the direction of the current."
+          },
+          {
+            "title": "Curl the fingers",
+            "detail": "Your fingers wrap around the conductor in the direction of the magnetic field lines."
+          }
+        ]
       },
       "citations": [
         {
           "claim_id": "claim-13"
         },
         {
-          "claim_id": "claim-15"
+          "claim_id": "claim-14"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
+    },
+    {
+      "id": "b-14",
+      "type": "check",
+      "section_id": "sec-03",
+      "difficulty": "easy",
+      "spec": {
+        "question": "Which rule gives the direction of the magnetic field produced around a straight current-carrying conductor?",
+        "format": "mcq",
+        "options": [
+          "Fleming's left-hand rule",
+          "Right-hand thumb rule",
+          "Fleming's right-hand rule",
+          "None of these"
+        ],
+        "answer_index": 1,
+        "answer": "Right-hand thumb rule",
+        "explanation": "The right-hand thumb rule uses the thumb along the current and curled fingers along the field lines.",
+        "expected_understanding": "Match the right-hand thumb rule to the field around a straight conductor."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-13"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
     },
     {
       "id": "b-15",
-      "type": "check",
-      "section_id": "sec-03",
-      "difficulty": "medium",
-      "spec": {
-        "question": "If the current in a straight wire is reversed, what happens to the magnetic field lines around it?",
-        "format": "mcq",
-        "options": [
-          "Their direction reverses.",
-          "They disappear.",
-          "They become straight lines parallel to the wire.",
-          "They become stronger but keep the same direction."
-        ],
-        "answer_index": 0,
-        "answer": "Their direction reverses.",
-        "explanation": "Reversing the current reverses the direction of the magnetic field produced by the current.",
-        "expected_understanding": "Connect current direction with field direction."
-      },
-      "citations": [
-        {
-          "claim_id": "claim-12"
-        },
-        {
-          "claim_id": "claim-15"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
-    },
-    {
-      "id": "b-16",
       "type": "text",
       "section_id": "sec-04",
       "spec": {
         "paragraphs": [
-          "Bend the straight wire into a circular loop. At every point of the loop, the field lines are circles around the wire. As you move away from the wire, these circles become larger. At the centre of the loop, the arcs of these large circles appear as straight lines. Every section of the wire adds its field in the same direction inside the loop.",
-          "If the coil has n turns, the field is n times as large as that of a single turn, because each turn carries current in the same direction and the fields add up."
+          "Bend a straight current-carrying wire into a circular loop. At every point of the loop the field circles become larger as you move away. At the centre of the loop, the arcs of these large circles look like straight lines. Every section of the loop adds to the field in the same direction inside the loop.",
+          "If the coil has n turns, the field is n times as large as that of a single turn, because each turn carries current in the same direction and the fields add. A solenoid is a coil of many circular turns of insulated copper wire wound in the shape of a cylinder. Inside a long solenoid the field lines are parallel straight lines, so the field is the same at all points there.",
+          "The field of a current-carrying solenoid is similar to that of a bar magnet: one end behaves as a north pole and the other as a south pole. Placing a soft iron piece inside the coil magnetises it, making an electromagnet. An electromagnet is a soft iron core wrapped with a coil of insulated copper wire."
         ]
       },
       "citations": [
+        {
+          "claim_id": "claim-16"
+        },
+        {
+          "claim_id": "claim-17"
+        },
         {
           "claim_id": "claim-18"
         },
         {
           "claim_id": "claim-19"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
-    },
-    {
-      "id": "b-17",
-      "type": "check",
-      "section_id": "sec-04",
-      "difficulty": "medium",
-      "spec": {
-        "question": "A circular loop of wire lies in the plane of a table. The current in the loop is clockwise when viewed from above. Using the right-hand rule, what is the direction of the magnetic field inside the loop?",
-        "format": "mcq",
-        "options": [
-          "Into the table.",
-          "Out of the table.",
-          "Along the table towards north.",
-          "The field inside is zero."
-        ],
-        "answer_index": 0,
-        "answer": "Into the table.",
-        "explanation": "Curl the fingers of the right hand in the clockwise direction of the current; the thumb points into the table. Outside the loop the field lines return in the opposite direction.",
-        "expected_understanding": "Use the right-hand rule for a circular loop."
-      },
-      "citations": [
-        {
-          "claim_id": "claim-15"
         },
-        {
-          "claim_id": "claim-18"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
-    },
-    {
-      "id": "b-18",
-      "type": "text",
-      "section_id": "sec-04",
-      "spec": {
-        "paragraphs": [
-          "A solenoid is a coil with many circular turns wound in the shape of a cylinder. Its field lines are similar to those of a bar magnet. Inside the solenoid the field lines are straight and the field is uniform. One end acts as a north pole and the other as a south pole.",
-          "An electromagnet is made of a soft iron core wrapped with a coil of insulated copper wire. A current-carrying solenoid can magnetise a steel rod placed inside it."
-        ]
-      },
-      "citations": [
         {
           "claim_id": "claim-20"
         },
@@ -934,27 +795,97 @@
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
     },
     {
+      "id": "b-16",
+      "type": "diagram",
+      "section_id": "sec-04",
+      "spec": {
+        "svg": "<svg viewBox='0 0 440 240'><circle cx='110' cy='120' r='45' fill='none' stroke='#1C1B18' stroke-width='2.6'/><polygon points='130,75 120,70 120,80' fill='#1F3A9E'/><line x1='105' y1='115' x2='115' y2='125' stroke='#1F3A9E' stroke-width='3'/><line x1='115' y1='115' x2='105' y2='125' stroke='#1F3A9E' stroke-width='3'/><circle cx='170' cy='120' r='4' fill='#1F3A9E'/><text x='40' y='200' font-family='Caveat, cursive' font-size='20' font-weight='700' fill='#1C1B18'>clockwise current loop</text><rect x='250' y='90' width='140' height='60' fill='none' stroke='#1C1B18' stroke-width='2.6'/><line x1='270' y1='90' x2='270' y2='150' stroke='#5A5748' stroke-width='2'/><line x1='290' y1='90' x2='290' y2='150' stroke='#5A5748' stroke-width='2'/><line x1='310' y1='90' x2='310' y2='150' stroke='#5A5748' stroke-width='2'/><line x1='330' y1='90' x2='330' y2='150' stroke='#5A5748' stroke-width='2'/><line x1='350' y1='90' x2='350' y2='150' stroke='#5A5748' stroke-width='2'/><line x1='370' y1='90' x2='370' y2='150' stroke='#5A5748' stroke-width='2'/><line x1='255' y1='105' x2='385' y2='105' stroke='#1F3A9E' stroke-width='3'/><polygon points='385,105 375,100 375,110' fill='#1F3A9E'/><line x1='255' y1='120' x2='385' y2='120' stroke='#1F3A9E' stroke-width='3'/><polygon points='385,120 375,115 375,125' fill='#1F3A9E'/><line x1='255' y1='135' x2='385' y2='135' stroke='#1F3A9E' stroke-width='3'/><polygon points='385,135 375,130 375,140' fill='#1F3A9E'/><text x='295' y='180' font-family='Caveat, cursive' font-size='22' font-weight='700' fill='#1C1B18'>solenoid</text></svg>",
+        "caption": "Left: a clockwise current loop. Inside the loop the field is into the page (cross); outside it returns out of the page (dot). Right: inside a solenoid the field lines are parallel straight lines, so the field is uniform there."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-16"
+        },
+        {
+          "claim_id": "claim-18"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
+    },
+    {
+      "id": "b-17",
+      "type": "check",
+      "section_id": "sec-04",
+      "difficulty": "medium",
+      "spec": {
+        "question": "A circular loop of wire lies in the plane of the table. The current passes through the loop clockwise. Applying the right-hand rule, what is the direction of the magnetic field inside and outside the loop?",
+        "format": "mcq",
+        "options": [
+          "Inside: into the table; outside: out of the table.",
+          "Inside: out of the table; outside: into the table.",
+          "Both inside and outside: into the table.",
+          "Both inside and outside: out of the table."
+        ],
+        "answer_index": 0,
+        "answer": "Inside: into the table; outside: out of the table.",
+        "explanation": "For clockwise current, the right-hand rule gives the field into the table inside the loop. The field lines are closed, so outside the loop they return in the opposite direction, out of the table.",
+        "expected_understanding": "Apply the right-hand rule to a circular loop and use the closed-loop nature of field lines."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-16"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
+    },
+    {
+      "id": "b-18",
+      "type": "check",
+      "section_id": "sec-04",
+      "difficulty": "easy",
+      "spec": {
+        "question": "In a region where the magnetic field is uniform, how should the field lines be drawn?",
+        "format": "mcq",
+        "options": [
+          "Parallel and equally spaced.",
+          "Converging to a point.",
+          "Crossing one another.",
+          "Randomly scattered."
+        ],
+        "answer_index": 0,
+        "answer": "Parallel and equally spaced.",
+        "explanation": "Uniform field means the same strength and direction everywhere, so the lines are parallel and equally spaced. This is like the inside of a long solenoid.",
+        "expected_understanding": "Represent a uniform magnetic field by parallel equally spaced lines."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-18"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
+    },
+    {
       "id": "b-19",
       "type": "check",
       "section_id": "sec-04",
       "difficulty": "easy",
       "spec": {
-        "question": "The magnetic field inside a long straight solenoid-carrying current",
+        "question": "The magnetic field inside a long straight solenoid-carrying current is",
         "format": "mcq",
         "options": [
-          "is zero.",
+          "zero.",
           "decreases as we move towards its end.",
           "increases as we move towards its end.",
-          "is the same at all points."
+          "the same at all points."
         ],
         "answer_index": 3,
-        "answer": "is the same at all points.",
-        "explanation": "Inside a long current-carrying solenoid the field lines are straight and the field is uniform, so it is the same at all points inside.",
-        "expected_understanding": "Know that the field inside a long solenoid is uniform."
+        "answer": "the same at all points.",
+        "explanation": "Inside a long solenoid the field lines are parallel straight lines, so the field is the same at all points inside.",
+        "expected_understanding": "Recall that the field inside a long solenoid is uniform."
       },
       "citations": [
         {
-          "claim_id": "claim-20"
+          "claim_id": "claim-18"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
@@ -965,25 +896,20 @@
       "section_id": "sec-04",
       "difficulty": "easy",
       "spec": {
-        "question": "The magnetic field in a given region is uniform. How is it represented by field lines?",
+        "question": "The field at the centre of a long circular coil carrying current will be parallel straight lines. True or false?",
         "format": "mcq",
         "options": [
-          "By parallel straight lines equally spaced.",
-          "By concentric circles.",
-          "By radial lines from one point.",
-          "By lines that cross one another."
+          "True",
+          "False"
         ],
         "answer_index": 0,
-        "answer": "By parallel straight lines equally spaced.",
-        "explanation": "A uniform field has the same strength and direction everywhere, so its field lines are parallel and equally spaced straight lines.",
-        "expected_understanding": "Represent a uniform magnetic field by field lines."
+        "answer": "True",
+        "explanation": "At the centre of a long circular coil, the arcs of the field circles appear as parallel straight lines.",
+        "expected_understanding": "Confirm the shape of field lines at the centre of a long circular coil."
       },
       "citations": [
         {
-          "claim_id": "claim-10"
-        },
-        {
-          "claim_id": "claim-20"
+          "claim_id": "claim-34"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
@@ -994,8 +920,11 @@
       "section_id": "sec-05",
       "spec": {
         "paragraphs": [
-          "A current-carrying conductor placed in a magnetic field experiences a force. Suspend a small aluminium rod horizontally between the poles of a strong horse-shoe magnet and pass current through it. The rod is displaced. Reverse the current and the displacement reverses. Reverse the magnetic field and the force reverses again.",
-          "The force is largest when the current is at right angles to the magnetic field. Devices that use current-carrying conductors and magnetic fields include electric motors, electric generators, loudspeakers, microphones and measuring instruments."
+          "A current-carrying conductor placed in a magnetic field experiences a force. Suspend a small aluminium rod between the poles of a strong horseshoe magnet and pass current through it: the rod is displaced. Reverse the current and it moves the other way; reverse the magnetic field and it again reverses. So the force direction depends on both the current direction and the field direction.",
+          "The force is largest when the current is at right angles to the magnetic field. To find its direction, use Fleming's left-hand rule. Stretch the thumb, forefinger and middle finger of your left hand so they are mutually perpendicular. Point the forefinger along the magnetic field and the middle finger along the current; the thumb then points along the motion or force.",
+          "Devices that use current-carrying conductors and magnetic fields include electric motors, electric generators, loudspeakers, microphones and measuring instruments. For a moving electron, remember that conventional current is taken opposite to the electron's motion.",
+          "An electric motor converts electrical energy into mechanical energy. In a simple motor a rectangular coil ABCD of insulated wire sits between the poles of a magnet, and the two ends of the coil are joined to the two halves of a split ring (commutator) that press against brushes. When current passes through the coil, its two sides carry current in opposite directions. In the magnetic field each side feels a force; because the currents are opposite, the forces are opposite too - one side is pushed up and the other down - and the pair turns the coil about its axis.",
+          "After half a revolution the split ring reverses the connections, so the current in each side reverses. The forces swap and the coil keeps turning in the same direction instead of stopping. Fleming's left-hand rule gives the force on each side, and the pair of forces gives the turning effect. A commercial motor uses many turns of wire on a soft iron core and an electromagnet in place of the permanent magnet, which makes the field stronger."
         ]
       },
       "citations": [
@@ -1006,79 +935,71 @@
           "claim_id": "claim-23"
         },
         {
-          "claim_id": "claim-26"
+          "claim_id": "claim-24"
+        },
+        {
+          "claim_id": "claim-25"
+        },
+        {
+          "claim_id": "claim-37"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     },
     {
       "id": "b-22",
-      "type": "reveal",
+      "type": "worked_example",
       "section_id": "sec-05",
       "spec": {
-        "title": "Using Fleming's left-hand rule",
+        "problem": "An electron enters a magnetic field at right angles to it. The electron moves towards the north, and the magnetic field points towards the east. In which direction is the force on the electron?",
         "steps": [
           {
-            "title": "Stretch the fingers",
-            "detail": "Stretch the thumb, forefinger and middle finger of your left hand so that they are mutually perpendicular."
+            "title": "Find the conventional current direction",
+            "detail": "The electron moves north. Conventional current is taken opposite to electron motion, so the current direction is south."
           },
           {
-            "title": "Point the first finger",
-            "detail": "Point the first finger in the direction of the magnetic field."
+            "title": "Apply Fleming's left-hand rule",
+            "detail": "Point the forefinger east, along the magnetic field. Point the middle finger south, along the conventional current. The thumb then points upward."
           },
           {
-            "title": "Point the second finger",
-            "detail": "Point the second finger in the direction of the current."
-          },
-          {
-            "title": "Read the thumb",
-            "detail": "The thumb then points in the direction of motion or the force acting on the conductor."
+            "title": "Check the force direction",
+            "detail": "The force is perpendicular to both the field and the current. For these directions it is upward."
           }
-        ]
+        ],
+        "answer": "Upward."
       },
       "citations": [
         {
           "claim_id": "claim-24"
+        },
+        {
+          "claim_id": "claim-37"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     },
     {
       "id": "b-23",
-      "type": "worked_example",
+      "type": "check",
       "section_id": "sec-05",
+      "difficulty": "medium",
       "spec": {
-        "problem": "In Activity 12.7, a small aluminium rod AB is suspended horizontally from a stand. A strong horse-shoe magnet is placed so that its north pole is vertically below and its south pole is vertically above the rod. A current is passed through the rod from end B to end A, and the rod is displaced towards the left. Explain why the rod is displaced, and state what is observed if the direction of the current through the rod is reversed.",
-        "steps": [
-          {
-            "title": "Note the direction of the magnetic field",
-            "detail": "The north pole of the magnet is vertically below the rod and the south pole is vertically above it, so the magnetic field between the poles is directed upwards."
-          },
-          {
-            "title": "Note the direction of the current",
-            "detail": "The current is passed through the rod from end B to end A."
-          },
-          {
-            "title": "Apply the force rule",
-            "detail": "A current-carrying conductor placed in a magnetic field experiences a force. The force is perpendicular to both the direction of the current and the direction of the magnetic field, so we use Fleming's left-hand rule to find its direction."
-          },
-          {
-            "title": "Read the direction with Fleming's left-hand rule",
-            "detail": "Point the first finger along the magnetic field (upwards) and the second finger along the current (from B to A). The thumb then gives the direction of the force on the rod, which is why the rod is displaced towards the left."
-          },
-          {
-            "title": "Reverse the current",
-            "detail": "The direction of the force is reversed when the direction of current through the conductor is reversed. So the displacement is now towards the right. (The force is largest when the current is at right angles to the magnetic field, as it is here.)"
-          }
+        "question": "Which property of a proton can change while it moves freely in a magnetic field? There may be more than one correct answer.",
+        "format": "mcq",
+        "options": [
+          "Mass and speed",
+          "Velocity and momentum",
+          "Mass and velocity",
+          "Speed and momentum"
         ],
-        "answer": "The rod is displaced towards the left because the current-carrying rod experiences a force in the magnetic field, with direction given by Fleming's left-hand rule. Reversing the current reverses the direction of the force, so the rod is then displaced towards the right."
+        "answer_index": 1,
+        "answer": "Velocity and momentum",
+        "explanation": "The magnetic force changes the direction of motion, so velocity and momentum change. Mass does not change.",
+        "expected_understanding": "Separate quantities that change with direction from those that do not when a charged particle moves in a magnetic field."
       },
       "citations": [
         {
           "claim_id": "claim-22"
-        },
-        {
-          "claim_id": "claim-23"
         },
         {
           "claim_id": "claim-24"
@@ -1092,22 +1013,25 @@
       "section_id": "sec-05",
       "difficulty": "medium",
       "spec": {
-        "question": "In Activity 12.7, a small aluminium rod AB is suspended between the poles of a strong horse-shoe magnet and a current is passed through it. The rod gets displaced. What does this show?",
+        "question": "In Activity 12.7, the rod AB is displaced. Which change is shown by the chapter to reverse the direction of displacement?",
         "format": "mcq",
         "options": [
-          "A current-carrying conductor placed in a magnetic field experiences a force.",
-          "The aluminium rod has become a permanent magnet.",
-          "The horse-shoe magnet has lost its magnetism.",
-          "The current in the rod has stopped."
+          "Increasing the current",
+          "Reversing the current",
+          "Using a stronger horseshoe magnet",
+          "Increasing the length of the rod"
         ],
-        "answer_index": 0,
-        "answer": "A current-carrying conductor placed in a magnetic field experiences a force.",
-        "explanation": "The displacement of the rod suggests that a force is exerted on the current-carrying aluminium rod when it is placed in a magnetic field.",
-        "expected_understanding": "State what the displacement of the rod in Activity 12.7 shows."
+        "answer_index": 1,
+        "answer": "Reversing the current",
+        "explanation": "The chapter shows that reversing the current reverses the force, and reversing the magnetic field also reverses it. It does not give a size rule for changing the rod length.",
+        "expected_understanding": "Use the direction dependence shown in Activity 12.7 without inventing a magnitude rule the chapter does not state."
       },
       "citations": [
         {
           "claim_id": "claim-22"
+        },
+        {
+          "claim_id": "claim-23"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
@@ -1116,35 +1040,9 @@
       "id": "b-25",
       "type": "check",
       "section_id": "sec-05",
-      "difficulty": "medium",
+      "difficulty": "hard",
       "spec": {
-        "question": "In Activity 12.7, the direction of current through the rod AB is reversed. What is observed?",
-        "format": "mcq",
-        "options": [
-          "The rod is now displaced in the opposite direction.",
-          "The rod is displaced in the same direction as before.",
-          "The rod is not displaced at all.",
-          "The rod becomes a magnet and stays still."
-        ],
-        "answer_index": 0,
-        "answer": "The rod is now displaced in the opposite direction.",
-        "explanation": "The direction of the force is reversed when the direction of current through the conductor is reversed. Changing the direction of the magnetic field by interchanging the poles also reverses the force.",
-        "expected_understanding": "Relate the direction of the force on a current-carrying rod to the direction of the current and of the magnetic field."
-      },
-      "citations": [
-        {
-          "claim_id": "claim-22"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
-    },
-    {
-      "id": "b-26",
-      "type": "check",
-      "section_id": "sec-05",
-      "difficulty": "medium",
-      "spec": {
-        "question": "A positively-charged particle (alpha-particle) projected towards west is deflected towards north by a magnetic field. What is the direction of the magnetic field?",
+        "question": "A positively charged alpha-particle projected towards west is deflected towards north by a magnetic field. What is the direction of the magnetic field?",
         "format": "mcq",
         "options": [
           "Towards south",
@@ -1154,8 +1052,8 @@
         ],
         "answer_index": 3,
         "answer": "Upward",
-        "explanation": "Use Fleming's left-hand rule. The current is towards west and the force is towards north; the magnetic field must be upward.",
-        "expected_understanding": "Apply Fleming's left-hand rule to a positively charged particle."
+        "explanation": "The current is west. The force is north. By Fleming's left-hand rule, the magnetic field must point upward.",
+        "expected_understanding": "Apply Fleming's left-hand rule to a positively charged particle moving in a magnetic field."
       },
       "citations": [
         {
@@ -1165,7 +1063,7 @@
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     },
     {
-      "id": "b-27",
+      "id": "b-26",
       "type": "check",
       "section_id": "sec-05",
       "difficulty": "easy",
@@ -1173,15 +1071,15 @@
         "question": "When is the force experienced by a current-carrying conductor placed in a magnetic field largest?",
         "format": "mcq",
         "options": [
-          "When the current is parallel to the magnetic field.",
-          "When the current is at right angles to the magnetic field.",
-          "When the current is zero.",
-          "When the conductor is outside the field."
+          "When the current is parallel to the magnetic field",
+          "When the current is at right angles to the magnetic field",
+          "When the current is zero",
+          "When the magnetic field is zero"
         ],
         "answer_index": 1,
-        "answer": "When the current is at right angles to the magnetic field.",
-        "explanation": "The displacement of the rod is largest when the direction of current is at right angles to the direction of the magnetic field.",
-        "expected_understanding": "State the condition for the largest magnetic force on a conductor."
+        "answer": "When the current is at right angles to the magnetic field",
+        "explanation": "The displacement of the rod is largest when the current is at right angles to the magnetic field.",
+        "expected_understanding": "Recall the condition for maximum magnetic force on a conductor."
       },
       "citations": [
         {
@@ -1191,77 +1089,75 @@
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     },
     {
-      "id": "b-28",
+      "id": "b-27",
       "type": "check",
       "section_id": "sec-05",
       "difficulty": "hard",
       "spec": {
-        "question": "An electron beam moves horizontally from the back wall towards the front wall of a chamber. It is deflected by a strong magnetic field to your right side. What is the direction of the magnetic field?",
+        "question": "You are sitting in a chamber with your back to one wall. An electron beam moves horizontally from the back wall towards the front wall and is deflected by a strong magnetic field to your right side. What is the direction of the magnetic field?",
         "format": "mcq",
         "options": [
-          "Upward",
+          "Towards south",
+          "Towards east",
           "Downward",
-          "Towards the front wall",
-          "Towards the back wall"
+          "Upward"
         ],
-        "answer_index": 1,
+        "answer_index": 2,
         "answer": "Downward",
-        "explanation": "The electron current is opposite to the electron motion. Using Fleming's left-hand rule with the force to the right gives a downward magnetic field.",
-        "expected_understanding": "Use the left-hand rule with the current opposite to electron motion."
+        "explanation": "The electron moves away from you, so conventional current is towards you. The force is to your right. Applying Fleming's left-hand rule gives the magnetic field downward.",
+        "expected_understanding": "Use the opposite of electron motion for conventional current and apply Fleming's left-hand rule."
       },
       "citations": [
         {
           "claim_id": "claim-24"
         },
         {
-          "claim_id": "claim-25"
+          "claim_id": "claim-37"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
+    },
+    {
+      "id": "b-28",
+      "type": "check",
+      "section_id": "sec-05",
+      "difficulty": "easy",
+      "spec": {
+        "question": "Which rule gives the direction of force experienced by a current-carrying straight conductor placed in a magnetic field perpendicular to it?",
+        "format": "mcq",
+        "options": [
+          "Right-hand thumb rule",
+          "Fleming's left-hand rule",
+          "Fleming's right-hand rule",
+          "None of these"
+        ],
+        "answer_index": 1,
+        "answer": "Fleming's left-hand rule",
+        "explanation": "Fleming's left-hand rule relates the magnetic field, current and force directions.",
+        "expected_understanding": "Match Fleming's left-hand rule to the force on a current-carrying conductor."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-24"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     },
     {
       "id": "b-29",
-      "type": "check",
-      "section_id": "sec-05",
-      "difficulty": "medium",
-      "spec": {
-        "question": "Which rule gives the direction of the magnetic field around a straight current-carrying conductor, and which rule gives the direction of force on a current-carrying conductor in a magnetic field?",
-        "format": "mcq",
-        "options": [
-          "Fleming's left-hand rule; right-hand thumb rule",
-          "Right-hand thumb rule; Fleming's left-hand rule",
-          "Right-hand thumb rule; right-hand thumb rule",
-          "Fleming's left-hand rule; Fleming's left-hand rule"
-        ],
-        "answer_index": 1,
-        "answer": "Right-hand thumb rule; Fleming's left-hand rule",
-        "explanation": "The right-hand thumb rule gives the field around a straight conductor, and Fleming's left-hand rule gives the force on a current-carrying conductor. The chapter does not state a rule for current induced by rotation; it only names electric generator as a device.",
-        "expected_understanding": "Match each rule to its use."
-      },
-      "citations": [
-        {
-          "claim_id": "claim-15"
-        },
-        {
-          "claim_id": "claim-24"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
-    },
-    {
-      "id": "b-30",
       "type": "text",
       "section_id": "sec-06",
       "spec": {
         "paragraphs": [
-          "In homes, electric power comes through mains, either by overhead poles or underground cables. The live wire usually has red insulation and is positive. The neutral wire has black insulation and is negative. In our country the potential difference between them is 220 V. The supply is AC at 220 V with a frequency of 50 Hz.",
-          "At the meter-board, the wires pass through an electricity meter and a main fuse. Through the main switch they connect to line wires. Often two circuits are used: a 15 A circuit for high-power appliances such as geysers and air coolers, and a 5 A circuit for bulbs and fans.",
-          "The earth wire has green insulation and is connected to a metal plate deep in the earth. It is a safety measure for appliances with metallic bodies. It provides a low-resistance path so that any leakage of current to the metallic body does not give the user a severe shock.",
-          "Appliances are connected in parallel across live and neutral so that each gets the same potential difference. Each appliance has its own switch. A fuse prevents damage due to overloading. The Joule heating in the fuse melts it and breaks the circuit.",
-          "Short-circuiting occurs when the live and neutral wires touch directly; the current increases abruptly. Overloading can also occur from an accidental hike in supply voltage or by connecting too many appliances to one socket."
+          "In a domestic supply, electric power comes through mains. The live wire usually has red insulation, and the neutral wire has black insulation; in India the potential difference between them is 220 V. The earth wire has green insulation and is connected to a metal plate deep in the earth. It gives a low-resistance path and keeps a metallic appliance body at earth potential, so a leakage does not give a severe shock.",
+          "A 15 A circuit is used for high-power appliances such as geysers and air coolers, while a 5 A circuit is used for bulbs and fans. Appliances are connected in parallel so each gets the same potential difference, and each has its own switch.",
+          "A fuse protects the circuit and appliances from overloading. If the live and neutral wires touch directly, the current increases abruptly; this is short-circuiting. The fuse's Joule heating melts it and breaks the circuit. Overloading can also happen from a sudden rise in supply voltage or from connecting too many appliances to one socket."
         ]
       },
       "citations": [
+        {
+          "claim_id": "claim-26"
+        },
         {
           "claim_id": "claim-27"
         },
@@ -1284,13 +1180,13 @@
           "claim_id": "claim-33"
         },
         {
-          "claim_id": "claim-34"
+          "claim_id": "claim-35"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
     },
     {
-      "id": "b-31",
+      "id": "b-30",
       "type": "check",
       "section_id": "sec-06",
       "difficulty": "easy",
@@ -1300,20 +1196,49 @@
         "options": [
           "Fuse and earth wire",
           "Live wire and neutral wire",
-          "Red insulation and black insulation",
-          "5 A and 15 A"
+          "Ammeter and rheostat",
+          "Compass and magnet"
         ],
         "answer_index": 0,
         "answer": "Fuse and earth wire",
-        "explanation": "A fuse protects against overloading by melting, and the earth wire provides a safety path for leakage current.",
-        "expected_understanding": "Recall two domestic safety measures."
+        "explanation": "A fuse protects against overloading, and the earth wire protects the user from shock from a metallic body.",
+        "expected_understanding": "Identify the safety devices described in domestic circuits."
       },
       "citations": [
         {
-          "claim_id": "claim-29"
+          "claim_id": "claim-28"
         },
         {
-          "claim_id": "claim-31"
+          "claim_id": "claim-30"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
+    },
+    {
+      "id": "b-31",
+      "type": "check",
+      "section_id": "sec-06",
+      "difficulty": "medium",
+      "spec": {
+        "question": "An electric oven of 2 kW power rating is operated in a domestic electric circuit of 220 V that has a current rating of 5 A. What result do you expect?",
+        "format": "mcq",
+        "options": [
+          "It works safely because 5 A is enough.",
+          "The circuit is overloaded; the fuse may melt.",
+          "The oven produces no heat.",
+          "The voltage becomes zero."
+        ],
+        "answer_index": 1,
+        "answer": "The circuit is overloaded; the fuse may melt.",
+        "explanation": "A 5 A circuit is meant for low-power appliances such as bulbs and fans; high-power appliances need a 15 A circuit. The 2 kW oven is too much for the 5 A circuit, so it is overloaded and the fuse may melt.",
+        "expected_understanding": "Relate appliance power rating and circuit current rating to overloading."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-27"
+        },
+        {
+          "claim_id": "claim-30"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
@@ -1324,22 +1249,25 @@
       "section_id": "sec-06",
       "difficulty": "easy",
       "spec": {
-        "question": "How does an electric fuse protect a domestic circuit?",
+        "question": "What precaution should be taken to avoid overloading of domestic electric circuits?",
         "format": "mcq",
         "options": [
-          "The Joule heating that takes place in the fuse melts it and breaks the electric circuit.",
-          "The fuse stores the extra current and supplies it later.",
-          "The fuse raises the supply voltage.",
-          "The fuse connects the live wire to the earth wire."
+          "Connect many appliances to one socket.",
+          "Use a fuse and avoid connecting too many appliances to one socket; do not let live and neutral touch.",
+          "Remove the earth wire.",
+          "Use only a 5 A circuit for all appliances."
         ],
-        "answer_index": 0,
-        "answer": "The Joule heating that takes place in the fuse melts it and breaks the electric circuit.",
-        "explanation": "A fuse prevents damage to the appliances and the circuit due to overloading by stopping the flow of unduly high electric current; the Joule heating in the fuse melts it to break the circuit.",
-        "expected_understanding": "Explain the working of an electric fuse as a safety device against overloading."
+        "answer_index": 1,
+        "answer": "Use a fuse and avoid connecting too many appliances to one socket; do not let live and neutral touch.",
+        "explanation": "Overloading can come from too many appliances on one socket, a voltage hike, or short-circuiting. A fuse protects the circuit.",
+        "expected_understanding": "State practical precautions against overloading and short-circuiting."
       },
       "citations": [
         {
-          "claim_id": "claim-31"
+          "claim_id": "claim-30"
+        },
+        {
+          "claim_id": "claim-32"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
@@ -1350,25 +1278,22 @@
       "section_id": "sec-06",
       "difficulty": "easy",
       "spec": {
-        "question": "What precaution should be taken to avoid the overloading of domestic electric circuits?",
+        "question": "At the time of short circuit, the current in the circuit",
         "format": "mcq",
         "options": [
-          "Connect too many appliances to a single socket.",
-          "Avoid connecting too many appliances to a single socket and use a fuse of proper rating.",
-          "Replace the earth wire with a live wire.",
-          "Use only 15 A circuits for bulbs."
+          "reduces substantially.",
+          "does not change.",
+          "increases heavily.",
+          "varies continuously."
         ],
-        "answer_index": 1,
-        "answer": "Avoid connecting too many appliances to a single socket and use a fuse of proper rating.",
-        "explanation": "Overloading can be caused by connecting too many appliances to a single socket; a fuse protects the circuit if current becomes too high.",
-        "expected_understanding": "State a precaution against overloading."
+        "answer_index": 2,
+        "answer": "increases heavily.",
+        "explanation": "When live and neutral touch directly, the current increases abruptly.",
+        "expected_understanding": "Recall the current change during short-circuiting."
       },
       "citations": [
         {
           "claim_id": "claim-31"
-        },
-        {
-          "claim_id": "claim-33"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
@@ -1379,22 +1304,22 @@
       "section_id": "sec-06",
       "difficulty": "easy",
       "spec": {
-        "question": "At the time of short circuit, the current in the circuit",
+        "question": "When does an electric short circuit occur?",
         "format": "mcq",
         "options": [
-          "reduces substantially.",
-          "does not change.",
-          "increases heavily.",
-          "vary continuously."
+          "When live and neutral wires come into direct contact",
+          "When the earth wire is connected",
+          "When the current is small",
+          "When the fuse is removed"
         ],
-        "answer_index": 2,
-        "answer": "increases heavily.",
-        "explanation": "When live and neutral wires touch directly, the current in the circuit abruptly increases.",
-        "expected_understanding": "Know the current change at a short circuit."
+        "answer_index": 0,
+        "answer": "When live and neutral wires come into direct contact",
+        "explanation": "Direct contact between live and neutral, often from damaged insulation or a fault, causes a sudden large current.",
+        "expected_understanding": "Define short-circuiting by the direct contact of live and neutral."
       },
       "citations": [
         {
-          "claim_id": "claim-32"
+          "claim_id": "claim-31"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
@@ -1403,24 +1328,24 @@
       "id": "b-35",
       "type": "check",
       "section_id": "sec-06",
-      "difficulty": "easy",
+      "difficulty": "medium",
       "spec": {
-        "question": "When does an electric short circuit occur?",
+        "question": "What is the function of an earth wire, and why is it necessary to earth metallic appliances?",
         "format": "mcq",
         "options": [
-          "When the live wire and neutral wire come into direct contact.",
-          "When the fuse melts.",
-          "When the earth wire is connected to a metal plate.",
-          "When the main switch is off."
+          "It carries normal current to appliances.",
+          "It provides a low-resistance path so a metallic body stays at earth potential and the user does not get a severe shock.",
+          "It increases the current in the circuit.",
+          "It makes the appliance heavier."
         ],
-        "answer_index": 0,
-        "answer": "When the live wire and neutral wire come into direct contact.",
-        "explanation": "Direct contact between live and neutral wires is short-circuiting; this can happen when insulation is damaged or an appliance has a fault.",
-        "expected_understanding": "Define short circuit."
+        "answer_index": 1,
+        "answer": "It provides a low-resistance path so a metallic body stays at earth potential and the user does not get a severe shock.",
+        "explanation": "The metallic body is connected to the earth wire, so any leakage keeps the body at earth potential.",
+        "expected_understanding": "Explain the safety function of earthing metallic appliances."
       },
       "citations": [
         {
-          "claim_id": "claim-32"
+          "claim_id": "claim-28"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
@@ -1429,102 +1354,146 @@
       "id": "b-36",
       "type": "check",
       "section_id": "sec-06",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "spec": {
-        "question": "What is the function of an earth wire, and why is it necessary to earth metallic appliances?",
+        "question": "A wire with green insulation is usually the live wire of an electric supply. True or false?",
         "format": "mcq",
         "options": [
-          "It carries the normal current and increases the supply voltage.",
-          "It provides a low-resistance path for leakage current so the user may not get a severe shock.",
-          "It melts when current is too high.",
-          "It makes the appliance live."
+          "True",
+          "False"
         ],
         "answer_index": 1,
-        "answer": "It provides a low-resistance path for leakage current so the user may not get a severe shock.",
-        "explanation": "The metallic body is connected to the earth wire. If current leaks to the body, the earth wire keeps its potential at that of the earth and protects the user.",
-        "expected_understanding": "Explain the purpose of the earth wire."
+        "answer": "False",
+        "explanation": "A green-insulated wire is the earth wire. The live wire usually has red insulation.",
+        "expected_understanding": "Correctly identify the earth wire by its green insulation."
       },
       "citations": [
         {
-          "claim_id": "claim-29"
+          "claim_id": "claim-35"
         }
       ],
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
     },
     {
       "id": "b-37",
-      "type": "check",
-      "section_id": "sec-06",
-      "difficulty": "medium",
-      "spec": {
-        "question": "Which statement is true?",
-        "format": "mcq",
-        "options": [
-          "The field at the centre of a long circular coil carrying current will be parallel straight lines.",
-          "A wire with green insulation is usually the live wire of an electric supply.",
-          "Both statements are true.",
-          "Neither statement is true."
-        ],
-        "answer_index": 0,
-        "answer": "The field at the centre of a long circular coil carrying current will be parallel straight lines.",
-        "explanation": "At the centre of a current-carrying circular coil the field lines appear as parallel straight lines. The green-insulated wire is the earth wire, not the live wire.",
-        "expected_understanding": "Check true-false statements about coil fields and wire colours."
-      },
-      "citations": [
-        {
-          "claim_id": "claim-18"
-        },
-        {
-          "claim_id": "claim-29"
-        }
-      ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
-    },
-    {
-      "id": "b-38",
       "type": "text",
-      "section_id": "sec-07",
+      "section_id": "sec-03",
       "spec": {
         "paragraphs": [
-          "Electric currents in the body, even weak ion currents along nerve cells, produce magnetic fields. These fields are very weak, about one-billionth of the earth's magnetic field. The heart and the brain are two main organs where the magnetic field produced is significant.",
-          "The magnetic field inside the body is used in Magnetic Resonance Imaging (MRI) to obtain images of different body parts. Analysis of these images helps in medical diagnosis."
+          "The electric generator turns mechanical energy into electrical energy by electromagnetic induction. In its simplest form a rectangular coil ABCD is rotated in a magnetic field between the poles of a magnet. As the coil turns, its sides cut the field lines, the magnetic field through the coil changes, and an induced current flows in the coil. After every half rotation the sides swap places, so the current reverses direction: the output is alternating current (AC). Two slip rings with brushes carry the current out without twisting the wires.",
+          "In a DC generator a split ring commutator replaces the two slip rings, so the current in the external circuit always flows the same way. Fleming's right-hand rule gives the direction of the induced current: hold the thumb, forefinger and middle finger of the right hand mutually perpendicular, point the forefinger along the magnetic field and the thumb along the motion of the conductor; the middle finger then gives the induced current. The mains supply in India is AC at 50 Hz, so the current reverses 100 times every second."
         ]
       },
       "citations": [
         {
-          "claim_id": "claim-35"
+          "claim_id": "claim-25"
         },
         {
-          "claim_id": "claim-36"
+          "claim_id": "claim-33"
         }
       ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-07"
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
     },
     {
-      "id": "b-39",
+      "id": "b-38",
       "type": "check",
-      "section_id": "sec-07",
-      "difficulty": "easy",
+      "section_id": "sec-03",
+      "difficulty": "medium",
       "spec": {
-        "question": "Which technique uses the magnetic field inside the body to obtain images of different body parts for medical diagnosis?",
+        "question": "In an AC electric generator, what is the purpose of the slip rings?",
         "format": "mcq",
         "options": [
-          "Magnetic Resonance Imaging (MRI)",
-          "Electric fuse",
-          "Solenoid",
-          "Oersted unit"
+          "They reverse the current every half rotation.",
+          "They let the coil rotate while carrying the current out to the external circuit without twisting the wires.",
+          "They magnetise the coil.",
+          "They store electrical energy."
         ],
-        "answer_index": 0,
-        "answer": "Magnetic Resonance Imaging (MRI)",
-        "explanation": "MRI uses the magnetic field inside the body to obtain images; analysis of these images helps in medical diagnosis.",
-        "expected_understanding": "Recall the medical use of magnetic fields described in the chapter."
+        "answer_index": 1,
+        "answer": "They let the coil rotate while carrying the current out to the external circuit without twisting the wires.",
+        "explanation": "The coil turns, so its ends cannot be joined by fixed wires. Each end is joined to a slip ring that turns with the coil, and a brush presses on each ring to carry the current out. The output reverses because the coil sides swap position every half turn.",
+        "expected_understanding": "Distinguish the slip rings of an AC generator from the split-ring commutator of a DC generator."
       },
       "citations": [
         {
-          "claim_id": "claim-36"
+          "claim_id": "claim-25"
         }
       ],
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-07"
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
+    },
+    {
+      "id": "b-39",
+      "type": "text",
+      "section_id": "sec-04",
+      "spec": {
+        "paragraphs": [
+          "Electromagnetic induction is the production of a current in a coil when the magnetic field through it changes. Push a bar magnet into a coil joined to a galvanometer: the needle deflects. Hold the magnet still inside the coil: the needle returns to zero. Pull the magnet out: the needle deflects the other way. The induced current flows only while the field through the coil is changing - moving the magnet, moving the coil, or changing the current in a nearby coil all work.",
+          "Fleming's right-hand rule gives the direction of the induced current: stretch the thumb, forefinger and middle finger of the right hand mutually perpendicular; the forefinger points along the magnetic field, the thumb along the motion of the conductor, and the middle finger gives the induced current. Electromagnetic induction is the principle of the electric generator."
+        ]
+      },
+      "citations": [
+        {
+          "claim_id": "claim-08"
+        },
+        {
+          "claim_id": "claim-16"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
+    },
+    {
+      "id": "b-40",
+      "type": "check",
+      "section_id": "sec-04",
+      "difficulty": "medium",
+      "spec": {
+        "question": "A bar magnet is pushed into a coil connected to a galvanometer and is then held still inside it. What does the galvanometer show while the magnet is held still?",
+        "format": "mcq",
+        "options": [
+          "A steady current in one direction.",
+          "No current - the needle returns to zero.",
+          "A current that keeps reversing.",
+          "A larger current than while moving."
+        ],
+        "answer_index": 1,
+        "answer": "No current - the needle returns to zero.",
+        "explanation": "A current is induced only while the magnetic field through the coil changes. With the magnet held still, the field is constant, so no current is induced.",
+        "expected_understanding": "Relate induced current to a changing magnetic field, not to the mere presence of a magnet."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-08"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
+    },
+    {
+      "id": "b-41",
+      "type": "check",
+      "section_id": "sec-05",
+      "difficulty": "medium",
+      "spec": {
+        "question": "In a simple electric motor, why is a split ring (commutator) used?",
+        "format": "mcq",
+        "options": [
+          "To increase the current in the coil.",
+          "To reverse the current in the coil every half rotation so the coil keeps turning the same way.",
+          "To stop the coil from turning.",
+          "To magnetise the coil."
+        ],
+        "answer_index": 1,
+        "answer": "To reverse the current in the coil every half rotation so the coil keeps turning the same way.",
+        "explanation": "After half a turn the coil sides swap positions. The split ring reverses the current, so each side is again pushed in the direction that keeps the coil turning.",
+        "expected_understanding": "Explain the role of the commutator in the turning of a current-carrying coil in a magnetic field."
+      },
+      "citations": [
+        {
+          "claim_id": "claim-22"
+        },
+        {
+          "claim_id": "claim-25"
+        }
+      ],
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     }
   ]
 }
