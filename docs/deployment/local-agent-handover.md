@@ -230,4 +230,8 @@ agent reverses it in a follow-up PR.
   domain/DNS/host+SSH, Postgres, voice-provider key region check, branch
   protection via GitHub UI, PYQ clearance (`DEC-COMP-001`), and the one live
   teach-check-adapt session.
+- **Update 2026-12-16:** the Magnetic Effects seed bank now exists, so the
+  claim above is superseded: Class 10 exam assembly uses 71 base items / 213
+  question rows across all four chapter banks and is blocked by the
+  volume/coverage minimums, not by a missing chapter bank.
 
