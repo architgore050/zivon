@@ -1,0 +1,837 @@
+{
+  "formula_version": "tp-v1",
+  "questions": [
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 82
+      },
+      "expected_time_ms": 53000,
+      "question_id": "q-field-line-direction-001-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 148
+      },
+      "expected_time_ms": 75000,
+      "question_id": "q-field-line-direction-001-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 88
+      },
+      "expected_time_ms": 57000,
+      "question_id": "q-field-line-direction-001-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 60
+      },
+      "expected_time_ms": 61000,
+      "question_id": "q-field-lines-cross-002-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 120
+      },
+      "expected_time_ms": 85000,
+      "question_id": "q-field-lines-cross-002-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 57
+      },
+      "expected_time_ms": 63000,
+      "question_id": "q-field-lines-cross-002-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 55
+      },
+      "expected_time_ms": 47000,
+      "question_id": "q-oersted-compass-004-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 105
+      },
+      "expected_time_ms": 65000,
+      "question_id": "q-oersted-compass-004-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 55
+      },
+      "expected_time_ms": 50000,
+      "question_id": "q-oersted-compass-004-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 37
+      },
+      "expected_time_ms": 44000,
+      "question_id": "q-straight-wire-pattern-005-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 73
+      },
+      "expected_time_ms": 57000,
+      "question_id": "q-straight-wire-pattern-005-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 34
+      },
+      "expected_time_ms": 45000,
+      "question_id": "q-straight-wire-pattern-005-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 69
+      },
+      "expected_time_ms": 63000,
+      "question_id": "q-straight-wire-current-distance-006-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 119
+      },
+      "expected_time_ms": 85000,
+      "question_id": "q-straight-wire-current-distance-006-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 62
+      },
+      "expected_time_ms": 64000,
+      "question_id": "q-straight-wire-current-distance-006-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 57
+      },
+      "expected_time_ms": 60000,
+      "question_id": "q-circular-coil-turns-008-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 74
+      },
+      "expected_time_ms": 72000,
+      "question_id": "q-circular-coil-turns-008-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 43
+      },
+      "expected_time_ms": 59000,
+      "question_id": "q-circular-coil-turns-008-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 40
+      },
+      "expected_time_ms": 55000,
+      "question_id": "q-solenoid-inside-field-009-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 90
+      },
+      "expected_time_ms": 77000,
+      "question_id": "q-solenoid-inside-field-009-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 37
+      },
+      "expected_time_ms": 57000,
+      "question_id": "q-solenoid-inside-field-009-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 62
+      },
+      "expected_time_ms": 61000,
+      "question_id": "q-fleming-force-largest-010-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 87
+      },
+      "expected_time_ms": 76000,
+      "question_id": "q-fleming-force-largest-010-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 51
+      },
+      "expected_time_ms": 61000,
+      "question_id": "q-fleming-force-largest-010-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 40
+      },
+      "expected_time_ms": 44000,
+      "question_id": "q-domestic-wires-011-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 88
+      },
+      "expected_time_ms": 61000,
+      "question_id": "q-domestic-wires-011-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 46
+      },
+      "expected_time_ms": 48000,
+      "question_id": "q-domestic-wires-011-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 54
+      },
+      "expected_time_ms": 59000,
+      "question_id": "q-short-circuit-012-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 99
+      },
+      "expected_time_ms": 79000,
+      "question_id": "q-short-circuit-012-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 56
+      },
+      "expected_time_ms": 63000,
+      "question_id": "q-short-circuit-012-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 66
+      },
+      "expected_time_ms": 62000,
+      "question_id": "q-earth-wire-safety-013-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 96
+      },
+      "expected_time_ms": 78000,
+      "question_id": "q-earth-wire-safety-013-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 60
+      },
+      "expected_time_ms": 64000,
+      "question_id": "q-earth-wire-safety-013-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 1,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 2,
+        "type": "numeric",
+        "word_count": 45
+      },
+      "expected_time_ms": 114000,
+      "question_id": "q-coil-turns-numeric-014-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 1,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 2,
+        "type": "numeric",
+        "word_count": 71
+      },
+      "expected_time_ms": 136000,
+      "question_id": "q-coil-turns-numeric-014-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 1,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 2,
+        "type": "numeric",
+        "word_count": 41
+      },
+      "expected_time_ms": 118000,
+      "question_id": "q-coil-turns-numeric-014-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 1,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 2,
+        "type": "numeric",
+        "word_count": 41
+      },
+      "expected_time_ms": 112000,
+      "question_id": "q-current-scaling-numeric-015-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 1,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 2,
+        "type": "numeric",
+        "word_count": 63
+      },
+      "expected_time_ms": 133000,
+      "question_id": "q-current-scaling-numeric-015-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 1,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 2,
+        "type": "numeric",
+        "word_count": 40
+      },
+      "expected_time_ms": 118000,
+      "question_id": "q-current-scaling-numeric-015-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 2,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 2,
+        "type": "numeric",
+        "word_count": 41
+      },
+      "expected_time_ms": 126000,
+      "question_id": "q-turns-current-numeric-016-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 2,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 2,
+        "type": "numeric",
+        "word_count": 59
+      },
+      "expected_time_ms": 147000,
+      "question_id": "q-turns-current-numeric-016-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 2,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 2,
+        "type": "numeric",
+        "word_count": 39
+      },
+      "expected_time_ms": 132000,
+      "question_id": "q-turns-current-numeric-016-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 90
+      },
+      "expected_time_ms": 83000,
+      "question_id": "q-ar-field-distance-017-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 138
+      },
+      "expected_time_ms": 107000,
+      "question_id": "q-ar-field-distance-017-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 88
+      },
+      "expected_time_ms": 87000,
+      "question_id": "q-ar-field-distance-017-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 72
+      },
+      "expected_time_ms": 79000,
+      "question_id": "q-ar-solenoid-zero-018-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 123
+      },
+      "expected_time_ms": 103000,
+      "question_id": "q-ar-solenoid-zero-018-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "medium",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 72
+      },
+      "expected_time_ms": 83000,
+      "question_id": "q-ar-solenoid-zero-018-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "hard",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 77
+      },
+      "expected_time_ms": 108000,
+      "question_id": "q-ar-field-lines-cross-019-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "hard",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 118
+      },
+      "expected_time_ms": 137000,
+      "question_id": "q-ar-field-lines-cross-019-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "hard",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 79
+      },
+      "expected_time_ms": 114000,
+      "question_id": "q-ar-field-lines-cross-019-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "hard",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 76
+      },
+      "expected_time_ms": 108000,
+      "question_id": "q-ar-earth-wire-020-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "hard",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 112
+      },
+      "expected_time_ms": 135000,
+      "question_id": "q-ar-earth-wire-020-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "hard",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "assertion_reason",
+        "word_count": 74
+      },
+      "expected_time_ms": 112000,
+      "question_id": "q-ar-earth-wire-020-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "hard",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 63
+      },
+      "expected_time_ms": 83000,
+      "question_id": "q-induction-reverse-021-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "hard",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 122
+      },
+      "expected_time_ms": 116000,
+      "question_id": "q-induction-reverse-021-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "hard",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 59
+      },
+      "expected_time_ms": 86000,
+      "question_id": "q-induction-reverse-021-hi-Latn"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "en",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 71
+      },
+      "expected_time_ms": 51000,
+      "question_id": "q-generator-slip-rings-022-en"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "hi",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 127
+      },
+      "expected_time_ms": 70000,
+      "question_id": "q-generator-slip-rings-022-hi"
+    },
+    {
+      "basis": {
+        "computation_steps": 0,
+        "difficulty": "easy",
+        "formula_version": "tp-v1",
+        "language": "hi-Latn",
+        "marks": 1,
+        "type": "mcq",
+        "word_count": 67
+      },
+      "expected_time_ms": 52000,
+      "question_id": "q-generator-slip-rings-022-hi-Latn"
+    }
+  ],
+  "schema_version": 1,
+  "topics": [
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "expected_time_ms": 79348,
+      "questions": 20,
+      "scope": "chapter",
+      "scope_id": "class-10-magnetic-effects-of-electric-current"
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "expected_time_ms": 68250,
+      "questions": 4,
+      "scope": "concept",
+      "scope_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits"
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "expected_time_ms": 51000,
+      "questions": 1,
+      "scope": "concept",
+      "scope_id": "class-10-magnetic-effects-of-electric-current-electric-generator"
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "expected_time_ms": 83000,
+      "questions": 1,
+      "scope": "concept",
+      "scope_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction"
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "expected_time_ms": 61000,
+      "questions": 1,
+      "scope": "concept",
+      "scope_id": "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor"
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "expected_time_ms": 74000,
+      "questions": 3,
+      "scope": "concept",
+      "scope_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines"
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "expected_time_ms": 87308,
+      "questions": 10,
+      "scope": "concept",
+      "scope_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current"
+    }
+  ]
+}
