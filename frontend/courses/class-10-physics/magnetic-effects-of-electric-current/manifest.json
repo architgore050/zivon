@@ -19,103 +19,102 @@
     "missing": []
   },
   "counts": {
-    "lesson_blocks": 39,
-    "checks": 24,
+    "lesson_blocks": 41,
+    "checks": 27,
     "worked_examples": 2,
-    "diagrams": 2,
+    "diagrams": 3,
     "simulations": 0,
-    "reveals": 3,
+    "reveals": 1,
     "text_blocks": 8
   },
   "concepts": [
     {
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01",
       "section_id": "sec-01",
-      "title": "A current can act like a magnet"
+      "title": "Magnetic Field and Field Lines"
     },
     {
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02",
       "section_id": "sec-02",
-      "title": "Magnetic field and field lines"
+      "title": "Magnetic Field due to a Current through a Straight Conductor"
     },
     {
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03",
       "section_id": "sec-03",
-      "title": "Magnetic field around a straight current-carrying wire"
+      "title": "Right-Hand Thumb Rule"
     },
     {
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04",
       "section_id": "sec-04",
-      "title": "Circular loop, solenoid and electromagnet"
+      "title": "Magnetic Field due to a Current through a Circular Loop and a Solenoid"
     },
     {
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
       "section_id": "sec-05",
-      "title": "Force on a current-carrying conductor in a magnetic field"
+      "title": "Force on a Current-Carrying Conductor in a Magnetic Field"
     },
     {
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06",
       "section_id": "sec-06",
-      "title": "Domestic electric circuits and safety"
-    },
-    {
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-07",
-      "section_id": "sec-07",
-      "title": "Magnetism in medicine"
+      "title": "Domestic Electric Circuits"
     }
   ],
   "sections": [
     {
       "id": "sec-01",
-      "title": "A current can act like a magnet",
+      "title": "Magnetic Field and Field Lines",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01",
       "block_ids": [
         "b-01",
-        "b-02"
+        "b-02",
+        "b-03",
+        "b-04",
+        "b-05",
+        "b-06"
       ]
     },
     {
       "id": "sec-02",
-      "title": "Magnetic field and field lines",
+      "title": "Magnetic Field due to a Current through a Straight Conductor",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02",
       "block_ids": [
-        "b-03",
-        "b-04",
-        "b-05",
-        "b-06",
         "b-07",
         "b-08",
-        "b-09"
+        "b-09",
+        "b-10"
       ]
     },
     {
       "id": "sec-03",
-      "title": "Magnetic field around a straight current-carrying wire",
+      "title": "Right-Hand Thumb Rule",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03",
       "block_ids": [
-        "b-10",
         "b-11",
         "b-12",
         "b-13",
         "b-14",
-        "b-15"
+        "b-37",
+        "b-38"
       ]
     },
     {
       "id": "sec-04",
-      "title": "Circular loop, solenoid and electromagnet",
+      "title": "Magnetic Field due to a Current through a Circular Loop and a Solenoid",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04",
       "block_ids": [
+        "b-15",
         "b-16",
         "b-17",
         "b-18",
         "b-19",
-        "b-20"
+        "b-20",
+        "b-39",
+        "b-40"
       ]
     },
     {
       "id": "sec-05",
-      "title": "Force on a current-carrying conductor in a magnetic field",
+      "title": "Force on a Current-Carrying Conductor in a Magnetic Field",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05",
       "block_ids": [
         "b-21",
@@ -126,31 +125,22 @@
         "b-26",
         "b-27",
         "b-28",
-        "b-29"
+        "b-41"
       ]
     },
     {
       "id": "sec-06",
-      "title": "Domestic electric circuits and safety",
+      "title": "Domestic Electric Circuits",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06",
       "block_ids": [
+        "b-29",
         "b-30",
         "b-31",
         "b-32",
         "b-33",
         "b-34",
         "b-35",
-        "b-36",
-        "b-37"
-      ]
-    },
-    {
-      "id": "sec-07",
-      "title": "Magnetism in medicine",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-07",
-      "block_ids": [
-        "b-38",
-        "b-39"
+        "b-36"
       ]
     }
   ],
@@ -161,37 +151,37 @@
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
     },
     "b-02": {
-      "type": "check",
+      "type": "diagram",
       "section_id": "sec-01",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
     },
     "b-03": {
+      "type": "check",
+      "section_id": "sec-01",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
+    },
+    "b-04": {
+      "type": "check",
+      "section_id": "sec-01",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
+    },
+    "b-05": {
+      "type": "check",
+      "section_id": "sec-01",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
+    },
+    "b-06": {
+      "type": "check",
+      "section_id": "sec-01",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-01"
+    },
+    "b-07": {
       "type": "text",
       "section_id": "sec-02",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
     },
-    "b-04": {
-      "type": "diagram",
-      "section_id": "sec-02",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
-    },
-    "b-05": {
-      "type": "check",
-      "section_id": "sec-02",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
-    },
-    "b-06": {
-      "type": "reveal",
-      "section_id": "sec-02",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
-    },
-    "b-07": {
-      "type": "check",
-      "section_id": "sec-02",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
-    },
     "b-08": {
-      "type": "check",
+      "type": "diagram",
       "section_id": "sec-02",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
     },
@@ -201,37 +191,37 @@
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
     },
     "b-10": {
-      "type": "text",
-      "section_id": "sec-03",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
+      "type": "check",
+      "section_id": "sec-02",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-02"
     },
     "b-11": {
-      "type": "check",
+      "type": "text",
       "section_id": "sec-03",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
     },
     "b-12": {
-      "type": "reveal",
-      "section_id": "sec-03",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
-    },
-    "b-13": {
       "type": "worked_example",
       "section_id": "sec-03",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
     },
-    "b-14": {
-      "type": "diagram",
+    "b-13": {
+      "type": "reveal",
       "section_id": "sec-03",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
     },
-    "b-15": {
+    "b-14": {
       "type": "check",
       "section_id": "sec-03",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
     },
-    "b-16": {
+    "b-15": {
       "type": "text",
+      "section_id": "sec-04",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
+    },
+    "b-16": {
+      "type": "diagram",
       "section_id": "sec-04",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
     },
@@ -241,7 +231,7 @@
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
     },
     "b-18": {
-      "type": "text",
+      "type": "check",
       "section_id": "sec-04",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
     },
@@ -261,12 +251,12 @@
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     },
     "b-22": {
-      "type": "reveal",
+      "type": "worked_example",
       "section_id": "sec-05",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     },
     "b-23": {
-      "type": "worked_example",
+      "type": "check",
       "section_id": "sec-05",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     },
@@ -296,12 +286,12 @@
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     },
     "b-29": {
-      "type": "check",
-      "section_id": "sec-05",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
+      "type": "text",
+      "section_id": "sec-06",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
     },
     "b-30": {
-      "type": "text",
+      "type": "check",
       "section_id": "sec-06",
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
     },
@@ -336,23 +326,33 @@
       "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
     },
     "b-37": {
-      "type": "check",
-      "section_id": "sec-06",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-06"
+      "type": "text",
+      "section_id": "sec-03",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
     },
     "b-38": {
-      "type": "text",
-      "section_id": "sec-07",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-07"
+      "type": "check",
+      "section_id": "sec-03",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-03"
     },
     "b-39": {
+      "type": "text",
+      "section_id": "sec-04",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
+    },
+    "b-40": {
       "type": "check",
-      "section_id": "sec-07",
-      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-07"
+      "section_id": "sec-04",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-04"
+    },
+    "b-41": {
+      "type": "check",
+      "section_id": "sec-05",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-sec-05"
     }
   },
   "pipeline_version": "9",
-  "content_hash": "sha256:9995010de8b5f103b29707de7c9af55edac9540e166dcaeb9c5a71ab10af6ecd",
+  "content_hash": "sha256:1ac912c0d3c3e18dfc2ebe8290cf607f62803309e07c331ac72fcc6cf8cf3e85",
   "chapter": {
     "query": "Magnetic Effects of Electric Current",
     "title": "Magnetic Effects of Electric Current",
@@ -380,8 +380,8 @@
       "license": "see sources catalog"
     },
     {
-      "id": "openstax-hs-physics",
-      "title": "OpenStax High School Physics",
+      "id": "siyavula-physical-sciences-11",
+      "title": "Siyavula / FHSST Physical Sciences Grade 11",
       "license": "see sources catalog"
     },
     {
@@ -395,19 +395,19 @@
       "license": "see sources catalog"
     },
     {
-      "id": "siyavula-physical-sciences-10",
-      "title": "Siyavula / FHSST Physical Sciences Grade 10",
+      "id": "siyavula-physical-sciences-12",
+      "title": "Siyavula / FHSST Physical Sciences Grade 12",
       "license": "see sources catalog"
     }
   ],
   "run_id": "magnetic-effects-of-electric-current",
-  "generated_at": "2026-11-21T19:58:35Z",
+  "generated_at": "2026-12-15T19:01:30Z",
   "block_counts": {
     "text": 8,
-    "check": 24,
-    "diagram": 2,
-    "reveal": 3,
-    "worked_example": 2
+    "diagram": 3,
+    "check": 27,
+    "worked_example": 2,
+    "reveal": 1
   },
   "default_locale": "en",
   "locales_available": [
@@ -433,8 +433,8 @@
     }
   },
   "i18n_hashes": {
-    "en": "b69a4423e81915cf70634cf2d1c34f828e8f550f33a74373b9c9790c75bb4386",
-    "hi": "62d7c9d7b36dcc84c65ff708a466115acdc7e81bb00772133bf59f3ad907002d",
-    "hi-Latn": "7607aefc0bd569b55f8e82cb9b138bfd061b96e41a8f81d3fc2080109b9dd8b6"
+    "en": "be01a108735dddbe7c89116565cab279b3a797a7def42e995833511f41f2ded7",
+    "hi": "b6cb46be23ac93dcc3c6f3b2eb9d87f1bada02d17671ae190b5d648cc474bad0",
+    "hi-Latn": "5c9a80866bd18f298d96d3e7520f06a632dae76e7bc29c518b286c74a34b51b7"
   }
 }
