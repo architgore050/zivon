@@ -311,7 +311,7 @@ class _Turn:
     allow_audio: bool = True  # False ⇒ text-only session: tts.text, no audio
     text_state_sent: bool = False  # speaking_text emitted for this text turn
     finalized: bool = False  # turn.end emitted exactly once (catch-all guard)
-    tts_chars_at_start: int = 0  # per-turn meter delta baseline (H4)
+    tts_chars_at_start: int | None = None  # per-turn meter delta baseline (H4)
 
     def stamp(self, hop: str, at: float) -> None:
         if self.latency.get(hop) is None and self.audio_end_at is not None:
@@ -953,7 +953,10 @@ async def _on_audio_end(conn: _Connection) -> None:
     if conn.turn_task is not None and not conn.turn_task.done():
         turn = conn.current_turn
         if turn is not None and not turn.finalized:
-            return  # a turn is genuinely in flight: ignore double EOS
+            # A turn is genuinely in flight. audio.end is once per press
+            # (ws-contract §2), so a duplicate without a new audio.start is a
+            # client error: dropped, never a second turn on the same press.
+            return
         # turn.end is already out; only the task's teardown remains. Let it
         # settle instead of dropping a legitimate next press (a fast re-press
         # right after the turn end must not open a turn with no EOS).
@@ -964,9 +967,10 @@ async def _on_audio_end(conn: _Connection) -> None:
         return
     with contextlib.suppress(Exception):
         await conn.stt.finish()  # EOS reaches Prisma: the final may now land
+    session.turn_idx += 1  # at acceptance: a finalized turn never shares an idx
     turn = _Turn(
         turn_id=conn.pending_turn_id or new_turn_id(),
-        turn_idx=session.turn_idx + 1,
+        turn_idx=session.turn_idx,
         kind="audio",
         started_at=conn.app._clock(),
         audio_end_at=conn.app._clock(),
@@ -990,9 +994,10 @@ async def _on_typed_doubt(conn: _Connection, message: dict[str, Any]) -> None:
             conn, "client_error", "typed doubt must be 1..1000 chars", True
         )
         return
+    session.turn_idx += 1  # at acceptance: a finalized turn never shares an idx
     turn = _Turn(
         turn_id=new_turn_id(),
-        turn_idx=session.turn_idx + 1,
+        turn_idx=session.turn_idx,
         kind="typed",
         transcript=text,
         started_at=conn.app._clock(),
@@ -1042,11 +1047,14 @@ async def _on_interrupt(conn: _Connection) -> None:
     if conn.current_turn is not None and not conn.current_turn.finalized:
         # The task was cancelled before its first step, so the coroutine body
         # (and its finalizing handlers) never ran: end the accepted turn here.
+        # Guarded like every other finalize site: a failed send must not skip
+        # the tts drain / echo guard / barge-in log below.
         turn = conn.current_turn
         turn.interrupted = True
-        await _finalize_turn(
-            conn, turn, end_reason="interrupted", event="turn.interrupted"
-        )
+        with contextlib.suppress(Exception):
+            await _finalize_turn(
+                conn, turn, end_reason="interrupted", event="turn.interrupted"
+            )
     conn.current_turn = None
     if conn.tts is not None:
         # Timbre shares one socket across turns: drain the cancelled segment's
@@ -1241,9 +1249,6 @@ async def _run_brain_turn(conn: _Connection, turn: _Turn, *, typed: bool) -> Non
         # typed turn (or a resume before any audio turn): precedence still
         # applies — last detected locale, else session.start, else default.
         await _apply_reply_language(conn, turn)
-    session.turn_idx = turn.turn_idx
-    # conn.current_turn was set when the turn was accepted (_on_audio_end /
-    # _on_typed_doubt) so an interrupt can end it at any await below.
 
     # H2 — estimated turn cost vs remaining (spec.md §8; ADR-0015 reserve).
     # Text-only sessions spend NO Gnani credits (no STT, no TTS — F6); typed
@@ -1784,6 +1789,10 @@ def _turn_tts_chars(conn: _Connection, turn: _Turn) -> int:
 
     The real client resets its meter at ``start_turn``; the delta baseline
     keeps text-only turns (which never open Timbre) from inheriting a previous
-    turn's spend and keeps injected/mock clients honest.
+    turn's spend and keeps injected/mock clients honest. ``None`` means the
+    baseline was never captured (the turn ended before the TTS section): the
+    leftover meter belongs to an earlier turn and is not billable here.
     """
+    if turn.tts_chars_at_start is None:
+        return 0
     return max(0, _tts_chars(conn) - turn.tts_chars_at_start)

@@ -492,8 +492,20 @@ class BargeInTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(len(interrupted_ends), 1)
 
 
+async def _await_pong(harness: Harness, t: int) -> None:
+    """Wait for the pong of ping ``t``.
+
+    The message loop is sequential, so the pong proves every handler queued
+    before the ping (e.g. an interrupt awaiting a cancelled turn task) has
+    fully returned.
+    """
+    async with asyncio.timeout(5.0):
+        while not any(p.get("t") == t for p in harness.ws.outbox.of_type("pong")):
+            await asyncio.sleep(0.005)
+
+
 class _GatedTurns(InMemoryTurnRepository):
-    """Turn store that parks a turn between ``thinking`` and the brain stream.
+    """Turn store that can park a turn between ``thinking`` and the stream.
 
     ``_run_brain_turn`` reads history immediately before opening the stream;
     gating that read makes the interrupt window deterministic (no sleeps).
@@ -501,12 +513,14 @@ class _GatedTurns(InMemoryTurnRepository):
 
     def __init__(self) -> None:
         super().__init__()
+        self.blocking = False
         self.entered = asyncio.Event()
         self.release = asyncio.Event()
 
     async def recent_turns(self, session_id: str, limit: int = 6) -> list[TurnRecord]:
-        self.entered.set()
-        await self.release.wait()  # held until the turn is cancelled
+        if self.blocking:
+            self.entered.set()
+            await self.release.wait()  # held until the turn is cancelled
         return await super().recent_turns(session_id, limit=limit)
 
 
@@ -518,13 +532,6 @@ class PreStreamInterruptTest(unittest.IsolatedAsyncioTestCase):
     no turn.end at all (the dock then waited out its 15 s timeout).
     """
 
-    async def _drain_until_pong(self, harness: Harness) -> None:
-        # The message loop is sequential: a pong proves the interrupt handler
-        # (which awaits the cancelled turn task) has fully returned.
-        async with asyncio.timeout(5.0):
-            while harness.ws.outbox.first("pong") is None:
-                await asyncio.sleep(0.005)
-
     def _assert_one_interrupted_end(self, harness: Harness) -> None:
         ends = harness.ws.outbox.of_type("turn.end")
         self.assertEqual(len(ends), 1)  # exactly once, never twice
@@ -534,21 +541,41 @@ class PreStreamInterruptTest(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("idle", states[1:])  # barge-in never flashes idle
 
     async def test_interrupt_before_brain_stream_ends_turn_once(self) -> None:
-        harness = Harness(
-            _settings(), prisma=MockPrisma(), brain=MockBrain(content="Jawab.")
-        )
         gate = _GatedTurns()
+        harness = Harness(
+            _settings(), prisma=MockPrisma(), brain=MockBrain(content="Pehla jawab.")
+        )
         harness.app.turns = gate
         await _open(harness)
-        await harness.send({"type": "typed.doubt", "text": "sawaal"})
+        # a completed turn first: the TTS meter then holds a prior spend that
+        # must never be re-billed to the next (interrupted) turn
+        await harness.send({"type": "typed.doubt", "text": "pehla sawaal"})
+        first = await harness.finish_turn()
+        first_usage = first["usage"]
+        assert isinstance(first_usage, dict)
+        self.assertGreater(first_usage["tts_chars"], 0)  # type: ignore[arg-type]
+        gate.blocking = True
+        await harness.send({"type": "typed.doubt", "text": "doosra sawaal"})
         await asyncio.wait_for(gate.entered.wait(), timeout=5.0)
         states = [s["state"] for s in harness.ws.outbox.of_type("agent.state")]
         self.assertEqual(states[-1], "thinking")  # the reported window
-        self.assertEqual(harness.brain.opens, 0)  # stream never opened
+        self.assertEqual(harness.brain.opens, 1)  # second stream never opened
         await harness.send({"type": "interrupt"})
         await harness.send({"type": "ping", "t": 11})
-        await self._drain_until_pong(harness)
-        self._assert_one_interrupted_end(harness)
+        await _await_pong(harness, 11)
+
+        ends = harness.ws.outbox.of_type("turn.end")
+        self.assertEqual(len(ends), 2)  # exactly once per turn, never twice
+        self.assertEqual([e["end_reason"] for e in ends], ["done", "interrupted"])
+        second_usage = ends[1]["usage"]
+        assert isinstance(second_usage, dict)
+        # H4: the interrupted turn spent no TTS chars, so it bills none of the
+        # previous turn's meter (baseline never captured ⇒ zero, not leftover)
+        self.assertEqual(second_usage["tts_chars"], 0)
+        states = [s["state"] for s in harness.ws.outbox.of_type("agent.state")]
+        self.assertEqual(states[-1], "listening")  # channel handed back
+        last_thinking = max(i for i, s in enumerate(states) if s == "thinking")
+        self.assertNotIn("idle", states[last_thinking:])  # no idle flash
         await harness.disconnect()
 
     async def test_interrupt_before_turn_task_runs_ends_turn_once(self) -> None:
@@ -562,8 +589,17 @@ class PreStreamInterruptTest(unittest.IsolatedAsyncioTestCase):
         await harness.send({"type": "typed.doubt", "text": "sawaal"})
         await harness.send({"type": "interrupt"})
         await harness.send({"type": "ping", "t": 12})
-        await self._drain_until_pong(harness)
+        await _await_pong(harness, 12)
         self._assert_one_interrupted_end(harness)
+        rows = [r for r in harness.app.turns._rows if r.role == "student"]  # type: ignore[attr-defined]
+        self.assertEqual([r.turn_idx for r in rows], [1])
+        # the next accepted turn must not reuse the finalized turn's index
+        await harness.send({"type": "typed.doubt", "text": "agla sawaal"})
+        async with asyncio.timeout(5.0):
+            while len(harness.ws.outbox.of_type("turn.end")) < 2:
+                await asyncio.sleep(0.005)
+        rows = [r for r in harness.app.turns._rows if r.role == "student"]  # type: ignore[attr-defined]
+        self.assertEqual([r.turn_idx for r in rows], [1, 2])
         await harness.disconnect()
 
 
@@ -1275,6 +1311,30 @@ class ReviewFixTest(unittest.IsolatedAsyncioTestCase):
         )
         states = [s["state"] for s in harness.ws.outbox.of_type("agent.state")]
         self.assertEqual(states[-1], "idle")  # dock not stuck thinking
+
+    async def test_duplicate_audio_end_during_stt_wait_is_dropped(self) -> None:
+        # ws-contract §2: audio.end is once per press. A duplicate without a
+        # new audio.start must not open a second turn on the same press.
+        harness = Harness(
+            _settings(),
+            prisma=MockPrisma(final_text="q", final_delay_s=0.3),
+            brain=MockBrain(content="Jawab."),
+        )
+        await _open(harness)
+        await harness.send({"type": "audio.start"})
+        await harness.send(_audio_frame(0))
+        await harness.send({"type": "audio.end"})
+        await asyncio.sleep(0.05)  # accepted; waiting for stt.final
+        await harness.send({"type": "audio.end"})  # duplicate: same press
+        await harness.send({"type": "ping", "t": 13})
+        await _await_pong(harness, 13)  # duplicate handler fully returned
+        await harness.finish_turn()
+        await asyncio.sleep(0.6)  # a wrongly-opened second turn would land here
+        await harness.disconnect()
+        self.assertEqual(len(harness.ws.outbox.of_type("turn.end")), 1)
+        self.assertEqual(harness.brain.opens, 1)
+        rows = [r for r in harness.app.turns._rows if r.role == "student"]  # type: ignore[attr-defined]
+        self.assertEqual(len(rows), 1)
 
 
 class ClassifierFixtureTest(unittest.TestCase):
