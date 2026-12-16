@@ -155,7 +155,7 @@ class CircuitConceptTests(unittest.TestCase):
             base = FRONTEND / "courses" / course / slug
             manifest = load_json(base / "manifest.json")
             narration = (manifest.get("narration") or {}).get("blocks") or {}
-            for block_id, item in narration.items():
+            for item in narration.values():
                 if item.get("path"):
                     referenced.add(item["path"])
                     self.assertTrue((FRONTEND / item["path"]).is_file(), item["path"])
@@ -242,7 +242,7 @@ class CircuitConceptTests(unittest.TestCase):
         self.assertIn("Circuit", readme.read_text(encoding="utf-8"))
 
     def test_no_secret_or_old_frontend_reference(self) -> None:
-        pattern = re.compile(r"(api[_-]?key|secret|token)\s*[:=]\s*['\"][A-Za-z0-9_-]{12,}['\"]", re.I)
+        pattern = re.compile(r"(api[_-]?key|secret|token)\s*[:=]\s*['\"][A-Za-z0-9_-]{12,}['\"]", re.IGNORECASE)
         for path in [FRONTEND / "index.html", *sorted((FRONTEND / "assets" / CONCEPT).glob("*.js")), FRONTEND / "assets" / CONCEPT / "circuit.css"]:
             text = path.read_text(encoding="utf-8")
             self.assertNotRegex(text, pattern)
