@@ -158,8 +158,9 @@ Runtime shape is the repo's standard: `python:3.12-slim`, deps-before-code, fixe
   vendored `golang.org/x/net` v0.57.0 (CVE-2026-97044, CVE-2026-97047; fixed in
   x/net 0.64.0). No kubectl release vendors 0.64.0 yet (v1.37.4 ships 0.62.0,
   v1.38.0 ships 0.63.0), so this is the same vendored-module class as the three
-  entries in `docker/.trivyignore-dashboard`; no ignore entry was added for them
-  and the gate stays red until a kubectl release carries the fix.
+  entries in `docker/.trivyignore-dashboard`; under that file's scope rule and the
+  founder decision of 2026-12-16 both are now documented entries there, to be
+  removed when a kubectl release vendors x/net >= 0.64.0.
 - **`APT_FRESHEN` cache-buster (2026-12-16):** the Debian freshening `RUN` is a
   cacheable layer (same base digest + same command reuses it across CI runs), so a
   dated `ARG APT_FRESHEN` participates in its command: bump the date when trivy

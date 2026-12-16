@@ -30,3 +30,5 @@
 CVE-2026-78661  # golang.org/x/net/html - fixed in x/net 0.62.0 (kubectl has 0.57.0)
 CVE-2026-78669  # golang.org/x/net/http2 - fixed in x/net 0.60.0
 CVE-2026-56851  # golang.org/x/text - fixed in x/text 0.41.0 (kubectl has 0.40.0)
+CVE-2026-97044  # golang.org/x/net/idna - fixed in x/net 0.64.0 (kubectl has 0.57.0); remove when a kubectl release vendors x/net >= 0.64.0
+CVE-2026-97047  # golang.org/x/net/http2 - fixed in x/net 0.64.0 (kubectl has 0.57.0); remove when a kubectl release vendors x/net >= 0.64.0
