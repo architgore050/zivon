@@ -166,13 +166,14 @@ docker build -f Dockerfile.backend -t zivon-backend:0.1.0 .           # core bac
 docker run --rm zivon-factory:0.3.23                          # environment smoke test
 docker compose up -d llm-manager                              # the isolated model-access node (factory -> node -> server)
 docker compose run --rm factory python pipeline.py "Motion" --class 9   # full pipeline run
-docker compose up web                                        # serve frontend/ on http://localhost:8081
+python3 -m http.server 4173 --bind 127.0.0.1                  # preview the chosen concept at http://127.0.0.1:4173/frontend/
 ZIVON_ADMIN_TOKEN=<secret> docker compose up -d dashboard    # admin dashboard v0 on http://127.0.0.1:8082
 ```
 
 - API keys are passed via environment variables (`ZIVON_API_KEY`) — never baked into the image.
 - `runs/`, PDF/text caches, and the HuggingFace model cache are mounted as volumes, so containers stay disposable and caches survive between runs.
 - `docker-compose.yml` is the local dev runner; Kubernetes manifests come with the deployment setup.
+- **Frontend status (2026-12-16):** the legacy consumer shell and admin presentation were removed in the clean-room reset. Until the Dockerfile/compose/k8s web and dashboard assets are rebuilt for the chosen concept (see [`docs/frontend/`](docs/frontend/)), `Dockerfile.frontend`, `Dockerfile.dashboard`, `Dockerfile.backend` (`COPY web`) and the related compose services are expected to fail. The concept frontend runs directly from static files with the `python3 -m http.server` command above.
 
 **Dev stack for the incoming Wave-E services** (opt-in profile — the default `compose up` commands above behave exactly as before):
 
@@ -228,6 +229,7 @@ Branch protection on `main` (Settings → Branches): require PR + these checks g
 | [`docs/deployment/`](docs/deployment/) | Docker, Kubernetes, and CI/CD setup; see the folder README for layout and status — incl. the secrets registry (`secrets.md`) and the Wave-E reserved manifest numbering map |
 | [`docs/content-factory/`](docs/content-factory/) | Content factory: architecture, config reference, block schema, runbook, source catalog (public PDF sources for classes 6-12 — research + licensing + verification status), the separate assessment pipeline ([`assessment.md`](docs/content-factory/assessment.md): practice items, speaking rubrics, concept tagging, time priors, export pack), and the Class 10 campaign record ([`class-10-campaign.md`](docs/content-factory/class-10-campaign.md): the prototype's one-class scope decision, the four chapters, current state, the local-only generation rule, per-chapter gates and env names) |
 | [`docs/product/`](docs/product/) | Features document: decided feature list + decision log, feature cards, screen/element/information inventories, traceability matrix, backend handoff for the systems-design stage |
+| [`docs/frontend/`](docs/frontend/) | Clean-room frontend concepts: the current Margin design doctrine, concept implementation notes, screenshots and QA evidence, plus the integration gaps/pipeline changes needed if chosen |
 | Full-frontend plan (frozen 2026-11-13) | Workspace-local `tmp/full-frontend/FEATURE-MAP.md` + `REQUIREMENTS.md` — gitignored and deliberately not committed: locked product decisions, R1/R1.5/R2 scope, routes, screens, states, workstreams. Committed restatement: `docs/product/` |
 | `docs/compliance/` (C0, 2026-11-15) | Compliance research memo for exam-paper use — copyright/CBSE terms, educational-use boundaries, the exact user-facing notice copy, and counsel-review flags. Lands with the C0 agent; nothing past-paper is ingested, reproduced, or published before it |
 | [`docs/backend/`](docs/backend/) | Stage-2 systems specs (2026-11-07): backend spec (APIs, voice WebSocket contract, guard), database spec (Postgres schema), storage-tiering spec (cache / hot DB / cold provider), capacity & cost model, 16 ADRs |
