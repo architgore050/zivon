@@ -38,6 +38,7 @@ With JavaScript off none of this exists and the lesson is fully readable
 | `SCR-LES-01.R13` chapter drawer | panel, section link, save toggle, prev/next chapter, mobile product nav | `EL-LES-01-098`, `099`, `100`, `101`, `102` | `[kit] ZivonLessonShell.buildLessonDrawer` |
 | `SCR-LES-01.R14` reading progress | 2 px `role="progressbar"` rule + fill | `EL-LES-01-103` | `[kit] buildLessonProgressBar` |
 | `SCR-LES-01.R15` end of lesson | block, practise, explain-back, next chapter, all chapters, back to contents | `EL-LES-01-104`…`110` | `[kit] buildLessonNextSteps` |
+| `SCR-LES-01.R16` recall shelf | app-bar Recall trigger + count, end-of-lesson recall row, modal recall dialog (empty / nothing due / due cards / storage-off) | — (ids `zn-recall-toggle`, `zn-recall-sheet`, `zn-next-recall-btn`) | `[kit] ZivonRecall` (section 8b in `zivon.js`) |
 | `SCR-LES-01.R3..R7` per block | "Ask about this" chip | `EL-LES-01-013` (P1 slice of F-ADD-VOI-02) | `[kit] injectAskButtons` |
 
 The app bar sits **above** the sticky language bar in the document and scrolls
@@ -205,6 +206,7 @@ precedent for responsive duplicates.
 |---|---|---|
 | `zivon.progress` | per-chapter sections read, max scroll %, completion | device-local, bounded, no identity |
 | `zivon.bookmarks` | saved sections with their first block id | device-local, bounded, newest first |
+| `zivon.recall` | public check text + spacing state for the recall shelf (`recall-shelf` improvement) | device-local, bounded 120 cards, no identity, no user free text, wiped by clear-data |
 
 Both are on the privacy page's device-wipe key list, so "Clear my data" removes
 them with the consent record and the device pseudonym (`ZivonPrivacy`).
@@ -221,3 +223,67 @@ explicit anchor + dock expansion, the context-snapshot filter regression,
 declined-consent absence of voice affordances, honest end CTA (including the
 absent-row case), 360 px frame, JS-off integrity, and a content-only fixture
 without manifest or catalogue.
+
+## 13. Recall shelf (device-local spaced review, `recall-shelf` concept)
+
+An additive shell feature in `ZivonRecall` (`frontend/assets/zivon.js`, section
+8b). It never changes a generated block, a check's own feedback, or any existing
+store; a missing/blocked device store leaves the lesson exactly as before.
+
+**What the student sees.**
+
+- **App bar:** a `Recall` button beside `Contents` on every width
+  (`aria-haspopup="dialog"`, `aria-controls="zn-recall-sheet"`), with a count
+  of checks due now (hidden at zero; `9+` above nine). Its accessible name is
+  "Recall — N checks due" / "Recall — nothing due now".
+- **End of lesson:** a live row in the "What next?" list — "Review N due
+  checks" when checks are due, otherwise "Open the recall shelf" — with one
+  honest status line (due count, next due time, or "no recall cards yet").
+- **Recall dialog:** native `<dialog>` titled "Ask me again." with the reviewed
+  English chrome (new `ui.shell.recall*` keys; translation follow-up), a close
+  button, the due list, and a "Kept on this device only. No account, nothing
+  sent." footer. Each card shows the lesson title (linked when it comes from
+  another lesson), due label, question, the original option set (native radio
+  group) or a numeric input, a Check button, feedback, then the explanation.
+  Closing with Esc, the Close button, or a backdrop click returns focus to the
+  element that opened it.
+
+**Capture.** After any `.zn-check` attempt on a lesson page (`wireCheck` calls
+`ZivonRecall.captureAttempt`), a compact card is stored under
+`localStorage["zivon.recall"]`: `id` (`<course>/<topic>:<block_id>`), `course`,
+`topic`, `topic_title`, `topic_path`, `block_id`, `section_id`, `concept_id`,
+`format` (`mcq`/`numeric`), `question`, `options[]`, `answer_index` (DOM
+position), `answer` (numeric string), `explanation`, `lang`, `attempts`,
+`last_result`, `stage`, `first_answered_at`, `updated_at`, `due_at`. Text is
+capped (question 600, option 400, explanation 900, title 120 chars). Answers
+and explanations are captured from the check's own DOM, never from the learner.
+The store keeps at most 120 cards (oldest `updated_at` dropped first).
+
+**Spacing (a heuristic, not an optimum).** `INTERVALS_DAYS = [1, 3, 7, 16, 35,
+60]`; `RETRY_MINUTES = 10`. An in-lesson correct answer schedules the card at
+`INTERVALS_DAYS[stage]` (stage starts at 0 → 1 day); a wrong answer resets
+`stage` to 0 and returns the card after 10 minutes. A correct answer in the
+shelf advances `stage` by one (1 → 3 → 7 → 16 → 35 → 60 days, capped); a wrong
+answer resets to 0 and returns after 10 minutes. The shelf shows at most 8 due
+cards at once and says how many stay on the shelf.
+
+**States.** *empty* — "No recall cards yet." (nothing is seeded from checks the
+student has not answered); *nothing due* — next due phrase; *due* — cards;
+*storage blocked* — "The shelf is off in this browser." with the lesson
+unaffected; *error* — capture is wrapped in try/catch and never touches the
+check; *offline* — all local, no network; *reduced motion* — no animation;
+*untranslated* — English fallback; *consent* — not a voice surface, usable with
+voice declined.
+
+**Privacy and limits.** Device-local only; no new telemetry event; no identity;
+the stored text is public lesson content in the language the check was answered
+(cards answered in Hindi stay in Hindi and carry `lang`); cleared by the
+privacy page's clear-data key list (`WIPE_LOCAL_KEYS` includes `zivon.recall`).
+It is not synced to accounts; a logged-in student on a new device starts with
+an empty shelf.
+
+**Tests.** `testing/frontend/test_recall_shelf.py` (static + browser): capture
+from a real check without touching its feedback, schedule arithmetic, due /
+nothing-due / empty / storage-blocked states, correct and wrong review
+answers, numeric review, Esc/Close focus return, 360 px no-overflow, clean
+console, and the privacy clear-data key list containing `zivon.recall`.

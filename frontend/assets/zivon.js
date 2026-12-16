@@ -137,6 +137,14 @@
       if (window.ZivonEvents && typeof window.ZivonEvents.recordCheck === "function") {
         window.ZivonEvents.recordCheck(blockId, String(format || "mcq"), Boolean(correct), attempts);
       }
+      /* The recall shelf keeps a device-local copy of the check after the
+         student has answered it, so it can come back at a widening gap
+         (section 8b). A missing/blocked store never affects the check. */
+      if (window.ZivonRecall && typeof window.ZivonRecall.captureAttempt === "function") {
+        try {
+          window.ZivonRecall.captureAttempt(fieldset, Boolean(correct), attempts);
+        } catch (e) {}
+      }
     });
   }
 
@@ -1642,7 +1650,8 @@
     "zivon.identity_seen",
     "zivon.evtdebug",
     "zivon.progress",
-    "zivon.bookmarks"
+    "zivon.bookmarks",
+    "zivon.recall"
   ];
 
   async function clearAllDeviceData() {
@@ -5668,6 +5677,22 @@
 
     var actions = shellEl("div", "zn-appbar-actions");
 
+    /* The recall shelf is a sheet, not a route: one button opens the
+       device-local review queue on every screen size (the nav links hide
+       below 720 px, the actions never do). */
+    var recall = shellEl("button", "zn-appbar-btn zn-recall-toggle", {
+      type: "button",
+      id: "zn-recall-toggle",
+      "aria-haspopup": "dialog",
+      "aria-controls": RECALL_SHEET_ID
+    });
+    var recallLabel = shellEl("span", "zn-recall-toggle-label");
+    shellI18nText(recallLabel, "ui.shell.recall", "Recall");
+    recall.appendChild(recallLabel);
+    recall.appendChild(shellEl("span", "zn-recall-count", { "aria-hidden": "true", hidden: "" }));
+    recall.addEventListener("click", function () { openRecallShelf(recall); });
+    actions.appendChild(recall);
+
     var contents = shellEl("button", "zn-appbar-btn", {
       type: "button",
       id: SHELL_TOGGLE_ID,
@@ -6223,6 +6248,22 @@
     var list = shellEl("ul", "zn-next-list");
     list.appendChild(shellNextRow("ui.shell.practise", "Practise this chapter", "EL-LES-01-105"));
     list.appendChild(shellNextRow("ui.shell.explain_back", "Explain it back", "EL-LES-01-106"));
+    /* The recall shelf is live today: checks answered anywhere on this page
+       come back here at a widening gap, kept on this device. */
+    var recallRow = shellEl("li", "zn-next-recall");
+    var recallBtn = shellEl("button", "zn-next-recall-btn", {
+      type: "button",
+      id: "zn-next-recall-btn",
+      "aria-haspopup": "dialog",
+      "aria-controls": RECALL_SHEET_ID
+    });
+    var recallLabel = shellEl("span", "zn-next-recall-label");
+    recallLabel.textContent = shellString("ui.shell.recall_review_due", "Review due checks");
+    recallBtn.appendChild(recallLabel);
+    recallBtn.addEventListener("click", function () { openRecallShelf(recallBtn); });
+    recallRow.appendChild(recallBtn);
+    recallRow.appendChild(shellEl("p", "zn-next-recall-note", { id: "zn-next-recall-note" }));
+    list.appendChild(recallRow);
     list.appendChild(shellEl("li", "zn-next-chapter", { id: "zn-next-chapter" }));
     box.appendChild(list);
 
@@ -6302,6 +6343,9 @@
     });
     window.addEventListener("scroll", shellQueuePositionUpdate, { passive: true });
     window.addEventListener("resize", shellQueuePositionUpdate);
+    window.addEventListener("storage", function (ev) {
+      if (ev && ev.key === RECALL_STORAGE_KEY) refreshRecallChrome();
+    });
     window.addEventListener("pagehide", function () {
       if (lessonShellState.currentIndex >= 0) shellCloseDwell(lessonShellState.currentIndex);
       shellSaveProgress({ max_scroll_pct: lessonShellState.maxScrollPct });
@@ -6384,6 +6428,11 @@
       } catch (e) {
         steps.sections = { error: String(e) };
       }
+      try {
+        steps.recall = refreshRecallChrome();
+      } catch (e) {
+        steps.recall = { cards: 0, due: 0, error: String(e) };
+      }
       /* The manifest carries the authored section titles (the renderer emits
          section wrappers, not section headings) and the catalogue carries the
          chapter order. Both are optional: without them the drawer falls back
@@ -6465,6 +6514,680 @@
     clearAnchor: function () { explicitAnchorBlockId = null; }
   };
   window.ZivonLessonShell = ZivonLessonShell;
+
+  /* --------------------- 8b. The recall shelf (device-local) ----------------
+     A check the student answers is a small retrieval event. This layer keeps
+     a compact copy of the check (question, options, answer, explanation, in
+     the language it was answered in) and brings it back at a widening gap
+     (1, 3, 7, 16, 35, 60 days; a wrong answer returns after 10 minutes).
+
+     Device-local only: localStorage["zivon.recall"], no account, no network,
+     no new telemetry event. The shelf is additive chrome outside the ruled
+     paper; with this layer absent or storage blocked, every existing check,
+     progress record, and read-aloud path is unchanged. */
+  var RECALL_STORAGE_KEY = "zivon.recall";
+  var RECALL_SHEET_ID = "zn-recall-sheet";
+  var RECALL_INTERVALS_DAYS = [1, 3, 7, 16, 35, 60];
+  var RECALL_RETRY_MINUTES = 10;
+  var RECALL_MAX_CARDS = 120;
+  var RECALL_VISIBLE_DUE = 8;
+  var recallLastTrigger = null;
+  var recallSheetBuilt = false;
+
+  function recallClampText(text, max) {
+    var clean = String(text || "").replace(/\s+/g, " ").trim();
+    return clean.length > max ? clean.slice(0, max - 1) + "\u2026" : clean;
+  }
+
+  function recallReadStore() {
+    var raw;
+    try {
+      raw = window.localStorage ? window.localStorage.getItem(RECALL_STORAGE_KEY) : null;
+    } catch (e) {
+      return null;
+    }
+    if (!raw) return { v: 1, cards: {} };
+    try {
+      var data = JSON.parse(raw);
+      if (!data || typeof data !== "object" || !data.cards || typeof data.cards !== "object") {
+        return { v: 1, cards: {} };
+      }
+      data.v = 1;
+      return data;
+    } catch (e) {
+      return { v: 1, cards: {} };
+    }
+  }
+
+  function recallWriteStore(store) {
+    try {
+      if (!window.localStorage) return false;
+      store.v = 1;
+      window.localStorage.setItem(RECALL_STORAGE_KEY, JSON.stringify(store));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function recallStorageWritable() {
+    try {
+      if (!window.localStorage) return false;
+      var probe = "zivon.recall.probe";
+      window.localStorage.setItem(probe, "1");
+      window.localStorage.removeItem(probe);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function recallCards(store) {
+    var out = [];
+    var map = store && store.cards ? store.cards : {};
+    Object.keys(map).forEach(function (key) {
+      if (map[key] && map[key].id) out.push(map[key]);
+    });
+    return out;
+  }
+
+  function recallDue(store, now) {
+    var t = typeof now === "number" ? now : Date.now();
+    return recallCards(store)
+      .filter(function (card) { return Number(card.due_at) <= t; })
+      .sort(function (a, b) { return Number(a.due_at) - Number(b.due_at); });
+  }
+
+  function recallNextUpcoming(store, now) {
+    var t = typeof now === "number" ? now : Date.now();
+    return recallCards(store)
+      .filter(function (card) { return Number(card.due_at) > t; })
+      .sort(function (a, b) { return Number(a.due_at) - Number(b.due_at); })[0] || null;
+  }
+
+  /* Human phrase for a due timestamp. English is the reviewed fallback (the
+     ui.shell.recall_* keys are a translation-pipeline follow-up, like the
+     other shell strings). */
+  function recallDuePhrase(dueAt, now) {
+    var t = typeof now === "number" ? now : Date.now();
+    var diff = Number(dueAt) - t;
+    if (!isFinite(diff) || diff <= 60000) {
+      return shellString("ui.shell.recall_due_now", "now");
+    }
+    var mins = Math.round(diff / 60000);
+    if (mins < 90) {
+      if (mins === 1) return shellString("ui.shell.recall_due_one_min", "in about 1 minute");
+      return shellFormat("ui.shell.recall_due_mins", "in about {n} minutes", { n: Math.max(1, mins) });
+    }
+    var hours = diff / 3600000;
+    if (hours < 20) {
+      var roundedHours = Math.round(hours);
+      if (roundedHours === 1) return shellString("ui.shell.recall_due_one_hour", "in about 1 hour");
+      return shellFormat("ui.shell.recall_due_hours", "in about {n} hours", { n: roundedHours });
+    }
+    var days = Math.round(diff / 86400000);
+    if (days <= 1) return shellString("ui.shell.recall_due_tomorrow", "tomorrow");
+    return shellFormat("ui.shell.recall_due_days", "in {n} days", { n: days });
+  }
+
+  function recallCurrentLang() {
+    var bar = document.querySelector(".zn-lang-bar");
+    var current = bar ? bar.getAttribute("data-current-locale") : "";
+    return String(current || getSavedLang() || "en");
+  }
+
+  function recallTopicTitle() {
+    var mf = window.__ZIVON_MANIFEST__ || (lessonShellState && lessonShellState.manifest) || null;
+    var title = mf && (mf.title || mf.lesson_title) ? String(mf.title || mf.lesson_title) : "";
+    if (!title) {
+      var h = document.querySelector(".zn-title");
+      title = h ? h.textContent : "";
+    }
+    if (!title) {
+      title = String(document.title || "").replace(/\s+[-\u2013]\s+Zivon\s*$/i, "");
+    }
+    if (!title) {
+      var route = ZivonRouter.currentRoute();
+      title = route.topic_slug || "Lesson";
+    }
+    return recallClampText(title, 120);
+  }
+
+  function recallTopicPath() {
+    var p = (window.location && window.location.pathname) || "/";
+    p = p.replace(/index\.html?$/i, "");
+    if (p.charAt(p.length - 1) !== "/") p += "/";
+    return p;
+  }
+
+  function recallSafePath(raw) {
+    var path = String(raw || "");
+    return path.charAt(0) === "/" && path.charAt(1) !== "/" ? path : "";
+  }
+
+  /* Read what the student just answered out of the existing check card. No
+     content is changed and no answer index is revealed before submission. */
+  function recallExtractCheck(fieldset) {
+    if (!fieldset) return null;
+    var format = fieldset.getAttribute("data-format") === "numeric" ? "numeric" : "mcq";
+    var legend = fieldset.querySelector("legend");
+    var question = recallClampText(legend ? legend.textContent : "", 600);
+    if (!question) return null;
+    var options = [];
+    var answerIndex = null;
+    if (format === "mcq") {
+      var labels = fieldset.querySelectorAll(".zn-opt");
+      var rawIndex = parseInt(fieldset.getAttribute("data-answer-index"), 10);
+      var position = -1;
+      Array.prototype.forEach.call(labels, function (label, idx) {
+        var span = label.querySelector("span") || label;
+        options.push(recallClampText(span.textContent, 400));
+        var input = label.querySelector('input[type="radio"]');
+        if (input && parseInt(input.value, 10) === rawIndex) position = idx;
+      });
+      if (options.length < 2 || !isFinite(rawIndex)) return null;
+      answerIndex = position >= 0 ? position : rawIndex;
+      if (answerIndex < 0 || answerIndex >= options.length) return null;
+    } else {
+      var rawAnswer = fieldset.getAttribute("data-answer");
+      if (rawAnswer === null || rawAnswer === "") return null;
+      answerIndex = null;
+    }
+    var why = fieldset.querySelector(".zn-check-why");
+    var whyP = why ? why.querySelector("p") : null;
+    var explanation = why ? recallClampText((whyP || why).textContent, 900) : "";
+    return {
+      format: format,
+      question: question,
+      options: options,
+      answer_index: answerIndex,
+      answer: format === "numeric" ? recallClampText(fieldset.getAttribute("data-answer"), 80) : null,
+      explanation: explanation
+    };
+  }
+
+  function recallPrune(store) {
+    var keys = Object.keys(store.cards || {});
+    if (keys.length <= RECALL_MAX_CARDS) return;
+    keys.sort(function (a, b) {
+      return (Number(store.cards[a].updated_at) || 0) - (Number(store.cards[b].updated_at) || 0);
+    });
+    keys.slice(0, keys.length - RECALL_MAX_CARDS).forEach(function (key) {
+      delete store.cards[key];
+    });
+  }
+
+  /* Called by wireCheck after every attempt on a lesson page. */
+  function recallCaptureAttempt(fieldset, correct, attempts) {
+    if (!fieldset || typeof fieldset.closest !== "function") return null;
+    if (!fieldset.closest(".zn-page:not(.zn-home)")) return null;
+    var data = recallExtractCheck(fieldset);
+    if (!data) return null;
+    var store = recallReadStore();
+    if (!store) {
+      recallRefreshChrome();
+      return null;
+    }
+    var route = ZivonRouter.currentRoute();
+    var topicKey = shellTopicKey();
+    var blockId = fieldset.id || fieldset.getAttribute("data-block-id") || "check";
+    var id = topicKey + ":" + blockId;
+    var now = Date.now();
+    var prev = store.cards[id] && typeof store.cards[id] === "object" ? store.cards[id] : null;
+    var sectionEl = fieldset.closest(".zn-section");
+    var card = prev || {
+      id: id,
+      course: route.course_id || "physics",
+      topic: route.topic_slug || "topic",
+      block_id: blockId,
+      first_answered_at: now,
+      stage: 0
+    };
+    card.topic_title = recallTopicTitle();
+    card.topic_path = recallTopicPath();
+    card.section_id = (sectionEl && (sectionEl.getAttribute("data-section-id") || sectionEl.id)) || "";
+    card.concept_id = fieldset.getAttribute("data-concept-id") || "";
+    card.format = data.format;
+    card.question = data.question;
+    card.options = data.options;
+    card.answer_index = data.answer_index;
+    card.answer = data.answer;
+    card.explanation = data.explanation;
+    card.lang = recallCurrentLang();
+    card.attempts = Number(attempts) || 1;
+    card.last_result = Boolean(correct);
+    card.updated_at = now;
+    if (correct) {
+      var stage = typeof card.stage === "number" ? card.stage : 0;
+      stage = Math.max(0, Math.min(stage, RECALL_INTERVALS_DAYS.length - 1));
+      card.stage = stage;
+      card.due_at = now + RECALL_INTERVALS_DAYS[stage] * 86400000;
+    } else {
+      card.stage = 0;
+      card.due_at = now + RECALL_RETRY_MINUTES * 60000;
+    }
+    store.cards[id] = card;
+    recallPrune(store);
+    recallWriteStore(store);
+    recallRefreshChrome();
+    return card;
+  }
+
+  /* Called when the student answers a card in the recall shelf. */
+  function recallReviewCard(id, correct, now) {
+    var store = recallReadStore();
+    if (!store || !store.cards || !store.cards[id]) return null;
+    var t = typeof now === "number" ? now : Date.now();
+    var card = store.cards[id];
+    var stage = typeof card.stage === "number" ? card.stage : 0;
+    if (correct) {
+      stage = Math.min(stage + 1, RECALL_INTERVALS_DAYS.length - 1);
+      card.stage = stage;
+      card.due_at = t + RECALL_INTERVALS_DAYS[stage] * 86400000;
+    } else {
+      card.stage = 0;
+      card.due_at = t + RECALL_RETRY_MINUTES * 60000;
+    }
+    card.last_result = Boolean(correct);
+    card.last_reviewed_at = t;
+    card.updated_at = t;
+    store.cards[id] = card;
+    recallWriteStore(store);
+    recallRefreshChrome();
+    return card;
+  }
+
+  function recallRefreshChrome() {
+    var store = recallReadStore();
+    var cards = store ? recallCards(store) : [];
+    var due = store ? recallDue(store) : [];
+    var toggle = document.getElementById("zn-recall-toggle");
+    if (toggle) {
+      var count = toggle.querySelector(".zn-recall-count");
+      if (count) {
+        count.textContent = due.length === 0 ? "" : (due.length > 9 ? "9+" : String(due.length));
+        count.hidden = due.length === 0;
+      }
+      toggle.setAttribute(
+        "aria-label",
+        due.length > 0
+          ? (due.length === 1
+              ? shellString("ui.shell.recall_aria_one", "Recall \u2014 1 check due")
+              : shellFormat("ui.shell.recall_aria_due", "Recall \u2014 {n} checks due", { n: due.length }))
+          : shellString("ui.shell.recall_aria_none", "Recall \u2014 nothing due now")
+      );
+    }
+    var nextBtn = document.getElementById("zn-next-recall-btn");
+    if (nextBtn) {
+      var label = nextBtn.querySelector(".zn-next-recall-label");
+      if (label) {
+        if (due.length > 0) {
+          label.textContent = due.length === 1
+            ? shellString("ui.shell.recall_review_one", "Review 1 due check")
+            : shellFormat("ui.shell.recall_review_due", "Review {n} due checks", { n: due.length });
+        } else {
+          label.textContent = shellString("ui.shell.recall_open", "Open the recall shelf");
+        }
+      }
+      var note = document.getElementById("zn-next-recall-note");
+      if (note) {
+        if (!store) {
+          note.textContent = shellString(
+            "ui.shell.recall_note_unavailable",
+            "This browser is not saving local data, so recall is off."
+          );
+        } else if (due.length > 0) {
+          note.textContent = shellFormat(
+            "ui.shell.recall_note_due",
+            "{n} ready now. Answer from memory, before you open the explanation.",
+            { n: due.length }
+          );
+        } else if (cards.length > 0) {
+          var next = recallNextUpcoming(store);
+          note.textContent = next
+            ? shellFormat("ui.shell.recall_note_next", "Nothing due yet. Next recall: {when}.", {
+                when: recallDuePhrase(next.due_at)
+              })
+            : shellString("ui.shell.recall_note_scheduled", "Nothing due yet.");
+        } else {
+          note.textContent = shellString(
+            "ui.shell.recall_note_empty",
+            "Checks you answer come back here after a gap. Kept on this device."
+          );
+        }
+      }
+    }
+    return { cards: cards.length, due: due.length };
+  }
+
+  function recallMatchNumeric(card, rawInput) {
+    var expected = firstNumber(card.answer);
+    var got = firstNumber(rawInput);
+    if (expected === null || got === null) return false;
+    return Math.abs(got - expected) <= Math.max(0.01, Math.abs(expected) * 0.01);
+  }
+
+  function recallBuildCard(card, index) {
+    var li = shellEl("li", "zn-recall-card", { "data-recall-id": card.id });
+    var meta = shellEl("p", "zn-recall-meta");
+    var topic = shellEl("span", "zn-recall-topic");
+    var here = recallTopicPath();
+    var topicHref = recallSafePath(card.topic_path);
+    if (topicHref && topicHref !== here) {
+      var link = shellEl("a", "zn-recall-topic-link", { href: topicHref });
+      link.textContent = card.topic_title || "From another lesson";
+      topic.appendChild(link);
+    } else {
+      topic.textContent = card.topic_title || "This lesson";
+    }
+    meta.appendChild(topic);
+    var when = shellEl("span", "zn-recall-when");
+    when.textContent = recallDuePhrase(card.due_at);
+    meta.appendChild(when);
+    li.appendChild(meta);
+
+    var qId = "zn-recall-q-" + index;
+    var q = shellEl("p", "zn-recall-q", { id: qId });
+    q.textContent = card.question;
+    if (card.lang) q.setAttribute("lang", card.lang);
+    li.appendChild(q);
+
+    if (card.format === "numeric") {
+      var numLabel = shellEl("label", "zn-recall-num-label");
+      var numPrompt = shellEl("span", "zn-recall-num-prompt");
+      numPrompt.textContent = shellString("ui.shell.recall_your_answer", "Your answer");
+      numLabel.appendChild(numPrompt);
+      var numInput = document.createElement("input");
+      numInput.type = "text";
+      numInput.className = "zn-recall-num";
+      numInput.setAttribute("inputmode", "decimal");
+      numInput.setAttribute("autocomplete", "off");
+      numInput.setAttribute("aria-labelledby", qId);
+      numLabel.appendChild(numInput);
+      li.appendChild(numLabel);
+    } else {
+      var opts = shellEl("div", "zn-recall-opts", {
+        role: "radiogroup",
+        "aria-labelledby": qId
+      });
+      (card.options || []).forEach(function (optText, optIndex) {
+        var label = shellEl("label", "zn-recall-opt");
+        var input = document.createElement("input");
+        input.type = "radio";
+        input.name = "zn-recall-" + index;
+        input.value = String(optIndex);
+        label.appendChild(input);
+        var span = shellEl("span", "zn-recall-opt-text");
+        span.textContent = optText;
+        if (card.lang) span.setAttribute("lang", card.lang);
+        label.appendChild(span);
+        opts.appendChild(label);
+      });
+      li.appendChild(opts);
+    }
+
+    var btn = shellEl("button", "zn-recall-check", { type: "button" });
+    btn.textContent = shellString("ui.shell.recall_check", "Check");
+    var feedback = shellEl("p", "zn-recall-feedback", { "aria-live": "polite", tabindex: "-1" });
+    var why = shellEl("div", "zn-recall-why", { hidden: "" });
+    var answerLine = shellEl("p", "zn-recall-answer");
+    var explanation = shellEl("p", "zn-recall-explanation");
+    why.appendChild(answerLine);
+    why.appendChild(explanation);
+
+    btn.addEventListener("click", function () {
+      if (li.getAttribute("data-done") === "true") return;
+      var correct;
+      if (card.format === "numeric") {
+        var input = li.querySelector(".zn-recall-num");
+        var raw = input ? String(input.value || "").trim() : "";
+        if (!raw) {
+          feedback.textContent = shellString("ui.shell.recall_type_number", "Type a number first.");
+          return;
+        }
+        correct = recallMatchNumeric(card, raw);
+      } else {
+        var picked = li.querySelector('input[type="radio"]:checked');
+        if (!picked) {
+          feedback.textContent = shellString("ui.shell.recall_pick_first", "Pick an option first.");
+          return;
+        }
+        correct = parseInt(picked.value, 10) === Number(card.answer_index);
+      }
+      var updated = recallReviewCard(card.id, correct);
+      var schedule = updated ? recallDuePhrase(updated.due_at) : "";
+      feedback.textContent = (correct ? "\u2713 Correct." : "\u2717 Not yet.") +
+        (schedule ? " " + shellFormat("ui.shell.recall_next", "Next recall: {when}.", { when: schedule }) : "");
+      feedback.className = "zn-recall-feedback " + (correct ? "correct" : "wrong");
+      li.setAttribute("data-done", "true");
+      Array.prototype.forEach.call(li.querySelectorAll("input"), function (input) {
+        input.disabled = true;
+      });
+      btn.disabled = true;
+      if (card.format === "mcq") {
+        var right = card.options && card.options[Number(card.answer_index)];
+        answerLine.textContent = correct
+          ? shellFormat("ui.shell.recall_your_answer_was", "Your answer: {text}", { text: right || "" })
+          : shellFormat("ui.shell.recall_the_answer", "The answer: {text}", { text: right || "" });
+        if (card.lang) answerLine.setAttribute("lang", card.lang);
+      } else {
+        answerLine.textContent = shellFormat("ui.shell.recall_the_answer", "The answer: {text}", {
+          text: card.answer || ""
+        });
+      }
+      explanation.textContent = card.explanation || shellString(
+        "ui.shell.recall_no_explanation",
+        "No explanation was saved with this check."
+      );
+      if (card.lang) explanation.setAttribute("lang", card.lang);
+      why.hidden = false;
+      shellFocus(feedback);
+    });
+
+    li.appendChild(btn);
+    li.appendChild(feedback);
+    li.appendChild(why);
+    return li;
+  }
+
+  function recallRenderSheet() {
+    var sheet = document.getElementById(RECALL_SHEET_ID);
+    if (!sheet) return;
+    var summary = sheet.querySelector(".zn-recall-summary");
+    var body = sheet.querySelector(".zn-recall-body");
+    if (!summary || !body) return;
+    while (body.firstChild) body.removeChild(body.firstChild);
+    var writable = recallStorageWritable();
+    var store = recallReadStore();
+    summary.hidden = false;
+    if (!writable || !store) {
+      summary.textContent = shellString(
+        "ui.shell.recall_off",
+        "Recall cannot save on this device right now."
+      );
+      var off = shellEl("div", "zn-recall-empty");
+      var offT = shellEl("p", "zn-recall-empty-title");
+      offT.textContent = shellString("ui.shell.recall_off_title", "The shelf is off in this browser.");
+      var offP = shellEl("p", "zn-recall-empty-text");
+      offP.textContent = shellString(
+        "ui.shell.recall_off_text",
+        "Local storage is blocked, so checks cannot come back later. The lesson, its checks and progress still work."
+      );
+      off.appendChild(offT);
+      off.appendChild(offP);
+      body.appendChild(off);
+      return;
+    }
+    var cards = recallCards(store);
+    var due = recallDue(store);
+    if (cards.length === 0) {
+      summary.hidden = true;
+      var empty = shellEl("div", "zn-recall-empty");
+      var emptyT = shellEl("p", "zn-recall-empty-title");
+      emptyT.textContent = shellString("ui.shell.recall_empty_title", "No recall cards yet.");
+      var emptyP = shellEl("p", "zn-recall-empty-text");
+      emptyP.textContent = shellString(
+        "ui.shell.recall_empty_text",
+        "Answer a check inside any lesson. It will show up here after a gap \u2014 not straight away."
+      );
+      empty.appendChild(emptyT);
+      empty.appendChild(emptyP);
+      body.appendChild(empty);
+      return;
+    }
+    if (due.length === 0) {
+      var next = recallNextUpcoming(store);
+      summary.textContent = shellString("ui.shell.recall_nothing_due", "Nothing due right now.") +
+        (next ? " " + shellFormat("ui.shell.recall_next", "Next recall: {when}.", {
+          when: recallDuePhrase(next.due_at)
+        }) : "");
+      var caught = shellEl("div", "zn-recall-empty");
+      var caughtT = shellEl("p", "zn-recall-empty-title");
+      caughtT.textContent = shellString("ui.shell.recall_caught_up", "You are caught up.");
+      var caughtP = shellEl("p", "zn-recall-empty-text");
+      caughtP.textContent = shellString(
+        "ui.shell.recall_caught_up_text",
+        "Come back when the next check is due. The lesson itself is always open."
+      );
+      caught.appendChild(caughtT);
+      caught.appendChild(caughtP);
+      body.appendChild(caught);
+      return;
+    }
+    summary.textContent = shellFormat(
+      "ui.shell.recall_summary_due",
+      "{n} due now. Answer from memory.",
+      { n: due.length }
+    ) + (cards.length > due.length
+      ? " " + shellFormat("ui.shell.recall_summary_more", "{n} more scheduled.", { n: cards.length - due.length })
+      : "");
+    var list = shellEl("ul", "zn-recall-list");
+    due.slice(0, RECALL_VISIBLE_DUE).forEach(function (card, index) {
+      list.appendChild(recallBuildCard(card, index));
+    });
+    body.appendChild(list);
+    if (due.length > RECALL_VISIBLE_DUE) {
+      var more = shellEl("p", "zn-recall-more");
+      more.textContent = shellFormat(
+        "ui.shell.recall_more_due",
+        "Showing {shown} of {total} due. The rest stay on the shelf.",
+        { shown: RECALL_VISIBLE_DUE, total: due.length }
+      );
+      body.appendChild(more);
+    }
+  }
+
+  function recallBuildSheet() {
+    var existing = document.getElementById(RECALL_SHEET_ID);
+    if (existing) {
+      recallSheetBuilt = true;
+      return existing;
+    }
+    if (!document.body) return null;
+    var sheet = shellEl("dialog", "zn-recall-sheet", {
+      id: RECALL_SHEET_ID,
+      "data-ruled-skip": "true",
+      "aria-labelledby": "zn-recall-title",
+      "aria-describedby": "zn-recall-desc"
+    });
+    if (typeof sheet.showModal !== "function") {
+      sheet.setAttribute("role", "dialog");
+      sheet.setAttribute("aria-modal", "true");
+    }
+    var inner = shellEl("div", "zn-recall-inner");
+    var head = shellEl("div", "zn-recall-head");
+    var titles = shellEl("div", "zn-recall-titles");
+    var kicker = shellEl("p", "zn-recall-kicker");
+    shellI18nText(kicker, "ui.shell.recall", "Recall");
+    var title = shellEl("h2", "zn-recall-title", { id: "zn-recall-title" });
+    shellI18nText(title, "ui.shell.recall_title", "Ask me again.");
+    var desc = shellEl("p", "zn-recall-desc", { id: "zn-recall-desc" });
+    shellI18nText(
+      desc,
+      "ui.shell.recall_desc",
+      "Every check you answer comes back here after a gap. Answer it from memory before you open the explanation."
+    );
+    titles.appendChild(kicker);
+    titles.appendChild(title);
+    titles.appendChild(desc);
+    var close = shellEl("button", "zn-recall-close", { type: "button" });
+    shellI18nText(close, "ui.shell.close", "Close");
+    close.addEventListener("click", function () { recallCloseShelf(); });
+    head.appendChild(titles);
+    head.appendChild(close);
+    inner.appendChild(head);
+    inner.appendChild(shellEl("p", "zn-recall-summary", { role: "status", "aria-live": "polite" }));
+    inner.appendChild(shellEl("div", "zn-recall-body"));
+    var foot = shellEl("p", "zn-recall-foot");
+    shellI18nText(
+      foot,
+      "ui.shell.recall_note",
+      "Kept on this device only. No account, nothing sent."
+    );
+    inner.appendChild(foot);
+    sheet.appendChild(inner);
+    sheet.addEventListener("click", function (ev) {
+      if (ev.target === sheet) recallCloseShelf();
+    });
+    sheet.addEventListener("close", function () {
+      recallRefreshChrome();
+      if (recallLastTrigger && typeof recallLastTrigger.focus === "function") {
+        shellFocus(recallLastTrigger);
+      }
+      recallLastTrigger = null;
+    });
+    document.body.appendChild(sheet);
+    recallSheetBuilt = true;
+    return sheet;
+  }
+
+  function openRecallShelf(trigger) {
+    var sheet = recallBuildSheet();
+    if (!sheet) return false;
+    recallLastTrigger = trigger || document.activeElement || null;
+    recallRenderSheet();
+    if (typeof sheet.showModal === "function") {
+      if (!sheet.open) sheet.showModal();
+    } else {
+      sheet.setAttribute("open", "");
+      sheet.hidden = false;
+    }
+    var close = sheet.querySelector(".zn-recall-close");
+    if (close) shellFocus(close);
+    return true;
+  }
+
+  function recallCloseShelf() {
+    var sheet = document.getElementById(RECALL_SHEET_ID);
+    if (!sheet) return;
+    if (typeof sheet.close === "function" && sheet.open) {
+      sheet.close();
+    } else {
+      sheet.removeAttribute("open");
+      sheet.hidden = true;
+      recallRefreshChrome();
+      if (recallLastTrigger && typeof recallLastTrigger.focus === "function") {
+        shellFocus(recallLastTrigger);
+      }
+      recallLastTrigger = null;
+    }
+  }
+
+  window.ZivonRecall = {
+    STORAGE_KEY: RECALL_STORAGE_KEY,
+    INTERVALS_DAYS: RECALL_INTERVALS_DAYS,
+    RETRY_MINUTES: RECALL_RETRY_MINUTES,
+    MAX_CARDS: RECALL_MAX_CARDS,
+    read: recallReadStore,
+    due: function (now) { return recallDue(recallReadStore(), now); },
+    upcoming: function (now) { return recallNextUpcoming(recallReadStore(), now); },
+    captureAttempt: recallCaptureAttempt,
+    review: recallReviewCard,
+    refresh: recallRefreshChrome,
+    duePhrase: recallDuePhrase,
+    open: openRecallShelf,
+    close: recallCloseShelf
+  };
 
   /* --------------- 9. Shell Injection (shell-injection.md §3) --------------
      Injects product chrome on content-only lesson pages in exact order:
