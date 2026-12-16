@@ -2,7 +2,7 @@
 
 Two directions matter and both are tested:
 
-- the shipped prototype (two chapters with item banks) **fails** the gate, and
+- the shipped prototype (four chapters with item banks) **fails** the gate, and
   the failure names the missing chapters and series instead of hiding them;
 - a full-syllabus synthetic pool **passes** the same gate, so the gate is not
   an impossible bar - it is a real one that the content backlog has to meet.
@@ -88,7 +88,6 @@ class RealClass10Tests(RealDataTestBase):
         self.assertIn("series.minimum.board_practice", rules)
         self.assertIn("series.minimum.challenge", rules)
         self.assertIn("series.minimum.loop", rules)
-        self.assertIn("series.chapter_floor", rules)
         self.assertIn("series.chapter_coverage", rules)
         self.assertNotIn(
             "series.minimum.exact_pyq",
@@ -96,30 +95,26 @@ class RealClass10Tests(RealDataTestBase):
             "the dark series is excluded from the minimum check, not failed",
         )
 
-    def test_the_remaining_uncharted_chapter_is_the_named_gap(self) -> None:
+    def test_every_class_10_chapter_clears_the_question_floor(self) -> None:
         _blueprint, _series, pack = self.assembled(10)
         floor = {
             blocker["chapter_id"]
             for blocker in pack["manifest"]["publish"]["blockers"]
             if blocker["rule"] == "series.chapter_floor"
         }
-        self.assertEqual(
-            floor,
-            {
-                "class-10-magnetic-effects-of-electric-current",
-            },
-        )
+        self.assertEqual(floor, set())
 
-    def test_the_coverage_table_reports_zero_for_uncharted_chapters(self) -> None:
+    def test_the_coverage_table_reports_every_chapter(self) -> None:
         _, _, pack = self.assembled(10)
         chapters = pack["manifest"]["coverage"]["chapters"]
-        self.assertEqual(
-            len(chapters["class-10-magnetic-effects-of-electric-current"]), 0
-        )
-        self.assertGreater(chapters["class-10-electricity"].get("ai_lesson", 0), 0)
-        self.assertGreater(
-            chapters["class-10-light-reflection-and-refraction"].get("ai_lesson", 0), 0
-        )
+        for chapter_id in (
+            "class-10-light-reflection-and-refraction",
+            "class-10-the-human-eye-and-the-colourful-world",
+            "class-10-electricity",
+            "class-10-magnetic-effects-of-electric-current",
+        ):
+            with self.subTest(chapter=chapter_id):
+                self.assertGreater(chapters[chapter_id].get("ai_lesson", 0), 0)
 
     def test_the_dark_series_is_recorded_as_disabled(self) -> None:
         _, series, pack = self.assembled(10)
