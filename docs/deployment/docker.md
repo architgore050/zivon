@@ -44,7 +44,7 @@ docker compose up web                                       # serve ./frontend o
 docker run --rm -p 8081:8080 -v "$PWD/frontend:/usr/share/nginx/html" zivon-frontend:0.1.6
 ```
 
-- **Base:** `nginxinc/nginx-unprivileged:1.31.7-alpine3.24` — the official non-root nginx variant (UID 101, port 8080), matching the repo's non-root rule. A targeted `apk update && apk upgrade` (as a `USER 0`/`USER 101` sandwich — apk needs root; the final user stays non-root) freshens the packages whose fixes landed after the base's frozen index: round 1 brotli/curl/libcurl/libexpat, round 2 (2026-11-09) musl + musl-utils (CVE-2026-107891) and zlib (CVE-2026-85091); round 3 (2026-11-16) libxslt (CVE-2026-125350 / -87636 / -9947). Bumping the tag is not an option here: 1.31.7-alpine3.24 is still the newest micro build of this base (re-checked on Docker Hub 2026-11-17), and its frozen index predates the Alpine fixes. nginx itself is not upgraded.
+- **Base:** `nginxinc/nginx-unprivileged:1.31.7-alpine3.24` — the official non-root nginx variant (UID 101, port 8080), matching the repo's non-root rule. A targeted `apk update && apk upgrade` (as a `USER 0`/`USER 101` sandwich — apk needs root; the final user stays non-root) freshens the packages whose fixes landed after the base's frozen index: round 1 brotli/curl/libcurl/libexpat, round 2 (2026-11-09) musl + musl-utils (CVE-2026-107891) and zlib (CVE-2026-85091); round 3 (2026-11-16) libxslt (CVE-2026-125350 / -87636 / -9947); round 4 (2026-11-21) libxml2 (CVE-2026-86144); round 5 (2026-12-16) busybox + busybox-binsh/ssl_client (CVE-2026-140044) and the openssl subpackages libcrypto3/libssl3 (CVE-2026-107494 / -124709). Bumping the tag is not an option here: 1.31.7-alpine3.24 is still the newest micro build of this base (re-checked on Docker Hub 2026-11-17), and its frozen index predates the Alpine fixes. nginx itself is not upgraded.
 - **Why libxslt is in the image, and why its fix is an exact pin (2026-11-17, W4 ci-hygiene):** libxslt enters the image as a soname dependency (`so:libxslt.so.1`) of the baked `nginx-module-xslt` module; the base ships `libxslt 1.1.43-r3` (read from the image's apk DB), Trivy flags it HIGH (the three CVEs above), and the fix is `1.1.43-r4` — exactly the build the Alpine v3.24 main repo carries (APKINDEX checked 2026-11-17; the entry's deps are sonames the base already satisfies, so the pinned add pulls nothing else in). The freshening layer therefore upgrades libxslt as `apk add --no-cache libxslt=1.1.43-r4` — an exact pin, unlike the other freshened packages, which stay targeted + unpinned (Alpine keeps only the newest `-r` revision, so unpinned upgrades reach each fix on every rebuild). The pin is deliberate: it encodes the exact Trivy-verified fix build the scan gate reads, and when Alpine supersedes `1.1.43-r4` in v3.24 the pin fails the build loudly instead of silently drifting — bump it to the new `-r` revision in the same PR (the same bump-deliberately ritual as the CI tool pins in `cicd.md`). A digest re-pin of the base was considered and rejected: the tag's current build (digest `sha256:b5047b9b…`, last rebuilt 2026-10-19) freezes an index without the libxslt fix, so only the apk layer can reach it.
 - **Baked:** only the hand-maintained shell — `index.html`, the public-site folders (`catalogue/`, `class-9-physics/` … `class-12-physics/`, `method/`, `about/`, `pricing/`, `terms/`, `contact/`, `status/`, `privacy/`), `404.html`, `assets/` (shared CSS/JS, local fonts) and `docker/nginx.conf`. Generated pipeline output (`courses/`, `catalogue.json`, `courses.js`) is **never baked into an image** (repo rule): it arrives at runtime on a mounted volume (compose) or PVC (cluster) at the same html root. The shell is staged at `/opt/zivon-shell` so the served root can be a volume without losing it. The catalogue URL `/courses` is an exact nginx location serving `catalogue/index.html`; the class pages live outside the factory-owned `courses/` tree for the same publish-replacement reason (`docs/frontend/public-site.md`).
 - **Publish to the repo snapshot:** `scripts/publish-frontend.sh` copies `courses/`, `catalogue.json`, `courses.js` and the locale hubs from the PVC, then runs the P5 publish gates (`python3 -m factory.catalogue check --strict`): one compatible `pipeline_version`, every href/locale/i18n/locale-manifest resolves, the P1 hook contract is on every page, a `lesson_title` and a usable `chapter.title` exist, every sitemap URL resolves and no dev placeholder base URL survives. SEO is regenerated after the locale-hub copy; `--dry-run --source-dir <tree>` validates a staging tree without touching the repo.
@@ -99,7 +99,7 @@ Runtime shape is the repo's standard: `python:3.12-slim`, deps-before-code, fixe
   request body past the `MaxBytesReader` limit; HIGH, fix available) flags that
   embedded stdlib. No kubectl release built with the fixed Go exists yet, and the repo
   never weakens a gate to get green: the fix is the compiler, not an ignore. The image
-  now has two stages — a **`golang:1.26.11` builder** (stage 1) and the unchanged
+  now has two stages — a **`golang:1.27.5` builder** (stage 1) and the unchanged
   `python:3.12-slim` runtime (stage 2) that receives exactly one file:
   `COPY --from=kubectl-builder --chmod=0555` the static binary.
 - **The build recipe is upstream's own.** Stage 1 shallow-clones the exact
@@ -113,11 +113,12 @@ Runtime shape is the repo's standard: `python:3.12-slim`, deps-before-code, fixe
   bearing env var**: without it `hack/lib/golang.sh` sets `GOTOOLCHAIN=go1.26.10`
   (the repo's `.go-version`) and downloads that toolchain, rebuilding the very
   stdlib this stage exists to replace; with it the script sets `GOTOOLCHAIN=local`
-  and uses the image's go1.26.11. Verified natively 2026-11-19 (same commands as
-  stage 1, outside Docker): the built binary reports `gitVersion v1.37.2`,
-  `gitCommit c50e5395…`, `gitTreeState clean`, **`goVersion go1.26.11`**, static ELF,
-  61,890,722 bytes — the same size as the official v1.37.2 artifact, one patch level
-  newer in the only thing that changed, the compiler.
+  and uses the image's go1.27.5. Verified natively 2026-11-19 on the then-current
+  go1.26.11 builder (same commands as stage 1, outside Docker): the built binary
+  reported `gitVersion v1.37.2`, `gitCommit c50e5395…`, `gitTreeState clean`, static
+  ELF, 61,890,722 bytes. The builder has since been bumped under the same ritual
+  (1.27.4 -> 1.27.5 on 2026-12-16: CVE-2026-97044 / -97047 / -97048 / -97049 /
+  -97053, HIGHs in the embedded stdlib fixed in Go 1.27.5 / 1.26.12).
 - **Why the prebuilt binary is no longer used:** a prebuilt download freezes the
   release build's toolchain into the image until upstream ships a new kubectl — a
   Go stdlib CVE in it is unfixable by us except through `docker/.trivyignore-dashboard`,
@@ -136,7 +137,7 @@ Runtime shape is the repo's standard: `python:3.12-slim`, deps-before-code, fixe
   ldflags version stamping is derived from the clone itself. What varies is build
   metadata only (`buildDate`), same as upstream's own artifacts. The old fetch
   trusted a mutable tag URL on `dl.k8s.io` with TLS and no checksum; the new build
-  verifies the commit — strictly stronger. The `golang:1.26.11` builder tag follows
+  verifies the commit — strictly stronger. The `golang:1.27.5` builder tag follows
   the repo's tag-pin convention (digest re-pin considered and rejected for the
   same reasons documented on the frontend base above); the builder never ships, so
   its layers are not a runtime CVE surface and need no apt freshening.
@@ -146,12 +147,23 @@ Runtime shape is the repo's standard: `python:3.12-slim`, deps-before-code, fixe
   compile (minutes on the runner; the `dashboard-image` job's `type=gha` layer cache
   holds the builder layers after the first build).
 - **Rebuild ritual (the next stdlib CVE):** bump the builder tag
-  (`golang:1.26.11` → the fixed Go patch), rebuild, and let trivy's table name the
+  (`golang:1.27.5` → the fixed Go patch), rebuild, and let trivy's table name the
   fixed version it no longer sees — the same bump-deliberately ritual as the CI
   tool pins in `cicd.md`. When upstream ships a kubectl release built with the
   fixed vendored modules, re-pin `KUBECTL_VERSION` (staying within ±1 minor of the
   cluster version, together with the cluster upgrade) and re-check the three
   vendored-module ignores.
+- **Residual after the 2026-12-16 bump (1.27.4 → 1.27.5):** the Go stdlib and the
+  Debian runtime scan clean, but trivy still reports two HIGHs against the tag's
+  vendored `golang.org/x/net` v0.57.0 (CVE-2026-97044, CVE-2026-97047; fixed in
+  x/net 0.64.0). No kubectl release vendors 0.64.0 yet (v1.37.4 ships 0.62.0,
+  v1.38.0 ships 0.63.0), so this is the same vendored-module class as the three
+  entries in `docker/.trivyignore-dashboard`; no ignore entry was added for them
+  and the gate stays red until a kubectl release carries the fix.
+- **`APT_FRESHEN` cache-buster (2026-12-16):** the Debian freshening `RUN` is a
+  cacheable layer (same base digest + same command reuses it across CI runs), so a
+  dated `ARG APT_FRESHEN` participates in its command: bump the date when trivy
+  reports a Debian fix that this layer should have installed.
 
 ## Rules
 
