@@ -118,15 +118,7 @@
       "download": "auto",
       "prelims_url": "https://ncert.nic.in/textbook/pdf/keph2ps.pdf",
       "chapter_url_template": "https://ncert.nic.in/textbook/pdf/keph2{nn}.pdf",
-      "chapter_numbers": [
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
-      14
-    ],
+      "chapter_numbers": [8, 9, 10, 11, 12, 13, 14],
       "chapter_url_offset": 7,
       "chapters_verified": false,
       "class_evidence": ["class xi", "class 11", "grade 11"],
