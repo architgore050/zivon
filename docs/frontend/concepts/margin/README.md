@@ -121,7 +121,8 @@ Headless Chrome QA results are written to
 
 - **DOM parity:** 30/30 lesson/locale pages, 1,311/1,311 block instances, all
   block types counted exactly; 0 missing blocks, 0 missing diagrams, 0 console
-  or runtime errors.
+  or runtime errors; all 81 diagrams verified in the SVG namespace with
+  rendered geometry and visible captions.
 - **Interaction:** lesson check solved with explanation unlocked and immediate
   progress update (1/18); simulation readout changes after moving a slider;
   complete 5-question practice set yields feedback, explanation and local
@@ -130,8 +131,8 @@ Headless Chrome QA results are written to
 - **Mobile audit (390 × 844, 17 routes):** 0 horizontal overflow, 0 controls
   without accessible names, 0 visible target-size issues (>= 24 px height/width
   for compact actions).
-- **Soft budgets:** CSS ~14.2 KB gzip (soft cap 50 KB), all first-party JS
-  modules ~81 KB gzip (soft cap 150 KB), shell HTML ~1 KB gzip, fonts ~403 KB
+- **Soft budgets:** CSS 14,249 B gzip (soft cap 50 KB), all first-party JS
+  modules 82,553 B gzip (soft cap 150 KB), shell HTML 1,030 B gzip, fonts 403,452 B
   raw in four local WOFF2 subsets.
 - **Static tests:** content counts, all audio references resolve, practice and
   speaking mirrors equal source packs, compliance copy present, 10 simulation
@@ -152,6 +153,7 @@ All captured by `scripts/frontend-qa-margin.mjs` with headless Chrome.
 | ![Lesson desktop](screenshots/lesson-desktop.png) | ![Lesson mobile](screenshots/lesson-mobile.png) |
 | ![Lesson check state](screenshots/lesson-check-desktop.png) | ![Hindi lesson mobile](screenshots/lesson-hi-mobile.png) |
 | ![Simulation state](screenshots/lesson-simulation-desktop.png) | |
+| ![Schematic figure](screenshots/lesson-diagram-desktop.png) | |
 | ![Practice setup](screenshots/practice-desktop.png) | |
 | ![Speaking rehearsal](screenshots/speaking-desktop.png) | |
 

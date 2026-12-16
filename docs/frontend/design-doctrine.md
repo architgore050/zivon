@@ -431,8 +431,10 @@ Known limits (not claimed as verified):
    examples/figures are not generated in the frontend.
 3. **Sanitise inline SVG.** Only SVG elements/attributes are admitted; scripts,
    foreignObject, embedded media, event handlers and external hrefs are
-   stripped before adoption. Diagrams are rendered inline so captions and
-   labels remain text-selectable.
+   stripped before adoption. The sanitized markup is then parsed through the
+   HTML parser so the figure lives in the real SVG namespace (QA asserts
+   namespace and child geometry for all 81 diagrams), and diagrams render
+   inline so captions and labels remain text-selectable.
 4. **Source attribution is real.** Lesson-level sources come from
    `manifest.sources` (title, id, license). Per-block citation counts come from
    the number of linked claims; claim text is not available in published data
@@ -543,7 +545,7 @@ Measured by `scripts/frontend-qa-margin.mjs` (gzip, first-party files):
 | Asset set | Application budget | Margin measurement |
 |---|---|---|
 | CSS (`margin.css`) | ≤ 50 KB gzip (soft) | ~14 KB gzip |
-| First-party shell/app JS (all modules) | ≤ 150 KB gzip (soft) | ~81 KB gzip |
+| First-party shell/app JS (all modules) | ≤ 150 KB gzip (soft) | 82,553 B gzip |
 | HTML shell | — | ~1 KB gzip |
 | Local font files (4 WOFF2) | — | ~403 KB raw, preloaded selectively |
 

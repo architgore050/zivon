@@ -24,7 +24,7 @@
   },
   "budgets": {
     "cssGzipBytes": 14249,
-    "jsGzipBytes": 82357,
+    "jsGzipBytes": 82553,
     "jsFiles": 9,
     "htmlGzipBytes": 1030,
     "fontsBytes": 403452,
@@ -139,6 +139,12 @@
       "before": "Live readout: Fnet = 0 N · v = 2 m/s · x(5 s) = 10 m",
       "after": "Live readout: Fnet = 0 N · v = 4 m/s · x(5 s) = 20 m",
       "changed": true
+    },
+    "diagram": {
+      "hasFigure": true,
+      "svgNamespace": "http://www.w3.org/2000/svg",
+      "childGeometry": 22,
+      "caption": "Two forces acting on the same block. Top: both forces point to the right, so the net force is their sum, 16 N to the right. Bottom: the forces oppose each other, so the net force is the difference, 4 N, along the larger force (to the right). Every arrow length is drawn to scale at 14 pixels per newton: 10 N, 6 N, 4 N and 16 N."
     },
     "catalogueSearch": {
       "visibleForElectricity": 1,

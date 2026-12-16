@@ -357,6 +357,26 @@ async function main() {
     await scrollToSelector('#block-b-16', 110);
     await screenshot('lesson-simulation-desktop.png');
 
+    /* schematic figure rendered with real SVG geometry (not flattened text) */
+    const diagramId = await cdp.evaluate("document.querySelector('.block-diagram')?.id || ''");
+    if (diagramId) {
+      report.interactions.diagram = await cdp.evaluate(`(() => {
+        const fig = document.querySelector('.block-diagram .diagram-figure');
+        const svg = fig?.querySelector('svg');
+        return {
+          hasFigure: !!fig,
+          svgNamespace: svg?.namespaceURI || '',
+          childGeometry: svg ? svg.querySelectorAll('rect, line, path, polygon, circle, text').length : 0,
+          caption: fig?.querySelector('figcaption')?.textContent || '',
+        };
+      })()`);
+      assert(report.interactions.diagram.svgNamespace === 'http://www.w3.org/2000/svg', 'diagram SVG should be in the SVG namespace');
+      assert(report.interactions.diagram.childGeometry > 0, 'diagram SVG should retain rendered geometry');
+      assert(report.interactions.diagram.caption.length > 0, 'diagram caption should stay visible');
+      await scrollToSelector(`#${diagramId}`, 110);
+      await screenshot('lesson-diagram-desktop.png');
+    }
+
     await navigate('#/practice');
     await waitFor("!!document.querySelector('#practice-chapter')", { description: 'practice setup' });
     await waitFor("!document.querySelector('.setup-actions .btn-primary')?.disabled", { description: 'practice bank loaded' });
@@ -404,6 +424,7 @@ async function main() {
             audioButtons: document.querySelectorAll('.listen-btn').length,
             simWidgets: document.querySelectorAll('.sim-widget').length,
             diagramSvgs: document.querySelectorAll('.block-diagram svg').length,
+            diagramNsOk: [...document.querySelectorAll('.block-diagram svg')].filter((svg) => svg.namespaceURI === 'http://www.w3.org/2000/svg' && svg.childElementCount > 0).length,
             missingSvgs: document.querySelectorAll('.diagram-missing').length,
             checks: document.querySelectorAll('.block-check').length,
             simulations: document.querySelectorAll('.block-simulation').length,
@@ -422,6 +443,7 @@ async function main() {
         if (dom.audioButtons !== expectedAudio) problems.push(`audioButtons ${dom.audioButtons} !== ${expectedAudio}`);
         if (dom.missingSvgs !== 0) problems.push(`missing diagrams: ${dom.missingSvgs}`);
         if (dom.diagramSvgs !== (expectedTypes.diagram || 0)) problems.push(`diagramSvgs ${dom.diagramSvgs} !== ${expectedTypes.diagram || 0}`);
+        if (dom.diagramNsOk !== (expectedTypes.diagram || 0)) problems.push(`diagramSvgs not in SVG namespace: ${dom.diagramNsOk} !== ${expectedTypes.diagram || 0}`);
         if (dom.simWidgets !== (expectedTypes.simulation || 0)) problems.push(`simWidgets ${dom.simWidgets}`);
         if (!dom.title.trim()) problems.push('empty title');
         if (problems.length) parity.mismatches.push({ hash, problems });

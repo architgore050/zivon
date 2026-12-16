@@ -217,11 +217,16 @@ class MarginConceptTests(unittest.TestCase):
         self.assertTrue(report.get("checks", {}).get("domParity"))
         self.assertEqual(report["checks"]["domParity"]["pages"], 30)
         self.assertEqual(report["checks"]["domParity"]["blocks"], 1311)
+        diagram = report.get("interactions", {}).get("diagram", {})
+        self.assertEqual(diagram.get("svgNamespace"), "http://www.w3.org/2000/svg")
+        self.assertGreater(diagram.get("childGeometry", 0), 0)
+        self.assertTrue(diagram.get("caption"))
         screenshots = ROOT / "docs" / "frontend" / "concepts" / CONCEPT / "screenshots"
         names = {path.name for path in screenshots.glob("*.png")}
         for required in [
             "home-desktop.png", "home-mobile.png", "lesson-desktop.png",
             "lesson-mobile.png", "lesson-check-desktop.png",
+            "lesson-simulation-desktop.png", "lesson-diagram-desktop.png",
         ]:
             self.assertIn(required, names)
 

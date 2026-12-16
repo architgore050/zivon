@@ -79,7 +79,18 @@ function sanitizeSvg(svgText, label = 'Diagram') {
   svg.setAttribute('focusable', 'false');
   if (!svg.getAttribute('aria-label')) svg.setAttribute('aria-label', label);
   svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-  return document.importNode(svg, true);
+  /* Re-parse the sanitized markup through the HTML parser so the node is
+     created in the real SVG namespace (XMLDocument.importNode can lose it). */
+  const markup = new XMLSerializer().serializeToString(svg);
+  const carrier = document.createElement('div');
+  carrier.innerHTML = markup;
+  const rendered = carrier.querySelector('svg');
+  if (!rendered || rendered.namespaceURI !== 'http://www.w3.org/2000/svg') return null;
+  rendered.setAttribute('role', 'img');
+  rendered.setAttribute('focusable', 'false');
+  rendered.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  if (!rendered.getAttribute('aria-label')) rendered.setAttribute('aria-label', label);
+  return rendered;
 }
 
 export async function loadLesson(catalogue, courseId, topicSlug, requestedLang) {
