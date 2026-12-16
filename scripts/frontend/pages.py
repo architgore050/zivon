@@ -10,7 +10,6 @@ from content_model import (
     Topic,
     grouped_by_class,
     human_count,
-    iso_date,
 )
 from shell import (
     audio_button,
@@ -20,21 +19,17 @@ from shell import (
     jattr,
     page_shell,
     render_check,
-    render_report_form,
     render_sources,
     render_svg,
-    site_footer,
     speaker_icon,
-    site_header,
-    title_case,
     voice_lesson_context,
 )
 from ui_strings import chrome_text
 
-
 # ---------------------------------------------------------------------------
 # shared data helpers
 # ---------------------------------------------------------------------------
+
 
 def _stats_parts(site: SiteData) -> str:
     stats = site.stats
@@ -44,18 +39,19 @@ def _stats_parts(site: SiteData) -> str:
         f'<div class="fact"><b>{human_count(stats["lessons"])}</b><span>lessons</span></div>'
         f'<div class="fact"><b>{len(stats["languages"])}</b><span>languages</span></div>'
         f'<div class="fact"><b>{human_count(stats["checks"])}</b><span>checks</span></div>'
-        f'</div>'
+        f"</div>"
         f'<p class="fact-note">{lang_names} · Classes '
-        f'{stats["class_min"]}–{stats["class_max"]}</p>'
+        f"{stats['class_min']}–{stats['class_max']}</p>"
     )
 
 
-def _diagram_block(topic: Topic, locale: str, *, prefer: str = "") -> dict[str, Any] | None:
+def _diagram_block(
+    topic: Topic, locale: str, *, prefer: str = ""
+) -> dict[str, Any] | None:
     diagrams = [
         block
         for block in topic.blocks_for(locale)
-        if block.get("type") == "diagram"
-        and (block.get("spec") or {}).get("svg")
+        if block.get("type") == "diagram" and (block.get("spec") or {}).get("svg")
     ]
     if prefer:
         for block in diagrams:
@@ -65,11 +61,14 @@ def _diagram_block(topic: Topic, locale: str, *, prefer: str = "") -> dict[str, 
     return diagrams[0] if diagrams else None
 
 
-def _short_check(topic: Topic, locale: str, preferred_id: str = "") -> dict[str, Any] | None:
+def _short_check(
+    topic: Topic, locale: str, preferred_id: str = ""
+) -> dict[str, Any] | None:
     checks = [
         block
         for block in topic.blocks_for(locale)
-        if block.get("type") == "check" and (block.get("spec") or {}).get("format") == "mcq"
+        if block.get("type") == "check"
+        and (block.get("spec") or {}).get("format") == "mcq"
     ]
     if preferred_id:
         for block in checks:
@@ -79,24 +78,34 @@ def _short_check(topic: Topic, locale: str, preferred_id: str = "") -> dict[str,
         return None
     return min(
         checks,
-        key=lambda block: len(str((block.get("spec") or {}).get("question", "")))
-        + sum(len(str(o)) for o in ((block.get("spec") or {}).get("options") or [])),
+        key=lambda block: (
+            len(str((block.get("spec") or {}).get("question", "")))
+            + sum(len(str(o)) for o in ((block.get("spec") or {}).get("options") or []))
+        ),
     )
 
 
-def _chapter_link(topic: Topic, locale: str = "en", *, cls: str = "text-link", label: str | None = None) -> str:
+def _chapter_link(
+    topic: Topic,
+    locale: str = "en",
+    *,
+    cls: str = "text-link",
+    label: str | None = None,
+) -> str:
     href = "/" + topic.locale_href(locale).lstrip("/")
     text = label or topic.title_for(locale)
     return f'<a class="{cls}" href="{e(href)}">{e(text)}</a>'
 
 
 def _word_count(topic: Topic) -> str:
-    return f'{human_count(topic.counts.get("lesson_blocks", 0))} blocks'
+    return f"{human_count(topic.counts.get('lesson_blocks', 0))} blocks"
 
 
 def _section_titles(topic: Topic, locale: str) -> list[str]:
     titles = []
-    for section in (topic.i18n.get(locale, {}).get("lesson") or {}).get("sections") or []:
+    for section in (topic.i18n.get(locale, {}).get("lesson") or {}).get(
+        "sections"
+    ) or []:
         title = str(section.get("title") or "").strip()
         if title:
             titles.append(title)
@@ -106,6 +115,7 @@ def _section_titles(topic: Topic, locale: str) -> list[str]:
 # ---------------------------------------------------------------------------
 # Home
 # ---------------------------------------------------------------------------
+
 
 def home_page(site: SiteData, *, canonical: str | None = None) -> str:
     featured = site.featured
@@ -163,8 +173,12 @@ def home_page(site: SiteData, *, canonical: str | None = None) -> str:
       <p class="hero-lead">Zivon is a voice-first AI tutor for Physics. Read a chapter, test what you understood,
         and ask a doubt in the part you're on — in English, हिंदी or Hinglish.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-large" href="{e(featured_href)}">Open the Light chapter</a>
-        <a class="btn btn-ghost btn-large" href="/courses/">See all {stats["lessons"]} lessons</a>
+        <a class="btn btn-primary btn-large" href="{
+        e(featured_href)
+    }">Open the Light chapter</a>
+        <a class="btn btn-ghost btn-large" href="/courses/">See all {
+        stats["lessons"]
+    } lessons</a>
       </div>
       {_stats_parts(site)}
     </div>
@@ -174,14 +188,18 @@ def home_page(site: SiteData, *, canonical: str | None = None) -> str:
         <span class="micro-label">CLASS 10 · PHYSICS</span>
       </div>
       <figure class="plate-figure">
-        <div class="plate-scroll {figure_bucket(width)}" tabindex="0" role="group" aria-label="Scrollable figure">
+        <div class="plate-scroll {
+        figure_bucket(width)
+    }" tabindex="0" role="group" aria-label="Scrollable figure">
           <div class="plate-canvas">{svg}</div>
         </div>
         <figcaption>{e((diagram.get("spec") or {}).get("caption", ""))}</figcaption>
       </figure>
       <div class="plate-foot">
         <span class="micro-label">Light – Reflection and Refraction</span>
-        <a class="plate-link" href="{e(featured_href)}">Read the chapter <span aria-hidden="true">→</span></a>
+        <a class="plate-link" href="{
+        e(featured_href)
+    }">Read the chapter <span aria-hidden="true">→</span></a>
       </div>
     </aside>
   </div>
@@ -197,10 +215,14 @@ def home_page(site: SiteData, *, canonical: str | None = None) -> str:
       <p class="muted">Worked examples keep their steps under a disclosure. Simulations put the controls in your hands.
         The page stays legible with no voice, audio or account.</p>
       <div class="stat-row">
-        <div><b>{human_count(counts.get('lesson_blocks', 0))}</b><span>blocks</span></div>
-        <div><b>{human_count(counts.get('checks', 0))}</b><span>checks</span></div>
-        <div><b>{human_count(counts.get('worked_examples', 0))}</b><span>worked examples</span></div>
-        <div><b>{human_count(counts.get('diagrams', 0))}</b><span>diagrams</span></div>
+        <div><b>{
+        human_count(counts.get("lesson_blocks", 0))
+    }</b><span>blocks</span></div>
+        <div><b>{human_count(counts.get("checks", 0))}</b><span>checks</span></div>
+        <div><b>{
+        human_count(counts.get("worked_examples", 0))
+    }</b><span>worked examples</span></div>
+        <div><b>{human_count(counts.get("diagrams", 0))}</b><span>diagrams</span></div>
       </div>
     </div>
     <div class="lesson-preview" aria-label="Lesson preview from the Light chapter">
@@ -211,13 +233,26 @@ def home_page(site: SiteData, *, canonical: str | None = None) -> str:
       <p class="preview-kicker">Light – Reflection and Refraction</p>
       <h3>{e(featured.title_for("en"))}</h3>
       <div class="preview-block">
-        <p class="micro-label">{e(ui.get("lesson.objectives.heading", "After this lesson you can:"))}</p>
-        <ul class="tick-list">{''.join(f'<li>{e(item)}</li>' for item in objectives[:3])}</ul>
+        <p class="micro-label">{
+        e(ui.get("lesson.objectives.heading", "After this lesson you can:"))
+    }</p>
+        <ul class="tick-list">{
+        "".join(f"<li>{e(item)}</li>" for item in objectives[:3])
+    }</ul>
       </div>
       <div class="preview-block">
         <p class="micro-label">CONTENTS</p>
-        <ol class="preview-contents">{''.join(f'<li><span>{i + 1:02d}</span>{e(title)}</li>' for i, title in enumerate(preview_titles))}</ol>
-        {f'<p class="preview-more">+ {more_sections} more section{"s" if more_sections != 1 else ""} in the full lesson</p>' if more_sections else ''}
+        <ol class="preview-contents">{
+        "".join(
+            f"<li><span>{i + 1:02d}</span>{e(title)}</li>"
+            for i, title in enumerate(preview_titles)
+        )
+    }</ol>
+        {
+        f'<p class="preview-more">+ {more_sections} more section{"s" if more_sections != 1 else ""} in the full lesson</p>'
+        if more_sections
+        else ""
+    }
       </div>
       <a class="btn btn-check" href="{e(featured_href)}">Open the lesson</a>
     </div>
@@ -232,7 +267,9 @@ def home_page(site: SiteData, *, canonical: str | None = None) -> str:
       <p class="lead">A check isn't a score. Pick an answer, find out what happened, then open the explanation in your own time.
         Retry as often as you like. Nothing is locked and nothing is ranked.</p>
       <p class="muted">This is a real check from the Light chapter, not a sample. Try it here, then open the lesson for the rest.</p>
-      <a class="text-link" href="{e(featured_href)}">Open the full chapter <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="{
+        e(featured_href)
+    }">Open the full chapter <span aria-hidden="true">→</span></a>
     </div>
     <div class="check-demo">
       <div class="preview-top"><span class="micro-label">FROM THE LESSON</span><span class="micro-label">CHECK B-32</span></div>
@@ -248,7 +285,9 @@ def home_page(site: SiteData, *, canonical: str | None = None) -> str:
       <h2 id="ask-title">A doubt, answered<br>on the page.</h2>
       <p class="lead">Hold the mic and ask in your own words. Zivon answers step by step, with the part of the page
         you're reading in view. If voice isn't available, type instead.</p>
-      <a class="text-link" href="{e(featured_href)}">Open a lesson to try it <span aria-hidden="true">→</span></a>
+      <a class="text-link" href="{
+        e(featured_href)
+    }">Open a lesson to try it <span aria-hidden="true">→</span></a>
     </div>
     <ol class="ask-steps">
       <li><span class="step-num">01</span><div><h3>Stay on the page.</h3><p>The tutor receives the section and block you're on, so the answer starts from where you are.</p></div></li>
@@ -265,16 +304,20 @@ def home_page(site: SiteData, *, canonical: str | None = None) -> str:
       <h2 id="languages-title">English, हिंदी, Hinglish.<br>Same chapter.</h2>
       <p class="lead">Every published chapter has a checked translation in all three. Switch languages without losing
         the chapter. The lesson's source, checks, diagrams and worked examples come with it.</p>
-      <div class="stat-inline"><b>{stats["lessons"]} chapters</b><span>·</span><b>{stats["lesson_pages"]} localized lesson pages</b></div>
+      <div class="stat-inline"><b>{stats["lessons"]} chapters</b><span>·</span><b>{
+        stats["lesson_pages"]
+    } localized lesson pages</b></div>
     </div>
     <ul class="language-editions">
-      {''.join(
-        f'<li><a href="/{e(featured.locale_href(loc).lstrip("/"))}" lang="{e(loc)}" hreflang="{e(loc)}">'
-        f'<span class="edition-lang">{e(label)}</span>'
-        f'<span class="edition-title">{e(title)}</span>'
-        f'<span class="edition-arrow" aria-hidden="true">↗</span></a></li>'
-        for loc, label, title in languages
-      )}
+      {
+        "".join(
+            f'<li><a href="/{e(featured.locale_href(loc).lstrip("/"))}" lang="{e(loc)}" hreflang="{e(loc)}">'
+            f'<span class="edition-lang">{e(label)}</span>'
+            f'<span class="edition-title">{e(title)}</span>'
+            f'<span class="edition-arrow" aria-hidden="true">↗</span></a></li>'
+            for loc, label, title in languages
+        )
+    }
     </ul>
   </div>
 </section>
@@ -287,12 +330,14 @@ def home_page(site: SiteData, *, canonical: str | None = None) -> str:
         <h2 id="cta-title">Pick a class.<br>Open a chapter.</h2>
       </div>
       <div>
-        <p class="lead">The current catalogue covers Classes {stats["class_min"]}–{stats["class_max"]}.
+        <p class="lead">The current catalogue covers Classes {stats["class_min"]}–{
+        stats["class_max"]
+    }.
           Each lesson is a full reading surface, not a preview.</p>
         <a class="btn btn-ghost" href="/courses/">Browse all lessons</a>
       </div>
     </div>
-    <div class="class-tiles">{''.join(class_links)}</div>
+    <div class="class-tiles">{"".join(class_links)}</div>
   </div>
 </section>
 """
@@ -316,12 +361,13 @@ def home_page(site: SiteData, *, canonical: str | None = None) -> str:
 # Catalogue
 # ---------------------------------------------------------------------------
 
+
 def catalogue_page(site: SiteData, *, canonical: str | None = None) -> str:
     stats = site.stats
     groups = grouped_by_class(site.topics)
     class_nav = "".join(
         f'<a class="jump-link" href="#class-{class_level}">Class {class_level}'
-        f'<span>{len(topics)}</span></a>'
+        f"<span>{len(topics)}</span></a>"
         for class_level, topics in groups
     )
     sections = []
@@ -329,7 +375,11 @@ def catalogue_page(site: SiteData, *, canonical: str | None = None) -> str:
         rows = []
         for index, topic in enumerate(topics, start=1):
             chapter_number = topic.chapter_number
-            chapter_text = f"Chapter {chapter_number}" if chapter_number != "" else f"Lesson {index:02d}"
+            chapter_text = (
+                f"Chapter {chapter_number}"
+                if chapter_number != ""
+                else f"Lesson {index:02d}"
+            )
             language_links = []
             for locale in topic.locales:
                 href = "/" + topic.locale_href(locale).lstrip("/")
@@ -347,37 +397,37 @@ def catalogue_page(site: SiteData, *, canonical: str | None = None) -> str:
             )
             rows.append(
                 f"""<article class="catalogue-row" data-lesson-id="{e(topic.chapter_id)}">
-  <div class="row-index"><span class="row-number">{human_count(topic.counts.get('lesson_blocks', 0))}</span><span class="row-unit">blocks</span></div>
+  <div class="row-index"><span class="row-number">{human_count(topic.counts.get("lesson_blocks", 0))}</span><span class="row-unit">blocks</span></div>
   <div class="row-main">
     <p class="row-kicker">{e(chapter_text)} · Class {class_level} · Physics</p>
-    <h3><a href="/{e(topic.locale_href('en').lstrip('/'))}">{e(topic.title_for('en'))}</a></h3>
-    <p class="row-desc">{_word_count(topic)} · {human_count(topic.counts.get('checks', 0))} checks · {human_count(topic.counts.get('worked_examples', 0))} worked examples · {human_count(topic.counts.get('diagrams', 0))} diagrams</p>
-    <p class="row-langs"><span class="micro-label">Languages</span>{' '.join(language_links)}</p>
+    <h3><a href="/{e(topic.locale_href("en").lstrip("/"))}">{e(topic.title_for("en"))}</a></h3>
+    <p class="row-desc">{_word_count(topic)} · {human_count(topic.counts.get("checks", 0))} checks · {human_count(topic.counts.get("worked_examples", 0))} worked examples · {human_count(topic.counts.get("diagrams", 0))} diagrams</p>
+    <p class="row-langs"><span class="micro-label">Languages</span>{" ".join(language_links)}</p>
   </div>
   <div class="row-side">
     {audio_marker}
-    <a class="row-open" href="/{e(topic.locale_href('en').lstrip('/'))}">Open lesson <span aria-hidden="true">→</span></a>
+    <a class="row-open" href="/{e(topic.locale_href("en").lstrip("/"))}">Open lesson <span aria-hidden="true">→</span></a>
   </div>
 </article>"""
             )
         sections.append(
             f"""<section class="class-group" id="class-{class_level}" aria-labelledby="class-{class_level}-title">
   <div class="class-head"><h2 id="class-{class_level}-title">Class {class_level}</h2><p>{len(topics)} chapter{"s" if len(topics) != 1 else ""}</p></div>
-  <div class="catalogue-list">{''.join(rows)}</div>
+  <div class="catalogue-list">{"".join(rows)}</div>
 </section>"""
         )
     body = f"""
 <section class="page-head">
   <div class="wrap">
-    <p class="eyebrow">PHYSICS · CLASSES {stats['class_min']}–{stats['class_max']} · {human_count(stats['lessons'])} CHAPTERS</p>
+    <p class="eyebrow">PHYSICS · CLASSES {stats["class_min"]}–{stats["class_max"]} · {human_count(stats["lessons"])} CHAPTERS</p>
     <h1>Lessons</h1>
     <p class="page-lead">Pick a chapter and read it end to end. Each lesson has its own checks, worked examples,
       diagrams and — where published — read-aloud audio. Every chapter is available in English, हिंदी and Hinglish.</p>
     <div class="page-facts">
-      <div><b>{human_count(stats['lessons'])}</b><span>chapters</span></div>
-      <div><b>{len(stats['languages'])}</b><span>languages</span></div>
-      <div><b>{human_count(stats['checks'])}</b><span>checks</span></div>
-      <div><b>{human_count(stats['worked_examples'])}</b><span>worked examples</span></div>
+      <div><b>{human_count(stats["lessons"])}</b><span>chapters</span></div>
+      <div><b>{len(stats["languages"])}</b><span>languages</span></div>
+      <div><b>{human_count(stats["checks"])}</b><span>checks</span></div>
+      <div><b>{human_count(stats["worked_examples"])}</b><span>worked examples</span></div>
     </div>
     <p class="catalogue-note">This catalogue currently publishes lessons. Practice sets, test series and exam packs
       appear in the app only when the backend has published them.</p>
@@ -385,7 +435,7 @@ def catalogue_page(site: SiteData, *, canonical: str | None = None) -> str:
 </section>
 <div class="wrap">
   <nav class="class-jump" aria-label="Jump to a class">{class_nav}</nav>
-  {''.join(sections)}
+  {"".join(sections)}
   <div class="catalogue-end">
     <p>Sources and licences are recorded on every lesson page.</p>
     <a class="btn btn-ghost" href="/">Back to the home page</a>
@@ -411,6 +461,7 @@ def catalogue_page(site: SiteData, *, canonical: str | None = None) -> str:
 # ---------------------------------------------------------------------------
 # Static pages
 # ---------------------------------------------------------------------------
+
 
 def _static_page(
     *,
@@ -463,7 +514,7 @@ def how_it_works_page(site: SiteData, *, canonical: str | None = None) -> str:
   <p>Multiple-choice and numeric checks ask you to commit to an answer first. The page then tells you whether
     it was right, and makes a “Why?” explanation available. You can retry as often as you like; there is no score, no
     streak and no ranking.</p>
-  <p>There are {human_count(stats['checks'])} checks in the current catalogue. Checks are learning tools, not
+  <p>There are {human_count(stats["checks"])} checks in the current catalogue. Checks are learning tools, not
     exams; the answer key lives in the page for self-testing.</p>
 </section>
 <section class="prose-section">
@@ -708,6 +759,7 @@ def not_found_page() -> str:
 # Lesson page
 # ---------------------------------------------------------------------------
 
+
 def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> str:
     if locale not in topic.locales:
         raise ValueError(f"{topic.chapter_id} has no {locale} bundle")
@@ -736,7 +788,9 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
     for block in blocks:
         sid = str(block.get("section_id") or "")
         if sid not in section_titles:
-            raise ValueError(f"{topic.chapter_id} {locale}: block {block.get('id')} has unknown section {sid!r}")
+            raise ValueError(
+                f"{topic.chapter_id} {locale}: block {block.get('id')} has unknown section {sid!r}"
+            )
         grouped.setdefault(sid, []).append(block)
         if sid not in section_order:
             section_order.append(sid)
@@ -751,13 +805,12 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
         (counts.get("simulations", 0), t("count_simulations")),
     ]
     readout = "".join(
-        f'<div><b>{human_count(n)}</b><span>{e(label)}</span></div>'
+        f"<div><b>{human_count(n)}</b><span>{e(label)}</span></div>"
         for n, label in counts_row
         if n
     )
 
     chapter = topic.manifest.get("chapter") or {}
-    book = str(chapter.get("book") or "")
     pages = chapter.get("pages") or []
     pages_text = ""
     if isinstance(pages, list) and len(pages) >= 2:
@@ -808,8 +861,8 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
         listen_html = (
             '<button class="btn btn-audio" type="button" data-audio-all aria-pressed="false" '
             f'data-label-play="{e(t("play"))}" data-label-pause="{e(t("pause"))}">'
-            f'{speaker_icon()}'
-            f'<span data-audio-all-label>{e(t("listen_lesson"))}</span></button>'
+            f"{speaker_icon()}"
+            f"<span data-audio-all-label>{e(t('listen_lesson'))}</span></button>"
         )
         audio_note = ""
     else:
@@ -828,7 +881,6 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
         )
 
     # Section/outline rendering.
-    toc_items = []
     section_html_parts = []
     counters = {"check": 0, "diagram": 0, "worked_example": 0, "simulation": 0}
     outline_items = []
@@ -838,7 +890,7 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
             raise ValueError(f"{topic.chapter_id} {locale}: section {sid} has no title")
         outline_items.append(
             f'<li><a href="#{e(sid)}"><span class="toc-num">{section_index:02d}</span>'
-            f'<span>{e(section_title)}</span></a></li>'
+            f"<span>{e(section_title)}</span></a></li>"
         )
         block_parts = []
         for block in grouped[sid]:
@@ -847,27 +899,24 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
             spec = block.get("spec") or {}
             audio_item = audio_meta.get(block_id)
             audio_button_html = audio_button(block_id, locale) if audio_item else ""
-            audio_element_html = audio_element(block_id, str(audio_item["path"])) if audio_item else ""
+            audio_element_html = (
+                audio_element(block_id, str(audio_item["path"])) if audio_item else ""
+            )
             tool_html = audio_button_html
             if block_type == "text":
                 paragraphs = "".join(
-                    f"<p>{e(paragraph)}</p>" for paragraph in (spec.get("paragraphs") or [])
+                    f"<p>{e(paragraph)}</p>"
+                    for paragraph in (spec.get("paragraphs") or [])
                 )
-                top = (
-                    f'<div class="block-top">{tool_html}</div>'
-                    if tool_html
-                    else ""
-                )
+                top = f'<div class="block-top">{tool_html}</div>' if tool_html else ""
                 block_parts.append(
                     f'<div class="block block-text" data-block-id="{e(block_id)}" data-block-type="text">'
                     f"{top}{audio_element_html}{paragraphs}</div>"
                 )
             elif block_type == "check":
                 counters["check"] += 1
-                eyebrow = f'{t("check_label")} {counters["check"]:02d}'
-                block_parts.append(
-                    render_check(block, topic, locale, eyebrow=eyebrow)
-                )
+                eyebrow = f"{t('check_label')} {counters['check']:02d}"
+                block_parts.append(render_check(block, topic, locale, eyebrow=eyebrow))
             elif block_type == "worked_example":
                 counters["worked_example"] += 1
                 example_label = ui.get("lesson.example.heading", "Worked example")
@@ -883,11 +932,11 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
                     f"""<div class="block block-worked" data-block-id="{e(block_id)}" data-block-type="worked_example">
   <div class="block-top"><p class="block-eyebrow">{e(eyebrow)}</p>{tool_html}</div>
   {audio_element_html}
-  <p class="worked-problem">{e(spec.get('problem', ''))}</p>
+  <p class="worked-problem">{e(spec.get("problem", ""))}</p>
   <details class="worked-steps">
-    <summary>{e(t('show_steps'))}</summary>
-    <ol class="steps-list">{''.join(steps)}</ol>
-    <p class="worked-answer"><span class="micro-label">{e(answer_label)}</span>{e(spec.get('answer', ''))}</p>
+    <summary>{e(t("show_steps"))}</summary>
+    <ol class="steps-list">{"".join(steps)}</ol>
+    <p class="worked-answer"><span class="micro-label">{e(answer_label)}</span>{e(spec.get("answer", ""))}</p>
   </details>
 </div>"""
                 )
@@ -900,11 +949,11 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
                     )
                 block_parts.append(
                     f"""<div class="block block-reveal" data-block-id="{e(block_id)}" data-block-type="reveal">
-  {f'<div class="block-top">{tool_html}</div>' if tool_html else ''}
+  {f'<div class="block-top">{tool_html}</div>' if tool_html else ""}
   {audio_element_html}
   <details class="reveal-details">
-    <summary><span class="reveal-title">{e(spec.get('title', ''))}</span></summary>
-    <ol class="steps-list">{''.join(steps)}</ol>
+    <summary><span class="reveal-title">{e(spec.get("title", ""))}</span></summary>
+    <ol class="steps-list">{"".join(steps)}</ol>
   </details>
 </div>"""
                 )
@@ -914,12 +963,12 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
                 svg, width = render_svg(str(spec.get("svg") or ""), caption)
                 block_parts.append(
                     f"""<figure class="block block-diagram" data-block-id="{e(block_id)}" data-block-type="diagram">
-  <div class="block-top"><p class="block-eyebrow">{e(t('figure_label'))} {counters['diagram']:02d}</p>{tool_html}</div>
+  <div class="block-top"><p class="block-eyebrow">{e(t("figure_label"))} {counters["diagram"]:02d}</p>{tool_html}</div>
   {audio_element_html}
-  <div class="diagram-scroll {figure_bucket(width)}" tabindex="0" role="group" aria-label="{e(t('scrollable_figure'))}">
+  <div class="diagram-scroll {figure_bucket(width)}" tabindex="0" role="group" aria-label="{e(t("scrollable_figure"))}">
     <div class="diagram-plate">{svg}</div>
   </div>
-  <figcaption><span class="fig-num">Fig. {counters['diagram']:02d}</span> {e(caption)}</figcaption>
+  <figcaption><span class="fig-num">Fig. {counters["diagram"]:02d}</span> {e(caption)}</figcaption>
 </figure>"""
                 )
             elif block_type == "simulation":
@@ -932,13 +981,13 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
                 description = str(spec.get("description") or "")
                 block_parts.append(
                     f"""<section class="block block-sim" data-block-id="{e(block_id)}" data-block-type="simulation"
-         data-sim-config="{jattr(config)}" data-sim-play-label="{e(t('sim_play'))}" data-sim-pause-label="{e(t('sim_pause'))}"
-         data-sim-error="{e(t('sim_error'))}">
-  <div class="block-top"><p class="block-eyebrow">{e(t('simulation_label'))} {counters['simulation']:02d}</p>{tool_html}</div>
+         data-sim-config="{jattr(config)}" data-sim-play-label="{e(t("sim_play"))}" data-sim-pause-label="{e(t("sim_pause"))}"
+         data-sim-error="{e(t("sim_error"))}">
+  <div class="block-top"><p class="block-eyebrow">{e(t("simulation_label"))} {counters["simulation"]:02d}</p>{tool_html}</div>
   {audio_element_html}
   <h3 class="sim-title">{e(title_text)}</h3>
   <p class="sim-description">{e(description)}</p>
-  <p class="sim-goal"><span class="micro-label">{e(t('learning_goal_label'))}</span> {e(goal_text)}</p>
+  <p class="sim-goal"><span class="micro-label">{e(t("learning_goal_label"))}</span> {e(goal_text)}</p>
   <div class="sim-shell" data-sim-shell>
     <div class="sim-controls" data-sim-controls></div>
     <div class="sim-canvas-wrap">
@@ -947,21 +996,23 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
   </div>
   <p class="sim-readout" data-sim-readout></p>
   <p class="sim-default">{e(default_text)}</p>
-  <noscript><p class="noscript-note">{e(t('sim_js_note'))}</p></noscript>
+  <noscript><p class="noscript-note">{e(t("sim_js_note"))}</p></noscript>
 </section>"""
                 )
             else:
-                raise ValueError(f"{topic.chapter_id}: unsupported block type {block_type!r}")
+                raise ValueError(
+                    f"{topic.chapter_id}: unsupported block type {block_type!r}"
+                )
 
         section_html_parts.append(
             f"""<section class="lesson-section" id="{e(sid)}" data-section-id="{e(sid)}" aria-labelledby="{e(sid)}-title">
   <header class="section-head"><span class="section-no" aria-hidden="true">{section_index:02d}</span>
     <h2 id="{e(sid)}-title">{e(section_title)}</h2></header>
-  {''.join(block_parts)}
+  {"".join(block_parts)}
 </section>"""
         )
 
-    glossary = list((lesson.get("glossary") or []))
+    glossary = list(lesson.get("glossary") or [])
     glossary_html = ""
     if glossary:
         items = "".join(
@@ -970,7 +1021,7 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
         )
         glossary_html = f"""
 <section class="lesson-glossary" id="glossary" aria-labelledby="glossary-title">
-  <header class="section-head"><span class="section-no" aria-hidden="true">+</span><h2 id="glossary-title">{e(ui.get('lesson.glossary.heading', 'Glossary'))}</h2></header>
+  <header class="section-head"><span class="section-no" aria-hidden="true">+</span><h2 id="glossary-title">{e(ui.get("lesson.glossary.heading", "Glossary"))}</h2></header>
   <dl class="glossary-list">{items}</dl>
 </section>
 """
@@ -980,32 +1031,36 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
     if objectives:
         objectives_html = f"""
 <section class="lesson-objectives" aria-labelledby="objectives-title">
-  <header class="section-head"><span class="section-no" aria-hidden="true">→</span><h2 id="objectives-title">{e(ui.get('lesson.objectives.heading', 'After this lesson you can:'))}</h2>{intro_audio}</header>
-  <ul class="tick-list">{''.join(f'<li>{e(item)}</li>' for item in objectives)}</ul>
+  <header class="section-head"><span class="section-no" aria-hidden="true">→</span><h2 id="objectives-title">{e(ui.get("lesson.objectives.heading", "After this lesson you can:"))}</h2>{intro_audio}</header>
+  <ul class="tick-list">{"".join(f"<li>{e(item)}</li>" for item in objectives)}</ul>
 </section>"""
 
-    toc_links = f'<ol class="toc-list">{''.join(outline_items)}</ol>'
+    toc_links = f'<ol class="toc-list">{"".join(outline_items)}</ol>'
     if glossary_html:
-        toc_links += '<a class="toc-extra" href="#glossary">' + e(ui.get("lesson.glossary.heading", "Glossary")) + "</a>"
+        toc_links += (
+            '<a class="toc-extra" href="#glossary">'
+            + e(ui.get("lesson.glossary.heading", "Glossary"))
+            + "</a>"
+        )
     mobile_contents = f"""
 <details class="lesson-contents-mobile">
-  <summary>{e(t('contents'))}</summary>
-  <nav aria-label="{e(t('lesson_sections'))}">{toc_links}</nav>
+  <summary>{e(t("contents"))}</summary>
+  <nav aria-label="{e(t("lesson_sections"))}">{toc_links}</nav>
 </details>"""
     sidebar = f"""
 <aside class="lesson-sidebar">
   <nav class="lesson-outline" aria-labelledby="outline-title">
-    <p class="toc-title" id="outline-title">{e(t('on_this_page'))}</p>
+    <p class="toc-title" id="outline-title">{e(t("on_this_page"))}</p>
     {toc_links}
   </nav>
 </aside>"""
 
     lesson_meta_bits = []
     if topic.class_level:
-        lesson_meta_bits.append(f'{e(t("class_label"))} {topic.class_level}')
+        lesson_meta_bits.append(f"{e(t('class_label'))} {topic.class_level}")
     lesson_meta_bits.append(e(t("physics_label")))
     if topic.chapter_number != "":
-        lesson_meta_bits.append(f'{e(t("chapter_label"))} {e(topic.chapter_number)}')
+        lesson_meta_bits.append(f"{e(t('chapter_label'))} {e(topic.chapter_number)}")
     kicker = ' <span class="dot" aria-hidden="true">·</span> '.join(lesson_meta_bits)
 
     audio_toolbar = ""
@@ -1020,11 +1075,11 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
 
     header_html = f"""
 <header class="lesson-head">
-  <a class="back-link" href="/courses/"><span aria-hidden="true">←</span> {e(t('back_to_lessons'))}</a>
+  <a class="back-link" href="/courses/"><span aria-hidden="true">←</span> {e(t("back_to_lessons"))}</a>
   <p class="lesson-kicker">{kicker}</p>
   <h1 class="lesson-title">{e(locale_lesson_title)}</h1>
   <div class="lesson-tools-row">
-    <nav class="lang-tabs" aria-label="{e(t('language_label'))}">{''.join(language_tabs)}</nav>
+    <nav class="lang-tabs" aria-label="{e(t("language_label"))}">{"".join(language_tabs)}</nav>
     {badge_html}
   </div>
   {audio_toolbar}
@@ -1036,13 +1091,11 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
 {header_html}
 {mobile_contents}
 {objectives_html}
-{''.join(section_html_parts)}
+{"".join(section_html_parts)}
 {glossary_html}
 {render_sources(topic, locale)}
 """
-    article_open = (
-        f'<article class="lesson-article" data-lesson-root {voice_lesson_context(topic, locale)}>'
-    )
+    article_open = f'<article class="lesson-article" data-lesson-root {voice_lesson_context(topic, locale)}>'
     body = f"""
 <div class="wrap lesson-layout">
   {sidebar}
@@ -1053,11 +1106,19 @@ def lesson_page(topic: Topic, locale: str, *, canonical: str | None = None) -> s
 """
     # Meta descriptions are intentionally small, localized sentences.
     if locale == "hi":
-        desc = f"{title} — Zivon का भौतिकी पाठ: जाँच, हल किए उदाहरण और चित्र" + (" और सुनने का ऑडियो।" if audio_count else "।")
+        desc = f"{title} — Zivon का भौतिकी पाठ: जाँच, हल किए उदाहरण और चित्र" + (
+            " और सुनने का ऑडियो।" if audio_count else "।"
+        )
     elif locale == "hi-Latn":
-        desc = f"{title} — Zivon Physics lesson: checks, solved examples and diagrams" + (" with read-aloud audio." if audio_count else ".")
+        desc = (
+            f"{title} — Zivon Physics lesson: checks, solved examples and diagrams"
+            + (" with read-aloud audio." if audio_count else ".")
+        )
     else:
-        desc = f"{title} — a Zivon Physics lesson with checks, worked examples, diagrams" + (" and read-aloud audio." if audio_count else ".")
+        desc = (
+            f"{title} — a Zivon Physics lesson with checks, worked examples, diagrams"
+            + (" and read-aloud audio." if audio_count else ".")
+        )
 
     return page_shell(
         locale=locale,
