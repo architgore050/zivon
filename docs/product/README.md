@@ -15,10 +15,9 @@ Feature decisions and the implementation-granular FEATURES spec for Zivon. Produ
 | [`backend-handoff.md`](backend-handoff.md) | The handoff for the systems-design agent: NEED table, ENT? needs, realtime needs, EVT catalogue, volume hints, retention & consent hints, content-factory schema change proposals, Doc Change Proposals |
 
 Rules that govern everything here (source of truth elsewhere, never re-decided here):
-visual style = [`docs/frontend/design-doctrine.md`](../frontend/design-doctrine.md) (changes
-go through a Doc Change Proposal, DCR-###); agent prompting =
-[`skills/prompting-and-agent-design/`](../../skills/prompting-and-agent-design/); infra =
-[`docs/deployment/`](../deployment/); scope ladder + gates = [`TIMELINE.md`](../../TIMELINE.md).
+agent prompting = [`skills/prompting-and-agent-design/`](../../skills/prompting-and-agent-design/);
+infra = [`docs/deployment/`](../deployment/); scope ladder + gates =
+[`TIMELINE.md`](../../TIMELINE.md).
 
 ID conventions (stable, never reused, never renumbered):
 `F-###` feature · `SCR-###` screen · `EL-###` UI element · `INF-###` displayed information

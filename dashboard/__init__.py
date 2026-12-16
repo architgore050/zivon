@@ -1,14 +1,7 @@
-"""dashboard: the admin dashboard v0 (dashboard-spec.md, ADR-0026 auth).
+"""dashboard: non-UI admin data and integration modules.
 
-Small FastAPI app + static UI; builds via Dockerfile.dashboard, deploys as
-k8s/23 (Deployment) + k8s/24 (ClusterIP Service). Public entry point:
-
-    from dashboard import create_app
-    app = create_app()
+The legacy server-rendered admin app, templates, and static assets were
+removed in the clean-room frontend reset. `queries`, `product`, `cluster`, and
+`auth` remain as the aggregate-read/integration layer a new admin surface can
+consume; there is no app entry point here anymore.
 """
-
-from __future__ import annotations
-
-from .app import create_app
-
-__all__ = ["create_app"]

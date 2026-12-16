@@ -92,8 +92,8 @@ acceptance criteria.
   stays as written for the record.)*
 - **Scope source:** the frozen full-frontend plan (2026-11-13; workspace-local
   `tmp/full-frontend/FEATURE-MAP.md` + `REQUIREMENTS.md`, not committed) and the committed
-  specs that restate it — `docs/product/`, `docs/specs/frontend/`,
-  `skills/zivon-frontend-product-skills/`. The map wins; do not re-litigate a frozen decision.
+  restatement — `docs/product/`. The legacy frontend/design layer was removed in the
+  clean-room frontend reset; a new frontend is built against the backend/API contracts.
 - **Waves:** W1 = P1 metadata/hooks, P4 quality gates, F0 foundation, C0 compliance research,
   plus this startup-reframe docs pass (W0). W2–W5.5 are restated in `TIMELINE.md`.
 - **Vendor choice is a choice.** Gnani is the current voice/translation vendor because it is
@@ -107,7 +107,6 @@ acceptance criteria.
 `docs/` is the home for all project documentation. This section is the map to it — it lists the top-level layout and when to consult each area; it deliberately does not describe what individual docs contain. Read the relevant docs themselves.
 
 - `docs/DECISIONS-and-RESEARCH/` — consult before making product, positioning, or Gnani-related decisions.
-- `docs/frontend/` — consult before any frontend or design work.
 - `docs/deployment/` — consult before any Docker, Kubernetes, CI/CD, or infrastructure work; the folder holds the decided infra stack and pipeline inventory.
 - `docs/content-factory/` — consult before any content-factory or pipeline work (architecture, config reference, block schema, runbook, source catalog, the separate assessment pipeline (`assessment.md`: practice items, speaking rubrics, concept tagging, time priors, export pack), the separate exam/series pipeline (`exam.md`: paper metadata ingest, blueprint, the six series, volume/coverage gate, blueprint-only compliance), and the Class 10 campaign record (`class-10-campaign.md`: the prototype's one-class scope decision, the four chapter ids, current state, the local-only generation rule, the per-chapter publish gates, and the exact env names)).
 - `docs/compliance/` — consult before any exam-paper ingest, reproduction, attribution, or user-facing notice work: the compliance research memo (Indian copyright, CBSE past/sample-paper terms, government-work exceptions, educational-use boundaries), the source register, the exact EN/HI notice copy, the decisions (`DEC-COMP-*`) and counsel flags. Landed 2026-11-15; the operative rule is blueprint-only (`DEC-COMP-001`), P3 ingest/publish stays behind a feature flag, and verbatim publishing needs a clearance record.
@@ -116,7 +115,6 @@ acceptance criteria.
 - `docs/specs/observability/` — consult before implementing observability or any cross-module system spec (logging_manager contract, instrumentation map, admin dashboard v0); backing ADRs live in `docs/backend/adr/` (0024–0026). [WS1 renumber: obs ADRs 0017–0019 → 0024–0026]
 - `docs/specs/evals/` — consult before building or modifying the `evals/` framework, golden sets, reviewer calibration, or migrating tests out of `testing/content_factory/`.
 - `docs/backend/adr/` — architecture decision records (incl. eval store ADR-0027 and judge model choice ADR-0028). [WS1 renumber: eval ADRs 0017–0018 → 0027–0028]
-- `docs/specs/frontend/` — consult before any frontend build; `docs/specs/frontend/` is the frontend implementation spec (SP5-FRONT wave S1: component inventory, state matrix, WS client contract, perf-budget tests, SEO plan).
 - `docs/specs/personalized-learning/` — consult before building or changing personalized learning, account-level personal instructions, saved conversations, generated interactive artifacts, their teaching agent/RAG, quotas, or their security/eval work: the product flow, teaching state machine, RAG contract, artifact sandbox, data/API contract, threat model, `EV-PL-001…005`, the PL1–PL5 workstreams, the open founder decisions, and the feature-decision addendum that extends `docs/product/features.md` (the frozen map predates this feature).
 - `docs/specs/gaps/` — system-completeness audit: gap register (GAP-###, severity + owner + mini-spec) + Wave-E assignment; consult before any Wave-E execution work.
 - `docs/product/` — consult before any feature, screen, UI-element, information, or backend-handoff work: the decided features document (decision log, feature cards, inventories, traceability, backend handoff). Feature decisions here are already made — do not re-litigate them; extend through the same method (`skills/zivon-product-design-skills/`).
@@ -127,8 +125,6 @@ Rules:
 - **Check before working:** before working on anything, scan `docs/` for docs relevant to that area and read them. Do not re-decide or contradict what the docs already establish.
 - **Keep docs current:** if your change affects what a doc describes (a decision, research finding, design rule), update that doc in the same PR.
 - **Keep this map current:** if you add, rename, or remove any folder or top-level file under `docs/`, update the layout above in the same PR.
-- **Voice dock doctrine guard (founder note, 2026-11-07; updated 2026-11-15):** the product docs reference design-doctrine **§10.12–§10.14** as the design home for the voice dock, read-aloud, and consent gate. Those sections are now present (`docs/frontend/design-doctrine.md`), so dock work is unblocked — but the founder still gives the visual verdict through the same-agent protocol (`skills/zivon-frontend-product-skills/`), and the doctrine section is still founder-authored: do not rewrite it in a feature PR. If a referenced section goes missing again, inform the founder and stop dock UI work rather than improvising.
-
 ---
 
 ## Current stack — model routing (2026-11-15)
@@ -259,7 +255,7 @@ frozen product decision to make a wave easier.
 
 ### Content factory (build-time)
 
-- **Reference implementation lives in this repo**: `pipeline.py` (single entry) + `factory/` (stage modules). Read [`docs/content-factory/architecture.md`](docs/content-factory/architecture.md) before changing the pipeline; the block handoff schema is in [`docs/content-factory/blocks-schema.md`](docs/content-factory/blocks-schema.md); test sets are in `testing/content_factory/` (pipeline), `testing/content_factory/assessment/` (the separate assessment entrypoint), `testing/translation/` (10a..10d localization pipeline + TM store), `testing/narration/` (stage 12), and `testing/frontend/` (site shell).
+- **Reference implementation lives in this repo**: `pipeline.py` (single entry) + `factory/` (stage modules). Read [`docs/content-factory/architecture.md`](docs/content-factory/architecture.md) before changing the pipeline; the block handoff schema is in [`docs/content-factory/blocks-schema.md`](docs/content-factory/blocks-schema.md); test sets are in `testing/content_factory/` (pipeline), `testing/content_factory/assessment/` (the separate assessment entrypoint), `testing/translation/` (10a..10d localization pipeline + TM store), and `testing/narration/` (stage 12).
 - **Assessment content is a separate entrypoint** (`python -m factory.assessment`, `factory/assessment/`, stages A1–A6, own run dir + ledger; HANDSHAKE Q-1). It produces practice items, speaking rubrics, the concept graph/tagging, time priors and the versioned export pack, and it never runs inside a lesson run or touches `factory/render.py`/`frontend/`. Tracked data lives in `sources/syllabus/`; contract in [`docs/content-factory/assessment.md`](docs/content-factory/assessment.md).
 - **Exam/series content is a third separate entrypoint** (`python -m factory.exam`, `factory/exam/` + `factory/series/`, stages E1–E4, own run dir, no model calls). It ingests tracked **paper metadata** (never question text), derives a recency-weighted blueprint, assembles the six series from the blueprint + the P2 banks, and publishes a pack only when the volume/coverage gate passes. `EXAM_CONTENT_MODE` is `blueprint_only`; the Exact PYQ series is dark until `DEC-COMP-001` has a clearance record. Tracked data in `sources/exam/`; contract in [`docs/content-factory/exam.md`](docs/content-factory/exam.md); compliance in `docs/compliance/`.
 - **Stage 12-narration** (`factory/narration/`, opt-in via `ZIVON_NARRATION_ENABLED`) pre-generates per-block read-aloud audio with Gnani Timbre v3.0 at build time (C-051: zero runtime credits; A-15-bounded; GAP-015 contract) - see the architecture doc's narration section.
@@ -283,8 +279,7 @@ Where the code lives:
 - `Dockerfile`, `.dockerignore`, `docker/smoke_test.py`, `docker-compose.yml` — the content factory container
 - `Dockerfile.llm-manager` — the llm-manager NODE image (slim: `llm_manager/` + fastapi only, no torch/pdfplumber/playwright); the isolated model-access node every consumer talks to
 - `Dockerfile.dashboard` — the admin DASHBOARD image (slim: `dashboard/` + `logging_manager/` + fastapi/jinja2/psycopg, + pinned kubectl for the Job views and the two trigger buttons); config env-only, secrets runtime-only
-- `Dockerfile.backend` — the core-backend monolith image (`backend/`, `db/`, `guard/`, `alembic/`, `web/`, plus `voice/` mount seam; slim, non-root UID 1000)
-- `web/` — the server-rendered consumer shell (FastAPI routers + Jinja2 templates) mounted by `backend.app.create_app`: `/app` today, auth/app pages from F2/F3/F5/F6/F7/F8. Contract: `docs/specs/frontend/web-shell.md`
+- `Dockerfile.backend` — the core-backend monolith image (`backend/`, `db/`, `guard/`, `alembic/`, plus `voice/` mount seam; slim, non-root UID 1000)
 - `Dockerfile.frontend`, `docker/nginx.conf` — the frontend nginx image (static-site hosting; bakes only the hand-maintained shell, never generated pages)
 - `docker-compose.prod.yml`, `.env.prod.example`, `docker/caddy/Caddyfile` — the NON-cluster prototype deployment path (small-VPS compose: web + core-backend + Postgres + one-shot migrate; optional `edge` profile for Caddy TLS); `k8s/` stays the decided cluster stack — runbook: `docs/deployment/prototype-deployment.md`
 - `docker/inference-router.Dockerfile` — dev-only router (compose service `inference-router`): bridges the host's loopback-only OpenAI-format inference server to containers/cluster pods; the llm-manager node is its only client; not a product image, not in CI
@@ -396,22 +391,9 @@ Key review principles (generalizable; apply to every review in this repo, agenti
 
 `skills/zivon-test-authoring-skills/` is the test-authoring method: it picks the cheapest layer (unit, contract, integration, browser, a11y, perf), keeps fixtures and goldens hermetic, mocks the Prisma / Gemini / Timbre / `llm_manager` HTTP / database seams, and applies the binary `testing/` versus `evals/` rule. Read [`skills/zivon-test-authoring-skills/SKILL.md`](skills/zivon-test-authoring-skills/SKILL.md) before adding or changing tests, wiring a suite into CI, or deciding whether a check needs an eval card; its references carry the layer/commands, fixture and seam rules, and the review checklist.
 
-`skills/zivon-product-design-skills/` is the feature-decision suite: it decides which features the product should have (value filter with a recorded KEEP / MERGE / DEFER / KILL decision log), then specifies each survivor to implementation granularity — feature → screen → element → data → API → event — ending in a traceability matrix + backend handoff list. Read [`skills/zivon-product-design-skills/skills/zivon-product-design/SKILL.md`](skills/zivon-product-design-skills/skills/zivon-product-design/SKILL.md) before writing, extending, or reviewing a feature list, PRD, UX spec, screen/element/information inventory, or a frontend→backend handoff. Visual style stays with `docs/frontend/design-doctrine.md`; agent prompting stays with `skills/prompting-and-agent-design/`.
+`skills/zivon-product-design-skills/` is the feature-decision suite: it decides which features the product should have (value filter with a recorded KEEP / MERGE / DEFER / KILL decision log), then specifies each survivor to implementation granularity — feature → screen → element → data → API → event — ending in a traceability matrix + backend handoff list. Read [`skills/zivon-product-design-skills/skills/zivon-product-design/SKILL.md`](skills/zivon-product-design-skills/skills/zivon-product-design/SKILL.md) before writing, extending, or reviewing a feature list, PRD, UX spec, screen/element/information inventory, or a frontend→backend handoff. Agent prompting stays with `skills/prompting-and-agent-design/`.
 
 `skills/zivon-systems-design-skills/` is the sibling backend suite — the Stage-2 skill bundle behind `docs/backend/`: it turns that handoff list into a backend spec, a database spec, and a storage-tiering plan through a 10-phase systems-design pipeline (method/NFRs with numbers, data classification & tiering, DB method, API + WebSocket contracts, privacy/security/ops, failure modes, capacity/cost, ADRs, self-review). Read [`skills/zivon-systems-design-skills/skills/zivon-systems-design/SKILL.md`](skills/zivon-systems-design-skills/skills/zivon-systems-design/SKILL.md) before any backend/DB/storage design, API contract, or realtime (voice-loop) architecture work, and before extending or revisiting any Stage-2 spec or ADR — always after the product-design skill; its input is that skill's output.
-
-`skills/zivon-frontend-product-skills/` is the implementation entry point for the full frontend: Field Notes public pages and generated lessons, the static/SSR split, app shell, auth, dashboard, lesson shell, practice, speaking, tests/series, progress, SWOT, settings, admin, the 11-state matrix, WCAG 2.2 AA and weak-Android budgets, SEO/noindex, and the founder visual-verdict protocol. Read its `SKILL.md` before building or reviewing any frontend screen, example page, app shell, or frontend PR. The existing `skills/zivon-frontend-skills/seo-optimization.md` remains the SEO reference; the new bundle is the implementation entry point. Product decisions stay with `zivon-product-design-skills` and visual style with `docs/frontend/design-doctrine.md`.
-
-`skills/zivon-landing-page-skills/` is the landing-page method: the page is an
-ad, not a SaaS page — one reader, one awareness stage, one honest emotion, one
-narrative spine, and every section/element/word surviving a value-addition test.
-It owns the argument (audience → spine → section order → copy → proof → critique),
-the Field Notes §1–§9 art direction for a landing hero with an explicit ban on
-§10 lesson devices, the claim ledger and testimonial/"official"-language rules,
-the motion and Core Web Vitals budget, the measurement plan, and a scored
-critique rubric with hard gates. Read its `SKILL.md` before writing, redesigning,
-reviewing, or running a hero test on the landing page or any public hook page;
-the bundle README is its layout source of truth.
 
 The product and systems bundles vendor third-party skills (pm-skills Apache-2.0, jeffallan-claude-skills MIT; licences retained in each bundle's `vendored/`): use them for the mechanics of a single artifact (ADR, journey map, user stories, FastAPI/Postgres/WebSocket idioms); the Zivon skills make the decisions, and where a vendored template conflicts with a Zivon hard rule, the hard rule wins.
 

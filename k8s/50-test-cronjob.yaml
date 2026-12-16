@@ -1,4 +1,4 @@
-# Scheduled full test suite (content factory unit + frontend + integration).
+# Scheduled full test suite (content factory unit + integration).
 # THE ONLY AUTOMATIC workload in this stack. Content generation (k8s/20) is
 # manual-trigger only; this CronJob is the scheduled one.
 #
@@ -58,7 +58,6 @@ spec:
                 - -c
                 - >-
                   python -m unittest discover -s testing/content_factory/unit -t . &&
-                  python -m unittest discover -s testing/frontend -t . &&
                   python -m unittest discover -s testing/content_factory/integration -t . &&
                   python -m unittest discover -s testing/deployment -t .
               securityContext:
