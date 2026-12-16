@@ -68,9 +68,7 @@
       }
     },
     "expected_gaps": {
-      "chapter_floor": [
-        "class-10-magnetic-effects-of-electric-current"
-      ],
+      "chapter_floor": [],
       "below_minimum": [
         "ai_lesson",
         "pyq_pattern",
