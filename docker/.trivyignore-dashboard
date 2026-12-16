@@ -9,7 +9,7 @@
 # it, and the condition that removes it.
 #
 # Since DEP2 (2026-11-19) the dashboard's kubectl is BUILT FROM SOURCE
-# (Dockerfile.dashboard stage 1: the kubernetes v1.37.2 tag + Go 1.26.11),
+# (Dockerfile.dashboard stage 1: the kubernetes v1.37.2 tag + Go 1.27.5),
 # not downloaded from dl.k8s.io. The stdlib CVE that forced that change
 # (CVE-2026-97054 — net/http, GO-2026-6854, fixed in go1.26.11; the prebuilt
 # binary embeds the release build's go1.26.10) is eliminated by the compiler
@@ -30,3 +30,5 @@
 CVE-2026-78661  # golang.org/x/net/html - fixed in x/net 0.62.0 (kubectl has 0.57.0)
 CVE-2026-78669  # golang.org/x/net/http2 - fixed in x/net 0.60.0
 CVE-2026-56851  # golang.org/x/text - fixed in x/text 0.41.0 (kubectl has 0.40.0)
+CVE-2026-97044  # golang.org/x/net/idna - fixed in x/net 0.64.0 (kubectl has 0.57.0); remove when a kubectl release vendors x/net >= 0.64.0
+CVE-2026-97047  # golang.org/x/net/http2 - fixed in x/net 0.64.0 (kubectl has 0.57.0); remove when a kubectl release vendors x/net >= 0.64.0

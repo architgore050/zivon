@@ -33,9 +33,13 @@
 # freshening layers are the documented convention; a digest re-pin was
 # considered and rejected for Dockerfile.frontend for the same reasons that
 # apply here). The builder never ships, so its layers are not a runtime CVE
-# surface and need no apt freshening. go1.26.11 is deliberately ABOVE the
+# surface and need no apt freshening. go1.27.5 is deliberately ABOVE the
 # k8s repo's .go-version (1.26.10) — that is the entire point of this stage.
-FROM golang:1.27.4 AS kubectl-builder
+# Builder bumped 1.27.4 -> 1.27.5 on 2026-12-16 (trivy gate: the embedded
+# stdlib carried CVE-2026-97044 / -97047 / -97048 / -97049 / -97053, HIGHs
+# fixed in Go 1.27.5 / 1.26.12; the same bump-deliberately ritual as the
+# other tool pins).
+FROM golang:1.27.5 AS kubectl-builder
 
 # kubectl version pinned like every other tool (a floating pin would let an
 # upstream release change the gate under us). Bumped v1.31.2 -> v1.37.2 on
@@ -69,7 +73,7 @@ RUN git clone --depth 1 --branch "${KUBECTL_VERSION}" \
 # gitVersion/gitCommit/gitTreeState from the clone and builds kubectl with
 # CGO_ENABLED=0 (kubectl is in hack/lib/golang.sh's KUBE_STATIC_BINARIES).
 # FORCE_HOST_GO=y makes hack/lib/golang.sh set GOTOOLCHAIN=local so the
-# image's go1.26.11 is used — WITHOUT it the script forces
+# image's go1.27.5 is used — WITHOUT it the script forces
 # GOTOOLCHAIN=go1.26.10 (the repo's .go-version) and downloads that
 # toolchain, which would rebuild the very stdlib this stage exists to
 # replace.
@@ -95,8 +99,15 @@ WORKDIR /app
 # Whole-tree and unpinned on purpose: Debian drops old point revisions from the
 # archive, so exact pins rot within days — the same call Dockerfile documents
 # for its own apt layer (hadolint DL3008).
+# APT_FRESHEN exists because this RUN can otherwise be reused from the CI layer
+# cache (same base digest + same command) and keep an apt state older than the
+# fixes trivy reads: bump the date to force a re-resolution when the scan sees a
+# Debian fix this layer should have installed. Same bump-deliberately ritual as
+# the tool pins.
+ARG APT_FRESHEN=2026-12-16
 # hadolint ignore=DL3008
-RUN apt-get update \
+RUN echo "apt freshening layer ${APT_FRESHEN}" \
+    && apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends ca-certificates \
     && apt-get clean \
