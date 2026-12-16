@@ -972,6 +972,9 @@ async def _on_audio_end(conn: _Connection) -> None:
         audio_end_at=conn.app._clock(),
         allow_audio=not session.text_only,
     )
+    # the turn is accepted now: the interrupt path must be able to end it
+    # even before the turn task gets its first step (see _run_turn_guarded)
+    conn.current_turn = turn
     conn.turn_task = asyncio.ensure_future(_run_turn_guarded(conn, turn, typed=False))
 
 
@@ -996,6 +999,7 @@ async def _on_typed_doubt(conn: _Connection, message: dict[str, Any]) -> None:
         audio_end_at=conn.app._clock(),
         allow_audio=not session.text_only,
     )
+    conn.current_turn = turn  # accepted: interruptible from this instant
     conn.turn_task = asyncio.ensure_future(_run_turn_guarded(conn, turn, typed=True))
 
 
@@ -1035,6 +1039,14 @@ async def _on_interrupt(conn: _Connection) -> None:
     conn.turn_task.cancel()
     with contextlib.suppress(asyncio.CancelledError):
         await conn.turn_task
+    if conn.current_turn is not None and not conn.current_turn.finalized:
+        # The task was cancelled before its first step, so the coroutine body
+        # (and its finalizing handlers) never ran: end the accepted turn here.
+        turn = conn.current_turn
+        turn.interrupted = True
+        await _finalize_turn(
+            conn, turn, end_reason="interrupted", event="turn.interrupted"
+        )
     conn.current_turn = None
     if conn.tts is not None:
         # Timbre shares one socket across turns: drain the cancelled segment's
@@ -1068,7 +1080,17 @@ async def _run_turn_guarded(conn: _Connection, turn: _Turn, *, typed: bool) -> N
         else:
             await _run_audio_turn(conn, turn)
     except asyncio.CancelledError:
-        raise  # barge-in / teardown: those paths finalize themselves
+        # Barge-in / teardown. The interrupt path already sent `listening`;
+        # if the cancel landed before any finalizing path (e.g. while waiting
+        # for history, TTS, or the brain stream to open), the turn still owes
+        # the dock exactly one turn.end. `finalized` keeps it at one.
+        if not turn.finalized:
+            turn.interrupted = True
+            with contextlib.suppress(Exception):
+                await _finalize_turn(
+                    conn, turn, end_reason="interrupted", event="turn.interrupted"
+                )
+        raise
     except Exception:  # noqa: BLE001 — catch-all is the point of this wrapper
         session = conn.session
         log_event(
@@ -1220,7 +1242,8 @@ async def _run_brain_turn(conn: _Connection, turn: _Turn, *, typed: bool) -> Non
         # applies — last detected locale, else session.start, else default.
         await _apply_reply_language(conn, turn)
     session.turn_idx = turn.turn_idx
-    conn.current_turn = turn
+    # conn.current_turn was set when the turn was accepted (_on_audio_end /
+    # _on_typed_doubt) so an interrupt can end it at any await below.
 
     # H2 — estimated turn cost vs remaining (spec.md §8; ADR-0015 reserve).
     # Text-only sessions spend NO Gnani credits (no STT, no TTS — F6); typed
