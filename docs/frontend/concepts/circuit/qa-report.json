@@ -19,6 +19,8 @@
         "hi-Latn": 437
       },
       "audioButtons": 566,
+      "diagramsInSvgNamespace": 81,
+      "diagramGeometryNodes": 1338,
       "mismatches": []
     }
   },

@@ -218,6 +218,9 @@ class CircuitConceptTests(unittest.TestCase):
         self.assertTrue(report.get("checks", {}).get("domParity"))
         self.assertEqual(report["checks"]["domParity"]["pages"], 30)
         self.assertEqual(report["checks"]["domParity"]["blocks"], 1311)
+        parity = report["checks"]["domParity"]
+        self.assertEqual(parity.get("diagramsInSvgNamespace"), 81)
+        self.assertGreater(parity.get("diagramGeometryNodes", 0), 81)
         screenshots = ROOT / "docs" / "frontend" / "concepts" / CONCEPT / "screenshots"
         names = {path.name for path in screenshots.glob("*.png")}
         for required in [

@@ -406,7 +406,7 @@ async function main() {
 
     /* ---------- 2. DOM parity for all 30 lesson/locale pages ---------- */
     await setViewport(1440, 900, false);
-    const parity = { pages: 0, blocks: 0, byType: {}, byLocale: {}, audioButtons: 0, mismatches: [] };
+    const parity = { pages: 0, blocks: 0, byType: {}, byLocale: {}, audioButtons: 0, diagramsInSvgNamespace: 0, diagramGeometryNodes: 0, mismatches: [] };
     for (const topic of catalog.topics) {
       const [, course, slug] = topic.href.split('/');
       const manifest = readJson(`frontend/courses/${course}/${slug}/manifest.json`);
@@ -427,6 +427,7 @@ async function main() {
             simWidgets: document.querySelectorAll('.sim-widget').length,
             diagramSvgs: document.querySelectorAll('.block-diagram svg').length,
             diagramNsOk: [...document.querySelectorAll('.block-diagram svg')].filter((svg) => svg.namespaceURI === 'http://www.w3.org/2000/svg' && svg.childElementCount > 0).length,
+            diagramGeometryNodes: [...document.querySelectorAll('.block-diagram svg')].reduce((count, svg) => count + svg.querySelectorAll('rect, line, path, polygon, polyline, circle, ellipse, text').length, 0),
             missingSvgs: document.querySelectorAll('.diagram-missing').length,
             checks: document.querySelectorAll('.block-check').length,
             simulations: document.querySelectorAll('.block-simulation').length,
@@ -452,6 +453,8 @@ async function main() {
         parity.pages += 1;
         parity.blocks += dom.blockCount;
         parity.audioButtons += dom.audioButtons;
+        parity.diagramsInSvgNamespace += dom.diagramNsOk;
+        parity.diagramGeometryNodes += dom.diagramGeometryNodes;
         parity.byLocale[lang] = (parity.byLocale[lang] || 0) + dom.blockCount;
         for (const [type, count] of Object.entries(dom.byType)) parity.byType[type] = (parity.byType[type] || 0) + count;
       }
@@ -461,6 +464,8 @@ async function main() {
     assert(parity.pages === 30, `expected 30 lesson/locale pages, got ${parity.pages}`);
     assert(parity.blocks === 1311, `expected 1311 block instances, got ${parity.blocks}`);
     assert(parity.byLocale.en === 437 && parity.byLocale.hi === 437 && parity.byLocale['hi-Latn'] === 437, 'each locale should have 437 blocks');
+    assert(parity.diagramsInSvgNamespace === 81, `expected all 81 diagrams in the SVG namespace, got ${parity.diagramsInSvgNamespace}`);
+    assert(parity.diagramGeometryNodes > 81, 'diagram figures should contain rendered geometry, not flattened text');
 
     /* ---------- 3. mobile overflow, accessible names, target sizes ---------- */
     await setViewport(390, 844, true);
@@ -669,7 +674,7 @@ async function main() {
     fs.writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2) + '\n');
     console.log(JSON.stringify({
       ok: true,
-      parity: { pages: parity.pages, blocks: parity.blocks, byType: parity.byType, byLocale: parity.byLocale, audioButtons: parity.audioButtons },
+      parity: { pages: parity.pages, blocks: parity.blocks, byType: parity.byType, byLocale: parity.byLocale, audioButtons: parity.audioButtons, diagramsInSvgNamespace: parity.diagramsInSvgNamespace, diagramGeometryNodes: parity.diagramGeometryNodes },
       budgets: report.budgets,
       mobile: { routes: mobileAudit.routes, overflow: mobileAudit.overflow.length, missingNames: mobileAudit.missingNames.length, smallTargets: mobileAudit.smallTargets.length },
       interactions: { check: report.interactions.lessonCheck, simulation: report.interactions.simulation.changed, practice: report.interactions.practice, speaking: report.interactions.speaking, catalogue: report.interactions.catalogueSearch },

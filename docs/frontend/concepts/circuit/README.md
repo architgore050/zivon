@@ -131,8 +131,9 @@ The current run is recorded in [`qa-report.json`](qa-report.json):
 
 - **DOM parity:** 30/30 lesson/locale pages and 1,311/1,311 block instances,
   every block type counted exactly, zero missing blocks, zero missing
-  schematics, zero console/runtime errors; all 81 rendered diagrams are in the
-  SVG namespace with child geometry (not flattened text).
+  schematics, zero console/runtime errors; **81/81 diagrams** are in the SVG
+  namespace with rendered child geometry (not flattened text; the report
+  records the geometry-node count).
 - **Interactions:** lesson probe `b-03` solves with explanation visible and
   immediate local progress `1/18`; bench `b-16` redraws its telemetry after
   moving the speed slider; worked example and thought-lab steps open; a

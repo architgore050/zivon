@@ -511,8 +511,10 @@ Known limits (not claimed as verified):
    copy.
 3. **Sanitise diagrams.** Inline SVG strips scripts, `foreignObject`, embedded
    media, style elements, event handlers and external hrefs before adoption.
-   Every drawn diagram gets `role="img"` and an accessible label; captions
-   stay visible.
+   The sanitized markup is then parsed through the HTML parser so the figure
+   lives in the real SVG namespace (QA verifies all 81 diagrams by namespace
+   and geometry count). Every drawn diagram gets `role="img"` and an
+   accessible label; captions stay visible.
 4. **Attribution is real.** Lesson-level sources come from `manifest.sources`;
    per-block `N SRC` counts are the number of citations in the bundle. Claim
    text is not published in the data and is not fabricated.
