@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" class="no-js" data-concept="bench">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy — Zivon Physics</title>
+<meta name="description" content="Privacy on Zivon: local device preferences, HttpOnly account sessions, the voice consent gate, transcript retention and no third-party trackers.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1317">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; media-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;self&#x27;; object-src &#x27;none&#x27;">
+<meta property="og:site_name" content="Zivon">
+<meta property="og:title" content="Privacy — Zivon Physics">
+<meta property="og:description" content="Privacy on Zivon: local device preferences, HttpOnly account sessions, the voice consent gate, transcript retention and no third-party trackers.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"></head>
+<body class="page-privacy " data-page="privacy" data-locale="en">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-site-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Zivon home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">ZIVON</span></a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"
+            data-label-open="Menu" data-label-close="Close menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="nav-toggle-text" data-nav-toggle-label>Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="nav-list"><li><a class="nav-link" href="/courses/">Lessons</a></li><li><a class="nav-link" href="/how-it-works/">How it works</a></li><li><a class="nav-link" href="/about/">About</a></li><li><a class="btn btn-primary btn-small nav-app" href="/app/">Open app</a></li></ul>
+    </nav>
+  </div>
+  <p class="offline-chip" data-offline-chip role="status" hidden>Offline — reading and checks still work.</p>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="page-head page-head-compact">
+  <div class="wrap narrow">
+    <p class="eyebrow">DATA, PLAINLY</p>
+    <h1>Privacy</h1>
+    <p class="page-lead">What stays on your device, what goes to the tutor, and what we do not keep.</p>
+  </div>
+</section>
+<div class="wrap narrow prose-page">
+<section class="prose-section">
+  <h2>What this site is</h2>
+  <p>This frontend serves static lesson pages. It includes no advertising, no third-party analytics and no
+    social tracking scripts. Lesson pages load only same-origin CSS, JavaScript, fonts, figures and audio.</p>
+</section>
+<section class="prose-section">
+  <h2>Kept on your device</h2>
+  <p>The account app stores four local UI preferences in this browser: content language, read-aloud pace,
+    tutor depth and data-saver choice. They are not sent to Zivon's servers. The browser's reduced-motion
+    preference is read from your operating system and is not stored by Zivon. A random device id is kept
+    so voice consent and guest-session requests can be tied together without using your name. The
+    voice-consent choice is kept on the device so we do not ask again there.</p>
+  <p>None of these local values are sent to third parties. They can be cleared through your browser's site
+    settings.</p>
+</section>
+<section class="prose-section">
+  <h2>Account data</h2>
+  <p>Signing in uses an HttpOnly session cookie. Account details, progress, bookmarks, practice attempts,
+    speaking attempts, test attempts, personalized sessions and settings are held by the Zivon backend and
+    reached through the API. You can export your data or delete your account from the account settings in
+    the app. Deleting an account is not the same as clearing the browser: the account request is a separate
+    action.</p>
+</section>
+<section class="prose-section">
+  <h2>Voice and speaking</h2>
+  <p>Voice is off until you grant consent. Before the first microphone use, the page asks a parent or
+    guardian to confirm, or you to confirm that you have their permission. Voice use sends your speech to
+    Zivon's speech and tutor services. The product retains the transcript for 7 days and does not retain raw
+    audio. The conversation is not shown to other students. Declining consent leaves the lesson, checks,
+    diagrams and typed doubts usable.</p>
+  <p>The speaking-practice screen, where available, uses a temporary audio upload for evaluation; the
+    server does not keep the audio file. If you do not want to upload audio, do not start a speaking
+    attempt.</p>
+</section>
+<section class="prose-section">
+  <h2>What we never ask of the reader</h2>
+  <p>Problem reports do not ask for a name, email, phone number or address. The static reading surface does
+    not require an account, a subscription or a marketing identity. The AI tutor identifies itself as an AI
+    tutor in the voice panel.</p>
+</section>
+<section class="prose-section">
+  <h2>Questions</h2>
+  <p>If something here does not match what the deployed product does, treat the deployed product as the
+    record and raise it with the operator. This page describes the concept frontend's behaviour and the
+    product's current retention rules; a formal legal review is a release step.</p>
+</section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Zivon home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">ZIVON</span></a>
+      <p>Physics for Classes 9–12. The current catalogue covers Classes 9–11.</p>
+    </div>
+    <nav class="footer-col" aria-labelledby="footer-learn">
+      <h2 class="footer-heading" id="footer-learn">Learn</h2>
+      <ul>
+        <li><a href="/courses/">Lessons</a></li>
+        <li><a href="/how-it-works/">How it works</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-labelledby="footer-site">
+      <h2 class="footer-heading" id="footer-site">Site</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-labelledby="footer-app">
+      <h2 class="footer-heading" id="footer-app">App</h2>
+      <ul>
+        <li><a href="/app/">Open app</a></li>
+        <li><a href="/app/#/login">Sign in</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-meta">
+    <p>Lesson sources and licences are listed on each lesson page.</p>
+    <p>Zivon is an AI tutor. Check important answers.</p>
+  </div>
+</footer>
+
+
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

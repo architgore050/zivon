@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="hi" class="no-js" data-concept="bench">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>गति के नियम — Zivon Physics</title>
+<meta name="description" content="गति के नियम — Zivon का भौतिकी पाठ: जाँच, हल किए उदाहरण और चित्र और सुनने का ऑडियो।">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1317">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; media-src &#x27;self&#x27;; connect-src &#x27;self&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;self&#x27;; object-src &#x27;none&#x27;">
+<meta property="og:site_name" content="Zivon">
+<meta property="og:title" content="गति के नियम — Zivon Physics">
+<meta property="og:description" content="गति के नियम — Zivon का भौतिकी पाठ: जाँच, हल किए उदाहरण और चित्र और सुनने का ऑडियो।">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/noto-sans-devanagari.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"></head>
+<body class="page-lesson lesson-page" data-page="lesson" data-locale="hi">
+<div class="reading-progress" data-reading-progress aria-hidden="true"></div>
+<a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
+
+<header class="site-header" data-site-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Zivon home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">ZIVON</span></a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"
+            data-label-open="मेन्यू" data-label-close="मेन्यू बंद करें">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="nav-toggle-text" data-nav-toggle-label>मेन्यू</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="nav-list"><li><a class="nav-link" href="/courses/" aria-current="page">पाठ</a></li><li><a class="nav-link" href="/how-it-works/">यह कैसे काम करता है</a></li><li><a class="nav-link" href="/about/">परिचय</a></li><li><a class="btn btn-primary btn-small nav-app" href="/app/">ऐप खोलें</a></li></ul>
+    </nav>
+  </div>
+  <p class="offline-chip" data-offline-chip role="status" hidden>ऑफ़लाइन — पढ़ना और जाँच अभी भी चलेंगे।</p>
+</header>
+
+<main id="main" tabindex="-1">
+
+<div class="wrap lesson-layout">
+  
+<aside class="lesson-sidebar">
+  <nav class="lesson-outline" aria-labelledby="outline-title">
+    <p class="toc-title" id="outline-title">इस पेज पर</p>
+    <ol class="toc-list"><li><a href="#sec-01"><span class="toc-num">01</span><span>हमें क्यों लगता है कि बल की आवश्यकता है</span></a></li><li><a href="#sec-02"><span class="toc-num">02</span><span>अरस्तू की भ्रांति</span></a></li><li><a href="#sec-03"><span class="toc-num">03</span><span>जड़त्व का नियम</span></a></li><li><a href="#sec-04"><span class="toc-num">04</span><span>न्यूटन का गति का पहला नियम</span></a></li><li><a href="#sec-05"><span class="toc-num">05</span><span>न्यूटन का गति का दूसरा नियम: संवेग और आवेग (impulse)</span></a></li><li><a href="#sec-06"><span class="toc-num">06</span><span>न्यूटन का गति का तीसरा नियम</span></a></li><li><a href="#sec-07"><span class="toc-num">07</span><span>संवेग संरक्षण</span></a></li><li><a href="#sec-08"><span class="toc-num">08</span><span>कण की साम्यावस्था</span></a></li><li><a href="#sec-09"><span class="toc-num">09</span><span>यांत्रिकी में सामान्य बल: घर्षण</span></a></li><li><a href="#sec-10"><span class="toc-num">10</span><span>वृत्तीय गति</span></a></li><li><a href="#sec-11"><span class="toc-num">11</span><span>यांत्रिकी में समस्याओं को हल करना</span></a></li></ol><a class="toc-extra" href="#glossary">शब्दावली (Glossary)</a>
+  </nav>
+</aside>
+  <article class="lesson-article" data-lesson-root data-chapter-id="class-11-laws-of-motion" data-course-id="class-11-physics" data-class-level="11" data-lesson-title="गति के नियम" data-locale="hi">
+    
+
+<header class="lesson-head">
+  <a class="back-link" href="/courses/"><span aria-hidden="true">←</span> सभी पाठ</a>
+  <p class="lesson-kicker">कक्षा 11 <span class="dot" aria-hidden="true">·</span> भौतिकी <span class="dot" aria-hidden="true">·</span> अध्याय 4</p>
+  <h1 class="lesson-title">गति के नियम</h1>
+  <div class="lesson-tools-row">
+    <nav class="lang-tabs" aria-label="भाषा"><a class="lang-tab" href="/courses/class-11-physics/laws-of-motion/index.html" lang="en" hreflang="en">English</a><a class="lang-tab is-active" href="/courses/class-11-physics/laws-of-motion/hi/index.html" lang="hi" hreflang="hi" aria-current="page">हिंदी</a><a class="lang-tab" href="/courses/class-11-physics/laws-of-motion/hi-Latn/index.html" lang="hi-Latn" hreflang="hi-Latn">Hinglish</a></nav>
+    <span class="translation-badge is-verified">अनुवादित और समीक्षित</span>
+  </div>
+  <div class="lesson-audio-tools"><button class="btn btn-audio" type="button" data-audio-all aria-pressed="false" data-label-play="चलाएँ" data-label-pause="रोकें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span data-audio-all-label>पूरा पाठ सुनें</span></button><p class="form-status" id="audio-status-class-11-laws-of-motion" data-audio-status data-audio-error="वह ऑडियो नहीं चल पाया।" role="status" aria-live="polite"></p></div>
+  <p class="source-line"><span class="meta-key">स्रोत</span> <span lang="en">Physics Part I - Textbook for Class XI</span> · <span lang="en">pp. 1–22</span></p>
+  <div class="lesson-readout" aria-label="Lesson at a glance"><div><b>53</b><span>ब्लॉक</span></div><div><b>15</b><span>जाँच</span></div><div><b>15</b><span>हल किए उदाहरण</span></div><div><b>2</b><span>चित्र</span></div><div><b>1</b><span>सिमुलेशन</span></div></div>
+</header>
+
+<details class="lesson-contents-mobile">
+  <summary>विषय-सूची</summary>
+  <nav aria-label="पाठ के भाग"><ol class="toc-list"><li><a href="#sec-01"><span class="toc-num">01</span><span>हमें क्यों लगता है कि बल की आवश्यकता है</span></a></li><li><a href="#sec-02"><span class="toc-num">02</span><span>अरस्तू की भ्रांति</span></a></li><li><a href="#sec-03"><span class="toc-num">03</span><span>जड़त्व का नियम</span></a></li><li><a href="#sec-04"><span class="toc-num">04</span><span>न्यूटन का गति का पहला नियम</span></a></li><li><a href="#sec-05"><span class="toc-num">05</span><span>न्यूटन का गति का दूसरा नियम: संवेग और आवेग (impulse)</span></a></li><li><a href="#sec-06"><span class="toc-num">06</span><span>न्यूटन का गति का तीसरा नियम</span></a></li><li><a href="#sec-07"><span class="toc-num">07</span><span>संवेग संरक्षण</span></a></li><li><a href="#sec-08"><span class="toc-num">08</span><span>कण की साम्यावस्था</span></a></li><li><a href="#sec-09"><span class="toc-num">09</span><span>यांत्रिकी में सामान्य बल: घर्षण</span></a></li><li><a href="#sec-10"><span class="toc-num">10</span><span>वृत्तीय गति</span></a></li><li><a href="#sec-11"><span class="toc-num">11</span><span>यांत्रिकी में समस्याओं को हल करना</span></a></li></ol><a class="toc-extra" href="#glossary">शब्दावली (Glossary)</a></nav>
+</details>
+
+<section class="lesson-objectives" aria-labelledby="objectives-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">→</span><h2 id="objectives-title">इस पाठ के बाद आप सीखेंगे:</h2><div class="objectives-audio"><audio class="block-audio" data-audio-block="b-00-meta" data-audio-src="/audio/class-11-physics/b-00-meta.hi.ae71c0d6e8826c36.opus" preload="none" hidden></audio><button class="audio-button" type="button" data-audio-button data-audio-block="b-00-meta" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></header>
+  <ul class="tick-list"><li>इस पाठ के बाद आप समझा सकते हैं कि अरस्तू का यह विचार क्यों गलत है कि किसी पिंड को गतिमान रखने के लिए बल (force) की आवश्यकता होती है, और गैलीलियो के जड़त्व (inertia) के नियम को बता सकते हैं।</li><li>इस पाठ के बाद आप न्यूटन के गति (motion) के तीन नियमों को बता और लागू कर सकते हैं, जिनमें संवेग (momentum), आवेग (impulse) और संवेग संरक्षण शामिल हैं।</li><li>इस पाठ के बाद आप साम्यावस्था (equilibrium), समतल और झुके हुए पृष्ठों पर घर्षण, और समतल तथा बैंक वाली सड़कों पर कार की वृत्तीय गति का विश्लेषण कर सकते हैं।</li><li>इस पाठ के बाद आप एक मुक्त-पिंड आरेख (free-body diagram) बना सकते हैं और गति के नियमों से बहु-पिंड समस्याओं को हल कर सकते हैं।</li></ul>
+</section>
+<section class="lesson-section" id="sec-01" data-section-id="sec-01" aria-labelledby="sec-01-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">01</span>
+    <h2 id="sec-01-title">हमें क्यों लगता है कि बल की आवश्यकता है</h2></header>
+  <div class="block block-text" data-block-id="b-01" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-01" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-01" data-audio-src="/audio/class-11-physics/b-01.hi.c758fb42fd1e8002.opus" preload="none" hidden></audio><p>कल्पना कीजिए कि एक फुटबॉल जमीन पर स्थिर पड़ा है। इसे गतिमान करने के लिए किसी को उसे किक करना होगा। एक पत्थर को ऊपर भेजने के लिए किसी को उसे ऊपर धकेलना होगा। हवा के झोंके से पेड़ की शाखाएँ झूलती हैं, और तेज़ हवा भारी वस्तुओं को भी हिला सकती है। इनमें से प्रत्येक मामले में कोई बाहरी एजेंसी बल (force) प्रदान करती है।</p><p>कभी-कभी एजेंसी शरीर को छूती है, जैसे आपका हाथ गेंद को छूता है या बहती धारा नाव को धकेलती है। यह हमेशा आवश्यक नहीं है। एक इमारत की छत से गिराया गया पत्थर पृथ्वी के गुरुत्वाकर्षण खिंचाव के कारण नीचे की ओर तेज़ होता जाता है, और एक छड़ चुंबक लोहे की कील को दूरी (distance) से आकर्षित कर सकता है। इसलिए एक बाहरी एजेंसी संपर्क में या दूरी से कार्य कर सकती है।</p><p>गति (motion) को रोकने के लिए भी बल की आवश्यकता होती है: आप एक झुके हुए तल पर लुढ़कती गेंद को उसकी गति की दिशा के विपरीत धकेलकर रोक सकते हैं।</p><p>अब एक और तीखा प्रश्न। मान लीजिए कि एक पिंड पहले से ही एकसमान गति (uniform motion) से चल रहा है - एक स्केटर क्षैतिज बर्फ की सिल्ली पर स्थिर चाल (speed) से सीधा चल रहा है। क्या इसे एकसमान गति में बनाए रखने के लिए बाहरी बल की आवश्यकता होती है? यह प्रश्न सरल लगता है, लेकिन इसे उत्तर देने में बहुत लंबा समय लगा।</p></div>
+</section><section class="lesson-section" id="sec-02" data-section-id="sec-02" aria-labelledby="sec-02-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">02</span>
+    <h2 id="sec-02-title">अरस्तू की भ्रांति</h2></header>
+  <div class="block block-text" data-block-id="b-02" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-02" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-02" data-audio-src="/audio/class-11-physics/b-02.hi.9b4bac78f7680c9c.opus" preload="none" hidden></audio><p>अरस्तू (Aristotle) (384 B.C. - 322 B.C.) का मत था कि यदि कोई पिंड गतिमान है, तो उसे गतिमान बनाए रखने के लिए कुछ बाहरी वस्तु आवश्यक है। इस दृष्टिकोण के अनुसार, धनुष से छोड़ा गया तीर उड़ता रहता है क्योंकि उसके पीछे की हवा उसे धक्का देती रहती है। इसे नियम के रूप में कहें: किसी पिंड को गति (motion) में बनाए रखने के लिए बाहरी बल (force) आवश्यक है।</p><p>यह दैनिक अनुभव से स्वाभाविक लगता है। खिलौना-गाड़ी खींचता हुआ एक छोटा बच्चा जानता है कि रस्सी को हर समय खींचना पड़ता है; उसे छोड़ दें तो गाड़ी विराम में आ जाती है। अपने आप छोड़ दिए जाने पर पृथ्वी पर सभी पिंड रुकते से प्रतीत होते हैं।</p><p>दोष घर्षण में है। गतिमान खिलौना-गाड़ी इसलिए रुक जाती है क्योंकि फर्श उस पर उसकी गति के विपरीत घर्षण बल लगाता है। गाड़ी को चलते रखने के लिए बच्चे को बराबर बल से आगे की ओर खींचना चाहिए, ताकि गाड़ी पर लगने वाला कुल बाहरी बल शून्य हो। यदि घर्षण न होता, तो गाड़ी को एकसमान गति से चलते रखने के लिए किसी भी बल की आवश्यकता न होती।</p><p>ठोसों के बीच घर्षण तथा तरलों में श्यान बल जैसे विरोधी बल प्राकृतिक जगत में सदैव उपस्थित रहते हैं। इसी कारण हमें सामान्यतः वस्तुओं को उन्हें चलते रखने के लिए धकेलना पड़ता है। प्रकृति का सच्चा नियम खोजने के लिए गैलीलियो ने ऐसी दुनिया की कल्पना की जिसमें बिल्कुल ही घर्षण न हो।</p></div>
+</section><section class="lesson-section" id="sec-03" data-section-id="sec-03" aria-labelledby="sec-03-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">03</span>
+    <h2 id="sec-03-title">जड़त्व का नियम</h2></header>
+  <div class="block block-text" data-block-id="b-03" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-03" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-03" data-audio-src="/audio/class-11-physics/b-03.hi.94fb51baea8863dd.opus" preload="none" hidden></audio><p>गैलीलियो (Galileo) ने नत तलों पर वस्तुओं की गति (motion) का अध्ययन किया। नत तल पर नीचे की ओर गतिमान वस्तु का त्वरण होता है; ऊपर की ओर गतिमान वस्तु का मंदन होता है। क्षैतिज तल पर गति मध्यवर्ती स्थिति है। गैलीलियो ने निष्कर्ष निकाला कि घर्षणरहित क्षैतिज तल पर गतिमान वस्तु का न तो त्वरण होना चाहिए और न ही मंदन: वह स्थिर वेग (velocity) से गति करती है।</p><p>उनके दूसरे प्रयोग में दोहरा नत तल प्रयोग किया गया। एक तल पर विराम से छोड़ी गई गेंद नीचे लुढ़कती है और दूसरे तल पर चढ़ती है। यदि तल चिकने हों, तो गेंद लगभग उसी ऊँचाई तक पहुँचती है जहाँ से उसने प्रारंभ किया था - थोड़ी कम, कभी अधिक नहीं। घर्षण न होने पर अंतिम ऊँचाई प्रारंभिक ऊँचाई के बराबर होगी।</p><p>दूसरे तल को और अधिक समतल बनाइए और दोहराइए: गेंद फिर भी उसी ऊँचाई तक चढ़ती है, इसलिए उसे और अधिक दूरी तय करनी पड़ती है। सीमांत स्थिति में दूसरा तल क्षैतिज हो जाता है और गेंद अनंत दूरी (distance) तय करती है - उसकी गति कभी नहीं रुकती।</p><p>व्यवहार में गेंद परिमित दूरी के बाद रुक ही जाती है, क्योंकि घर्षण को पूर्णतः हटाया नहीं जा सकता। गैलीलियो की अंतर्दृष्टि यह थी कि विराम की अवस्था और एकसमान रैखिक गति (uniform motion) की अवस्था तुल्य हैं: दोनों ही स्थितियों में पिंड पर कोई परिणामी बल (force) नहीं होता। किसी पिंड का अपनी विराम अवस्था या एकसमान गति में परिवर्तन का विरोध करने का गुण जड़त्व (Inertia) कहलाता है। जड़त्व का अर्थ है &#x27;परिवर्तन का विरोध&#x27;।</p></div><div class="block block-check" data-block-id="b-04" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 01 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-04" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-04" data-audio-src="/audio/class-11-physics/b-04.hi.e9736b0107c7460a.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-04" data-check-format="mcq"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer-index="1" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">एक बच्चा फर्श पर एक डोरी से खिलौना-कार को खींचता है। कार स्थिर चाल (speed) से एक सीधी रेखा में चलती है। कौन-सा कथन सही है?</legend>
+      <div class="check-options"><label class="check-option" for="check-b-04-opt-0"><input type="radio" name="check-b-04" id="check-b-04-opt-0" value="0"><span class="check-option-key" aria-hidden="true">A</span><span class="check-option-text">कार को चलते रहने के लिए एक बाह्य बल (force) आवश्यक है, इसलिए उस पर परिणामी बल शून्य नहीं है।</span></label><label class="check-option" for="check-b-04-opt-1"><input type="radio" name="check-b-04" id="check-b-04-opt-1" value="1"><span class="check-option-key" aria-hidden="true">B</span><span class="check-option-text">बच्चे द्वारा लगाया गया बल फर्श द्वारा लगाए गए घर्षण बल द्वारा संतुलित होता है, इसलिए कार पर परिणामी बाह्य बल शून्य है।</span></label><label class="check-option" for="check-b-04-opt-2"><input type="radio" name="check-b-04" id="check-b-04-opt-2" value="2"><span class="check-option-key" aria-hidden="true">C</span><span class="check-option-text">कार में जड़त्व (Inertia) नहीं है क्योंकि वह गतिमान है।</span></label><label class="check-option" for="check-b-04-opt-3"><input type="radio" name="check-b-04" id="check-b-04-opt-3" value="3"><span class="check-option-key" aria-hidden="true">D</span><span class="check-option-text">यदि डोरी छोड़ दी जाए तो कार की चाल बढ़ जाएगी।</span></label></div>
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-04" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>स्थिर वेग (velocity) का अर्थ है शून्य त्वरण (acceleration), इसलिए गति के प्रथम नियम के अनुसार परिणामी बाह्य बल शून्य होना चाहिए। बच्चे का खिंचाव और घर्षण बराबर तथा विपरीत हैं। घर्षण न हो तो खिंचाव की आवश्यकता ही नहीं होगी - यही वह बिंदु है जहाँ अरस्तु (Aristotle) से गलती हुई थी।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div><div class="block block-check" data-block-id="b-05" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 02 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-05" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-05" data-audio-src="/audio/class-11-physics/b-05.hi.afadb732a058a52b.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-05" data-check-format="mcq"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer-index="1" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">गैलीलियो के द्वि-नत समतल प्रयोग में समतल चिकने हैं। जब दूसरे समतल की ढाल (slope) को और अधिक सपाट बनाया जाता है, तो क्या होता है?</legend>
+      <div class="check-options"><label class="check-option" for="check-b-05-opt-0"><input type="radio" name="check-b-05" id="check-b-05-opt-0" value="0"><span class="check-option-key" aria-hidden="true">A</span><span class="check-option-text">गेंद जिस ऊँचाई से उसने प्रारंभ किया था, उससे अधिक ऊँचाई तक चढ़ जाती है।</span></label><label class="check-option" for="check-b-05-opt-1"><input type="radio" name="check-b-05" id="check-b-05-opt-1" value="1"><span class="check-option-key" aria-hidden="true">B</span><span class="check-option-text">गेंद उसी ऊँचाई तक पहुँचती है, परंतु अधिक दूरी (distance) तय करती है; और यदि दूसरा समतल क्षैतिज हो, तो वह सदा चलती रहेगी।</span></label><label class="check-option" for="check-b-05-opt-2"><input type="radio" name="check-b-05" id="check-b-05-opt-2" value="2"><span class="check-option-key" aria-hidden="true">C</span><span class="check-option-text">गेंद दूसरे समतल पर एक निश्चित दूरी तय करने के बाद रुक जाती है, चाहे ढाल कोई भी हो।</span></label><label class="check-option" for="check-b-05-opt-3"><input type="radio" name="check-b-05" id="check-b-05-opt-3" value="3"><span class="check-option-key" aria-hidden="true">D</span><span class="check-option-text">गेंद पहले समतल पर वापस नीचे लुढ़क जाती है।</span></label></div>
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-05" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>गेंद सदैव लगभग अपनी प्रारंभिक ऊँचाई तक वापस चढ़ जाती है। अधिक सपाट समतल का अर्थ है कि उस ऊँचाई तक पहुँचने के लिए उसे अधिक दूरी चाहिए, और क्षैतिज समतल पर आवश्यक दूरी अनंत होती है - आदर्शित गति (motion) कभी समाप्त नहीं होती।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div><figure class="block block-diagram" data-block-id="b-06" data-block-type="diagram">
+  <div class="block-top"><p class="block-eyebrow">चित्र 01</p></div>
+  
+  <div class="diagram-scroll fig-compact" tabindex="0" role="group" aria-label="स्क्रॉल करने योग्य चित्र">
+    <div class="diagram-plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 240" role="img" aria-label="बाएँ ओर मेज़ पर विरामावस्था में रखी एक पुस्तक; दाएँ ओर पुस्तक का मुक्त-पिंड आरेख (Free-body diagram), जिसमें उसका भार W नीचे की ओर और अभिलंब प्रतिक्रिया R ऊपर की ओर दर्शायी गई है, इन्हें समान लंबाई में खींचा गया है" focusable="false"><line x1="20" y1="180" x2="195" y2="180" stroke="#1C1B18" stroke-width="3" /><rect x="60" y="140" width="90" height="40" fill="none" stroke="#1C1B18" stroke-width="2.6" /><text x="30" y="215" font-family="Caveat, cursive" font-size="22" fill="#5A5748" data-i18n="b-06.svg_texts.t-0">मेज़ पर विराम में पुस्तक</text><circle cx="310" cy="120" r="4" fill="#1C1B18" /><line x1="310" y1="120" x2="310" y2="196" stroke="#1F3A9E" stroke-width="3" /><polygon points="310,200 304,188 316,188" fill="#1F3A9E" /><line x1="310" y1="120" x2="310" y2="44" stroke="#1F3A9E" stroke-width="3" /><polygon points="310,40 304,52 316,52" fill="#1F3A9E" /><text x="282" y="80" font-family="Caveat, cursive" font-size="24" fill="#1F3A9E">R</text><text x="282" y="196" font-family="Caveat, cursive" font-size="24" fill="#1F3A9E">W</text><text x="230" y="225" font-family="Caveat, cursive" font-size="20" fill="#5A5748" data-i18n="b-06.svg_texts.t-1">पुस्तक पर लगने वाले बल</text></svg></div>
+  </div>
+  <figcaption><span class="fig-num">Fig. 01</span> मेज़ पर विरामावस्था में रखी एक पुस्तक (बाएँ)। पुस्तक पर लगने वाले दो बल (force) हैं—उसका भार W, जो ऊर्ध्वाधर नीचे की ओर कार्य करता है, और मेज़ की अभिलंब प्रतिक्रिया (Normal reaction) R, जो ऊर्ध्वाधर ऊपर की ओर कार्य करती है। इन्हें समान लंबाई में खींचा गया है क्योंकि पुस्तक के विरामावस्था में होने पर R का मान W के बराबर होना चाहिए। केवल दिशाएँ; तीर दोनों बलों को दर्शाते हैं, किसी मापित पैमाने को नहीं।</figcaption>
+</figure>
+</section><section class="lesson-section" id="sec-04" data-section-id="sec-04" aria-labelledby="sec-04-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">04</span>
+    <h2 id="sec-04-title">न्यूटन का गति का पहला नियम</h2></header>
+  <div class="block block-text" data-block-id="b-07" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-07" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-07" data-audio-src="/audio/class-11-physics/b-07.hi.ada81df6352703e5.opus" preload="none" hidden></audio><p>न्यूटन ने गैलीलियो के विचारों पर आगे बढ़ते हुए गति (motion) के तीन नियमों में यांत्रिकी की नींव रखी। गैलीलियो का जड़त्व (Inertia) का नियम पहला नियम बना: प्रत्येक पिंड अपनी विरामावस्था या सीधी रेखा में एकसमान गति (uniform motion) की अवस्था में तब तक बना रहता है, जब तक कोई बाह्य बल (force) उसे अन्यथा कार्य करने के लिए विवश न करे।</p><p>विरामावस्था और सीधी रेखा में एकसमान गति दोनों का अर्थ शून्य त्वरण (acceleration) है। अतः पहला नियम एक पंक्ति में कहा जा सकता है: यदि किसी पिंड पर कुल बाह्य बल शून्य है, तो उसका त्वरण शून्य है। त्वरण तभी अशून्य हो सकता है जब पिंड पर कोई कुल बाह्य बल हो।</p><p>दो प्रकार की स्थितियाँ उत्पन्न होती हैं। कभी-कभी हम जानते हैं कि कुल बल शून्य है—उदाहरण के लिए, अन्य सभी वस्तुओं से दूर एक अंतरिक्ष यान जिसके सभी रॉकेट बंद हैं; तब उसका त्वरण शून्य होना चाहिए, और यदि वह गतिमान है तो वह एकसमान वेग (velocity) बनाए रखता है। अधिकतर हम सभी बलों को नहीं जानते, परंतु हम देख सकते हैं कि वस्तु विरामावस्था में है या एकसमान गति में है; तब पहला नियम हमें बताता है कि उस पर कुल बाह्य बल शून्य होना चाहिए।</p><p>मेज़ पर विरामावस्था में रखी एक पुस्तक लीजिए। उस पर दो बल कार्य करते हैं: उसका भार W नीचे की ओर और मेज़ का अभिलंब बल R ऊपर की ओर। सही तर्क यह नहीं है कि &#x27;चूँकि W = R, बल कट जाते हैं और पुस्तक विरामावस्था में रहती है&#x27;। सही तर्क यह है: पुस्तक विरामावस्था में देखी जाती है, अतः पहले नियम से उस पर कुल बाह्य बल शून्य होना चाहिए, और इसलिए R को W के बराबर तथा विपरीत होना चाहिए। गुरुत्व हर जगह है और घर्षण सामान्य है, इसलिए पृथ्वी पर विरामावस्था में या एकसमान गति में किसी वस्तु पर ऐसे बल होते हैं जिनका योग शून्य होता है—बल बिल्कुल नहीं, ऐसा नहीं।</p><p>आप पहले नियम को बस में महसूस करते हैं। जब बस अचानक चलना शुरू करती है तो आप पीछे धकेल दिए जाते हैं: आपके पैर घर्षण के कारण फर्श के साथ चलते हैं, जबकि आपका शेष शरीर जड़त्व के कारण वहीं रहना चाहता है। जब बस अचानक रुकती है तो आपके पैर रुक जाते हैं और शेष शरीर आगे बढ़ता रहता है, इसलिए आप आगे धकेल दिए जाते हैं।</p></div><div class="block block-check" data-block-id="b-08" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 03 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-08" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-08" data-audio-src="/audio/class-11-physics/b-08.hi.0057a6b2271b5c18.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-08" data-check-format="mcq"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer-index="0" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">बारिश की एक बूंद स्थिर चाल (speed) से सीधी ऊर्ध्वाधर नीचे की ओर गिर रही है। बूंद पर कुल बाह्य बल (force) कितना है?</legend>
+      <div class="check-options"><label class="check-option" for="check-b-08-opt-0"><input type="radio" name="check-b-08" id="check-b-08-opt-0" value="0"><span class="check-option-key" aria-hidden="true">A</span><span class="check-option-text">शून्य।</span></label><label class="check-option" for="check-b-08-opt-1"><input type="radio" name="check-b-08" id="check-b-08-opt-1" value="1"><span class="check-option-key" aria-hidden="true">B</span><span class="check-option-text">उसका भार mg, नीचे की ओर।</span></label><label class="check-option" for="check-b-08-opt-2"><input type="radio" name="check-b-08" id="check-b-08-opt-2" value="2"><span class="check-option-key" aria-hidden="true">C</span><span class="check-option-text">उसका भार mg, ऊपर की ओर।</span></label><label class="check-option" for="check-b-08-opt-3"><input type="radio" name="check-b-08" id="check-b-08-opt-3" value="3"><span class="check-option-key" aria-hidden="true">D</span><span class="check-option-text">mg से अधिक, नीचे की ओर।</span></label></div>
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-08" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>सीधी रेखा में स्थिर चाल का अर्थ है शून्य त्वरण (acceleration), इसलिए पहले नियम के अनुसार कुल बाह्य बल शून्य होना चाहिए। भार को वायु के ऊपर की ओर लगने वाले कर्षण से संतुलित किया जाता है। बल अलग-अलग रूप से शून्य नहीं हैं - वे एक-दूसरे को निरस्त करते हैं।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div>
+</section><section class="lesson-section" id="sec-05" data-section-id="sec-05" aria-labelledby="sec-05-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">05</span>
+    <h2 id="sec-05-title">न्यूटन का गति का दूसरा नियम: संवेग और आवेग (impulse)</h2></header>
+  <div class="block block-text" data-block-id="b-09" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-09" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-09" data-audio-src="/audio/class-11-physics/b-09.hi.016418671be2c5e6.opus" preload="none" hidden></audio><p>गति का दूसरा नियम किसी पिंड पर लगने वाले कुल बाह्य बल (force) को उसके त्वरण (acceleration) से संबंधित करता है, और इसे संवेग (momentum) के पदों में व्यक्त किया जाता है। किसी पिंड का संवेग उसके द्रव्यमान m और उसके वेग (velocity) v के गुणनफल के रूप में परिभाषित किया जाता है, जिसे p = m v लिखा जाता है। संवेग एक सदिश (vector) राशि है; यह वेग की दिशा में होता है।</p><p>यह गुणनफल क्यों? समान समय में समान चाल (speed) प्राप्त करने के लिए एक लदे हुए ट्रक को छोटी कार की तुलना में बहुत अधिक बल की आवश्यकता होती है, और समान चाल पर समान समय में रुकने के लिए अधिक विरोधी बल की आवश्यकता होती है। समान ऊँचाई से गिराए गए हल्के पत्थर की तुलना में भारी पत्थर को पकड़ना कठिन होता है। तेज़ चाल से दागी गई गोली ऊतक को भेद सकती है, जबकि वही गोली मध्यम चाल से बहुत कम क्षति पहुँचाती है। केवल द्रव्यमान, या केवल चाल, पर्याप्त नहीं है - महत्व रखने वाली राशि गुणनफल m v ही है।</p><p>यदि कोई नियत बल कुछ समय अंतराल के लिए विभिन्न द्रव्यमानों के दो पिंडों पर, जो प्रारंभ में विरामावस्था में हैं, कार्य करता है, तो हल्का पिंड अधिक चाल प्राप्त करता है; परंतु उस समय के अंत में प्रत्येक पिंड का संवेग समान होता है। विभिन्न पिंडों के लिए समान बल समान समय तक संवेग में समान परिवर्तन उत्पन्न करता है।</p><p>दिशा भी मायने रखती है। क्षैतिज वृत्त में नियत चाल से घुमाए जा रहे पत्थर का संवेग निश्चित परिमाण का होता है, परंतु उसकी दिशा लगातार बदलती रहती है, और उस परिवर्तन को उत्पन्न करने के लिए बल की आवश्यकता होती है। यदि आप पत्थर को अधिक तेज़ी से या छोटे वृत्त में घुमाते हैं, तो आपके हाथ को अधिक ज़ोर से खींचना पड़ता है। इसलिए संवेग सदिश के परिवर्तन की दर जितनी अधिक होगी, बल उतना ही अधिक होगा।</p></div><div class="block block-reveal" data-block-id="b-10" data-block-type="reveal">
+  
+  
+  <details class="reveal-details">
+    <summary><span class="reveal-title">संवेग (momentum) से F = m a तक</span></summary>
+    <ol class="steps-list"><li><p><strong>चरण 1: संवेग</strong></p><p>द्रव्यमान m वाले किसी पिंड के लिए जो वेग (velocity) v से गतिमान है, संवेग p = m v होता है।</p></li><li><p><strong>चरण 2: नियम शब्दों में</strong></p><p>किसी पिंड के संवेग के परिवर्तन की दर लगाए गए बल (force) के सीधे समानुपाती होती है और उसी दिशा में होती है जिस दिशा में बल कार्य करता है।</p></li><li><p><strong>चरण 3: इसे संकेतों में लिखिए</strong></p><p>यदि कोई बल F समय अंतराल Δt के लिए कार्य करता है और वेग v से v + Δv तक परिवर्तित होता है, तो संवेग में परिवर्तन Δp = m Δv होता है। नियम देता है F ∝ Δp/Δt, अर्थात् F = k Δp/Δt, जहाँ k समानुपातिकता का स्थिरांक है।</p></li><li><p><strong>चरण 4: सीमा लीजिए</strong></p><p>मान लीजिए Δt बहुत छोटा हो जाता है। तब Δp/Δt अवकलज dp/dt बन जाता है, इसलिए F = k dp/dt।</p></li><li><p><strong>चरण 5: नियत द्रव्यमान</strong></p><p>नियत द्रव्यमान वाले पिंड के लिए, dp/dt = d(m v)/dt = m dv/dt = m a। अतः F = k m a।</p></li><li><p><strong>चरण 6: k = 1 चुनिए</strong></p><p>बल की इकाई अभी परिभाषित नहीं की गई है, इसलिए हम k = 1 चुनने के लिए स्वतंत्र हैं। तब F = dp/dt = m a। SI इकाइयों में वह बल जो 1 kg द्रव्यमान को 1 m s-2 का त्वरण (acceleration) देता है, एक न्यूटन है, इसलिए 1 N = 1 kg m s-2।</p></li></ol>
+  </details>
+</div><div class="block block-text" data-block-id="b-11" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-11" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-11" data-audio-src="/audio/class-11-physics/b-11.hi.6827315b78597f7f.opus" preload="none" hidden></audio><p>चार बिंदु द्वितीय नियम के बारे में। पहला, F = 0 रखने पर a = 0 प्राप्त होता है, इसलिए द्वितीय नियम प्रथम नियम से सहमत है। दूसरा, यह एक सदिश (vector) नियम है: यह तीन समीकरण हैं, प्रत्येक घटक के लिए एक (F_x = dp_x/dt = m a_x, और इसी प्रकार y और z के लिए)। एक बल (force) जो वेग (velocity) के समानांतर नहीं है, केवल बल के अनुदिश वेग के घटक को बदलता है; बल के लंबवत घटक अपरिवर्तित रहता है - यही कारण है कि ऊर्ध्वाधर गुरुत्व के अधीन एक प्रक्षेप्य अपने क्षैतिज वेग घटक को बनाए रखता है।</p><p>तीसरा, नियम एकल बिंदु कण पर लागू होता है, और उसी रूप में एक दृढ़ पिंड या कणों के निकाय पर भी; तब F निकाय पर कुल बाह्य बल है और a समग्र रूप से निकाय का त्वरण (acceleration) है, आंतरिक बलों को छोड़कर। चौथा, नियम एक स्थानीय संबंध है: किसी क्षण पर किसी बिंदु पर बल उस क्षण पर उस बिंदु पर त्वरण निर्धारित करता है। एक त्वरणशील ट्रेन से गिराया गया पत्थर, छोड़ने के क्षण बाद, कोई क्षैतिज बल नहीं और कोई क्षैतिज त्वरण नहीं होता है - यह ट्रेन के त्वरण की कोई स्मृति नहीं रखता।</p><p>यह भी याद रखें कि F का क्या अर्थ है। F = m a में, F शरीर के बाह्य सभी भौतिक कारकों के कारण कुल बल है, और a उस बल का प्रभाव है। गुणनफल m a सूची में जोड़ने के लिए एक और बल नहीं है।</p></div><div class="block block-worked" data-block-id="b-12" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 01</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-12" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-12" data-audio-src="/audio/class-11-physics/b-12.hi.b31489c08c6e793a.opus" preload="none" hidden></audio>
+  <p class="worked-problem">एक अंतरिक्ष यात्री संयोगवश अपने छोटे अंतरिक्ष यान से अलग हो जाता है, जो अंतरतारकीय अंतरिक्ष में नियत दर 100 m s-2 से त्वरण (acceleration) कर रहा है। अंतरिक्ष यान से बाहर निकलने के तुरंत बाद अंतरिक्ष यात्री का त्वरण क्या है? (मान लें कि उस पर गुरुत्वाकर्षण बल लगाने के लिए आस-पास कोई तारे नहीं हैं।)</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>बल (force) की सूची बनाएँ</strong></p><p>उसे खींचने के लिए आस-पास कोई तारे नहीं हैं, और छोटा अंतरिक्ष यान उस पर नगण्य गुरुत्वाकर्षण आकर्षण लगाता है।</p></li><li><p><strong>कुल बल</strong></p><p>अतः अंतरिक्ष यान से बाहर निकलने के बाद अंतरिक्ष यात्री पर कुल बाह्य बल शून्य है।</p></li><li><p><strong>प्रथम नियम लागू करें</strong></p><p>यदि किसी पिंड पर कुल बाह्य बल शून्य है, तो उसका त्वरण शून्य है।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>अंतरिक्ष यात्री का त्वरण शून्य है। वह अंतरिक्ष यान के 100 m s-2 त्वरण को बनाए नहीं रखता, क्योंकि बल किसी पिंड द्वारा उसकी पूर्व गति (motion) से &#x27;वहन&#x27; नहीं किया जाता।</p>
+  </details>
+</div><div class="block block-worked" data-block-id="b-13" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 02</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-13" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-13" data-audio-src="/audio/class-11-physics/b-13.hi.d8cd06211b40efca.opus" preload="none" hidden></audio>
+  <p class="worked-problem">0.04 kg द्रव्यमान की एक गोली 90 m s-1 की चाल (speed) से चलते हुए एक भारी लकड़ी के गुटके में प्रवेश करती है और 60 cm की दूरी (distance) तय करने के बाद रुक जाती है। गुटके द्वारा गोली पर लगाया गया औसत प्रतिरोधी बल (force) क्या है?</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>मंदन ज्ञात कीजिए</strong></p><p>मान लीजिए कि मंदन a नियत है। चाल u = 90 m s-1 और रुकने की दूरी s = 60 cm = 0.6 m से, a = u²/(2s) = (90 × 90)/(2 × 0.6) m s-2 = 6750 m s-2.</p></li><li><p><strong>द्वितीय नियम लागू कीजिए</strong></p><p>मंदक बल F = m a = 0.04 kg × 6750 m s-2 है।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>F = 270 N. वास्तविक प्रतिरोधी बल, और इसलिए मंदन, एकसमान नहीं हो सकते, अतः यह उत्तर केवल औसत प्रतिरोधी बल दर्शाता है।</p>
+  </details>
+</div><div class="block block-worked" data-block-id="b-14" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 03</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-14" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-14" data-audio-src="/audio/class-11-physics/b-14.hi.2d7e7fd35a143c55.opus" preload="none" hidden></audio>
+  <p class="worked-problem">द्रव्यमान m के एक कण की गति (motion) का वर्णन y = u t + ½ g t² द्वारा होता है। कण पर लगने वाला बल (force) ज्ञात कीजिए।</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>वेग (velocity)</strong></p><p>स्थिति को समय के सापेक्ष अवकलन कीजिए: v = dy/dt = u + g t.</p></li><li><p><strong>त्वरण (acceleration)</strong></p><p>पुनः अवकलन कीजिए: a = dv/dt = g.</p></li><li><p><strong>बल</strong></p><p>द्वितीय नियम लगाइए: F = m a = m g.</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>F = m g. यह समीकरण गुरुत्व के कारण त्वरण के अधीन गतिमान कण का वर्णन करता है, जहाँ y, g की दिशा में मापा गया स्थिति निर्देशांक है।</p>
+  </details>
+</div><div class="block block-text" data-block-id="b-15" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-15" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-15" data-audio-src="/audio/class-11-physics/b-15.hi.334cea0ec5369db5.opus" preload="none" hidden></audio><p>कुछ बल (force) बहुत कम समय के लिए कार्य करते हैं, परंतु संवेग (momentum) को काफी बदलने के लिए पर्याप्त बड़े होते हैं—उदाहरण के लिए, दीवार से टकराकर वापस उछलती गेंद। गेंद पर बल केवल तभी कार्य करता है जब तक गेंद और दीवार संपर्क में रहते हैं, और बल तथा संपर्क-समय को अलग-अलग मापना कठिन है। उनका गुणनफल कठिन नहीं है: वह संवेग में परिवर्तन है।</p><p>इस गुणनफल को आवेग (Impulse) कहते हैं: आवेग = बल × समय अवधि = संवेग में परिवर्तन। संवेग में सीमित परिवर्तन उत्पन्न करने के लिए थोड़े समय तक कार्य करने वाले बड़े बल को आवेगी बल कहते हैं। न्यूटनियन यांत्रिकी में आवेगी बल अलग प्रकार का बल नहीं है—वह केवल बड़ा और अल्पकालिक होता है।</p><p>यह एक परिचित कौशल की व्याख्या करता है। एक अनुभवी क्रिकेटर कैच लेते समय अपने हाथ पीछे खींचता है, जिससे गेंद को रुकने में अधिक समय लगता है। संवेग का वही परिवर्तन अधिक समय में फैलने पर छोटे बल की आवश्यकता होती है, इसलिए उसके हाथों में चोट नहीं लगती। एक नौसिखिया जो अपने हाथ स्थिर रखता है, उसे गेंद को लगभग तुरंत रोकना पड़ता है, उसे बहुत अधिक बल की आवश्यकता होती है, और उसे चोट लग जाती है।</p></div><div class="block block-worked" data-block-id="b-16" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 04</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-16" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-16" data-audio-src="/audio/class-11-physics/b-16.hi.1a3c7370b66ad538.opus" preload="none" hidden></audio>
+  <p class="worked-problem">एक बल्लेबाज़ गेंद को सीधे गेंदबाज़ की दिशा में वापस मारता है, बिना उसकी प्रारंभिक चाल (speed) 12 m s-1 को बदले। यदि गेंद का द्रव्यमान 0.15 kg है, तो गेंद को दिया गया आवेग (Impulse) ज्ञात कीजिए। (मान लें कि गेंद की गति (motion) रेखीय है।)</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>धनात्मक दिशा चुनें</strong></p><p>गेंदबाज़ से बल्लेबाज़ की ओर की दिशा को धनात्मक मानें। प्रारंभिक संवेग (momentum) = 0.15 × 12 = 1.8 kg m s-1।</p></li><li><p><strong>अंतिम संवेग</strong></p><p>प्रहार के बाद गेंद उसी चाल से वापस चलती है, इसलिए उसका अंतिम संवेग −1.8 kg m s-1 है।</p></li><li><p><strong>संवेग में परिवर्तन</strong></p><p>संवेग में परिवर्तन = 0.15 × 12 − (−0.15 × 12) = 3.6 N s, और आवेग इस परिवर्तन के बराबर है।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>आवेग = 3.6 N s, जिसकी दिशा बल्लेबाज़ से गेंदबाज़ की ओर है। यहाँ गेंद पर लगने वाले बल (force) और संपर्क-समय को जानना कठिन है, परंतु आवेग की गणना करना आसान है।</p>
+  </details>
+</div><div class="block block-check" data-block-id="b-17" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 04 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-17" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-17" data-audio-src="/audio/class-11-physics/b-17.hi.f49bd8cc0bcc2e0f.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-17" data-check-format="numeric"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer="6" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">20 kg द्रव्यमान के एक पिंड पर, जो प्रारंभ में 15 m s-1 की चाल (speed) से गतिमान है, 50 N का एक स्थिर मंदक बल (force) लगाया जाता है। पिंड को रुकने में कितना समय लगेगा? उत्तर सेकंड में दीजिए।</legend>
+      
+        <label class="check-answer-label" for="check-answer-b-17">आपका उत्तर:</label>
+        <input class="check-number" id="check-answer-b-17" name="check-b-17" type="text"
+               inputmode="decimal" autocomplete="off" spellcheck="false" data-check-number>
+        
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-17" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>मंदन a = F/m = 50/20 = 2.5 m s-2 है। इसका अर्थ है कि पिंड प्रत्येक सेकंड में 2.5 m s-1 की चाल खो देता है, इसलिए इसकी 15 m s-1 की चाल 15/2.5 = 6 s में समाप्त हो जाती है।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div>
+</section><section class="lesson-section" id="sec-06" data-section-id="sec-06" aria-labelledby="sec-06-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">06</span>
+    <h2 id="sec-06-title">न्यूटन का गति का तीसरा नियम</h2></header>
+  <div class="block block-text" data-block-id="b-18" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-18" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-18" data-audio-src="/audio/class-11-physics/b-18.hi.90f064f2a40c8fe1.opus" preload="none" hidden></audio><p>द्वितीय नियम आपको बताता है कि बाह्य बल (force) क्या करता है; तृतीय नियम बताता है कि ऐसा बल कहाँ से आता है। न्यूटनी यांत्रिकी में किसी पिंड पर लगने वाला बाह्य बल सदैव किसी अन्य पिंड से उत्पन्न होता है। एक कुंडलित स्प्रिंग को दबाइए और स्प्रिंग आपके हाथ पर पीछे की ओर धकेलती है। पृथ्वी एक पत्थर को नीचे खींचती है, और पत्थर पृथ्वी को बराबर और विपरीत बल से ऊपर खींचता है, जिसे हम इसलिए नहीं देख पाते क्योंकि पृथ्वी बहुत विशाल है।</p><p>अतः बल कभी अकेले नहीं होता: बल दो पिंडों के बीच पारस्परिक क्रिया है, और बल सदैव युग्मों में होते हैं। न्यूटन ने इसे इस प्रकार कहा: प्रत्येक क्रिया के लिए सदैव एक बराबर और विपरीत प्रतिक्रिया होती है। संकेतन में, B द्वारा A पर लगाया गया बल, A द्वारा B पर लगाए गए बल के ऋणात्मक के बराबर होता है: F_AB = −F_BA।</p><p>तीन चेतावनियाँ। क्रिया और प्रतिक्रिया शब्दों का अर्थ &#x27;बल&#x27; से अधिक कुछ नहीं है। इनमें कोई कारण-और-प्रभाव क्रम नहीं है - दोनों बल एक ही क्षण में कार्य करते हैं, और इनमें से किसी को भी क्रिया कहा जा सकता है। और दोनों बल विभिन्न पिंडों पर कार्य करते हैं, इसलिए यदि आप एक पिंड की गति (motion) का अध्ययन कर रहे हैं, तो युग्म में से केवल एक ही प्रासंगिक है; उन्हें जोड़कर यह दावा करना कि कुल बल शून्य है, एक त्रुटि है। केवल जब दोनों पिंडों को एक निकाय के रूप में माना जाता है, तब यह युग्म आंतरिक बल बन जाते हैं और निरसित हो जाते हैं।</p></div><div class="block block-worked" data-block-id="b-19" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 05</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-19" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-19" data-audio-src="/audio/class-11-physics/b-19.hi.a2612f7928d5c9ff.opus" preload="none" hidden></audio>
+  <p class="worked-problem">दो समरूप बिलियर्ड गेंदें एक दृढ़ दीवार से समान चाल (speed) परंतु भिन्न कोणों पर टकराती हैं और चाल में किसी भी परिवर्तन के बिना परावर्तित हो जाती हैं। स्थिति (a) में एक गेंद दीवार से अभिलंबवत टकराती है और सीधे वापस उछलती है। स्थिति (b) में एक गेंद दीवार से इस प्रकार टकराती है कि इसका वेग (velocity) अभिलंब से 30° पर है और दूसरी ओर अभिलंब से 30° पर परावर्तित होती है। (i) प्रत्येक गेंद के कारण दीवार पर बल (force) की दिशा क्या है, और (ii) दीवार द्वारा गेंदों को दिए गए Impulse के परिमाणों का अनुपात क्या है?</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>अक्ष स्थापित करें</strong></p><p>मान लीजिए टक्कर से पहले और बाद में प्रत्येक गेंद की चाल u है और उसका द्रव्यमान m है। x-अक्ष को दीवार के अभिलंब के अनुदिश लें, दीवार से दूर की दिशा ऋणात्मक है, और y-अक्ष को दीवार के अनुदिश लें।</p></li><li><p><strong>स्थिति (a): अभिलंब टक्कर</strong></p><p>प्रारंभिक p_x = m u, p_y = 0; अंतिम p_x = −m u, p_y = 0। अतः Impulse का x-घटक −2 m u है और y-घटक 0 है।</p></li><li><p><strong>स्थिति (b): अभिलंब से 30° पर टक्कर</strong></p><p>प्रारंभिक p_x = m u cos 30°, p_y = −m u sin 30°; अंतिम p_x = −m u cos 30°, p_y = −m u sin 30°। केवल p_x का चिह्न बदलता है, इसलिए Impulse का x-घटक −2 m u cos 30° है और y-घटक 0 है।</p></li><li><p><strong>तृतीय नियम का उपयोग करें</strong></p><p>Impulse और बल एक ही दिशा में होते हैं। दोनों स्थितियों में गेंद पर Impulse दीवार के अभिलंब है; तृतीय नियम से गेंद के कारण दीवार पर बल दोनों स्थितियों में दीवार के अभिलंब है।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>दोनों स्थितियों में दीवार पर बल दीवार के अभिलंब है। Impulse के परिमाणों का अनुपात 2 m u /(2 m u cos 30°) = 2/√3 है, लगभग 1.2। बल का परिमाण ज्ञात नहीं किया जा सकता, क्योंकि संपर्क समय छोटा है और दिया नहीं गया है।</p>
+  </details>
+</div><div class="block block-check" data-block-id="b-20" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 05 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-20" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-20" data-audio-src="/audio/class-11-physics/b-20.hi.92243c34dd3f031e.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-20" data-check-format="mcq"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer-index="1" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">एक पुस्तक मेज पर रखी है। न्यूटन के तृतीय नियम के अर्थ में निम्नलिखित में से कौन-सा क्रिया-प्रतिक्रिया युग्म है?</legend>
+      <div class="check-options"><label class="check-option" for="check-b-20-opt-0"><input type="radio" name="check-b-20" id="check-b-20-opt-0" value="0"><span class="check-option-key" aria-hidden="true">A</span><span class="check-option-text">पुस्तक का भार और मेज द्वारा पुस्तक पर लगाया गया अभिलंब बल (force)।</span></label><label class="check-option" for="check-b-20-opt-1"><input type="radio" name="check-b-20" id="check-b-20-opt-1" value="1"><span class="check-option-key" aria-hidden="true">B</span><span class="check-option-text">पृथ्वी द्वारा पुस्तक पर लगाया गया गुरुत्व बल, और पुस्तक द्वारा पृथ्वी पर लगाया गया गुरुत्व बल।</span></label><label class="check-option" for="check-b-20-opt-2"><input type="radio" name="check-b-20" id="check-b-20-opt-2" value="2"><span class="check-option-key" aria-hidden="true">C</span><span class="check-option-text">मेज द्वारा पुस्तक पर लगाया गया अभिलंब बल और मेज का भार।</span></label><label class="check-option" for="check-b-20-opt-3"><input type="radio" name="check-b-20" id="check-b-20-opt-3" value="3"><span class="check-option-key" aria-hidden="true">D</span><span class="check-option-text">पुस्तक का भार और मेज का भार।</span></label></div>
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-20" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>क्रिया-प्रतिक्रिया युग्म एक ही दो पिंडों—यहाँ पुस्तक और पृथ्वी—के बीच लगने वाले दो पारस्परिक बल होते हैं। पुस्तक का भार और उस पर लगा अभिलंब बल एक ही पिंड पर लगने वाले दो बल हैं; पुस्तक विरामावस्था में होने के कारण ये संयोगवश समान और विपरीत हैं, परंतु ये तृतीय नियम का युग्म नहीं हैं।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div>
+</section><section class="lesson-section" id="sec-07" data-section-id="sec-07" aria-labelledby="sec-07-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">07</span>
+    <h2 id="sec-07-title">संवेग संरक्षण</h2></header>
+  <div class="block block-text" data-block-id="b-21" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-21" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-21" data-audio-src="/audio/class-11-physics/b-21.hi.34731217cc91952d.opus" preload="none" hidden></audio><p>दूसरा और तीसरा नियम मिलकर संवेग (momentum) के संरक्षण का नियम देते हैं। एक बंदूक से गोली चलाइए। बंदूक द्वारा गोली पर लगाया गया बल (force) F है; तीसरे नियम से गोली द्वारा बंदूक पर लगाया गया बल −F है; दोनों समान समय अंतराल तक कार्य करते हैं। अतः गोली के संवेग में परिवर्तन F गुणा उस अंतराल के बराबर है, और बंदूक के संवेग में परिवर्तन विपरीत है। दोनों विराम से प्रारंभ करते हैं, इसलिए उनके अंतिम संवेग बराबर और विपरीत हैं, और (गोली + बंदूक) निकाय का कुल संवेग शून्य ही रहता है।</p><p>एक विलगित निकाय में - जिस पर कोई बाह्य बल नहीं होता - कणों के युग्मों के बीच परस्पर बल व्यक्तिगत कणों के संवेग को बदलते हैं, परंतु प्रत्येक युग्म के लिए परिवर्तन बराबर और विपरीत होते हैं और निरसित हो जाते हैं। अतः कुल संवेग अपरिवर्तित रहता है। संवेग संरक्षण का नियम कहता है: परस्पर क्रिया करने वाले कणों के विलगित निकाय का कुल संवेग संरक्षित रहता है।</p><p>टकराव इसका मानक उदाहरण हैं। प्रारंभिक संवेग p_A और p_B वाले दो पिंड A और B टकराते हैं और संवेग p′_A और p′_B के साथ अलग होते हैं। दूसरे नियम से, संपर्क के समान समय का उपयोग करते हुए, F_AB गुणा वह समय = p′_A − p_A और F_BA गुणा वह समय = p′_B − p_B। चूँकि F_AB = −F_BA, हमें p′_A + p′_B = p_A + p_B प्राप्त होता है: अंतिम कुल संवेग प्रारंभिक कुल संवेग के बराबर है। यह सत्य है चाहे टकराव प्रत्यास्थ हो या अप्रत्यास्थ।</p></div><div class="block block-worked" data-block-id="b-22" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 06</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-22" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-22" data-audio-src="/audio/class-11-physics/b-22.hi.64a35bfe97d606ba.opus" preload="none" hidden></audio>
+  <p class="worked-problem">0.020 kg द्रव्यमान के एक गोले को 100 kg द्रव्यमान की एक बंदूक से दागा जाता है। यदि गोले की नाल से निकलने की चाल (speed) 80 m s-1 है, तो बंदूक की प्रतिक्षेप चाल क्या है?</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>दागने से पहले</strong></p><p>गोला और बंदूक दोनों विरामावस्था में हैं, इसलिए निकाय का कुल संवेग (momentum) शून्य है।</p></li><li><p><strong>संवेग का संरक्षण</strong></p><p>नाल के अनुदिश कोई बाहरी बल (force) नहीं है, इसलिए कुल संवेग शून्य रहता है: गोले का द्रव्यमान × गोले की चाल + बंदूक का द्रव्यमान × बंदूक की चाल = 0।</p></li><li><p><strong>हल</strong></p><p>0.020 × 80 = 100 × v_gun, इसलिए v_gun = 1.6/100।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>बंदूक 0.016 m s-1 की चाल से प्रतिक्षेप करती है, गोले की विपरीत दिशा में।</p>
+  </details>
+</div><div class="block block-check" data-block-id="b-23" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 06 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-23" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-23" data-audio-src="/audio/class-11-physics/b-23.hi.1885b0ae5000b482.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-23" data-check-format="numeric"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer="0.6" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">दो बिलियर्ड गेंदें, जिनमें से प्रत्येक का द्रव्यमान 0.05 kg है, विपरीत दिशाओं में 6 m s-1 की चाल (speed) से चलती हैं, टकराती हैं और उसी चाल से वापस उछलती हैं। एक-दूसरे के कारण प्रत्येक गेंद को दिए गए आवेग (Impulse) का परिमाण क्या है? उत्तर N s में दीजिए।</legend>
+      
+        <label class="check-answer-label" for="check-answer-b-23">आपका उत्तर:</label>
+        <input class="check-number" id="check-answer-b-23" name="check-b-23" type="text"
+               inputmode="decimal" autocomplete="off" spellcheck="false" data-check-number>
+        
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-23" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>एक गेंद की प्रारंभिक दिशा को धनात्मक मानिए। इसका संवेग (momentum) 0.05 × 6 = 0.3 kg m s-1 से −0.3 kg m s-1 तक बदल जाता है। परिवर्तन 0.6 kg m s-1 है, अतः आवेग 0.6 N s है, जो उस गेंद की मूल गति (motion) के विपरीत दिशा में है।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div>
+</section><section class="lesson-section" id="sec-08" data-section-id="sec-08" aria-labelledby="sec-08-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">08</span>
+    <h2 id="sec-08-title">कण की साम्यावस्था</h2></header>
+  <div class="block block-text" data-block-id="b-24" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-24" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-24" data-audio-src="/audio/class-11-physics/b-24.hi.7116f9015bebea01.opus" preload="none" hidden></audio><p>यांत्रिकी में कोई कण तब साम्य (Equilibrium) में होता है जब उस पर कुल बाह्य बल (force) शून्य होता है। प्रथम नियम के अनुसार, इसका अर्थ है कि कण या तो विरामावस्था में है या एकसमान गति (uniform motion) में।</p><p>दो बलों F1 और F2 के अंतर्गत, साम्य के लिए आवश्यक है कि F1 = −F2: दोनों बल बराबर और विपरीत होने चाहिए। तीन समवर्ती बलों F1, F2 और F3 के अंतर्गत, साम्य के लिए आवश्यक है कि F1 + F2 + F3 = 0। इनमें से किन्हीं दो का परिणामी, जो समांतर चतुर्भुज नियम से प्राप्त होता है, तीसरे के बराबर और विपरीत होना चाहिए; तीनों बलों को एक त्रिभुज की भुजाओं के रूप में खींचा जा सकता है जिनमें तीर समान दिशा में लिए गए हों।</p><p>यह परिणाम किसी भी संख्या के बलों तक सामान्यीकृत होता है: वे किसी कण को साम्य में रखते हैं यदि उन्हें एक बंद n भुजाओं वाले बहुभुज की भुजाओं द्वारा निरूपित किया जा सके जिनमें तीर समान दिशा में हों। घटकों में, x, y और z के योगों में से प्रत्येक अलग-अलग शून्य होना चाहिए।</p></div><div class="block block-worked" data-block-id="b-25" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 07</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-25" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-25" data-audio-src="/audio/class-11-physics/b-25.hi.40199d04a86c2a89.opus" preload="none" hidden></audio>
+  <p class="worked-problem">6 kg के द्रव्यमान को छत से 2 m लंबी रस्सी द्वारा लटकाया गया है। रस्सी के मध्य-बिंदु P पर क्षैतिज दिशा में 50 N का बल (force) लगाया जाता है। साम्य (Equilibrium) में रस्सी ऊर्ध्वाधर से कितना कोण बनाती है? (g = 10 m s-2 लीजिए।) रस्सी के द्रव्यमान को उपेक्षित कीजिए।</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>लटके हुए भार को देखिए</strong></p><p>भार अपने स्वयं के भार और रस्सी के निचले भाग में तनाव T2 के अंतर्गत साम्य में है, इसलिए T2 = 6 × 10 = 60 N।</p></li><li><p><strong>बिंदु P को देखिए</strong></p><p>P पर तीन बल कार्य करते हैं: रस्सी के ऊपरी भाग के अनुदिश तनाव T1, निचले भाग के अनुदिश (ऊर्ध्वाधर नीचे की ओर) तनाव T2 = 60 N, और 50 N का क्षैतिज बल।</p></li><li><p><strong>P पर वियोजन कीजिए</strong></p><p>ऊर्ध्वाधर घटक निरस्त होने चाहिए: T1 cos θ = T2 = 60 N. क्षैतिज घटक निरस्त होने चाहिए: T1 sin θ = 50 N.</p></li><li><p><strong>हल कीजिए</strong></p><p>दोनों समीकरणों को विभाजित कीजिए: tan θ = 50/60 = 0.83, अतः θ लगभग 40° है। तब T1 = √(60² + 50²) ≈ 78 N.</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>रस्सी ऊर्ध्वाधर से लगभग 40° का कोण बनाती है। उत्तर रस्सी की लंबाई (जिसे द्रव्यमानरहित माना गया है) या उस बिंदु पर निर्भर नहीं करता जिस पर क्षैतिज बल लगाया जाता है।</p>
+  </details>
+</div><div class="block block-check" data-block-id="b-26" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 07 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-26" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-26" data-audio-src="/audio/class-11-physics/b-26.hi.3a6561a8a5243a46.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-26" data-check-format="mcq"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer-index="1" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">एक कण पर तीन समवर्ती बल (force) कार्य कर रहे हैं जो साम्य (Equilibrium) में है। कौन-सा कथन अनिवार्यतः सत्य होना चाहिए?</legend>
+      <div class="check-options"><label class="check-option" for="check-b-26-opt-0"><input type="radio" name="check-b-26" id="check-b-26-opt-0" value="0"><span class="check-option-key" aria-hidden="true">A</span><span class="check-option-text">प्रत्येक बल का परिमाण अन्य दो बलों के योग के बराबर होता है।</span></label><label class="check-option" for="check-b-26-opt-1"><input type="radio" name="check-b-26" id="check-b-26-opt-1" value="1"><span class="check-option-key" aria-hidden="true">B</span><span class="check-option-text">तीनों बलों का सदिश (vector) योग शून्य होता है, और उन्हें त्रिभुज की भुजाओं के रूप में इस प्रकार खींचा जा सकता है कि तीर एक ही दिशा में हों।</span></label><label class="check-option" for="check-b-26-opt-2"><input type="radio" name="check-b-26" id="check-b-26-opt-2" value="2"><span class="check-option-key" aria-hidden="true">C</span><span class="check-option-text">तीनों बल परस्पर लंबवत होने चाहिए।</span></label><label class="check-option" for="check-b-26-opt-3"><input type="radio" name="check-b-26" id="check-b-26-opt-3" value="3"><span class="check-option-key" aria-hidden="true">D</span><span class="check-option-text">कण अनिवार्यतः विरामावस्था में होना चाहिए, गतिमान नहीं।</span></label></div>
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-26" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>किसी कण का साम्य का अर्थ है शून्य परिणामी बाह्य बल, अतः F1 + F2 + F3 = 0, और प्रत्येक घटक का योग पृथक् रूप से शून्य होता है। कण एकसमान गति (uniform motion) में भी हो सकता है, अनिवार्यतः विराम में नहीं।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div>
+</section><section class="lesson-section" id="sec-09" data-section-id="sec-09" aria-labelledby="sec-09-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">09</span>
+    <h2 id="sec-09-title">यांत्रिकी में सामान्य बल: घर्षण</h2></header>
+  <div class="block block-text" data-block-id="b-27" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-27" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-27" data-audio-src="/audio/class-11-physics/b-27.hi.db44a58618b84117.opus" preload="none" hidden></audio><p>यांत्रिकी में कई प्रकार के बल (force) बार-बार आते हैं। गुरुत्वीय बल सर्वव्यापी है: पृथ्वी पर प्रत्येक वस्तु पृथ्वी के खिंचाव को अनुभव करती है, और गुरुत्व आकाशीय पिंडों की गति (motion) को भी नियंत्रित करता है। यह बिना किसी माध्यम के, दूर से कार्य करता है।</p><p>अन्य सभी सामान्य बल संपर्क बल होते हैं, जो तब उत्पन्न होते हैं जब कोई वस्तु किसी दूसरी वस्तु—ठोस या तरल—को छूती है। जब दो पिंड संपर्क में होते हैं तो उनके बीच पारस्परिक संपर्क बल होते हैं जो तृतीय नियम को संतुष्ट करते हैं। संपर्कित सतहों के अभिलंब संपर्क बल के घटक को अभिलंब प्रतिक्रिया (Normal reaction) कहते हैं; सतहों के समांतर घटक को घर्षण कहते हैं।</p><p>संपर्क बल ठोस और तरल के बीच भी उत्पन्न होते हैं: किसी तरल में डुबोया गया ठोस ऊपर की ओर उत्प्लावन बल अनुभव करता है जो विस्थापित तरल के भार के बराबर होता है, और श्यान बल तथा वायु प्रतिरोध भी संपर्क बल हैं। डोरी में तनाव और स्प्रिंग का बल इसके अतिरिक्त उदाहरण हैं। x मात्रा से संपीडित या खींची गई स्प्रिंग एक प्रत्यानयन बल F = −k x लगाती है, जहाँ k बल नियतांक है; ऋण चिह्न यह बताता है कि बल अविकृत अवस्था से विस्थापन (displacement) के विपरीत है।</p><p>अवितान्य डोरी के लिए बल नियतांक बहुत अधिक होता है और प्रत्यानयन बल को तनाव कहते हैं। नगण्य द्रव्यमान की डोरी के लिए तनाव T को पूरी डोरी में समान माना जा सकता है। सूक्ष्म स्तर पर ये सभी संपर्क बल पिंडों के आवेशित अवयवों के बीच विद्युत बलों से आते हैं, परंतु उनका विस्तृत मूल जटिल है, इसलिए यांत्रिकी में इन्हें अलग-अलग प्रकार के बल माना जाता है जिनके गुण प्रयोगों से ज्ञात किए जाते हैं।</p></div><div class="block block-text" data-block-id="b-28" data-block-type="text"><p>एक क्षैतिज मेज़ पर एक गुटका रखिए। गुरुत्व mg को अभिलंब प्रतिक्रिया (Normal reaction) N संतुलित कर देता है। अब एक छोटा क्षैतिज बल (force) F लगाइए। गुटका बिल्कुल भी नहीं हिल सकता है - फिर भी यदि F ही एकमात्र क्षैतिज बल होता तो उसका त्वरण (acceleration) होना ही पड़ता। इसलिए कोई अन्य क्षैतिज बल F का विरोध करना चाहिए, जिससे कुल बल शून्य रहे। वह बल, जो सतह के समानांतर है, घर्षण है।</p><p>जब तक गुटका विरामावस्था में रहता है, घर्षण स्थैतिक घर्षण (Static friction) f_s होता है। यह अपने आप नहीं होता: जिस क्षण आरोपित बल प्रकट होता है, उसी क्षण यह प्रकट होता है, और आरोपित बल के बराबर तथा विपरीत बना रहने के लिए बढ़ता जाता है। स्थैतिक घर्षण होने वाली गति (motion) का विरोध करता है - ऐसी गति जो घर्षण न होने पर होती।</p><p>स्थैतिक घर्षण की एक सीमा होती है। प्रयोग दर्शाते हैं कि सीमांत मान (f_s)max संपर्क क्षेत्रफल पर निर्भर नहीं करता और अभिलंब बल के साथ (f_s)max = µ_s N के अनुसार बदलता है, जहाँ µ_s स्थैतिक घर्षण गुणांक है, जो केवल दोनों सतहों की प्रकृति पर निर्भर एक स्थिरांक है। अतः f_s ≤ µ_s N. जब आरोपित बल (f_s)max से अधिक हो जाता है तो गुटका सरकने लगता है, और घर्षण घटकर छोटा मान ले लेता है: गतिज (सर्पी) घर्षण (Kinetic friction) f_k = µ_k N, जो फिर संपर्क क्षेत्रफल पर निर्भर नहीं करता और वेग (velocity) पर लगभग निर्भर नहीं करता, तथा µ_k, µ_s से कम होता है।</p><p>सरकते समय गुटके का त्वरण (F − f_k)/m होता है; स्थिर वेग पर F = f_k ठीक-ठीक होता है; आरोपित बल हटा दीजिए तो गुटके के रुकने तक त्वरण − f_k/m होता है। ध्यान दीजिए कि घर्षण सापेक्ष गति का विरोध करता है, गति का नहीं: किसी त्वरित ट्रेन के फर्श पर पड़ा बक्सा स्थैतिक घर्षण द्वारा आगे की ओर त्वरित होता है, और ट्रेन के सापेक्ष विरामावस्था में बना रहता है।</p><p>बिना फिसले लुढ़कता कोई वलय या गोला सैद्धांतिक रूप से किसी भी घर्षण का अनुभव नहीं करेगा, क्योंकि उसका एकमात्र संपर्क बिंदु तल के सापेक्ष कोई सापेक्ष गति नहीं रखता। व्यवहार में कुछ लोटनिक घर्षण होता है, और समान भार के लिए यह स्थैतिक या सर्पी घर्षण की तुलना में बहुत कम होता है, यहाँ तक कि 2 या 3 कोटि (orders of magnitude) तक - इसी कारण पहिया इतना बड़ा मील का पत्थर रहा है। स्नेहक, बॉल बियरिंग और हवा की एक पतली परत घर्षण को कम करते हैं, परंतु घर्षण आवश्यक भी है: ब्रेक मशीनों और वाहनों को रोकने के लिए गतिज घर्षण का उपयोग करते हैं, और हम केवल घर्षण के कारण ही चल सकते हैं।</p></div><figure class="block block-diagram" data-block-id="b-29" data-block-type="diagram">
+  <div class="block-top"><p class="block-eyebrow">चित्र 02</p></div>
+  
+  <div class="diagram-scroll fig-compact" tabindex="0" role="group" aria-label="स्क्रॉल करने योग्य चित्र">
+    <div class="diagram-plate"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="क्षैतिज से theta कोण बनाते झुके हुए तल पर विरामावस्था में रखा एक गुटका; भार mg ऊर्ध्वाधर नीचे की ओर है, अभिलंब प्रतिक्रिया N ढाल के लंबवत है, और स्थैतिक घर्षण fs ढाल के ऊपर की ओर है" focusable="false"><line x1="50" y1="200" x2="290" y2="61.4" stroke="#1C1B18" stroke-width="3" /><line x1="50" y1="200" x2="180" y2="200" stroke="#5A5748" stroke-width="2" stroke-dasharray="6 5" /><path d="M 100 200 A 50 50 0 0 0 93.3 175" fill="none" stroke="#5A5748" stroke-width="2" /><text x="104" y="195" font-family="Caveat, cursive" font-size="22" fill="#1C1B18">θ</text><polygon points="124,157.3 176,127.3 146,75.3 94,105.3" fill="none" stroke="#1C1B18" stroke-width="2.6" /><line x1="135" y1="116.3" x2="135" y2="186.3" stroke="#1F3A9E" stroke-width="3" /><polygon points="135,190.3 129,178.3 141,178.3" fill="#1F3A9E" /><line x1="135" y1="116.3" x2="102.5" y2="60" stroke="#1F3A9E" stroke-width="3" /><polygon points="100.8,56.5 100.3,69.1 111.6,63.2" fill="#1F3A9E" /><line x1="135" y1="116.3" x2="182.6" y2="88.8" stroke="#1F3A9E" stroke-width="3" /><polygon points="186.2,87 174.6,83.3 177.9,95.2" fill="#1F3A9E" /><text x="143" y="192" font-family="Caveat, cursive" font-size="24" fill="#1F3A9E" data-i18n="b-29.svg_texts.t-0">mg</text><text x="72" y="58" font-family="Caveat, cursive" font-size="24" fill="#1F3A9E">N</text><text x="192" y="84" font-family="Caveat, cursive" font-size="24" fill="#1F3A9E" data-i18n="b-29.svg_texts.t-1">fs</text></svg></div>
+  </div>
+  <figcaption><span class="fig-num">Fig. 02</span> एक झुके हुए तल पर विरामावस्था में रखा एक गुटका, जिसकी सतह क्षैतिज से θ कोण बनाती है (क्षैतिज डैश रेखा और चाप द्वारा दर्शाया गया)। गुटके पर तीन बल (force) कार्य करते हैं: ऊर्ध्वाधर नीचे की ओर भार mg, झुकी सतह के लंबवत अभिलंब प्रतिक्रिया (Normal reaction) N, और ढाल (slope) के ऊपर की ओर स्थैतिक घर्षण (Static friction) fs, जो ढाल के नीचे की ओर होने वाली आसन्न गति (motion) का विरोध करता है। केवल दिशाएँ दर्शाई गई हैं; तीर किसी मापित पैमाने के अनुसार नहीं हैं।</figcaption>
+</figure><div class="block block-worked" data-block-id="b-30" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 08</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-30" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-30" data-audio-src="/audio/class-11-physics/b-30.hi.5ffe5f42d0176e25.opus" preload="none" hidden></audio>
+  <p class="worked-problem">4 kg का एक द्रव्यमान एक क्षैतिज तल पर विरामावस्था में रखा है। तल को धीरे-धीरे झुकाया जाता है, जब तक क्षैतिज से θ = 15° कोण पर द्रव्यमान फिसलना प्रारंभ ही करता है। गुटके और सतह के बीच स्थैतिक घर्षण (static friction) का गुणांक क्या है?</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>गुटके पर बल (force)</strong></p><p>इसका भार mg ऊर्ध्वाधर नीचे की ओर कार्य करता है, तल का अभिलंब बल N, और आसन्न गति (motion) का विरोध करने वाला स्थैतिक घर्षण बल f_s।</p></li><li><p><strong>भार का वियोजन करें</strong></p><p>ढाल (slope) के अनुदिश भार का घटक mg sin θ है; ढाल के लंबवत यह mg cos θ है। साम्यावस्था (Equilibrium) में mg sin θ = f_s और mg cos θ = N।</p></li><li><p><strong>फिसलन के बिंदु पर</strong></p><p>जैसे-जैसे θ बढ़ता है, स्वतः समायोजित होने वाला f_s बढ़ता है जब तक कि θ_max पर यह अपने अधिकतम मान µ_s N तक नहीं पहुँच जाता। तब mg sin θ_max = µ_s mg cos θ_max।</p></li><li><p><strong>झुकाव के लिए घर्षण का नियम</strong></p><p>भाग देने पर tan θ_max = µ_s प्राप्त होता है, और θ_max केवल µ_s पर निर्भर करता है, गुटके के द्रव्यमान पर नहीं।</p></li><li><p><strong>मान रखें</strong></p><p>θ_max = 15° के लिए, µ_s = tan 15° = 0.27।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>µ_s = 0.27। 15° से थोड़ा अधिक पर, ढाल के नीचे की ओर छोटा नेट बल गुटके को फिसलना प्रारंभ करा देता है।</p>
+  </details>
+</div><div class="block block-worked" data-block-id="b-31" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 09</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-31" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-31" data-audio-src="/audio/class-11-physics/b-31.hi.a09eb9bff9f6ca64.opus" preload="none" hidden></audio>
+  <p class="worked-problem">एक बक्सा किसी रेलगाड़ी के फर्श पर रखा है। बक्से और फर्श के बीच स्थैतिक घर्षण (static friction) का गुणांक 0.15 है। उस अधिकतम त्वरण (acceleration) का निर्धारण करें जिसके लिए बक्सा स्थिर रहेगा। (g = 10 m s-2 लें।)</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>कौन-सा बल (force) बक्से को त्वरित करता है?</strong></p><p>यदि बक्सा रेलगाड़ी के सापेक्ष स्थिर है, तो वह रेलगाड़ी के साथ त्वरित होता है, और ऐसा करने के लिए उपलब्ध एकमात्र क्षैतिज बल स्थैतिक घर्षण है।</p></li><li><p><strong>बक्से के लिए द्वितीय नियम</strong></p><p>m a = f_s, और स्थैतिक घर्षण µ_s N = µ_s m g से अधिक नहीं हो सकता।</p></li><li><p><strong>असमिका</strong></p><p>अतः m a ≤ µ_s m g, अर्थात् a ≤ µ_s g।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>a_max = µ_s g = 0.15 × 10 m s-2 = 1.5 m s-2.</p>
+  </details>
+</div><div class="block block-worked" data-block-id="b-32" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 10</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-32" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-32" data-audio-src="/audio/class-11-physics/b-32.hi.a2ee57f2f1e20f36.opus" preload="none" hidden></audio>
+  <p class="worked-problem">3 kg का एक ब्लॉक एक डोरी से लटका है जो एक चिकनी घिरनी के ऊपर से गुजरती है और क्षैतिज सतह पर खड़ी 20 kg की ट्रॉली से बंधी है। ट्रॉली और सतह के बीच गतिज घर्षण (Kinetic friction) का गुणांक 0.04 है। निकाय का त्वरण (acceleration) और डोरी में तनाव ज्ञात कीजिए। (g = 10 m s-2 लें। डोरी के द्रव्यमान को नगण्य मानें।)</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>एक ही त्वरण</strong></p><p>डोरी अवितान्य है और घिरनी चिकनी है, इसलिए 3 kg के ब्लॉक और 20 kg की ट्रॉली के त्वरण a का परिमाण समान है।</p></li><li><p><strong>ब्लॉक के लिए समीकरण</strong></p><p>ब्लॉक का भार 30 N है और यह नीचे की ओर गति करता है: 30 − T = 3a।</p></li><li><p><strong>ट्रॉली के लिए समीकरण</strong></p><p>T − f_k = 20a, जहाँ f_k = µ_k N = 0.04 × (20 × 10) = 8 N है। अतः T − 8 = 20a।</p></li><li><p><strong>जोड़िए और हल कीजिए</strong></p><p>दोनों समीकरणों को जोड़ने पर: 30 − 8 = 23a, अतः a = 22/23 m s-2।</p></li><li><p><strong>तनाव</strong></p><p>T = 8 + 20a = 27.1 N।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>a = 22/23 m s-2 ≈ 0.96 m s-2, और T ≈ 27.1 N।</p>
+  </details>
+</div><div class="block block-check" data-block-id="b-33" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 08 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-33" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-33" data-audio-src="/audio/class-11-physics/b-33.hi.56ec917532044a9e.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-33" data-check-format="mcq"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer-index="1" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">आप एक खुरदरी क्षैतिज मेज पर रखे एक ब्लॉक को छोटे क्षैतिज बल (force) से धकेलते हैं। ब्लॉक हिलता नहीं है। उस क्षण ब्लॉक पर घर्षण बल कितना होता है?</legend>
+      <div class="check-options"><label class="check-option" for="check-b-33-opt-0"><input type="radio" name="check-b-33" id="check-b-33-opt-0" value="0"><span class="check-option-key" aria-hidden="true">A</span><span class="check-option-text">यह µ_s N के बराबर होता है, आपका धक्का चाहे जितना भी हो।</span></label><label class="check-option" for="check-b-33-opt-1"><input type="radio" name="check-b-33" id="check-b-33-opt-1" value="1"><span class="check-option-key" aria-hidden="true">B</span><span class="check-option-text">यह आपके धक्के के बराबर और विपरीत होता है, तथा µ_s N से छोटा होता है।</span></label><label class="check-option" for="check-b-33-opt-2"><input type="radio" name="check-b-33" id="check-b-33-opt-2" value="2"><span class="check-option-key" aria-hidden="true">C</span><span class="check-option-text">यह शून्य होता है, क्योंकि ब्लॉक गतिमान नहीं है।</span></label><label class="check-option" for="check-b-33-opt-3"><input type="radio" name="check-b-33" id="check-b-33-opt-3" value="3"><span class="check-option-key" aria-hidden="true">D</span><span class="check-option-text">यह µ_k N के बराबर होता है।</span></label></div>
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-33" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>स्थैतिक घर्षण (Static friction) स्वतः समायोजित होता है: यह लगाए गए बल से मेल खाने तक बढ़ता है, µ_s N की सीमा तक। केवल जब ब्लॉक बस फिसलने ही वाला होता है तब f_s, µ_s N के बराबर होता है। गतिज घर्षण (Kinetic friction) केवल फिसलना शुरू होने के बाद कार्य करता है।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div>
+</section><section class="lesson-section" id="sec-10" data-section-id="sec-10" aria-labelledby="sec-10-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">10</span>
+    <h2 id="sec-10-title">वृत्तीय गति</h2></header>
+  <div class="block block-text" data-block-id="b-34" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-34" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-34" data-audio-src="/audio/class-11-physics/b-34.hi.8c5e492544293f45.opus" preload="none" hidden></audio><p>त्रिज्या R के वृत्त में एकसमान चाल (speed) v से गतिमान किसी पिंड का त्वरण (acceleration) v²/R होता है, जो केंद्र की ओर निर्देशित होता है। द्वितीय नियम के अनुसार, इस त्वरण को प्रदान करने वाला बल (force) f_c = m v²/R है, जो भी केंद्र की ओर निर्देशित होता है। इस बल को अभिकेन्द्रीय बल (centripetal force) कहते हैं।</p><p>अभिकेन्द्रीय बल कोई नया प्रकार का बल नहीं है। यह केवल उस वास्तविक बल का नाम है जो संयोगवश केंद्र की ओर निर्देशित होता है: डोरी पर घुमाए जा रहे पत्थर के लिए यह डोरी में तनाव है, सूर्य के चारों ओर घूमने वाले ग्रह के लिए यह सूर्य का गुरुत्वाकर्षण खिंचाव है, और क्षैतिज सड़क पर मुड़ने वाली कार के लिए यह टायरों और सड़क के बीच घर्षण है।</p></div><div class="block block-reveal" data-block-id="b-35" data-block-type="reveal">
+  
+  
+  <details class="reveal-details">
+    <summary><span class="reveal-title">समतल सड़क पर कार की अधिकतम चाल (speed)</span></summary>
+    <ol class="steps-list"><li><p><strong>चरण 1: तीन बल (force)</strong></p><p>कार पर तीन बल कार्य करते हैं: उसका भार mg, अभिलंब प्रतिक्रिया (Normal reaction) N, और घर्षण f।</p></li><li><p><strong>चरण 2: कोई ऊर्ध्वाधर त्वरण (acceleration) नहीं</strong></p><p>N − mg = 0, इसलिए N = mg।</p></li><li><p><strong>चरण 3: अभिकेन्द्रीय बल (Centripetal force) कौन प्रदान करता है?</strong></p><p>अभिकेन्द्रीय बल सड़क के अनुदिश, मोड़ के केंद्र की ओर कार्य करना चाहिए। उपलब्ध एकमात्र क्षैतिज बल घर्षण है, इसलिए f = m v²/R।</p></li><li><p><strong>चरण 4: घर्षण की एक सीमा होती है</strong></p><p>स्थैतिक घर्षण (Static friction) f ≤ µ_s N = µ_s m g को संतुष्ट करता है।</p></li><li><p><strong>चरण 5: संयोजन</strong></p><p>m v²/R ≤ µ_s m g से v² ≤ µ_s R g प्राप्त होता है। द्रव्यमान कट जाता है, इसलिए उत्तर कार के द्रव्यमान पर निर्भर नहीं करता।</p></li></ol>
+  </details>
+</div><section class="block block-sim" data-block-id="b-36" data-block-type="simulation"
+         data-sim-config="{&quot;controls&quot;:[{&quot;id&quot;:&quot;mus&quot;,&quot;label&quot;:&quot;स्थैतिक घर्षण का गुणांक µ_s&quot;,&quot;min&quot;:0.05,&quot;max&quot;:0.9,&quot;step&quot;:0.05,&quot;initial&quot;:0.5},{&quot;id&quot;:&quot;radius&quot;,&quot;label&quot;:&quot;मोड़ की त्रिज्या R (m)&quot;,&quot;min&quot;:5,&quot;max&quot;:120,&quot;step&quot;:5,&quot;initial&quot;:30}]}" data-sim-play-label="चलाएँ" data-sim-pause-label="रोकें"
+         data-sim-error="यह चित्र नहीं बन पाया। ऊपर दिया पाठ बताता है कि यह क्या दिखाता है।">
+  <div class="block-top"><p class="block-eyebrow">सिमुलेशन 01</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-36" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-36" data-audio-src="/audio/class-11-physics/b-36.hi.0dde76b8992f6efd.opus" preload="none" hidden></audio>
+  <h3 class="sim-title">समतल वृत्तीय मोड़ पर अधिकतम सुरक्षित चाल (speed)</h3>
+  <p class="sim-description">समतल (बिना ढाल वाली) सड़क पर केवल घर्षण ही अभिकेन्द्रीय बल (Centripetal force) प्रदान करता है, इसलिए अधिकतम सुरक्षित चाल v_max = √(µ_s R g) है। आपके द्वारा चुने गए स्थैतिक घर्षण (Static friction) के गुणांक के लिए, ग्राफ़ v_max को मोड़ की त्रिज्या R के सापेक्ष दर्शाता है, और आपकी चुनी हुई त्रिज्या पर मान प्रिंट करता है। g = 10 m s-2 लें।</p>
+  <p class="sim-goal"><span class="micro-label">यह क्या दिखाता है</span> देखें कि सुरक्षित चाल मोड़ की त्रिज्या और स्थैतिक घर्षण के गुणांक के साथ कैसे बढ़ती है।</p>
+  <div class="sim-shell" data-sim-shell>
+    <div class="sim-controls" data-sim-controls></div>
+    <div class="sim-canvas-wrap">
+      <canvas class="sim-canvas" data-sim-canvas role="img" aria-label="समतल वृत्तीय मोड़ पर अधिकतम सुरक्षित चाल (speed). µ_s = 0.5 के लिए v_max बनाम R का वक्र दिखाता है, साथ में R = 30 m पर एक मार्कर और रीडआउट है, जहाँ v_max = √(0.5 × 30 × 10) ≈ 12.2 m s-1।"></canvas>
+    </div>
+  </div>
+  <p class="sim-readout" data-sim-readout></p>
+  <p class="sim-default">µ_s = 0.5 के लिए v_max बनाम R का वक्र दिखाता है, साथ में R = 30 m पर एक मार्कर और रीडआउट है, जहाँ v_max = √(0.5 × 30 × 10) ≈ 12.2 m s-1।</p>
+  <noscript><p class="noscript-note">इस इंटरैक्टिव चित्र के लिए JavaScript चाहिए। ऊपर दिया विवरण बताता है कि यह क्या दिखाता है।</p></noscript>
+</section><div class="block block-text" data-block-id="b-37" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-37" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-37" data-audio-src="/audio/class-11-physics/b-37.hi.3c12e362e9371611.opus" preload="none" hidden></audio><p>बैंकिंग वाली सड़क पर मोड़ का बाहरी किनारा ऊँचा कर दिया जाता है, इसलिए सड़क की सतह क्षैतिज से θ कोण बनाती है। तब अभिलंब प्रतिक्रिया (Normal reaction) का एक क्षैतिज घटक केंद्र की ओर होता है, और घर्षण को कम कार्य करना पड़ता है।</p><p>ऊर्ध्वाधर दिशा में अभी भी कोई त्वरण (acceleration) नहीं होता, इसलिए ऊर्ध्वाधर बलों (force) को एक-दूसरे को निरस्त करना चाहिए: N cos θ = mg + f sin θ। अभिकेंद्रीय बल (Centripetal force) N और f के क्षैतिज घटकों के संयुक्त योग से प्राप्त होता है: N sin θ + f cos θ = m v²/R।</p><p>अधिकतम अनुमेय चाल (speed) ज्ञात करने के लिए घर्षण को उसकी सीमा पर रखें, f = µ_s N, और इन दोनों समीकरणों को साथ-साथ हल करें।</p></div><div class="block block-reveal" data-block-id="b-38" data-block-type="reveal">
+  
+  
+  <details class="reveal-details">
+    <summary><span class="reveal-title">बैंकिंग वाली सड़क पर अधिकतम और इष्टतम चाल (speed)</span></summary>
+    <ol class="steps-list"><li><p><strong>चरण 1: f को उसकी सीमा पर रखें</strong></p><p>बैंकिंग वाली सड़क के दोनों समीकरणों में f = µ_s N रखें: N cos θ = mg + µ_s N sin θ, और N sin θ + µ_s N cos θ = m v²/R।</p></li><li><p><strong>चरण 2: N ज्ञात करें</strong></p><p>पहले समीकरण से, N = mg/(cos θ − µ_s sin θ)।</p></li><li><p><strong>चरण 3: प्रतिस्थापित करें</strong></p><p>इस N को दूसरे समीकरण में रखने और सरल करने पर v²_max = R g (tan θ + µ_s)/(1 − µ_s tan θ) प्राप्त होता है।</p></li><li><p><strong>चरण 4: समतल सड़क से तुलना करें</strong></p><p>बैंकिंग वाली सड़क पर कार की अधिकतम संभावित चाल समतल सड़क पर उसकी चाल से अधिक होती है।</p></li><li><p><strong>चरण 5: घर्षण को शून्य करें</strong></p><p>µ_s = 0 के साथ परिणाम v_o = √(R g tan θ) हो जाता है। इस इष्टतम चाल पर घर्षण की आवश्यकता बिल्कुल नहीं होती, इसलिए इस पर गाड़ी चलाने से टायरों का बहुत कम घिसाव होता है। v &lt; v_o के लिए घर्षण ढाल (slope) के ऊपर की ओर कार्य करता है, और कार केवल तभी खड़ी की जा सकती है जब tan θ ≤ µ_s हो।</p></li></ol>
+  </details>
+</div><div class="block block-worked" data-block-id="b-39" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 11</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-39" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-39" data-audio-src="/audio/class-11-physics/b-39.hi.fdb2656314fad14b.opus" preload="none" hidden></audio>
+  <p class="worked-problem">एक साइकिल सवार समतल सड़क पर 18 km/h की चाल (speed) से जा रहा है और बिना चाल कम किए 3 m त्रिज्या का तीखा वृत्तीय मोड़ लेता है। टायरों और सड़क के बीच स्थैतिक घर्षण (Static friction) का गुणांक 0.1 है। क्या साइकिल सवार मोड़ लेते समय फिसलेगा? (g = 9.8 m s-2 लें।)</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>न फिसलने की शर्त</strong></p><p>बिना बैंकिंग वाली सड़क पर केवल घर्षण अभिकेंद्रीय बल (Centripetal force) प्रदान करता है, इसलिए साइकिल सवार तभी नहीं फिसलेगा जब v² ≤ µ_s R g हो।</p></li><li><p><strong>चाल को रूपांतरित करें</strong></p><p>18 km/h = 5 m s-1, अतः v² = 25 m2 s-2।</p></li><li><p><strong>सीमा की गणना करें</strong></p><p>µ_s R g = 0.1 × 3 × 9.8 = 2.94 m2 s-2।</p></li><li><p><strong>तुलना करें</strong></p><p>25 m2 s-2, 2.94 m2 s-2 से बहुत अधिक है, इसलिए शर्त का पालन नहीं होता।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>साइकिल सवार फिसल जाएगा। चाल बहुत अधिक है, या मोड़ बहुत तीखा है, जिससे घर्षण आवश्यक अभिकेंद्रीय बल प्रदान नहीं कर पाता।</p>
+  </details>
+</div><div class="block block-worked" data-block-id="b-40" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 12</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-40" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-40" data-audio-src="/audio/class-11-physics/b-40.hi.b20675a44c857925.opus" preload="none" hidden></audio>
+  <p class="worked-problem">300 m त्रिज्या का एक वृत्तीय रेसट्रैक 15° के कोण पर ढालू है। यदि रेस-कार के पहियों और सड़क के बीच घर्षण गुणांक 0.2 है, तो (a) टायरों पर घिसाव और टूट-फूट से बचने के लिए रेस-कार की इष्टतम चाल (speed) क्या है, और (b) फिसलने से बचने के लिए अधिकतम अनुमत चाल क्या है? (g = 9.8 m s-2 लें।)</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>(a) इष्टतम चाल</strong></p><p>इष्टतम चाल पर अभिलंब प्रतिक्रिया (Normal reaction) का क्षैतिज घटक अकेले अभिकेन्द्रीय बल (Centripetal force) प्रदान करता है और घर्षण की आवश्यकता नहीं होती: v_o = √(R g tan θ)।</p></li><li><p><strong>संख्याएँ रखें</strong></p><p>v_o = √(300 × 9.8 × tan 15°) = √(300 × 9.8 × 0.268) ≈ 28.1 m s-1.</p></li><li><p><strong>(b) अधिकतम चाल</strong></p><p>v_max = √(R g (tan θ + µ_s)/(1 − µ_s tan θ)) का उपयोग करें।</p></li><li><p><strong>संख्याएँ रखें</strong></p><p>tan 15° = 0.268 और µ_s = 0.2 के साथ: (0.268 + 0.2)/(1 − 0.2 × 0.268) = 0.468/0.946 ≈ 0.494। तब v_max = √(300 × 9.8 × 0.494) ≈ 38.1 m s-1।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>(a) इष्टतम चाल ≈ 28.1 m s-1। (b) अधिकतम अनुमत चाल ≈ 38.1 m s-1।</p>
+  </details>
+</div>
+</section><section class="lesson-section" id="sec-11" data-section-id="sec-11" aria-labelledby="sec-11-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">11</span>
+    <h2 id="sec-11-title">यांत्रिकी में समस्याओं को हल करना</h2></header>
+  <div class="block block-text" data-block-id="b-41" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-41" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-41" data-audio-src="/audio/class-11-physics/b-41.hi.861756585c672210.opus" preload="none" hidden></audio><p>अधिकांश वास्तविक समस्याओं में कई पिंड एक-दूसरे को धकेलते और खींचते हैं, और उनमें से प्रत्येक गुरुत्वाकर्षण भी अनुभव करता है। कार्य विधि सदैव एक ही होती है: संयोजन के किसी भी भाग को अपना निकाय चुनें और उस पर गति (motion) के नियम लागू करें, बशर्ते आप संयोजन के शेष भागों के कारण उस भाग पर लगने वाले सभी बल (force) सम्मिलित करें।</p><p>चरणबद्ध रूप से: (i) संयोजन का एक आरेख बनाएं, जिसमें लिंक और आधार दर्शाए गए हों; (ii) संयोजन के एक सुविधाजनक भाग को निकाय के रूप में चुनें; (iii) उस निकाय का एक अलग आरेख बनाएं जिसमें संयोजन के शेष भागों और अन्य साधनों द्वारा उस पर लगाए गए सभी बल दर्शाए गए हों, लेकिन वे बल नहीं जो वह पर्यावरण पर लगाता है। इस प्रकार के आरेख को मुक्त-पिंड आरेख (Free-body diagram) कहा जाता है - और इसका यह अर्थ नहीं है कि निकाय पर कोई परिणामी बल नहीं है।</p><p>(iv) मुक्त-पिंड आरेख पर, उन बलों को लिखें जिनके परिमाण और दिशाएँ दी गई हैं या निश्चित हैं, जैसे किसी तनाव की दिशा उसकी लंबाई के अनुदिश; शेष को अज्ञात मानें जिन्हें गति के नियमों से ज्ञात करना है। (v) यदि आपको दूसरे निकाय की आवश्यकता हो, तो प्रक्रिया दोहराएं और तीसरे नियम का उपयोग करें: यदि A पर B के कारण बल F है A के आरेख में, तो B पर A के कारण बल −F है B के आरेख में।</p></div><div class="block block-worked" data-block-id="b-42" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 13</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-42" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-42" data-audio-src="/audio/class-11-physics/b-42.hi.e296a536d6d36a5d.opus" preload="none" hidden></audio>
+  <p class="worked-problem">2 kg द्रव्यमान का एक लकड़ी का गुटका एक मुलायम क्षैतिज फर्श पर रखा है। जब 25 kg द्रव्यमान का एक लोहे का बेलन गुटके के ऊपर रखा जाता है, तो फर्श धीरे-धीरे झुक जाता है और गुटका तथा बेलन मिलकर 0.1 m s-2 के त्वरण (acceleration) से नीचे जाते हैं। फर्श पर गुटके की क्रिया (a) फर्श के झुकने से पहले और (b) फर्श के झुकने के बाद क्या है? g = 10 m s-2 लें। समस्या में क्रिया-प्रतिक्रिया युग्मों की पहचान करें।</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>(a) पहले: गुटके का मुक्त-पिंड आरेख (Free-body diagram)</strong></p><p>गुटके पर दो बल (force) कार्य करते हैं: गुरुत्वाकर्षण 2 × 10 = 20 N नीचे की ओर, और फर्श का अभिलंब बल R ऊपर की ओर। गुटका विरामावस्था में है, इसलिए पहले नियम से R = 20 N।</p></li><li><p><strong>(a) तीसरा नियम</strong></p><p>फर्श पर गुटके की क्रिया 20 N ऊर्ध्वाधर नीचे की ओर है।</p></li><li><p><strong>(b) निकाय गुटका + बेलन चुनें</strong></p><p>इसका द्रव्यमान 27 kg है, इसलिए इसका भार 270 N है। मुक्त-पिंड आरेख में भार 270 N नीचे की ओर और फर्श का अभिलंब बल R′ ऊपर की ओर दर्शाया गया है; गुटके और बेलन के बीच के आंतरिक बल नहीं दिखाए गए हैं।</p></li><li><p><strong>(b) दूसरा नियम</strong></p><p>निकाय 0.1 m s-2 से नीचे की ओर त्वरित होता है, इसलिए 270 − R′ = 27 × 0.1 = 2.7 N, जिससे R′ = 267.3 N प्राप्त होता है।</p></li><li><p><strong>(b) तीसरा नियम और युग्म</strong></p><p>फर्श पर निकाय की क्रिया 267.3 N ऊर्ध्वाधर नीचे की ओर है। युग्म हैं: पृथ्वी का गुटके (या निकाय) पर खिंचाव और गुटके (या निकाय) का पृथ्वी पर खिंचाव; गुटके (या निकाय) का फर्श पर धक्का और फर्श का गुटके (या निकाय) पर धक्का; और, फर्श के झुकने के बाद, बेलन का गुटके पर बल और गुटके का बेलन पर बल।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>(a) 20 N ऊर्ध्वाधर नीचे की ओर; (b) 267.3 N ऊर्ध्वाधर नीचे की ओर। भार और अभिलंब बल क्रिया-प्रतिक्रिया युग्म नहीं हैं: वे एक ही पिंड पर कार्य करते हैं, और फर्श के झुकने के बाद वे समान भी नहीं हैं (270 N और 267.3 N)।</p>
+  </details>
+</div><div class="block block-check" data-block-id="b-43" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 09 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-43" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-43" data-audio-src="/audio/class-11-physics/b-43.hi.650c64747ac50c51.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-43" data-check-format="numeric"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer="350" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">70 kg द्रव्यमान का एक व्यक्ति एक लिफ्ट में तुला पर खड़ा है जो 5 m s-2 के एकसमान त्वरण (acceleration) से नीचे की ओर गतिमान है। तुला पर पाठ्यांक क्या है? (g = 10 m s-2 लें।) उत्तर न्यूटन में दीजिए।</legend>
+      
+        <label class="check-answer-label" for="check-answer-b-43">आपका उत्तर:</label>
+        <input class="check-number" id="check-answer-b-43" name="check-b-43" type="text"
+               inputmode="decimal" autocomplete="off" spellcheck="false" data-check-number>
+        
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-43" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>तुला वह अभिलंब बल N दर्शाती है जो वह व्यक्ति पर लगाती है। नीचे की दिशा को धनात्मक मानने पर, नीचे की ओर कुल बल (force) mg − N = m a है, इसलिए N = m(g − a) = 70 × (10 − 5) = 350 N। यदि लिफ्ट गुरुत्व के अधीन मुक्त रूप से गिरती, तो a का मान g के बराबर होता और पाठ्यांक शून्य होता।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div><div class="block block-check" data-block-id="b-44" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 10 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-44" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-44" data-audio-src="/audio/class-11-physics/b-44.hi.82fed297926fad68.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-44" data-check-format="mcq"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer-index="1" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">एक डोरी से बँधा पत्थर क्षैतिज वृत्त में घुमाया जाता है। चाल (speed) को उस अधिकतम मान से बढ़ा दिया जाता है जिसे डोरी सहन कर सकती है, और डोरी अचानक टूट जाती है। उस क्षण से पत्थर का पथ कौन-सा वर्णन करता है?</legend>
+      <div class="check-options"><label class="check-option" for="check-b-44-opt-0"><input type="radio" name="check-b-44" id="check-b-44-opt-0" value="0"><span class="check-option-key" aria-hidden="true">A</span><span class="check-option-text">यह केंद्र से दूर, त्रिज्यीय रूप से बाहर की ओर गति करता है।</span></label><label class="check-option" for="check-b-44-opt-1"><input type="radio" name="check-b-44" id="check-b-44-opt-1" value="1"><span class="check-option-key" aria-hidden="true">B</span><span class="check-option-text">डोरी टूटने के क्षण वृत्त की स्पर्श रेखा के अनुदिश उड़ जाता है।</span></label><label class="check-option" for="check-b-44-opt-2"><input type="radio" name="check-b-44" id="check-b-44-opt-2" value="2"><span class="check-option-key" aria-hidden="true">C</span><span class="check-option-text">यह स्पर्श रेखा से किसी कोण पर उड़ जाता है, कोण चाल पर निर्भर करता है।</span></label><label class="check-option" for="check-b-44-opt-3"><input type="radio" name="check-b-44" id="check-b-44-opt-3" value="3"><span class="check-option-key" aria-hidden="true">D</span><span class="check-option-text">यह छोटी चाल से उसी वृत्त में चलता रहता है।</span></label></div>
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-44" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>डोरी का तनाव वह बल (force) था जो पत्थर के संवेग (momentum) की दिशा बदल रहा था। जिस क्षण डोरी टूटती है, कोई क्षैतिज बल कार्य नहीं करता (वायु प्रतिरोध की उपेक्षा करते हुए), अतः पहले नियम के अनुसार पत्थर उसी वेग (velocity) से सीधी रेखा में चलता रहता है जो उस क्षण उसका था - जो स्पर्श रेखा के अनुदिश है।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div><div class="block block-check" data-block-id="b-45" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 11 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-45" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-45" data-audio-src="/audio/class-11-physics/b-45.hi.1b79784ca350fb3d.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-45" data-check-format="mcq"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer-index="1" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">खाली स्थान में घोड़ा गाड़ी को खींचकर क्यों नहीं दौड़ सकता?</legend>
+      <div class="check-options"><label class="check-option" for="check-b-45-opt-0"><input type="radio" name="check-b-45" id="check-b-45-opt-0" value="0"><span class="check-option-key" aria-hidden="true">A</span><span class="check-option-text">क्योंकि खाली स्थान में धक्का देने के लिए हवा नहीं होती।</span></label><label class="check-option" for="check-b-45-opt-1"><input type="radio" name="check-b-45" id="check-b-45-opt-1" value="1"><span class="check-option-key" aria-hidden="true">B</span><span class="check-option-text">क्योंकि घोड़ा भूमि को पीछे की ओर धक्का देता है और भूमि घोड़े तथा गाड़ी को आगे की ओर धक्का देती है; खाली स्थान में धक्का देने के लिए कोई भूमि नहीं होती, इसलिए निकाय पर कोई बाह्य अग्र बल (force) कार्य नहीं कर सकता।</span></label><label class="check-option" for="check-b-45-opt-2"><input type="radio" name="check-b-45" id="check-b-45-opt-2" value="2"><span class="check-option-key" aria-hidden="true">C</span><span class="check-option-text">क्योंकि गाड़ी की तुलना में घोड़े का द्रव्यमान बहुत कम है।</span></label><label class="check-option" for="check-b-45-opt-3"><input type="radio" name="check-b-45" id="check-b-45-opt-3" value="3"><span class="check-option-key" aria-hidden="true">D</span><span class="check-option-text">क्योंकि खाली स्थान में गाड़ी और भूमि के बीच घर्षण बहुत अधिक होगा।</span></label></div>
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-45" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>घोड़े-गाड़ी निकाय पर आगे की ओर लगने वाला बल उस निकाय के बाहर से आना चाहिए। भूमि पर यह घोड़े के खुरों और भूमि के बीच का घर्षण होता है: घोड़ा भूमि को पीछे की ओर धक्का देता है, भूमि उसे आगे की ओर धक्का देती है। भूमि के बिना ऐसा कोई बाह्य बल नहीं होता, और निकाय के भीतर के पारस्परिक बल उसे त्वरित नहीं कर सकते।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div><div class="block block-text" data-block-id="b-46" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-46" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-46" data-audio-src="/audio/class-11-physics/b-46.hi.0b7e0d6ee41b2a0d.opus" preload="none" hidden></audio><p>कुछ यांत्रिकी समस्याओं में आपको बल (force) की सूची के बजाय स्थिति बनाम समय का ग्राफ दिया जाता है। आप अभी भी बल और आवेग (Impulse) ज्ञात कर सकते हैं, क्योंकि सब कुछ इस बात से निकलता है कि ग्राफ की ढाल (slope) क्या कर रही है।</p><p>एक कण के लिए, वेग (velocity) समय के साथ स्थिति के परिवर्तन की दर है, v = dy/dt (y को स्थिति निर्देशांक मानें)। स्थिति-समय ग्राफ पर, यह ग्राफ की ढाल है। त्वरण (acceleration) वेग के परिवर्तन की दर है, a = dv/dt, अर्थात्, ढाल स्वयं कितनी तेजी से बदल रही है।</p><p>ग्राफ को तीन चरणों में पढ़ें। यदि ग्राफ का कोई भाग सीधी रेखा है, तो वहाँ वेग स्थिर है, इसलिए त्वरण शून्य है और, द्वितीय नियम के अनुसार, उस अंतराल के दौरान कण पर बल शून्य है। यदि ढाल लगातार बदलती है, तो वेग बदल रहा है, इसलिए एक त्वरण और एक बल F = m a है। यदि ढाल एक क्षण में अचानक बदलती है - ग्राफ में एक मोड़ - तो वेग लगभग शून्य समय में एक निश्चित मात्रा से बदल जाता है, इसलिए संवेग (momentum) अचानक बदल जाता है: संवेग में वह परिवर्तन उस क्षण पर दिया गया आवेग है।</p><p>द्रव्यमान दो बार आता है: त्वरण को बल में बदलने के लिए, F = m a, और वेग के परिवर्तन को आवेग में बदलने के लिए, आवेग = संवेग में परिवर्तन = m गुणा वेग में परिवर्तन। किसी भी क्षण पर बल उस क्षण की स्थिति से निर्धारित होता है; एक कण अपनी पहले की गति (motion) की कोई स्मृति नहीं रखता।</p></div><div class="block block-worked" data-block-id="b-47" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 14</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-47" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-47" data-audio-src="/audio/class-11-physics/b-47.hi.ae0eed5a0418cadb.opus" preload="none" hidden></audio>
+  <p class="worked-problem">0.25 kg द्रव्यमान का एक पत्थर एक डोरी के सिरे से बाँधकर क्षैतिज तल में 1.5 m त्रिज्या के वृत्त में 40 rev./min की चाल (speed) से घुमाया जाता है। डोरी में तनाव क्या है? यदि डोरी अधिकतम 200 N तनाव सहन कर सकती है, तो पत्थर को किस अधिकतम चाल से घुमाया जा सकता है?</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>अभिकेन्द्रीय बल (Centripetal force) कौन प्रदान करता है?</strong></p><p>पत्थर एकसमान चाल से वृत्त में चलता है, इसलिए इसके लिए केंद्र की ओर निर्देशित बल (force) m v^2/R आवश्यक है। यहाँ केंद्र की ओर कार्य करने वाला एकमात्र बल डोरी में तनाव है, इसलिए तनाव ही अभिकेन्द्रीय बल है: T = m v^2/R।</p></li><li><p><strong>चाल को m s-1 में बदलिए</strong></p><p>एक चक्कर में पत्थर परिधि 2 pi R = 2 pi times 1.5, लगभग 9.42 m, तय करता है। 40 चक्कर प्रति मिनट पर यह प्रति सेकंड 40/60 चक्कर लगाता है, इसलिए v = 9.42 times 40/60, लगभग 6.28 m s-1।</p></li><li><p><strong>डोरी में तनाव</strong></p><p>T = m v^2/R = 0.25 times (6.28)^2 / 1.5, जो लगभग 6.6 N है।</p></li><li><p><strong>अधिकतम तनाव से अधिकतम चाल</strong></p><p>डोरी अधिकतम 200 N तनाव दे सकती है, इसलिए m v^2/R = 200 से v = square root of (200 times 1.5 / 0.25) = square root of 1200, लगभग 34.6 m s-1।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>तनाव लगभग 6.6 N है। पत्थर को जिस अधिकतम चाल से घुमाया जा सकता है वह लगभग 34.6 m s-1 है; इससे अधिक पर डोरी को 200 N से अधिक तनाव देना होगा और वह टूट जाएगी।</p>
+  </details>
+</div><div class="block block-worked" data-block-id="b-48" data-block-type="worked_example">
+  <div class="block-top"><p class="block-eyebrow">हल किया गया उदाहरण (Worked example) 15</p><button class="audio-button" type="button" data-audio-button data-audio-block="b-48" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-48" data-audio-src="/audio/class-11-physics/b-48.hi.08c5c5cb89c59e4d.opus" preload="none" hidden></audio>
+  <p class="worked-problem">0.05 kg द्रव्यमान का एक कंकड़ ऊर्ध्वाधर ऊपर की ओर फेंका जाता है। वायु प्रतिरोध की उपेक्षा करते हुए, कंकड़ पर लगने वाले कुल बल (force) का परिमाण और दिशा बताइए (a) इसकी ऊपर की गति (motion) के दौरान, (b) इसकी नीचे की गति के दौरान, और (c) उच्चतम बिंदु पर जहाँ यह क्षण भर के लिए विरामावस्था में है। (g = 10 m s-2 लीजिए।)</p>
+  <details class="worked-steps">
+    <summary>हल के चरण देखें</summary>
+    <ol class="steps-list"><li><p><strong>कौन-से बल कार्य करते हैं?</strong></p><p>वायु प्रतिरोध की उपेक्षा की गई है, इसलिए किसी भी क्षण कंकड़ पर लगने वाला एकमात्र बल उसका भार, mg है, जो ऊर्ध्वाधर नीचे की ओर है। पृथ्वी उसे तब भी खींच रही है जब वह ऊपर जाता है, नीचे आता है, या एक क्षण के लिए स्थिर रहता है।</p></li><li><p><strong>भार की गणना कीजिए</strong></p><p>mg = 0.05 times 10 = 0.5 N, नीचे की ओर।</p></li><li><p><strong>उच्चतम बिंदु</strong></p><p>उच्चतम बिंदु पर वेग (velocity) क्षण भर के लिए शून्य होता है, लेकिन इससे बल शून्य नहीं हो जाता। बल और त्वरण (acceleration) उस क्षण में वस्तु की स्थिति की परिस्थिति से निर्धारित होते हैं, इससे नहीं कि वह कितनी तेज़ी से गतिमान है: बल अभी भी उसका भार mg है और त्वरण अभी भी g है, नीचे की ओर।</p></li></ol>
+    <p class="worked-answer"><span class="micro-label">उत्तर</span>(a) 0.5 N नीचे की ओर, (b) 0.5 N नीचे की ओर, (c) 0.5 N नीचे की ओर। उत्तर तीनों स्थितियों में समान है: क्षण भर के लिए विरामावस्था में रहने वाली वस्तु पर भी अशून्य बल और अशून्य त्वरण हो सकता है।</p>
+  </details>
+</div><div class="block block-text" data-block-id="b-49" data-block-type="text"><div class="block-top"><button class="audio-button" type="button" data-audio-button data-audio-block="b-49" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div><audio class="block-audio" data-audio-block="b-49" data-audio-src="/audio/class-11-physics/b-49.hi.cd4de11f4a0e67df.opus" preload="none" hidden></audio><p>लॉन मोअर को धकेलने की तुलना में खींचना अधिक आसान क्यों होता है? इसका उत्तर उन दो चीज़ों से मिलता है जिन्हें आप पहले से जानते हैं: अभिलंब प्रतिक्रिया (Normal reaction) और घर्षण।</p><p>जब दो सतहें संपर्क में होती हैं, तो संपर्क बल (force) का एक घटक सतहों के अभिलंब होता है, जिसे अभिलंब प्रतिक्रिया N कहते हैं, और एक घटक उनके समांतर होता है, जिसे घर्षण कहते हैं। घर्षण के नियम कहते हैं कि सर्पण घर्षण f_k = mu_k N होता है (और स्थैतिक घर्षण (Static friction) अधिकतम mu_s N तक ही बढ़ सकता है)। इसलिए जिस घर्षण का आपको सामना करना होता है, वह अभिलंब प्रतिक्रिया के समानुपाती होता है: N को छोटा करें तो घर्षण भी छोटा हो जाता है।</p><p>मोअर को ऊपर की ओर झुके हैंडल से खींचिए, तो आपके खिंचाव का एक ऊपर की ओर घटक होता है। वह ऊपर की ओर का घटक मोअर को कुछ सहारा देता है, इसलिए फर्श को कम ऊपर की ओर धकेलना पड़ता है: अभिलंब प्रतिक्रिया N छोटी हो जाती है, और उसके साथ वह घर्षण भी छोटा हो जाता है जिसे मोअर को पार करना होता है। उसी मोअर को नीचे की ओर झुके हैंडल से धकेलिए, तो आपके धक्के का एक नीचे की ओर घटक होता है जो मोअर को ज़मीन में और अधिक दबाता है: N बड़ा हो जाता है, और घर्षण भी बड़ा हो जाता है। वही मोअर, वही ज़मीन - केवल हैंडल पर आपके बल की दिशा बदली है, और उसके साथ अभिलंब प्रतिक्रिया और घर्षण भी।</p></div><div class="block block-check" data-block-id="b-50" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 12 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-50" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-50" data-audio-src="/audio/class-11-physics/b-50.hi.24a356fdd0953de1.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-50" data-check-format="mcq"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer-index="0" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">4 kg द्रव्यमान के एक कण का स्थिति-समय ग्राफ़ t = 0 से t = 4 s तक एक सरल रेखा है, और t = 4 s के बाद भिन्न ढाल (slope) वाली एक सरल रेखा है। t = 0 से t = 4 s के अंतराल में कण पर बल (force) क्या है?</legend>
+      <div class="check-options"><label class="check-option" for="check-b-50-opt-0"><input type="radio" name="check-b-50" id="check-b-50-opt-0" value="0"><span class="check-option-key" aria-hidden="true">A</span><span class="check-option-text">शून्य, क्योंकि वहाँ ग्राफ़ एक सरल रेखा है, इसलिए वेग (velocity) नियत है और त्वरण (acceleration) शून्य है।</span></label><label class="check-option" for="check-b-50-opt-1"><input type="radio" name="check-b-50" id="check-b-50-opt-1" value="1"><span class="check-option-key" aria-hidden="true">B</span><span class="check-option-text">4 N, क्योंकि कण का द्रव्यमान 4 kg है।</span></label><label class="check-option" for="check-b-50-opt-2"><input type="radio" name="check-b-50" id="check-b-50-opt-2" value="2"><span class="check-option-key" aria-hidden="true">C</span><span class="check-option-text">अशून्य, क्योंकि कण गतिमान है।</span></label><label class="check-option" for="check-b-50-opt-3"><input type="radio" name="check-b-50" id="check-b-50-opt-3" value="3"><span class="check-option-key" aria-hidden="true">D</span><span class="check-option-text">इसे t = 4 s के बाद के बल को जाने के बिना नहीं निकाला जा सकता।</span></label></div>
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-50" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>एक सरल स्थिति-समय ग्राफ़ का अर्थ है कि वेग बदल नहीं रहा है, इसलिए त्वरण शून्य है और दूसरे नियम से कुल बल शून्य है। किसी भी क्षण पर बल केवल उसी क्षण पर निर्भर करता है, t = 4 s के बाद क्या होता है उस पर नहीं। t = 4 s पर ढाल अचानक बदलती है, इसलिए वेग अचानक बदल जाता है और वहाँ संवेग (momentum) में उस परिवर्तन के बराबर एक आवेग (Impulse) दिया जाता है।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div><div class="block block-check" data-block-id="b-51" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 13 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-51" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-51" data-audio-src="/audio/class-11-physics/b-51.hi.45cf388dca152d43.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-51" data-check-format="numeric"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer="34.6" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">0.25 kg द्रव्यमान का एक पत्थर 1.5 m लंबी डोरी से बाँधकर क्षैतिज वृत्त में घुमाया जाता है। यदि डोरी अधिकतम 200 N का तनाव सहन कर सकती है, तो पत्थर को अधिकतम किस चाल (speed) से घुमाया जा सकता है? उत्तर m s-1 में, एक दशमलव स्थान तक दें।</legend>
+      
+        <label class="check-answer-label" for="check-answer-b-51">आपका उत्तर:</label>
+        <input class="check-number" id="check-answer-b-51" name="check-b-51" type="text"
+               inputmode="decimal" autocomplete="off" spellcheck="false" data-check-number>
+        
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-51" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>तनाव ही अभिकेंद्रीय बल (Centripetal force) है, इसलिए m v^2/R = T से v = square root of (T R / m) = square root of (200 times 1.5 / 0.25) = square root of 1200, लगभग 34.6 m s-1 प्राप्त होता है। इस चाल से अधिक होने पर आवश्यक अभिकेंद्रीय बल 200 N से अधिक हो जाएगा और डोरी टूट जाएगी।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div><div class="block block-check" data-block-id="b-52" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 14 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-52" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-52" data-audio-src="/audio/class-11-physics/b-52.hi.f332897e63b93ed5.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-52" data-check-format="numeric"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer="0.5" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">0.05 kg द्रव्यमान का एक कंकड़ ऊर्ध्वाधर ऊपर की ओर फेंका जाता है और अपने पथ के उच्चतम बिंदु पर क्षण भर के लिए विराम में होता है। वायु प्रतिरोध को नजरअंदाज करते हुए और g = 10 m s-2 लेते हुए, उस क्षण उस पर लगने वाले कुल बल (force) का परिमाण न्यूटन में क्या है?</legend>
+      
+        <label class="check-answer-label" for="check-answer-b-52">आपका उत्तर:</label>
+        <input class="check-number" id="check-answer-b-52" name="check-b-52" type="text"
+               inputmode="decimal" autocomplete="off" spellcheck="false" data-check-number>
+        
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-52" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>एकमात्र बल उसका भार mg = 0.05 times 10 = 0.5 N है, जो नीचे की ओर है, और यह उच्चतम बिंदु पर भी उतना ही है जितना कहीं और। क्षण भर के लिए विराम में होना वेग (velocity) को शून्य बनाता है, बल को नहीं: वहाँ त्वरण (acceleration) g है, नीचे की ओर।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div><div class="block block-check" data-block-id="b-53" data-block-type="check">
+  <div class="block-top"><p class="block-eyebrow">जाँच 15 </p><button class="audio-button" type="button" data-audio-button data-audio-block="b-53" data-label-play="चलाएँ" data-label-pause="रोकें" aria-pressed="false" aria-label="यह भाग सुनें"><svg class="audio-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <audio class="block-audio" data-audio-block="b-53" data-audio-src="/audio/class-11-physics/b-53.hi.ba808fe94baf201d.opus" preload="none" hidden></audio>
+  <form class="check-form" data-check-form data-check-id="b-53" data-check-format="mcq"
+        data-msg-correct="✓ सही!" data-msg-wrong="✗ अभी नहीं — फिर से कोशिश करें।"
+        data-msg-pick="पहले एक विकल्प चुनें।" data-msg-number="5 जैसी संख्या दर्ज करें।" data-answer-index="1" novalidate>
+    <fieldset class="check-fieldset">
+      <legend class="check-question">लॉन मोअर को खींचना उसे धकेलने की तुलना में अधिक आसान क्यों होता है?</legend>
+      <div class="check-options"><label class="check-option" for="check-b-53-opt-0"><input type="radio" name="check-b-53" id="check-b-53-opt-0" value="0"><span class="check-option-key" aria-hidden="true">A</span><span class="check-option-text">क्योंकि कोण जो भी हो, खींचने में धकेलने की तुलना में सदैव छोटा बल (force) आवश्यक होता है।</span></label><label class="check-option" for="check-b-53-opt-1"><input type="radio" name="check-b-53" id="check-b-53-opt-1" value="1"><span class="check-option-key" aria-hidden="true">B</span><span class="check-option-text">क्योंकि ऊपर की ओर झुके हैंडल पर खींचने से अभिलंब प्रतिक्रिया (Normal reaction) घट जाती है, और घर्षण अभिलंब प्रतिक्रिया के समानुपाती होता है, इसलिए पार करने के लिए कम घर्षण रहता है; नीचे की ओर झुके हैंडल पर धकेलने से दोनों बढ़ जाते हैं।</span></label><label class="check-option" for="check-b-53-opt-2"><input type="radio" name="check-b-53" id="check-b-53-opt-2" value="2"><span class="check-option-key" aria-hidden="true">C</span><span class="check-option-text">क्योंकि खींचे जाने पर लॉन मोअर का जड़त्व (Inertia) कम होता है।</span></label><label class="check-option" for="check-b-53-opt-3"><input type="radio" name="check-b-53" id="check-b-53-opt-3" value="3"><span class="check-option-key" aria-hidden="true">D</span><span class="check-option-text">क्योंकि घर्षण केवल तब कार्य करता है जब किसी पिंड को धकेला जाता है।</span></label></div>
+    </fieldset>
+    <div class="check-actions">
+      <button class="btn btn-check" type="submit">जाँचें</button>
+      <p class="check-feedback" id="check-feedback-b-53" data-check-feedback role="status" aria-live="polite"></p>
+    </div>
+    <details class="check-why" data-check-why hidden>
+      <summary>क्यों?</summary>
+      <p>घर्षण संपर्क बल का वह घटक है जो सतहों के समांतर होता है, और इसका परिमाण अभिलंब प्रतिक्रिया N के समानुपाती होता है। ऊपर की ओर झुका हुआ खिंचाव लॉन मोअर को आंशिक रूप से सहारा देता है, जिससे N और इस प्रकार घर्षण घट जाता है; नीचे की ओर झुका हुआ धक्का लॉन मोअर को जमीन में दबाता है, जिससे N और इस प्रकार घर्षण बढ़ जाता है।</p>
+    </details>
+    <noscript><p class="noscript-note">उत्तर जाँचने के लिए JavaScript चाहिए।</p></noscript>
+  </form>
+</div>
+</section>
+
+<section class="lesson-glossary" id="glossary" aria-labelledby="glossary-title">
+  <header class="section-head"><span class="section-no" aria-hidden="true">+</span><h2 id="glossary-title">शब्दावली (Glossary)</h2></header>
+  <dl class="glossary-list"><div><dt>जड़त्व (inertia)</dt><dd>किसी पिंड का अपनी विराम अवस्था या एकसमान गति की अवस्था में किसी भी परिवर्तन का विरोध करना।</dd></div><div><dt>संवेग</dt><dd>द्रव्यमान गुणा वेग, p = m v; एक सदिश जो वेग के अनुदिश इंगित करता है।</dd></div><div><dt>आवेग (impulse)</dt><dd>बल गुणा वह समय जितनी देर वह कार्य करता है; यह संवेग में परिवर्तन के बराबर होता है।</dd></div><div><dt>साम्यावस्था</dt><dd>किसी कण की वह अवस्था जब उस पर कुल बाहरी बल शून्य होता है।</dd></div><div><dt>अभिलंब प्रतिक्रिया</dt><dd>संपर्क बल का वह भाग जो संपर्क में आने वाले पृष्ठों के लंबवत होता है।</dd></div><div><dt>स्थैतिक घर्षण</dt><dd>स्व-समायोजित घर्षण जो किसी पिंड को विराम में रखता है, सीमा µ_s N तक।</dd></div><div><dt>गतिज घर्षण</dt><dd>वास्तविक फिसलन का विरोध करने वाला घर्षण, जो µ_k N के बराबर होता है।</dd></div><div><dt>अभिकेंद्री बल</dt><dd>जो भी वास्तविक बल केंद्र की ओर इंगित करता है और त्वरण v²/R प्रदान करता है, उसका नाम।</dd></div><div><dt>मुक्त-पिंड आरेख</dt><dd>एक चुने गए निकाय का आरेख जो केवल बाहर से उस पर कार्य करने वाले बलों को दर्शाता है।</dd></div><div><dt>इष्टतम चाल (बैंक वाली सड़क)</dt><dd>वह चाल √(R g tan θ) जिस पर बैंक वाले मोड़ पर कोई घर्षण आवश्यक नहीं होता।</dd></div></dl>
+</section>
+
+<section class="lesson-sources" aria-labelledby="sources-title">
+  <div class="sources-grid">
+    <div>
+      <h2 class="section-heading" id="sources-title">स्रोत</h2>
+      <p class="source-book"><span lang="en">Physics Part I - Textbook for Class XI</span> · <span lang="en">pp. 1–22</span></p>
+      <ul class="source-list"><li><span lang="en">Physics Part I - Textbook for Class XI</span> · <span lang="en">NCERT (free educational use)</span></li><li><span lang="en">Physics Part II - Textbook for Class XI</span> · <span lang="en">see sources catalog</span></li></ul>
+    </div>
+    <div class="source-meta">
+      <p><span class="meta-key">तैयार किया गया</span> <time datetime="2026-11-16T09:11:12Z">16 November 2026</time></p>
+      <p><span class="meta-key">अनुवादित और समीक्षित</span></p>
+      <details class="report-details">
+  <summary>समस्या बताएँ</summary>
+  <form class="report-form" data-report-form data-page-id="class-11-laws-of-motion"
+        data-class-level="11" data-report-url="/v1/reports"
+        data-msg-sent="रिपोर्ट भेज दी गई। धन्यवाद।" data-msg-error="रिपोर्ट नहीं भेजी जा सकी। फिर कोशिश करें।"
+        data-msg-offline="आप ऑफ़लाइन हैं। रिपोर्ट के लिए इंटरनेट चाहिए।">
+    <p>बताइए इस पेज में क्या गलत है। अपना नाम या संपर्क न लिखें।</p>
+    <label for="report-category-class-11-laws-of-motion">किस तरह की समस्या है?</label>
+    <select id="report-category-class-11-laws-of-motion" name="category"><option value="wrong_physics">गलत भौतिकी</option><option value="bad_translation">गलत अनुवाद</option><option value="broken_sim">सिमुलेशन ठीक से नहीं चल रहा</option><option value="other">कुछ और</option></select>
+    <label for="report-text-class-11-laws-of-motion">छोटा विवरण (वैकल्पिक)</label>
+    <textarea id="report-text-class-11-laws-of-motion" name="text" rows="3" maxlength="500"></textarea>
+    <button class="btn btn-ghost" type="submit">रिपोर्ट भेजें</button>
+    <p class="form-status" data-report-status role="status" aria-live="polite"></p>
+  </form>
+</details>
+    </div>
+  </div>
+</section>
+
+  </article>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Zivon home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">ZIVON</span></a>
+      <p>कक्षा 9–12 के लिए भौतिकी। वर्तमान सूची में कक्षा 9–11 के पाठ हैं।</p>
+    </div>
+    <nav class="footer-col" aria-labelledby="footer-learn">
+      <h2 class="footer-heading" id="footer-learn">सीखें</h2>
+      <ul>
+        <li><a href="/courses/">पाठ</a></li>
+        <li><a href="/how-it-works/">यह कैसे काम करता है</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-labelledby="footer-site">
+      <h2 class="footer-heading" id="footer-site">साइट</h2>
+      <ul>
+        <li><a href="/about/">परिचय</a></li>
+        <li><a href="/accessibility/">सुगम्यता</a></li>
+        <li><a href="/privacy/">निजता</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-labelledby="footer-app">
+      <h2 class="footer-heading" id="footer-app">ऐप</h2>
+      <ul>
+        <li><a href="/app/">ऐप खोलें</a></li>
+        <li><a href="/app/#/login">साइन इन करें</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-meta">
+    <p>हर पाठ के स्रोत और लाइसेंस उसी पाठ के पेज पर दिए हैं।</p>
+    <p>Zivon एक AI ट्यूटर है। ज़रूरी जवाब जाँच लें।</p>
+  </div>
+</footer>
+
+
+<div class="voice-root" data-voice-root data-voice-strings="{&quot;voice_panel_title&quot;:&quot;सवाल पूछें&quot;,&quot;voice_open&quot;:&quot;सवाल पूछें&quot;,&quot;voice_close&quot;:&quot;सवाल का पैनल बंद करें&quot;,&quot;voice_conversation&quot;:&quot;बातचीत&quot;,&quot;voice_transcript_empty&quot;:&quot;जिस भाग को पढ़ रहे हैं, उसके बारे में पूछें। बातचीत आपकी स्क्रीन पर ही रहती है।&quot;,&quot;voice_press_hint&quot;:&quot;माइक दबाए रखें और बोलें। पूरा होने पर छोड़ें।&quot;,&quot;voice_hold&quot;:&quot;बोलने के लिए दबाए रखें&quot;,&quot;voice_release&quot;:&quot;भेजने के लिए छोड़ें&quot;,&quot;voice_type_toggle&quot;:&quot;लिखकर पूछें&quot;,&quot;voice_input_label&quot;:&quot;आपका सवाल&quot;,&quot;voice_input_placeholder&quot;:&quot;अपना सवाल यहाँ लिखें&quot;,&quot;voice_send&quot;:&quot;भेजें&quot;,&quot;voice_idle&quot;:&quot;तैयार&quot;,&quot;voice_connecting&quot;:&quot;जुड़ रहा हूँ&quot;,&quot;voice_listening&quot;:&quot;सुन रहा हूँ&quot;,&quot;voice_thinking&quot;:&quot;सोच रहा हूँ&quot;,&quot;voice_speaking&quot;:&quot;बोल रहा हूँ&quot;,&quot;voice_offline&quot;:&quot;वॉइस के लिए इंटरनेट चाहिए। आप लिखकर पूछ सकते हैं।&quot;,&quot;voice_error&quot;:&quot;ट्यूटर सेवा अभी उपलब्ध नहीं है। फिर कोशिश करें।&quot;,&quot;voice_connection_lost&quot;:&quot;कनेक्शन टूट गया। फिर कोशिश करें।&quot;,&quot;voice_permission&quot;:&quot;माइक्रोफ़ोन की अनुमति बंद है। आप अपना सवाल लिख सकते हैं।&quot;,&quot;voice_no_mic&quot;:&quot;इस ब्राउज़र में माइक्रोफ़ोन उपलब्ध नहीं है। आप अपना सवाल लिख सकते हैं।&quot;,&quot;voice_voice_off&quot;:&quot;इस डिवाइस पर वॉइस बंद है। अपना सवाल लिखें।&quot;,&quot;voice_declined&quot;:&quot;इस डिवाइस पर वॉइस बंद है। आप लिखकर पूछ सकते हैं।&quot;,&quot;voice_user&quot;:&quot;आप&quot;,&quot;voice_tutor&quot;:&quot;Zivon&quot;,&quot;voice_send_error&quot;:&quot;यह संदेश नहीं भेजा जा सका। फिर कोशिश करें।&quot;,&quot;voice_typing&quot;:&quot;भेजा जा रहा है…&quot;,&quot;voice_hold_aria&quot;:&quot;अपनी आवाज़ से सवाल पूछने के लिए दबाए रखें&quot;,&quot;voice_panel_requires_js&quot;:&quot;सवाल के पैनल के लिए JavaScript चाहिए।&quot;,&quot;voice_consent_title&quot;:&quot;वॉइस इस्तेमाल करने से पहले&quot;,&quot;voice_consent_body_1&quot;:&quot;वॉइस इस्तेमाल करने पर आपकी बात Zivon की स्पीच और ट्यूटर सेवाओं को भेजी जाती है। हम टेक्स्ट 7 दिन तक रखते हैं और मूल ऑडियो नहीं रखते।&quot;,&quot;voice_consent_body_2&quot;:&quot;आपकी बातचीत दूसरे विद्यार्थियों को नहीं दिखाई जाती। आप किसी भी समय लिखकर भी पूछ सकते हैं।&quot;,&quot;voice_consent_identity&quot;:&quot;Zivon एक AI ट्यूटर है। ज़रूरी जवाब जाँच लें।&quot;,&quot;voice_consent_guardian&quot;:&quot;मैं माता-पिता या अभिभावक हूँ, या मेरे पास वॉइस इस्तेमाल करने की उनकी अनुमति है।&quot;,&quot;voice_consent_continue&quot;:&quot;आगे बढ़ें&quot;,&quot;voice_consent_decline&quot;:&quot;अभी नहीं&quot;,&quot;voice_consent_error&quot;:&quot;सहमति सेव नहीं हो पाई। वॉइस बंद रहेगी। फिर कोशिश करें।&quot;,&quot;voice_consent_updated&quot;:&quot;वॉइस नोटिस बदल गया है। कृपया फिर से पुष्टि करें।&quot;,&quot;voice_typed_only&quot;:&quot;अभी वॉइस सीमित है। आप अपना सवाल लिख सकते हैं।&quot;,&quot;voice_speaking_text&quot;:&quot;उत्तर टेक्स्ट में दिखाया गया है&quot;,&quot;voice_consent_confirm&quot;:&quot;आगे बढ़ने के लिए पुष्टि पर टिक लगाएँ।&quot;,&quot;voice_stt_unavailable&quot;:&quot;अभी वॉइस इनपुट उपलब्ध नहीं है। आप अपना सवाल लिख सकते हैं।&quot;,&quot;voice_waiting_consent&quot;:&quot;सहमति चाहिए&quot;}"
+     data-lesson-locale="hi">
+  <button class="voice-launcher" type="button" data-voice-open aria-controls="voice-panel"
+          aria-expanded="false" aria-label="सवाल पूछें">
+    <svg class="voice-launcher-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span class="voice-launcher-label">सवाल पूछें</span>
+  </button>
+  <section class="voice-panel" id="voice-panel" data-voice-panel aria-labelledby="voice-panel-title" hidden tabindex="-1">
+    <header class="voice-panel-head">
+      <div>
+        <p class="voice-kicker">ZIVON · AI TUTOR</p>
+        <h2 id="voice-panel-title">सवाल पूछें</h2>
+      </div>
+      <button class="icon-button" type="button" data-voice-close aria-label="सवाल का पैनल बंद करें">
+        <span class="icon-close" aria-hidden="true"></span>
+      </button>
+    </header>
+    <p class="voice-status" data-voice-status role="status" aria-live="polite">तैयार</p>
+    <div class="voice-transcript" data-voice-transcript role="log" aria-live="polite" aria-relevant="additions" aria-label="बातचीत">
+      <p class="voice-empty" data-voice-empty>जिस भाग को पढ़ रहे हैं, उसके बारे में पूछें। बातचीत आपकी स्क्रीन पर ही रहती है।</p>
+    </div>
+    <div class="voice-controls">
+      <button class="voice-hold" type="button" data-voice-hold aria-label="अपनी आवाज़ से सवाल पूछने के लिए दबाए रखें">
+        <svg class="voice-mic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span data-voice-hold-label>बोलने के लिए दबाए रखें</span>
+      </button>
+      <p class="voice-hint">माइक दबाए रखें और बोलें। पूरा होने पर छोड़ें।</p>
+      <details class="voice-typed">
+        <summary>लिखकर पूछें</summary>
+        <label class="sr-only" for="voice-input">आपका सवाल</label>
+        <textarea id="voice-input" data-voice-input rows="2" maxlength="1000" placeholder="अपना सवाल यहाँ लिखें"></textarea>
+        <button class="btn btn-check" type="button" data-voice-send>भेजें</button>
+        <p class="form-status" data-voice-typed-status role="status" aria-live="polite"></p>
+      </details>
+    </div>
+    <p class="voice-disclosure">Zivon एक AI ट्यूटर है। ज़रूरी जवाब जाँच लें।</p>
+    <noscript><p class="noscript-note">सवाल के पैनल के लिए JavaScript चाहिए।</p></noscript>
+  </section>
+  <dialog class="voice-consent" id="voice-consent" data-voice-consent aria-labelledby="voice-consent-title">
+    <div class="voice-consent-body">
+      <p class="voice-kicker">ZIVON · AI TUTOR</p>
+      <h2 id="voice-consent-title">वॉइस इस्तेमाल करने से पहले</h2>
+      <p>वॉइस इस्तेमाल करने पर आपकी बात Zivon की स्पीच और ट्यूटर सेवाओं को भेजी जाती है। हम टेक्स्ट 7 दिन तक रखते हैं और मूल ऑडियो नहीं रखते।</p>
+      <p>आपकी बातचीत दूसरे विद्यार्थियों को नहीं दिखाई जाती। आप किसी भी समय लिखकर भी पूछ सकते हैं।</p>
+      <label class="consent-check">
+        <input type="checkbox" data-voice-consent-check>
+        <span>मैं माता-पिता या अभिभावक हूँ, या मेरे पास वॉइस इस्तेमाल करने की उनकी अनुमति है।</span>
+      </label>
+      <p class="form-status" data-voice-consent-status role="status" aria-live="polite"></p>
+      <div class="consent-actions">
+        <button class="btn btn-primary" type="button" data-voice-consent-continue>आगे बढ़ें</button>
+        <button class="btn btn-ghost" type="button" data-voice-consent-decline>अभी नहीं</button>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+
+<script src="/assets/site.js" defer></script>
+<script src="/assets/lesson.js" defer></script>
+<script src="/assets/voice.js" defer></script>
+</body>
+</html>

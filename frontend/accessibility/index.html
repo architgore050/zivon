@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en" class="no-js" data-concept="bench">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accessibility — Zivon Physics</title>
+<meta name="description" content="Accessibility on Zivon: WCAG 2.2 AA design targets, keyboard and screen-reader behaviour, reduced motion, narrow-screen reflow and the known limits of this build.">
+<meta name="robots" content="index, follow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d1317">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;self&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; media-src &#x27;self&#x27;; connect-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;self&#x27;; object-src &#x27;none&#x27;">
+<meta property="og:site_name" content="Zivon">
+<meta property="og:title" content="Accessibility — Zivon Physics">
+<meta property="og:description" content="Accessibility on Zivon: WCAG 2.2 AA design targets, keyboard and screen-reader behaviour, reduced motion, narrow-screen reflow and the known limits of this build.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css"></head>
+<body class="page-accessibility " data-page="accessibility" data-locale="en">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-site-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="Zivon home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">ZIVON</span></a>
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"
+            data-label-open="Menu" data-label-close="Close menu">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      <span class="nav-toggle-text" data-nav-toggle-label>Menu</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <ul class="nav-list"><li><a class="nav-link" href="/courses/">Lessons</a></li><li><a class="nav-link" href="/how-it-works/">How it works</a></li><li><a class="nav-link" href="/about/">About</a></li><li><a class="btn btn-primary btn-small nav-app" href="/app/">Open app</a></li></ul>
+    </nav>
+  </div>
+  <p class="offline-chip" data-offline-chip role="status" hidden>Offline — reading and checks still work.</p>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="page-head page-head-compact">
+  <div class="wrap narrow">
+    <p class="eyebrow">DESIGNED TO BE USED</p>
+    <h1>Accessibility</h1>
+    <p class="page-lead">The physics should be the hard part. The interface should not be.</p>
+  </div>
+</section>
+<div class="wrap narrow prose-page">
+<section class="prose-section">
+  <h2>Our target</h2>
+  <p>This frontend is designed to meet WCAG 2.2 AA. The concept build records its automated contrast,
+    heading, label, reflow and keyboard checks with the concept, and the design notes state the limits.
+    A formal conformance audit is still a release task.</p>
+</section>
+<section class="prose-section">
+  <h2>What the interface provides</h2>
+  <ul class="prose-list">
+    <li>A skip link before the header and one clear heading ladder on every page.</li>
+    <li>Visible keyboard focus rings on every link, button, input, select and summary.</li>
+    <li>Semantic fieldsets and legends for multiple-choice checks; labels for numeric inputs.</li>
+    <li>Feedback is announced with a live region and uses text and shape, not colour alone.</li>
+    <li>Native details/summary for worked-example steps, method reveals and the report form.</li>
+    <li>Diagram SVGs carry a textual label and a visible caption; wide figures scroll inside their own
+      container instead of forcing the page sideways.</li>
+    <li>Canvas simulations place the controls and computed readouts in the DOM and repeat the default
+      behaviour as text. Animation respects <code>prefers-reduced-motion</code>.</li>
+    <li>Read-aloud audio is opt-in, with a per-part button and a lesson playlist; nothing is prefetched.</li>
+    <li>Voice controls show their state as text, and the typed fallback stays available.</li>
+    <li>Reflow is checked at 320 CSS pixels; touch targets are at least 44 CSS pixels where practical.</li>
+  </ul>
+</section>
+<section class="prose-section">
+  <h2>Known limits in this build</h2>
+  <ul class="prose-list">
+    <li>Some wide ray diagrams scroll horizontally in their figure frame at narrow widths. They can be
+      scrolled with touch or keyboard arrows and never widen the page.</li>
+    <li>The voice tutor needs a microphone, browser media permission, a network connection and a running
+      voice service. Without them, the typed path remains the fallback.</li>
+    <li>Account screens need JavaScript and the account API. Lessons remain usable without either.</li>
+    <li>The voice panel can be used by keyboard, but the hold-to-speak gesture is intentionally a press
+      interaction; a typed message is always one disclosure away.</li>
+  </ul>
+</section>
+<section class="prose-section">
+  <h2>Tell us about a barrier</h2>
+  <p>Use the <strong>Report a problem</strong> disclosure at the bottom of any lesson. Reports carry the page
+    id, the category and optional text; the form never asks for a name or contact details.</p>
+</section>
+</div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Zivon home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">ZIVON</span></a>
+      <p>Physics for Classes 9–12. The current catalogue covers Classes 9–11.</p>
+    </div>
+    <nav class="footer-col" aria-labelledby="footer-learn">
+      <h2 class="footer-heading" id="footer-learn">Learn</h2>
+      <ul>
+        <li><a href="/courses/">Lessons</a></li>
+        <li><a href="/how-it-works/">How it works</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-labelledby="footer-site">
+      <h2 class="footer-heading" id="footer-site">Site</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+      </ul>
+    </nav>
+    <nav class="footer-col" aria-labelledby="footer-app">
+      <h2 class="footer-heading" id="footer-app">App</h2>
+      <ul>
+        <li><a href="/app/">Open app</a></li>
+        <li><a href="/app/#/login">Sign in</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-meta">
+    <p>Lesson sources and licences are listed on each lesson page.</p>
+    <p>Zivon is an AI tutor. Check important answers.</p>
+  </div>
+</footer>
+
+
+
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
