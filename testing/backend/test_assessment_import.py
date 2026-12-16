@@ -77,8 +77,10 @@ class ImportTrackedPacksTests(unittest.TestCase):
         self.assertEqual(
             {result.chapter_id for result in results}, set(TRACKED_CHAPTERS)
         )
-        # 15 base items x 3 languages (motion) + 3 x 18 items x 3 languages
-        # (the three C10 banks); 3 base prompts + 3 x 3 prompts x 3 languages.
+        # Question rows are base items x 3 languages: Motion 15, Light 15,
+        # Human Eye 18, Electricity 18, Magnetic 20 (86 base items -> 258 rows);
+        # speaking rows are 5 packs x 9 (3 prompts x 3 languages) = 45; topic
+        # time priors are 8 + 8 + 6 + 6 + 7 = 35.
         self.assertEqual(self.count("question_bank"), 258)
         self.assertEqual(self.count("speaking_prompt"), 45)
         self.assertEqual(self.count("topic_time_prior"), 35)
