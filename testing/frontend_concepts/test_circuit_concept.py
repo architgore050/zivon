@@ -32,7 +32,9 @@ class CircuitConceptTests(unittest.TestCase):
         html = index.read_text(encoding="utf-8")
         self.assertIn('id="main"', html)
         self.assertIn("assets/circuit/app.js", html)
-        self.assertNotRegex(html.replace("http://www.w3.org/2000/svg", ""), r"https?://")
+        self.assertNotRegex(
+            html.replace("http://www.w3.org/2000/svg", ""), r"https?://"
+        )
         for relative in [
             "assets/circuit/circuit.css",
             "assets/circuit/app.js",
@@ -57,7 +59,11 @@ class CircuitConceptTests(unittest.TestCase):
             self.assertTrue((FRONTEND / relative).is_file(), relative)
 
     def test_no_external_runtime_assets(self) -> None:
-        for path in [FRONTEND / "index.html", *sorted((FRONTEND / "assets" / CONCEPT).glob("*.js")), FRONTEND / "assets" / CONCEPT / "circuit.css"]:
+        for path in [
+            FRONTEND / "index.html",
+            *sorted((FRONTEND / "assets" / CONCEPT).glob("*.js")),
+            FRONTEND / "assets" / CONCEPT / "circuit.css",
+        ]:
             text = path.read_text(encoding="utf-8")
             text = text.replace("http://www.w3.org/2000/svg", "")
             self.assertNotRegex(text, r"https?://", f"external URL in {path}")
@@ -94,7 +100,9 @@ class CircuitConceptTests(unittest.TestCase):
                 self.assertEqual(i18n["status"], "verified")
                 self.assertEqual(i18n["fallback_blocks"], [])
                 self.assertEqual(len(i18n["blocks"]), len(manifest_block_ids))
-                self.assertEqual([block["id"] for block in i18n["blocks"]], manifest_block_ids)
+                self.assertEqual(
+                    [block["id"] for block in i18n["blocks"]], manifest_block_ids
+                )
                 by_type = Counter(block["type"] for block in i18n["blocks"])
                 self.assertEqual(
                     dict(by_type),
@@ -122,7 +130,10 @@ class CircuitConceptTests(unittest.TestCase):
                             self.assertGreaterEqual(spec["answer_index"], 0)
                             self.assertLess(spec["answer_index"], len(spec["options"]))
                             if spec.get("answer") is not None:
-                                self.assertEqual(spec["answer"], spec["options"][spec["answer_index"]])
+                                self.assertEqual(
+                                    spec["answer"],
+                                    spec["options"][spec["answer_index"]],
+                                )
                         else:
                             self.assertRegex(str(spec["answer"]), r"^-?\d+(?:\.\d+)?$")
                     elif block["type"] == "diagram":
@@ -162,10 +173,15 @@ class CircuitConceptTests(unittest.TestCase):
             for lang in topic["locales_available"]:
                 lang_manifest = base / lang / "manifest.json"
                 if lang_manifest.is_file():
-                    for item in ((load_json(lang_manifest).get("narration") or {}).get("blocks") or {}).values():
+                    for item in (
+                        (load_json(lang_manifest).get("narration") or {}).get("blocks")
+                        or {}
+                    ).values():
                         if item.get("path"):
                             referenced.add(item["path"])
-                            self.assertTrue((FRONTEND / item["path"]).is_file(), item["path"])
+                            self.assertTrue(
+                                (FRONTEND / item["path"]).is_file(), item["path"]
+                            )
         self.assertGreater(len(referenced), 200)
 
     def test_practice_and_speaking_mirrors_match_sources(self) -> None:
@@ -175,28 +191,61 @@ class CircuitConceptTests(unittest.TestCase):
                 source = ROOT / "sources" / "assessment" / "packs" / chapter / filename
                 self.assertTrue(mirror.is_file(), mirror)
                 self.assertTrue(source.is_file(), source)
-                self.assertEqual(mirror.read_bytes(), source.read_bytes(), f"{mirror} drifted from source")
-        questions = load_json(FRONTEND / "practice" / "packs" / "class-9-describing-motion-around-us" / "questions.json")["questions"]
+                self.assertEqual(
+                    mirror.read_bytes(),
+                    source.read_bytes(),
+                    f"{mirror} drifted from source",
+                )
+        questions = load_json(
+            FRONTEND
+            / "practice"
+            / "packs"
+            / "class-9-describing-motion-around-us"
+            / "questions.json"
+        )["questions"]
         self.assertEqual(len(questions), 45)
         self.assertEqual({q["language"] for q in questions}, {"en", "hi", "hi-Latn"})
-        speaking = load_json(FRONTEND / "practice" / "packs" / "class-10-electricity" / "speaking.json")["prompts"]
+        speaking = load_json(
+            FRONTEND / "practice" / "packs" / "class-10-electricity" / "speaking.json"
+        )["prompts"]
         self.assertEqual(len(speaking), 9)
-        self.assertTrue(all(prompt.get("model_answer") and prompt.get("key_ideas") for prompt in speaking))
+        self.assertTrue(
+            all(
+                prompt.get("model_answer") and prompt.get("key_ideas")
+                for prompt in speaking
+            )
+        )
 
     def test_compliance_notice_copy_in_practice_module(self) -> None:
-        text = (FRONTEND / "assets" / CONCEPT / "practice-screens.js").read_text(encoding="utf-8")
+        text = (FRONTEND / "assets" / CONCEPT / "practice-screens.js").read_text(
+            encoding="utf-8"
+        )
         self.assertIn(
             "These practice questions are written by Zivon in the style of the CBSE Class ${classLevel} Science (Physics section) paper. They are not CBSE questions. Zivon is not affiliated with or endorsed by CBSE.",
             text,
         )
-        self.assertIn("ये अभ्यास प्रश्न ज़ीवोन द्वारा CBSE कक्षा ${classLevel} विज्ञान (भौतिकी खंड) के पेपर की शैली में लिखे गए हैं।", text)
+        self.assertIn(
+            "ये अभ्यास प्रश्न ज़ीवोन द्वारा CBSE कक्षा ${classLevel} विज्ञान (भौतिकी खंड) के पेपर की शैली में लिखे गए हैं।",
+            text,
+        )
         self.assertIn("${email}", text)
 
     def test_lesson_renderer_covers_every_block_type_and_simulation(self) -> None:
-        lesson_text = (FRONTEND / "assets" / CONCEPT / "lesson.js").read_text(encoding="utf-8")
-        for block_type in ["text", "worked_example", "reveal", "diagram", "simulation", "check"]:
+        lesson_text = (FRONTEND / "assets" / CONCEPT / "lesson.js").read_text(
+            encoding="utf-8"
+        )
+        for block_type in [
+            "text",
+            "worked_example",
+            "reveal",
+            "diagram",
+            "simulation",
+            "check",
+        ]:
             self.assertIn(f"case '{block_type}'", lesson_text)
-        sims_text = (FRONTEND / "assets" / CONCEPT / "sims.js").read_text(encoding="utf-8")
+        sims_text = (FRONTEND / "assets" / CONCEPT / "sims.js").read_text(
+            encoding="utf-8"
+        )
         for sim_key in [
             "how-forces-affect-motion:b-16",
             "describing-motion-around-us:b-19",
@@ -224,10 +273,16 @@ class CircuitConceptTests(unittest.TestCase):
         screenshots = ROOT / "docs" / "frontend" / "concepts" / CONCEPT / "screenshots"
         names = {path.name for path in screenshots.glob("*.png")}
         for required in [
-            "home-desktop.png", "home-mobile.png", "lesson-desktop.png",
-            "lesson-mobile.png", "lesson-check-desktop.png",
-            "lesson-simulation-desktop.png", "lesson-diagram-desktop.png",
-            "practice-desktop.png", "speaking-desktop.png", "login-mobile.png",
+            "home-desktop.png",
+            "home-mobile.png",
+            "lesson-desktop.png",
+            "lesson-mobile.png",
+            "lesson-check-desktop.png",
+            "lesson-simulation-desktop.png",
+            "lesson-diagram-desktop.png",
+            "practice-desktop.png",
+            "speaking-desktop.png",
+            "login-mobile.png",
         ]:
             self.assertIn(required, names)
 
@@ -242,8 +297,15 @@ class CircuitConceptTests(unittest.TestCase):
         self.assertIn("Circuit", readme.read_text(encoding="utf-8"))
 
     def test_no_secret_or_old_frontend_reference(self) -> None:
-        pattern = re.compile(r"(api[_-]?key|secret|token)\s*[:=]\s*['\"][A-Za-z0-9_-]{12,}['\"]", re.IGNORECASE)
-        for path in [FRONTEND / "index.html", *sorted((FRONTEND / "assets" / CONCEPT).glob("*.js")), FRONTEND / "assets" / CONCEPT / "circuit.css"]:
+        pattern = re.compile(
+            r"(api[_-]?key|secret|token)\s*[:=]\s*['\"][A-Za-z0-9_-]{12,}['\"]",
+            re.IGNORECASE,
+        )
+        for path in [
+            FRONTEND / "index.html",
+            *sorted((FRONTEND / "assets" / CONCEPT).glob("*.js")),
+            FRONTEND / "assets" / CONCEPT / "circuit.css",
+        ]:
             text = path.read_text(encoding="utf-8")
             self.assertNotRegex(text, pattern)
             self.assertNotIn("web/templates", text)
