@@ -25,7 +25,14 @@ from testing.voice.mocks.timbre import MockTimbre
 from voice import ws_api as ws
 from voice.audio_io import unpack_downlink
 from voice.config import VoiceSettings
-from voice.session import CreditGuard, IpRateLimiter, SessionStore, TokenValidator
+from voice.session import (
+    CreditGuard,
+    InMemoryTurnRepository,
+    IpRateLimiter,
+    SessionStore,
+    TokenValidator,
+    TurnRecord,
+)
 
 _KEY = "test-key"
 
@@ -483,6 +490,81 @@ class BargeInTest(unittest.IsolatedAsyncioTestCase):
             if e["end_reason"] == "interrupted"
         ]
         self.assertEqual(len(interrupted_ends), 1)
+
+
+class _GatedTurns(InMemoryTurnRepository):
+    """Turn store that parks a turn between ``thinking`` and the brain stream.
+
+    ``_run_brain_turn`` reads history immediately before opening the stream;
+    gating that read makes the interrupt window deterministic (no sleeps).
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.entered = asyncio.Event()
+        self.release = asyncio.Event()
+
+    async def recent_turns(self, session_id: str, limit: int = 6) -> list[TurnRecord]:
+        self.entered.set()
+        await self.release.wait()  # held until the turn is cancelled
+        return await super().recent_turns(session_id, limit=limit)
+
+
+class PreStreamInterruptTest(unittest.IsolatedAsyncioTestCase):
+    """Barge-in between ``agent.state thinking`` and the brain stream opening.
+
+    turn.end used to be emitted only from inside the brain-stream try block, so
+    an interrupt landing in the pre-stream awaits cancelled the turn task with
+    no turn.end at all (the dock then waited out its 15 s timeout).
+    """
+
+    async def _drain_until_pong(self, harness: Harness) -> None:
+        # The message loop is sequential: a pong proves the interrupt handler
+        # (which awaits the cancelled turn task) has fully returned.
+        async with asyncio.timeout(5.0):
+            while harness.ws.outbox.first("pong") is None:
+                await asyncio.sleep(0.005)
+
+    def _assert_one_interrupted_end(self, harness: Harness) -> None:
+        ends = harness.ws.outbox.of_type("turn.end")
+        self.assertEqual(len(ends), 1)  # exactly once, never twice
+        self.assertEqual(ends[0]["end_reason"], "interrupted")
+        states = [s["state"] for s in harness.ws.outbox.of_type("agent.state")]
+        self.assertEqual(states[-1], "listening")  # channel handed back
+        self.assertNotIn("idle", states[1:])  # barge-in never flashes idle
+
+    async def test_interrupt_before_brain_stream_ends_turn_once(self) -> None:
+        harness = Harness(
+            _settings(), prisma=MockPrisma(), brain=MockBrain(content="Jawab.")
+        )
+        gate = _GatedTurns()
+        harness.app.turns = gate
+        await _open(harness)
+        await harness.send({"type": "typed.doubt", "text": "sawaal"})
+        await asyncio.wait_for(gate.entered.wait(), timeout=5.0)
+        states = [s["state"] for s in harness.ws.outbox.of_type("agent.state")]
+        self.assertEqual(states[-1], "thinking")  # the reported window
+        self.assertEqual(harness.brain.opens, 0)  # stream never opened
+        await harness.send({"type": "interrupt"})
+        await harness.send({"type": "ping", "t": 11})
+        await self._drain_until_pong(harness)
+        self._assert_one_interrupted_end(harness)
+        await harness.disconnect()
+
+    async def test_interrupt_before_turn_task_runs_ends_turn_once(self) -> None:
+        # Narrower variant: both frames are already queued, so the loop
+        # accepts the turn and handles the interrupt before the new turn task
+        # gets its first step (cancel() then bypasses the coroutine body).
+        harness = Harness(
+            _settings(), prisma=MockPrisma(), brain=MockBrain(content="Jawab.")
+        )
+        await _open(harness)
+        await harness.send({"type": "typed.doubt", "text": "sawaal"})
+        await harness.send({"type": "interrupt"})
+        await harness.send({"type": "ping", "t": 12})
+        await self._drain_until_pong(harness)
+        self._assert_one_interrupted_end(harness)
+        await harness.disconnect()
 
 
 class FailureModeTest(unittest.IsolatedAsyncioTestCase):
