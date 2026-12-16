@@ -7,7 +7,7 @@ import json
 import re
 from typing import Any
 
-from content_model import LOCALE_LABELS, Topic, grouped_by_class, human_count, iso_date
+from content_model import Topic, human_count, iso_date
 from ui_strings import chrome_text
 
 SITE_NAME = "Zivon"
@@ -37,6 +37,7 @@ def count_label(n: int, singular: str, plural: str) -> str:
 # Head / page shell
 # ---------------------------------------------------------------------------
 
+
 def _csp(connect_allowed: bool) -> str:
     connect = "'self'" if connect_allowed else "'none'"
     return (
@@ -64,7 +65,7 @@ def render_head(
         f"<title>{e(title)}</title>",
         f'<meta name="description" content="{e(description)}">',
         f'<meta name="robots" content="{robots}">',
-        f'<meta name="color-scheme" content="light">',
+        '<meta name="color-scheme" content="light">',
         '<meta name="theme-color" content="#ffffff">',
         f'<meta http-equiv="Content-Security-Policy" content="{e(_csp(connect_allowed))}">',
         f'<meta property="og:site_name" content="{SITE_NAME}">',
@@ -98,7 +99,9 @@ def site_header(locale: str, active: str) -> str:
     nav_items = []
     for key, href, label in links:
         current = ' aria-current="page"' if key == active else ""
-        nav_items.append(f'<li><a class="nav-link" href="{href}"{current}>{e(label)}</a></li>')
+        nav_items.append(
+            f'<li><a class="nav-link" href="{href}"{current}>{e(label)}</a></li>'
+        )
     nav_items.append(
         f'<li><a class="btn btn-primary btn-small nav-app" href="/app/">{e(t("nav_app"))}</a></li>'
     )
@@ -107,7 +110,7 @@ def site_header(locale: str, active: str) -> str:
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="Zivon home">{brand_mark(locale)}</a>
     <button class="nav-toggle" type="button" data-nav-toggle aria-controls="site-nav" aria-expanded="false"
-            data-label-open="{e(t('menu'))}" data-label-close="{e(t('close_menu'))}">
+            data-label-open="{e(t("menu"))}" data-label-close="{e(t("close_menu"))}">
       <span class="nav-toggle-bars" aria-hidden="true"></span>
       <span class="nav-toggle-text" data-nav-toggle-label>{e(t("menu"))}</span>
     </button>
@@ -127,34 +130,34 @@ def site_footer(locale: str) -> str:
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="/" aria-label="Zivon home">{brand_mark(locale)}</a>
-      <p>{e(t('footer_scope'))}</p>
+      <p>{e(t("footer_scope"))}</p>
     </div>
     <nav class="footer-col" aria-labelledby="footer-learn">
-      <h2 class="footer-heading" id="footer-learn">{e(t('footer_learn'))}</h2>
+      <h2 class="footer-heading" id="footer-learn">{e(t("footer_learn"))}</h2>
       <ul>
-        <li><a href="/courses/">{e(t('footer_lessons'))}</a></li>
-        <li><a href="/how-it-works/">{e(t('footer_how'))}</a></li>
+        <li><a href="/courses/">{e(t("footer_lessons"))}</a></li>
+        <li><a href="/how-it-works/">{e(t("footer_how"))}</a></li>
       </ul>
     </nav>
     <nav class="footer-col" aria-labelledby="footer-site">
-      <h2 class="footer-heading" id="footer-site">{e(t('footer_site'))}</h2>
+      <h2 class="footer-heading" id="footer-site">{e(t("footer_site"))}</h2>
       <ul>
-        <li><a href="/about/">{e(t('footer_about'))}</a></li>
-        <li><a href="/accessibility/">{e(t('footer_accessibility'))}</a></li>
-        <li><a href="/privacy/">{e(t('footer_privacy'))}</a></li>
+        <li><a href="/about/">{e(t("footer_about"))}</a></li>
+        <li><a href="/accessibility/">{e(t("footer_accessibility"))}</a></li>
+        <li><a href="/privacy/">{e(t("footer_privacy"))}</a></li>
       </ul>
     </nav>
     <nav class="footer-col" aria-labelledby="footer-app">
-      <h2 class="footer-heading" id="footer-app">{e(t('footer_app'))}</h2>
+      <h2 class="footer-heading" id="footer-app">{e(t("footer_app"))}</h2>
       <ul>
-        <li><a href="/app/">{e(t('footer_open_app'))}</a></li>
-        <li><a href="/app/#/login">{e(t('footer_sign_in'))}</a></li>
+        <li><a href="/app/">{e(t("footer_open_app"))}</a></li>
+        <li><a href="/app/#/login">{e(t("footer_sign_in"))}</a></li>
       </ul>
     </nav>
   </div>
   <div class="wrap footer-meta">
-    <p>{e(t('footer_source'))}</p>
-    <p>{e(t('voice_consent_identity'))}</p>
+    <p>{e(t("footer_source"))}</p>
+    <p>{e(t("voice_consent_identity"))}</p>
   </div>
 </footer>
 """
@@ -178,9 +181,7 @@ def page_shell(
     extra_body: str = "",
 ) -> str:
     scripts = scripts or ["/assets/site.js"]
-    script_tags = "\n".join(
-        f'<script src="{src}" defer></script>' for src in scripts
-    )
+    script_tags = "\n".join(f'<script src="{src}" defer></script>' for src in scripts)
     voice_html = render_voice_dock(locale) if voice_dock else ""
     progress_html = (
         '<div class="reading-progress" data-reading-progress aria-hidden="true"></div>'
@@ -192,7 +193,7 @@ def page_shell(
 {render_head(title=title, description=description, locale=locale, connect_allowed=connect_allowed, noindex=noindex, canonical=canonical)}
 <body class="page-{e(page_key)} {e(body_class)}" data-page="{e(page_key)}" data-locale="{e(locale)}">
 {progress_html}
-<a class="skip-link" href="#main">{e(chrome_text(locale, 'skip'))}</a>
+<a class="skip-link" href="#main">{e(chrome_text(locale, "skip"))}</a>
 {site_header(locale, active)}
 <main id="main" tabindex="-1">
 {body_html}
@@ -209,6 +210,7 @@ def page_shell(
 # ---------------------------------------------------------------------------
 # Content fragments
 # ---------------------------------------------------------------------------
+
 
 def speaker_icon() -> str:
     return (
@@ -275,7 +277,7 @@ def render_svg(svg: str, caption: str) -> tuple[str, int]:
         (r"\shref\s*=\s*[\"']https?://", "external href"),
     ]
     for pattern, label in forbidden:
-        if re.search(pattern, svg, re.I):
+        if re.search(pattern, svg, re.IGNORECASE):
             raise ValueError(f"diagram SVG contains a forbidden {label}")
     if svg.count("http") != (1 if "xmlns=" in svg else 0):
         # The only permitted URL is the SVG namespace declaration.
@@ -291,7 +293,9 @@ def render_svg(svg: str, caption: str) -> tuple[str, int]:
     if "focusable=" not in root:
         root += ' focusable="false"'
     svg = root + svg[end:]
-    match = re.search(r'viewBox\s*=\s*["\']\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+[-\d.]+', svg)
+    match = re.search(
+        r'viewBox\s*=\s*["\']\s*[-\d.]+\s+[-\d.]+\s+([\d.]+)\s+[-\d.]+', svg
+    )
     width = int(float(match.group(1))) if match else 600
     return svg, width
 
@@ -346,12 +350,8 @@ def render_check(
                 f'<span class="check-option-key" aria-hidden="true">{chr(65 + index)}</span>'
                 f'<span class="check-option-text">{e(option)}</span></label>'
             )
-        field_html = (
-            '<div class="check-options">' + "".join(option_html) + "</div>"
-        )
-    eyebrow_html = (
-        f'<p class="block-eyebrow">{e(eyebrow)} </p>' if eyebrow else ""
-    )
+        field_html = '<div class="check-options">' + "".join(option_html) + "</div>"
+    eyebrow_html = f'<p class="block-eyebrow">{e(eyebrow)} </p>' if eyebrow else ""
     has_audio = with_audio and bool(topic.audio_for(locale).get(block_id))
     return f"""<div class="block block-check" data-block-id="{e(block_id)}" data-block-type="check">
   <div class="block-top">{eyebrow_html}{audio_button(block_id, locale) if has_audio else ""}</div>
@@ -371,7 +371,7 @@ def render_check(
       <summary>{e(why)}</summary>
       <p>{e(explanation)}</p>
     </details>
-    <noscript><p class="noscript-note">{e(t('check_requires_js'))}</p></noscript>
+    <noscript><p class="noscript-note">{e(t("check_requires_js"))}</p></noscript>
   </form>
 </div>"""
 
@@ -384,7 +384,7 @@ def render_audio_section(*, global_button: bool, count: int, locale: str) -> str
             '<div class="lesson-audio-tools">'
             '<button class="btn btn-audio" type="button" data-audio-all aria-pressed="false">'
             f'<span class="audio-icon" aria-hidden="true"></span>'
-            f'<span data-audio-all-label>{e(chrome_text(locale, "listen_lesson"))}</span></button>'
+            f"<span data-audio-all-label>{e(chrome_text(locale, 'listen_lesson'))}</span></button>"
             "</div>"
         )
     return ""
@@ -402,17 +402,17 @@ def render_report_form(topic: Topic, locale: str) -> str:
         f'<option value="{e(value)}">{e(label)}</option>' for value, label in cats
     )
     return f"""<details class="report-details">
-  <summary>{e(t('report_title'))}</summary>
+  <summary>{e(t("report_title"))}</summary>
   <form class="report-form" data-report-form data-page-id="{e(topic.chapter_id)}"
         data-class-level="{topic.class_level}" data-report-url="/v1/reports"
-        data-msg-sent="{e(t('report_sent'))}" data-msg-error="{e(t('report_error'))}"
-        data-msg-offline="{e(t('report_offline'))}">
-    <p>{e(t('report_intro'))}</p>
-    <label for="report-category-{e(topic.chapter_id)}">{e(t('report_category'))}</label>
+        data-msg-sent="{e(t("report_sent"))}" data-msg-error="{e(t("report_error"))}"
+        data-msg-offline="{e(t("report_offline"))}">
+    <p>{e(t("report_intro"))}</p>
+    <label for="report-category-{e(topic.chapter_id)}">{e(t("report_category"))}</label>
     <select id="report-category-{e(topic.chapter_id)}" name="category">{options}</select>
-    <label for="report-text-{e(topic.chapter_id)}">{e(t('report_text'))}</label>
+    <label for="report-text-{e(topic.chapter_id)}">{e(t("report_text"))}</label>
     <textarea id="report-text-{e(topic.chapter_id)}" name="text" rows="3" maxlength="500"></textarea>
-    <button class="btn btn-ghost" type="submit">{e(t('report_send'))}</button>
+    <button class="btn btn-ghost" type="submit">{e(t("report_send"))}</button>
     <p class="form-status" data-report-status role="status" aria-live="polite"></p>
   </form>
 </details>"""
@@ -446,13 +446,13 @@ def render_sources(topic: Topic, locale: str) -> str:
     return f"""<section class="lesson-sources" aria-labelledby="sources-title">
   <div class="sources-grid">
     <div>
-      <h2 class="section-heading" id="sources-title">{e(t('sources_label'))}</h2>
+      <h2 class="section-heading" id="sources-title">{e(t("sources_label"))}</h2>
       {book_row}
       <ul class="source-list">{"".join(source_rows)}</ul>
     </div>
     <div class="source-meta">
-      <p><span class="meta-key">{e(t('generated_label'))}</span> <time datetime="{e(topic.generated_at)}">{e(generated)}</time></p>
-      <p><span class="meta-key">{e(t('translation_source') if locale == topic.default_locale else t('translation_reviewed'))}</span></p>
+      <p><span class="meta-key">{e(t("generated_label"))}</span> <time datetime="{e(topic.generated_at)}">{e(generated)}</time></p>
+      <p><span class="meta-key">{e(t("translation_source") if locale == topic.default_locale else t("translation_reviewed"))}</span></p>
       {render_report_form(topic, locale)}
     </div>
   </div>
@@ -463,81 +463,116 @@ def render_sources(topic: Topic, locale: str) -> str:
 # Voice dock markup (behaviour lives in lesson.js)
 # ---------------------------------------------------------------------------
 
+
 def voice_strings(locale: str) -> dict[str, str]:
     keys = [
-        "voice_panel_title", "voice_open", "voice_close", "voice_conversation",
-        "voice_transcript_empty", "voice_press_hint", "voice_hold", "voice_release",
-        "voice_type_toggle", "voice_input_label", "voice_input_placeholder", "voice_send",
-        "voice_idle", "voice_connecting", "voice_listening", "voice_thinking",
-        "voice_speaking", "voice_offline", "voice_error", "voice_connection_lost",
-        "voice_permission", "voice_no_mic", "voice_voice_off", "voice_declined",
-        "voice_user", "voice_tutor", "voice_send_error", "voice_typing",
-        "voice_hold_aria", "voice_panel_requires_js", "voice_consent_title",
-        "voice_consent_body_1", "voice_consent_body_2", "voice_consent_identity",
-        "voice_consent_guardian", "voice_consent_continue", "voice_consent_decline",
-        "voice_consent_error", "voice_consent_updated", "voice_close",
-        "voice_typed_only", "voice_speaking_text", "voice_consent_confirm",
-        "voice_stt_unavailable", "voice_waiting_consent",
+        "voice_panel_title",
+        "voice_open",
+        "voice_close",
+        "voice_conversation",
+        "voice_transcript_empty",
+        "voice_press_hint",
+        "voice_hold",
+        "voice_release",
+        "voice_type_toggle",
+        "voice_input_label",
+        "voice_input_placeholder",
+        "voice_send",
+        "voice_idle",
+        "voice_connecting",
+        "voice_listening",
+        "voice_thinking",
+        "voice_speaking",
+        "voice_offline",
+        "voice_error",
+        "voice_connection_lost",
+        "voice_permission",
+        "voice_no_mic",
+        "voice_voice_off",
+        "voice_declined",
+        "voice_user",
+        "voice_tutor",
+        "voice_send_error",
+        "voice_typing",
+        "voice_hold_aria",
+        "voice_panel_requires_js",
+        "voice_consent_title",
+        "voice_consent_body_1",
+        "voice_consent_body_2",
+        "voice_consent_identity",
+        "voice_consent_guardian",
+        "voice_consent_continue",
+        "voice_consent_decline",
+        "voice_consent_error",
+        "voice_consent_updated",
+        "voice_close",
+        "voice_typed_only",
+        "voice_speaking_text",
+        "voice_consent_confirm",
+        "voice_stt_unavailable",
+        "voice_waiting_consent",
     ]
     return {key: chrome_text(locale, key) for key in keys}
 
 
 def render_voice_dock(locale: str) -> str:
     t = lambda key: chrome_text(locale, key)
-    strings = json.dumps(voice_strings(locale), ensure_ascii=False, separators=(",", ":"))
+    strings = json.dumps(
+        voice_strings(locale), ensure_ascii=False, separators=(",", ":")
+    )
     return f"""
 <div class="voice-root" data-voice-root data-voice-strings="{e(strings)}"
      data-lesson-locale="{e(locale)}">
   <button class="voice-launcher" type="button" data-voice-open aria-controls="voice-panel"
-          aria-expanded="false" aria-label="{e(t('voice_open'))}">
+          aria-expanded="false" aria-label="{e(t("voice_open"))}">
     {mic_icon("voice-launcher-icon")}
-    <span class="voice-launcher-label">{e(t('voice_open'))}</span>
+    <span class="voice-launcher-label">{e(t("voice_open"))}</span>
   </button>
   <section class="voice-panel" id="voice-panel" data-voice-panel aria-labelledby="voice-panel-title" hidden tabindex="-1">
     <header class="voice-panel-head">
       <div>
         <p class="voice-kicker">ZIVON · AI TUTOR</p>
-        <h2 id="voice-panel-title">{e(t('voice_panel_title'))}</h2>
+        <h2 id="voice-panel-title">{e(t("voice_panel_title"))}</h2>
       </div>
-      <button class="icon-button" type="button" data-voice-close aria-label="{e(t('voice_close'))}">
+      <button class="icon-button" type="button" data-voice-close aria-label="{e(t("voice_close"))}">
         <span class="icon-close" aria-hidden="true"></span>
       </button>
     </header>
-    <p class="voice-status" data-voice-status role="status" aria-live="polite">{e(t('voice_idle'))}</p>
-    <div class="voice-transcript" data-voice-transcript role="log" aria-live="polite" aria-relevant="additions" aria-label="{e(t('voice_conversation'))}">
-      <p class="voice-empty" data-voice-empty>{e(t('voice_transcript_empty'))}</p>
+    <p class="voice-status" data-voice-status role="status" aria-live="polite">{e(t("voice_idle"))}</p>
+    <div class="voice-transcript" data-voice-transcript role="log" aria-live="polite" aria-relevant="additions" aria-label="{e(t("voice_conversation"))}">
+      <p class="voice-empty" data-voice-empty>{e(t("voice_transcript_empty"))}</p>
     </div>
     <div class="voice-controls">
-      <button class="voice-hold" type="button" data-voice-hold aria-label="{e(t('voice_hold_aria'))}">
+      <button class="voice-hold" type="button" data-voice-hold aria-label="{e(t("voice_hold_aria"))}">
         {mic_icon("voice-mic")}
-        <span data-voice-hold-label>{e(t('voice_hold'))}</span>
+        <span data-voice-hold-label>{e(t("voice_hold"))}</span>
       </button>
-      <p class="voice-hint">{e(t('voice_press_hint'))}</p>
+      <p class="voice-hint">{e(t("voice_press_hint"))}</p>
       <details class="voice-typed">
-        <summary>{e(t('voice_type_toggle'))}</summary>
-        <label class="sr-only" for="voice-input">{e(t('voice_input_label'))}</label>
-        <textarea id="voice-input" data-voice-input rows="2" maxlength="1000" placeholder="{e(t('voice_input_placeholder'))}"></textarea>
-        <button class="btn btn-check" type="button" data-voice-send>{e(t('voice_send'))}</button>
+        <summary>{e(t("voice_type_toggle"))}</summary>
+        <label class="sr-only" for="voice-input">{e(t("voice_input_label"))}</label>
+        <textarea id="voice-input" data-voice-input rows="2" maxlength="1000" placeholder="{e(t("voice_input_placeholder"))}"></textarea>
+        <button class="btn btn-check" type="button" data-voice-send>{e(t("voice_send"))}</button>
         <p class="form-status" data-voice-typed-status role="status" aria-live="polite"></p>
       </details>
     </div>
-    <p class="voice-disclosure">{e(t('voice_consent_identity'))}</p>
-    <noscript><p class="noscript-note">{e(t('voice_panel_requires_js'))}</p></noscript>
+    <p class="voice-disclosure">{e(t("voice_consent_identity"))}</p>
+    <noscript><p class="noscript-note">{e(t("voice_panel_requires_js"))}</p></noscript>
   </section>
   <dialog class="voice-consent" id="voice-consent" data-voice-consent aria-labelledby="voice-consent-title">
     <div class="voice-consent-body">
       <p class="voice-kicker">ZIVON · AI TUTOR</p>
-      <h2 id="voice-consent-title">{e(t('voice_consent_title'))}</h2>
-      <p>{e(t('voice_consent_body_1'))}</p>
-      <p>{e(t('voice_consent_body_2'))}</p>
+      <h2 id="voice-consent-title">{e(t("voice_consent_title"))}</h2>
+      <p>{e(t("voice_consent_body_1"))}</p>
+      <p>{e(t("voice_consent_body_2"))}</p>
       <label class="consent-check">
         <input type="checkbox" data-voice-consent-check>
-        <span>{e(t('voice_consent_guardian'))}</span>
+        <span>{e(t("voice_consent_guardian"))}</span>
       </label>
       <p class="form-status" data-voice-consent-status role="status" aria-live="polite"></p>
       <div class="consent-actions">
-        <button class="btn btn-primary" type="button" data-voice-consent-continue>{e(t('voice_consent_continue'))}</button>
-        <button class="btn btn-ghost" type="button" data-voice-consent-decline>{e(t('voice_consent_decline'))}</button>
+        <button class="btn btn-primary" type="button" data-voice-consent-continue>{e(t("voice_consent_continue"))}</button>
+        <button class="btn btn-ghost" type="button" data-voice-consent-decline>{e(t("voice_consent_decline"))}</button>
       </div>
     </div>
   </dialog>

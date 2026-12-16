@@ -102,13 +102,19 @@ class Topic:
         return list(self.i18n.get(locale, {}).get("blocks") or [])
 
     def sections_for(self, locale: str) -> list[dict[str, Any]]:
-        return list((self.i18n.get(locale, {}).get("lesson") or {}).get("sections") or [])
+        return list(
+            (self.i18n.get(locale, {}).get("lesson") or {}).get("sections") or []
+        )
 
     def objectives_for(self, locale: str) -> list[str]:
-        return list((self.i18n.get(locale, {}).get("lesson") or {}).get("objectives") or [])
+        return list(
+            (self.i18n.get(locale, {}).get("lesson") or {}).get("objectives") or []
+        )
 
     def glossary_for(self, locale: str) -> list[dict[str, str]]:
-        return list((self.i18n.get(locale, {}).get("lesson") or {}).get("glossary") or [])
+        return list(
+            (self.i18n.get(locale, {}).get("lesson") or {}).get("glossary") or []
+        )
 
     def audio_for(self, locale: str) -> dict[str, dict[str, Any]]:
         return dict(self.narration.get(locale) or {})
@@ -320,7 +326,9 @@ def load_site(root: Path, *, check_files: bool = True) -> SiteData:
         ),
         **sums,
     }
-    return SiteData(root=root, catalogue=catalogue, topics=topics, featured=featured, stats=stats)
+    return SiteData(
+        root=root, catalogue=catalogue, topics=topics, featured=featured, stats=stats
+    )
 
 
 def grouped_by_class(topics: list[Topic]) -> list[tuple[int, list[Topic]]]:

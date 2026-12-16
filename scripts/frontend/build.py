@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Build the Bench concept's static pages from the preserved lesson data.
 
 Usage:
@@ -22,8 +21,8 @@ REPO_ROOT = HERE.parents[1]
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from content_model import SiteData, load_site  # noqa: E402
-from pages import (  # noqa: E402
+from content_model import SiteData, load_site
+from pages import (
     about_page,
     accessibility_page,
     catalogue_page,
@@ -58,7 +57,14 @@ def _write(out: Path, rel: str, text: str) -> None:
 
 def _sitemap(site: SiteData, origin: str) -> str:
     rows = []
-    for rel in ("", "courses/", "how-it-works/", "about/", "accessibility/", "privacy/"):
+    for rel in (
+        "",
+        "courses/",
+        "how-it-works/",
+        "about/",
+        "accessibility/",
+        "privacy/",
+    ):
         rows.append(f"<url><loc>{xml_escape(_absolute(origin, rel) or '')}</loc></url>")
     for topic in site.topics:
         for locale in topic.locales:
@@ -75,7 +81,9 @@ def _sitemap(site: SiteData, origin: str) -> str:
     )
 
 
-def build(*, content: Path, out: Path, site_origin: str | None = None) -> dict[str, int]:
+def build(
+    *, content: Path, out: Path, site_origin: str | None = None
+) -> dict[str, int]:
     content = content.resolve()
     out = out.resolve()
     site = load_site(content)
@@ -85,7 +93,11 @@ def build(*, content: Path, out: Path, site_origin: str | None = None) -> dict[s
     _write(out, "index.html", home_page(site, canonical=_absolute(origin, "")))
     counts["pages"] += 1
 
-    _write(out, "courses/index.html", catalogue_page(site, canonical=_absolute(origin, "courses/")))
+    _write(
+        out,
+        "courses/index.html",
+        catalogue_page(site, canonical=_absolute(origin, "courses/")),
+    )
     counts["pages"] += 1
 
     for slug, renderer in STATIC_PAGES:
