@@ -28,8 +28,9 @@ MOTION = "class-9-describing-motion-around-us"
 LIGHT = "class-10-light-reflection-and-refraction"
 HUMAN_EYE = "class-10-the-human-eye-and-the-colourful-world"
 ELECTRICITY = "class-10-electricity"
+MAGNETIC = "class-10-magnetic-effects-of-electric-current"
 # The tracked packs directory holds every mirrored, gate-passed bank.
-TRACKED_CHAPTERS = (MOTION, LIGHT, HUMAN_EYE, ELECTRICITY)
+TRACKED_CHAPTERS = (MOTION, LIGHT, HUMAN_EYE, ELECTRICITY, MAGNETIC)
 
 
 def _load_importer() -> ModuleType:
@@ -76,11 +77,11 @@ class ImportTrackedPacksTests(unittest.TestCase):
         self.assertEqual(
             {result.chapter_id for result in results}, set(TRACKED_CHAPTERS)
         )
-        # 15 base items x 3 languages (motion) + 2 x 18 items x 3 languages
-        # (the two C10 banks); 3 base prompts + 2 x 3 prompts x 3 languages.
-        self.assertEqual(self.count("question_bank"), 198)
-        self.assertEqual(self.count("speaking_prompt"), 36)
-        self.assertEqual(self.count("topic_time_prior"), 28)
+        # 15 base items x 3 languages (motion) + 3 x 18 items x 3 languages
+        # (the three C10 banks); 3 base prompts + 3 x 3 prompts x 3 languages.
+        self.assertEqual(self.count("question_bank"), 258)
+        self.assertEqual(self.count("speaking_prompt"), 45)
+        self.assertEqual(self.count("topic_time_prior"), 35)
         self.assertEqual(self.count("assessment_pack"), len(TRACKED_CHAPTERS))
 
         motion = self.db.fetchone(

@@ -1,0 +1,366 @@
+{
+  "chapter_id": "class-10-magnetic-effects-of-electric-current",
+  "prompts": [
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "class_level": 10,
+      "concept_ids": [
+        "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines"
+      ],
+      "key_ideas": [
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-01",
+          "text": "Magnetic field is the region around a magnet where magnetic force can be detected."
+        },
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-02",
+          "text": "Field lines show the direction of the field; outside a magnet they go from north pole to south pole."
+        },
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-03",
+          "text": "Closer field lines mean a stronger field; lines farther apart mean a weaker field."
+        },
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-04",
+          "text": "Field lines never intersect, and they form closed curves."
+        }
+      ],
+      "language": "en",
+      "model_answer": "A magnetic field is the region around a magnet where its magnetic force can be felt. We draw field lines to show it. Outside the magnet, the lines come out of the north pole and go into the south pole; inside the magnet they continue from south to north, so each line is a closed curve. Where lines are close together, the field is strong, and where they are far apart, it is weak. Two field lines never cross, because at a crossing point a compass needle would have to point in two directions at once.",
+      "model_answer_source": {
+        "book_id": "ncert-science-10",
+        "section": "12.1"
+      },
+      "prompt": "Imagine you are explaining to a classmate why a magnet's field is drawn as lines. In about 45 seconds, say what a magnetic field is, what the closeness and direction of field lines tell us, and two rules about drawing field lines.",
+      "prompt_id": "spk-magnetic-field-lines-001",
+      "thresholds": {
+        "max_duration_s": 45,
+        "min_key_ideas": 3,
+        "pass_ratio": 0.6,
+        "strong_ratio": 0.85
+      },
+      "version": 1
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "class_level": 10,
+      "concept_ids": [
+        "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines"
+      ],
+      "key_ideas": [
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-01",
+          "text": "चुंबकीय क्षेत्र चुंबक के चारों ओर वह क्षेत्र है जहाँ चुंबकीय बल का अनुभव होता है।"
+        },
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-02",
+          "text": "क्षेत्र रेखाएँ क्षेत्र की दिशा दिखाती हैं; चुंबक के बाहर ये उत्तरी ध्रुव से दक्षिणी ध्रुव की ओर जाती हैं।"
+        },
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-03",
+          "text": "रेखाएँ जितनी पास होती हैं, क्षेत्र उतना ही प्रबल; दूर होने पर कमजोर।"
+        },
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-04",
+          "text": "क्षेत्र रेखाएँ कभी एक-दूसरे को नहीं काटतीं और बंद वक्र होती हैं।"
+        }
+      ],
+      "language": "hi",
+      "model_answer": "चुंबकीय क्षेत्र वह क्षेत्र है जिसमें चुंबक का बल महसूस होता है। इसे क्षेत्र रेखाओं से दिखाते हैं। चुंबक के बाहर रेखाएँ उत्तरी ध्रुव से निकलकर दक्षिणी ध्रुव की ओर जाती हैं; चुंबक के अंदर वे दक्षिण से उत्तर की ओर चलती हैं, इसलिए हर रेखा बंद वक्र होती है। जहाँ रेखाएँ पास-पास होती हैं वहाँ क्षेत्र प्रबल होता है, और जहाँ दूर होती हैं वहाँ दुर्बल। दो क्षेत्र रेखाएँ कभी नहीं काटतीं, क्योंकि काटने के बिंदु पर कंपास सुई को एक साथ दो दिशाओं में झुकना पड़ेगा।",
+      "model_answer_source": {
+        "book_id": "ncert-science-10",
+        "section": "12.1"
+      },
+      "prompt": "कल्पना कीजिए कि आप अपने सहपाठी को समझा रहे हैं कि चुंबकीय क्षेत्र को रेखाओं से क्यों दिखाते हैं। लगभग 45 सेकंड में बोलिए कि चुंबकीय क्षेत्र क्या है, क्षेत्र रेखाओं की निकटता और दिशा क्या बताती है, तथा क्षेत्र रेखाएँ खींचने के दो नियम क्या हैं।",
+      "prompt_id": "spk-magnetic-field-lines-001",
+      "thresholds": {
+        "max_duration_s": 45,
+        "min_key_ideas": 3,
+        "pass_ratio": 0.6,
+        "strong_ratio": 0.85
+      },
+      "version": 1
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "class_level": 10,
+      "concept_ids": [
+        "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines"
+      ],
+      "key_ideas": [
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-01",
+          "text": "Magnetic field magnet ke aas-paas woh region hai jahan magnetic force detect hota hai."
+        },
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-02",
+          "text": "Field lines field ki direction dikhati hain; magnet ke bahar north pole se south pole ki taraf."
+        },
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-03",
+          "text": "Lines jitni paas, field utna strong; door hon to weak."
+        },
+        {
+          "idea_id": "spk-magnetic-field-lines-001-idea-04",
+          "text": "Field lines kabhi intersect nahi karti aur closed curves hoti hain."
+        }
+      ],
+      "language": "hi-Latn",
+      "model_answer": "Magnetic field magnet ke aas-paas woh region hai jahan uska magnetic force mehsoos hota hai. Isse field lines se dikhate hain. Magnet ke bahar lines north pole se nikalkar south pole ki taraf jaati hain; magnet ke andar woh south se north ki taraf chalti hain, isliye har line ek closed curve hoti hai. Jahan lines paas-paas hoti hain wahan field strong hota hai, aur jahan door hoti hain wahan weak. Do field lines kabhi cross nahi karti, kyunki cross point par compass needle ko ek hi samay do directions mein hona padta.",
+      "model_answer_source": {
+        "book_id": "ncert-science-10",
+        "section": "12.1"
+      },
+      "prompt": "Imagine karo ki tum apne classmate ko samjha rahe ho ki magnet ka field lines se drawing kyun dikhate hain. Lagbhag 45 second mein bolo ki magnetic field kya hai, field lines ki closeness aur direction kya batati hai, aur field lines banane ke do rules kya hain.",
+      "prompt_id": "spk-magnetic-field-lines-001",
+      "thresholds": {
+        "max_duration_s": 45,
+        "min_key_ideas": 3,
+        "pass_ratio": 0.6,
+        "strong_ratio": 0.85
+      },
+      "version": 1
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "class_level": 10,
+      "concept_ids": [
+        "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor"
+      ],
+      "key_ideas": [
+        {
+          "idea_id": "spk-force-motor-002-idea-01",
+          "text": "A current-carrying conductor in a magnetic field experiences a force; reversing the current or the field reverses the force direction."
+        },
+        {
+          "idea_id": "spk-force-motor-002-idea-02",
+          "text": "Fleming's left-hand rule gives the direction: forefinger for field, middle finger for current, thumb for force, all mutually perpendicular."
+        },
+        {
+          "idea_id": "spk-force-motor-002-idea-03",
+          "text": "An electric motor converts electrical energy into mechanical energy."
+        },
+        {
+          "idea_id": "spk-force-motor-002-idea-04",
+          "text": "The split ring or commutator reverses the current in the coil every half rotation so the coil keeps rotating."
+        }
+      ],
+      "language": "en",
+      "model_answer": "When a current-carrying conductor is placed in a magnetic field, it experiences a force. The direction is given by Fleming's left-hand rule: hold the forefinger, middle finger and thumb mutually perpendicular; the forefinger points along the magnetic field, the middle finger along the current, and the thumb gives the force. Reversing the current or the magnetic field reverses the force. In an electric motor, a rectangular coil carrying current is placed in a magnetic field. Forces on its two arms are opposite, so the coil turns. The split ring, or commutator, reverses the current in the coil every half rotation, so it continues to rotate. Thus electrical energy is converted into mechanical energy.",
+      "model_answer_source": {
+        "book_id": "ncert-science-10",
+        "section": "12.3"
+      },
+      "prompt": "Explain how a current-carrying conductor placed in a magnetic field experiences a force, and how this effect makes an electric motor turn. Include the rule used to find the force direction and the role of the split ring.",
+      "prompt_id": "spk-force-motor-002",
+      "thresholds": {
+        "max_duration_s": 45,
+        "min_key_ideas": 3,
+        "pass_ratio": 0.6,
+        "strong_ratio": 0.85
+      },
+      "version": 1
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "class_level": 10,
+      "concept_ids": [
+        "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor"
+      ],
+      "key_ideas": [
+        {
+          "idea_id": "spk-force-motor-002-idea-01",
+          "text": "चुंबकीय क्षेत्र में धारावाही चालक पर बल लगता है; धारा या क्षेत्र उलटने पर बल की दिशा उलट जाती है।"
+        },
+        {
+          "idea_id": "spk-force-motor-002-idea-02",
+          "text": "फ्लेमिंग के बाएँ हाथ का नियम: तर्जनी क्षेत्र, मध्यमा धारा, अंगूठा बल; तीनों परस्पर लंबवत।"
+        },
+        {
+          "idea_id": "spk-force-motor-002-idea-03",
+          "text": "विद्युत मोटर विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलती है।"
+        },
+        {
+          "idea_id": "spk-force-motor-002-idea-04",
+          "text": "विभक्त वलय या कम्युटेटर हर आधे घूर्णन में कुंडली की धारा उलटता है, जिससे वह घूमती रहती है।"
+        }
+      ],
+      "language": "hi",
+      "model_answer": "जब धारावाही चालक को चुंबकीय क्षेत्र में रखते हैं, तो उस पर बल लगता है। दिशा फ्लेमिंग के बाएँ हाथ के नियम से मिलती है: तर्जनी, मध्यमा और अंगूठा परस्पर लंबवत रखें; तर्जनी चुंबकीय क्षेत्र की ओर, मध्यमा धारा की ओर, और अंगूठा बल की दिशा बताता है। धारा या क्षेत्र उलटने पर बल भी उलट जाता है। विद्युत मोटर में धारावाही आयताकार कुंडली चुंबकीय क्षेत्र में होती है। उसकी दो भुजाओं पर विपरीत दिशा में बल लगता है, इसलिए कुंडली घूमती है। विभक्त वलय हर आधे घूर्णन के बाद कुंडली में धारा उलट देता है, जिससे वह लगातार घूमती रहती है। इस प्रकार विद्युत ऊर्जा यांत्रिक ऊर्जा में बदलती है।",
+      "model_answer_source": {
+        "book_id": "ncert-science-10",
+        "section": "12.3"
+      },
+      "prompt": "समझाइए कि चुंबकीय क्षेत्र में रखे धारावाही चालक पर बल कैसे लगता है और यह प्रभाव विद्युत मोटर को कैसे घुमाता है। बल की दिशा बताने वाला नियम और विभक्त वलय की भूमिका भी बताइए।",
+      "prompt_id": "spk-force-motor-002",
+      "thresholds": {
+        "max_duration_s": 45,
+        "min_key_ideas": 3,
+        "pass_ratio": 0.6,
+        "strong_ratio": 0.85
+      },
+      "version": 1
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "class_level": 10,
+      "concept_ids": [
+        "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor"
+      ],
+      "key_ideas": [
+        {
+          "idea_id": "spk-force-motor-002-idea-01",
+          "text": "Magnetic field mein current-carrying conductor par force lagta hai; current ya field ulta karne par force ki direction ulti ho jaati hai."
+        },
+        {
+          "idea_id": "spk-force-motor-002-idea-02",
+          "text": "Fleming ke left-hand rule se direction: forefinger field, middle finger current, thumb force; teeno perpendicular."
+        },
+        {
+          "idea_id": "spk-force-motor-002-idea-03",
+          "text": "Electric motor electrical energy ko mechanical energy mein badalta hai."
+        },
+        {
+          "idea_id": "spk-force-motor-002-idea-04",
+          "text": "Split ring ya commutator har aadhe rotation mein coil ki current ulti karta hai, isliye coil ghumti rehti hai."
+        }
+      ],
+      "language": "hi-Latn",
+      "model_answer": "Jab current-carrying conductor ko magnetic field mein rakhte hain, to us par force lagta hai. Direction Fleming ke left-hand rule se milti hai: forefinger, middle finger aur thumb ko perpendicular rakho; forefinger magnetic field ki taraf, middle finger current ki taraf, aur thumb force ki direction batata hai. Current ya field ulta karne par force bhi ulta ho jata hai. Electric motor mein current-carrying rectangular coil magnetic field mein hoti hai. Uski do arms par opposite direction mein force lagta hai, isliye coil ghumti hai. Split ring har aadhe rotation ke baad coil ki current ulti kar deta hai, isliye coil lagatar ghumti rehti hai. Is tarah electrical energy mechanical energy mein badal jaati hai.",
+      "model_answer_source": {
+        "book_id": "ncert-science-10",
+        "section": "12.3"
+      },
+      "prompt": "Samjhao ki magnetic field mein rakhe current-carrying conductor par force kaise lagta hai, aur ye effect electric motor ko kaise ghumata hai. Force ki direction batane wala rule aur split ring ka role bhi batao.",
+      "prompt_id": "spk-force-motor-002",
+      "thresholds": {
+        "max_duration_s": 45,
+        "min_key_ideas": 3,
+        "pass_ratio": 0.6,
+        "strong_ratio": 0.85
+      },
+      "version": 1
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "class_level": 10,
+      "concept_ids": [
+        "class-10-magnetic-effects-of-electric-current-electromagnetic-induction"
+      ],
+      "key_ideas": [
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-01",
+          "text": "Moving a magnet in or out of a coil changes the magnetic field lines linked with the coil, inducing a current or potential difference."
+        },
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-02",
+          "text": "The galvanometer shows deflection; reversing the magnet's motion reverses the deflection direction."
+        },
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-03",
+          "text": "No induced current is produced when the magnet and coil have no relative motion."
+        },
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-04",
+          "text": "The deflection can be made larger by moving the magnet faster, using a stronger magnet, or increasing the number of turns in the coil."
+        }
+      ],
+      "language": "en",
+      "model_answer": "When a magnet is pushed into or pulled out of a coil connected to a galvanometer, the galvanometer needle deflects. This happens because the magnetic field lines linked with the coil are changing, and this change induces a potential difference and hence a current in the coil. If the magnet is moved in the opposite direction, the deflection is in the opposite direction. If the magnet and coil are not moving relative to each other, there is no induced current. The deflection can be made larger by moving the magnet faster, using a stronger magnet, or increasing the number of turns in the coil.",
+      "model_answer_source": {
+        "book_id": "ncert-science-10",
+        "section": "12.5"
+      },
+      "prompt": "Describe electromagnetic induction using the example of a magnet and a coil connected to a galvanometer. Say what causes the induced current and two ways to make the deflection larger.",
+      "prompt_id": "spk-electromagnetic-induction-003",
+      "thresholds": {
+        "max_duration_s": 45,
+        "min_key_ideas": 3,
+        "pass_ratio": 0.6,
+        "strong_ratio": 0.85
+      },
+      "version": 1
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "class_level": 10,
+      "concept_ids": [
+        "class-10-magnetic-effects-of-electric-current-electromagnetic-induction"
+      ],
+      "key_ideas": [
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-01",
+          "text": "चुंबक को कुंडली के अंदर या बाहर ले जाने से कुंडली से जुड़ी चुंबकीय क्षेत्र रेखाएँ बदलती हैं और धारा प्रेरित होती है।"
+        },
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-02",
+          "text": "गैल्वेनोमीटर विक्षेप दिखाता है; चुंबक की गति उलटने पर विक्षेप की दिशा उलट जाती है।"
+        },
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-03",
+          "text": "जब चुंबक और कुंडली में सापेक्ष गति नहीं होती, तो कोई प्रेरित धारा नहीं होती।"
+        },
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-04",
+          "text": "विक्षेप बढ़ाने के लिए गति तेज करें, प्रबल चुंबक लें, या कुंडली में फेरों की संख्या बढ़ाएँ।"
+        }
+      ],
+      "language": "hi",
+      "model_answer": "जब चुंबक को गैल्वेनोमीटर से जुड़ी कुंडली के अंदर धकेलते या बाहर खींचते हैं, तो गैल्वेनोमीटर की सुई विक्षेपित होती है। ऐसा इसलिए होता है कि कुंडली से जुड़ी चुंबकीय क्षेत्र रेखाएँ बदलती हैं; यह परिवर्तन कुंडली में विभवांतर और इसलिए प्रेरित धारा उत्पन्न करता है। चुंबक को उलटी दिशा में हिलाने पर विक्षेप भी उलटी दिशा में होता है। यदि चुंबक और कुंडली में सापेक्ष गति नहीं है, तो प्रेरित धारा नहीं होती। विक्षेप बड़ा करने के लिए चुंबक को तेज हिलाएँ, प्रबल चुंबक लें, या कुंडली में फेरों की संख्या बढ़ाएँ।",
+      "model_answer_source": {
+        "book_id": "ncert-science-10",
+        "section": "12.5"
+      },
+      "prompt": "चुंबक और गैल्वेनोमीटर से जुड़ी कुंडली के उदाहरण से विद्युत चुंबकीय प्रेरण समझाइए। प्रेरित धारा किस कारण होती है और विक्षेप बड़ा करने के दो तरीके बताइए।",
+      "prompt_id": "spk-electromagnetic-induction-003",
+      "thresholds": {
+        "max_duration_s": 45,
+        "min_key_ideas": 3,
+        "pass_ratio": 0.6,
+        "strong_ratio": 0.85
+      },
+      "version": 1
+    },
+    {
+      "chapter_id": "class-10-magnetic-effects-of-electric-current",
+      "class_level": 10,
+      "concept_ids": [
+        "class-10-magnetic-effects-of-electric-current-electromagnetic-induction"
+      ],
+      "key_ideas": [
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-01",
+          "text": "Magnet ko coil ke andar ya bahar le jaane se coil se judi magnetic field lines badalti hain aur current induce hoti hai."
+        },
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-02",
+          "text": "Galvanometer deflection dikhata hai; magnet ki motion ulti karne par deflection ki direction bhi ulti hoti hai."
+        },
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-03",
+          "text": "Jab magnet aur coil ke beech relative motion nahi hota, to induced current nahi hoti."
+        },
+        {
+          "idea_id": "spk-electromagnetic-induction-003-idea-04",
+          "text": "Deflection badhane ke liye motion tez karo, strong magnet lo, ya coil mein turns badhao."
+        }
+      ],
+      "language": "hi-Latn",
+      "model_answer": "Jab magnet ko galvanometer se judi coil ke andar dhakelte ya bahar kheenchte hain, to galvanometer ki needle deflect hoti hai. Ye isliye hota hai ki coil se judi magnetic field lines badalti hain; ye change coil mein potential difference aur isliye induced current paida karta hai. Magnet ko ulti direction mein hilane par deflection bhi ulti direction mein hota hai. Agar magnet aur coil ke beech relative motion nahi hai, to induced current nahi hoti. Deflection bada karne ke liye magnet ko tez hilaao, strong magnet lo, ya coil mein turns ki sankhya badhao.",
+      "model_answer_source": {
+        "book_id": "ncert-science-10",
+        "section": "12.5"
+      },
+      "prompt": "Magnet aur galvanometer se judi coil ke example se electromagnetic induction samjhao. Induced current kis karan hoti hai aur deflection bada karne ke do tarike batao.",
+      "prompt_id": "spk-electromagnetic-induction-003",
+      "thresholds": {
+        "max_duration_s": 45,
+        "min_key_ideas": 3,
+        "pass_ratio": 0.6,
+        "strong_ratio": 0.85
+      },
+      "version": 1
+    }
+  ],
+  "schema_version": 1
+}
