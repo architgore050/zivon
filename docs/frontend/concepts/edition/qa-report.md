@@ -130,7 +130,7 @@ physical device.
 
 ## 6. CI and deployment
 
-- No Docker or GitHub Actions run was available locally. The current
+- No Docker run was available locally; the PR triggers GitHub Actions. The current
   `frontend-image` job and `Dockerfile.frontend` / `docker/nginx.conf` still describe the
   removed Field Notes shell (old COPY paths and smoke strings such as `/method/`,
   `/class-9-physics/`, `assets/product.css`, `assets/zivon.css`). That job is expected to
@@ -139,6 +139,27 @@ physical device.
   `frontend`; the new key-free suite is not run by CI until that wiring lands (workflow
   edits were outside this concept's remit).
 - The key-free `testing/frontend` suite needs no Docker, network, browser or Playwright.
+- **Additional CI failures observed on the PR run, from the base reset commit
+  `a29c941` (not concept code):**
+  - `Lint + type check`: after this concept's own ruff errors were fixed (`ruff check .`
+    and `ruff format --check .` pass locally, and the Edition CI run confirms the ruff
+    steps pass with "All checks passed!" / "710 files already formatted"), the job fails
+    at `scripts/check_skills.py --strict --bundle skills/zivon-landing-page-skills`
+    because the reset removed that bundle directory.
+  - `Evals deterministic smoke`: fails with
+    `factory.errors.ConfigError: no design doctrine examples match
+    'docs/frontend/design-doctrine-lesson*.html'`; the reset removed those example HTML
+    files while the evals checker still references them.
+  - `Dashboard image`: fails with
+    `Error loading ASGI app. Could not import module "dashboard.app"` because the reset
+    deleted `dashboard/app.py` and the dashboard templates.
+  - `Frontend image build + smoke`: fails on the stale `Dockerfile.frontend` COPY paths
+    listed above (expected for this concept).
+  These are base-branch/reset gaps outside the concept's remit; no factory, CI,
+  dashboard or pipeline files were changed and no removed dashboard/skill/doctrine files
+  were restored here. The new concept code passes `ruff check`, `ruff format --check`
+  and `mypy --ignore-missing-imports` (checked with mypy 2.4.1). A base/CI follow-up is
+  needed before those non-frontend jobs can go green.
 - Production must be same-origin with `/v1` and `/voice` proxied for cookies/CSRF and the
   voice WebSocket. Edition uses `/assets/fonts/archivo-latin.woff2` and
   `/assets/fonts/noto-sans-devanagari.woff2`.
