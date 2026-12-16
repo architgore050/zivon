@@ -1,0 +1,178 @@
+{
+  "concept": "margin",
+  "generatedBy": "scripts/frontend-qa-margin.mjs",
+  "checks": {
+    "domParity": {
+      "pages": 30,
+      "blocks": 1311,
+      "byType": {
+        "text": 327,
+        "diagram": 81,
+        "check": 528,
+        "worked_example": 258,
+        "reveal": 87,
+        "simulation": 30
+      },
+      "byLocale": {
+        "en": 437,
+        "hi": 437,
+        "hi-Latn": 437
+      },
+      "audioButtons": 566,
+      "mismatches": []
+    }
+  },
+  "budgets": {
+    "cssGzipBytes": 14249,
+    "jsGzipBytes": 82553,
+    "jsFiles": 9,
+    "htmlGzipBytes": 1030,
+    "fontsBytes": 403452,
+    "softBudgetCss": "<= 50 KB gzip",
+    "softBudgetJs": "<= 150 KB gzip",
+    "budgetPass": true
+  },
+  "a11y": {
+    "mobile": {
+      "routes": 17,
+      "overflow": [],
+      "missingNames": [],
+      "smallTargets": [],
+      "perRoute": {
+        "#/": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/catalogue": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/lesson/class-9-physics/how-forces-affect-motion": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/lesson/class-10-physics/electricity?lang=hi": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/practice": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/speaking": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/login": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/signup": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/dashboard": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/progress": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/settings": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/personalized": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/tests": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/swot": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/admin": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/about": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        },
+        "#/privacy": {
+          "overflow": 0,
+          "missing": 0,
+          "small": 0
+        }
+      }
+    }
+  },
+  "interactions": {
+    "lessonCheck": {
+      "solved": true,
+      "feedback": "✓ Correct.",
+      "explanationVisible": true,
+      "stored": true,
+      "progressText": "1/18"
+    },
+    "simulation": {
+      "before": "Live readout: Fnet = 0 N · v = 2 m/s · x(5 s) = 10 m",
+      "after": "Live readout: Fnet = 0 N · v = 4 m/s · x(5 s) = 20 m",
+      "changed": true
+    },
+    "diagram": {
+      "hasFigure": true,
+      "svgNamespace": "http://www.w3.org/2000/svg",
+      "childGeometry": 22,
+      "caption": "Two forces acting on the same block. Top: both forces point to the right, so the net force is their sum, 16 N to the right. Bottom: the forces oppose each other, so the net force is the difference, 4 N, along the larger force (to the right). Every arrow length is drawn to scale at 14 pixels per newton: 10 N, 6 N, 4 N and 16 N."
+    },
+    "catalogueSearch": {
+      "visibleForElectricity": 1,
+      "emptyVisible": true,
+      "restoredCards": 10
+    },
+    "practice": {
+      "hadRadio": true,
+      "hadNumeric": false,
+      "exists": true,
+      "correct": true,
+      "hasExplanation": true,
+      "nextLabel": "अगला प्रश्न",
+      "storedHistory": false,
+      "summary": {
+        "heading": "सेट पूरा हुआ",
+        "reviewCount": 5,
+        "storedHistory": true,
+        "historyCount": 1
+      }
+    },
+    "speaking": {
+      "ideaCount": 4,
+      "checkedText": "4 में से 1 चुने",
+      "hasModelAnswer": true,
+      "hasRecordButton": true,
+      "hasAudioPlayback": false
+    }
+  },
+  "consoleErrors": []
+}

@@ -2,11 +2,9 @@
 
 Exposes `create_app` for the FastAPI modular monolith (`zivon-backend`).
 
-`create_app` is resolved lazily (PEP 562): the application factory imports the
-`web` shell, and the shell's auth pages import backend modules, so an eager
-`from .app import create_app` here would make `import web` fail with a circular
-import depending on which side was imported first. `from backend import
-create_app` and `backend.create_app` both still work.
+`create_app` is resolved lazily (PEP 562) so importing the package does not
+eagerly import the application factory. `from backend import create_app` and
+`backend.create_app` both still work.
 """
 
 from __future__ import annotations

@@ -1,10 +1,10 @@
-"""Explain-back API and app pages (F6, REQUIREMENTS §9.5/§10.9/§10.10).
+"""Explain-back API (F6, REQUIREMENTS §9.5).
 
 Hermetic: SQLite in memory, the tracked assessment packs through the real
 importer, a fake speaking pipeline at the vendor seam (no network, no key).
 Covers prompt withholding, the consent and quota gates, the transient upload
 bounds, rubric mapping, text-only persistence, self-check, owner-scoped
-delete, and the three server-rendered pages.
+delete, and the self-check/delete paths.
 """
 
 from __future__ import annotations
@@ -209,13 +209,6 @@ class SpeakingBase(unittest.TestCase):
             content=wav_bytes() if audio is None else audio,
             headers=merged,
         )
-
-    def page(self, path: str, client: TestClient | None = None) -> str:
-        response = (client or self.client).get(path)
-        self.assertEqual(response.status_code, 200, response.text)
-        self.assertIn("text/html", response.headers["content-type"])
-        return response.text
-
 
 class SpeakingPromptApiTests(SpeakingBase):
     def test_prompts_require_a_signed_in_student(self) -> None:
@@ -519,120 +512,4 @@ class SpeakingProxyTests(unittest.TestCase):
         self.assertNotIn("proxy_set_header Cookie", block)
 
 
-class SpeakingPageTests(SpeakingBase):
-    def test_hub_lists_chapter_prompts(self) -> None:
-        html = self.page("/app/speaking")
-        self.assertIn("Say it in your own words.", html)
-        self.assertIn("distance and displacement", html)
-        self.assertIn("4 key ideas", html)
-        self.assertIn(f'href="/app/speaking/{PROMPT_ID}?language=en"', html)
-        self.assertIn("How explain-back works", html)
-        self.assertIn("the audio is discarded", html)
-
-    def test_hub_is_an_honest_empty_state_without_prompts(self) -> None:
-        self.db.execute("DELETE FROM speaking_prompt")
-        html = self.page("/app/speaking")
-        self.assertIn("No explain-back prompt is loaded for your class yet.", html)
-        self.assertIn("Open the catalogue", html)
-        self.assertNotIn("Start explaining", html)
-
-    def test_recorder_withholds_key_ideas_before_an_attempt(self) -> None:
-        html = self.page(f"/app/speaking/{PROMPT_ID}")
-        self.assertIn("distance and displacement", html)
-        self.assertIn("up to 45 seconds", html)
-        self.assertIn("Voice tutor: before we start", html)
-        self.assertIn("data-speaking-mic", html)
-        self.assertIn("data-speaking-consent", html)
-        self.assertIn("disabled", html)
-        self.assertIn("00:45", html)
-        # The expected answer is not in the pre-attempt HTML.
-        self.assertNotIn("Distance is the total length of the path travelled.", html)
-        self.assertNotIn("Distance counts every metre you actually travel", html)
-
-    def test_recorder_shows_the_saved_result_after_an_attempt(self) -> None:
-        self.assertEqual(self.post_attempt().status_code, 200)
-        html = self.page(f"/app/speaking/{PROMPT_ID}")
-        self.assertIn("Feedback on your explanation", html)
-        self.assertIn("AI feedback", html)
-        self.assertIn("Clear explanation", html)
-        self.assertIn("3 of 4 key ideas covered", html)
-        self.assertIn("Covered", html)
-        self.assertIn("Missing", html)
-        self.assertIn("Distance counts every metre you actually travel", html)
-        self.assertIn("data-speaking-delete", html)
-        self.assertIn("How did that feel?", html)
-
-    def test_recorder_shows_the_unavailable_recording_state(self) -> None:
-        self.app.state.speaking = FakePipeline(available=False)
-        html = self.page(f"/app/speaking/{PROMPT_ID}")
-        self.assertIn("Recording is not available on this deployment.", html)
-        self.assertIn('data-speech-available="false"', html)
-
-    def test_recorder_unknown_prompt_is_404_and_honest(self) -> None:
-        response = self.client.get("/app/speaking/spk-missing")
-        self.assertEqual(response.status_code, 404)
-        self.assertIn("That prompt is not available.", response.text)
-        self.assertIn("Nothing was recorded.", response.text)
-
-    def test_recorder_hides_an_unserved_prompt(self) -> None:
-        self.db.execute(
-            "UPDATE speaking_prompt SET status = 'retired' WHERE prompt_id = ?",
-            (PROMPT_ID,),
-        )
-        response = self.client.get(f"/app/speaking/{PROMPT_ID}")
-        self.assertEqual(response.status_code, 404)
-        self.assertIn("That prompt is not available.", response.text)
-        self.assertNotIn("data-speaking-mic", response.text)
-
-    def test_history_keeps_the_transcript_but_drops_a_retired_answer(self) -> None:
-        self.assertEqual(self.post_attempt().status_code, 200)
-        self.db.execute(
-            "UPDATE speaking_prompt SET status = 'retired' WHERE prompt_id = ?",
-            (PROMPT_ID,),
-        )
-        html = self.page("/app/speaking/history")
-        self.assertIn("Prompt no longer served", html)
-        self.assertIn("Distance is the whole path", html)
-        self.assertNotIn("Distance counts every metre you actually travel", html)
-
-    def test_history_lists_then_deletes(self) -> None:
-        created = self.post_attempt().json()
-        attempt_id = created["attempt"]["attempt_id"]
-        html = self.page("/app/speaking/history")
-        self.assertIn("Every explanation you kept.", html)
-        self.assertIn("Distance is the whole path", html)
-        self.assertIn("Clear explanation", html)
-        self.assertIn(f'data-attempt-id="{attempt_id}"', html)
-        self.assertIn("data-speaking-delete", html)
-
-        self.client.delete(
-            f"/v1/speaking/attempts/{attempt_id}",
-            headers={"X-CSRF-Token": self.csrf},
-        )
-        empty = self.page("/app/speaking/history")
-        self.assertIn("No explain-back attempt saved.", empty)
-
-    def test_recorder_is_a11y_shaped_and_360_safe(self) -> None:
-        html = self.page(f"/app/speaking/{PROMPT_ID}")
-        self.assertIn('role="status"', html)
-        self.assertIn('aria-live="polite"', html)
-        self.assertIn('aria-pressed="false"', html)
-        self.assertIn('aria-hidden="true"', html)
-        self.assertIn("data-speaking-wave", html)
-        self.assertIn("aria-labelledby", html)
-        self.assertNotIn("style=", html)
-        css = (REPO_ROOT / "frontend" / "assets" / "app-speaking.css").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("@media (max-width: 480px)", css)
-        self.assertIn("prefers-reduced-motion", css)
-        self.assertIn("min-height: 44px", css)
-
-    def test_guest_is_redirected_to_login(self) -> None:
-        guest = TestClient(self.app, base_url="https://testserver")
-        response = guest.get("/app/speaking", follow_redirects=False)
-        self.assertEqual(response.status_code, 303)
-        self.assertIn("/login?next=/app/speaking", response.headers["location"])
-
-
-__all__ = ["FakePipeline", "SpeakingAttemptApiTests", "SpeakingPageTests", "wav_bytes"]
+__all__ = ["FakePipeline", "SpeakingAttemptApiTests", "wav_bytes"]
