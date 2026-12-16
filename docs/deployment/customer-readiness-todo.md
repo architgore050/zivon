@@ -21,8 +21,8 @@ This is the lock-in list for ready-to-prototype with customers + basic deploymen
 
 | # | Left work | Owner | Blocker / verification | Ready when |
 |---|---|---|---|---|
-| M1 | Magnetic Effects lesson regen + assessment bank | founder-local | OpenCode Go route 429 (`GoUsageLimitError`); run `bash scripts/magnetic_founder_local.sh` | regen + bank merged, `python scripts/verify_magnetic_manifest.py` passes, importer dry-run has Magnetic |
-| M2 | Class 10 exam/series pack | founder-local/QA | Magnetic bank above; pack is not customer-facing unless publishable | `python -m factory.exam --class 10 --require-publishable` green or explicitly blocked |
+| M1 | Magnetic Effects lesson regen + assessment bank | in review (PR #150) | OpenCode Go route works; branch has `verify_magnetic_manifest.py` exit 0 and importer dry-run with Magnetic (60 rows) | PR #150 merged |
+| M2 | Class 10 exam/series pack | founder-local/QA | 2026-12-16 exam run: 7 papers / 51 items / 6 series / 153 rows, publish blocked by volume (18 blockers); Magnetic still has no `.items.json` series input | `python -m factory.exam --class 10 --require-publishable` green or explicitly blocked |
 | P1 | PL5 live judge + real teach-check-adapt session | founder-local | OpenCode Go route 429 and/or `ZIVON_PERSONALIZED_*` missing | one real session recorded with timings/defects |
 | D1 | Domain/DNS/host + SSH | founder | access/values missing | `curl -I https://<public>/app` + `ssh <host> true` |
 | D2 | Postgres prod credentials + migration | founder/deploy | values missing/unsafe | `docker compose --env-file .env.prod config` green + `alembic upgrade-from-empty` green |
