@@ -136,6 +136,27 @@ and the only continuous animation (UCM) is user-controllable and respects reduce
   browser. It was added for this concept. The CI tests job's path-guarded loop does not
   yet include `frontend`; wiring that step is listed in the concept README's pipeline
   changes (workflow edits were outside this concept's remit).
+- **Additional CI failures observed on the PR run, from the base reset commit
+  `a29c941` (not concept code):**
+  - `Lint + type check`: after this concept's own ruff errors were fixed (`ruff check .`
+    and `ruff format --check .` pass locally, and the Edition CI run confirms the ruff
+    steps pass), the job fails at
+    `scripts/check_skills.py --strict --bundle skills/zivon-landing-page-skills` because
+    the reset removed that bundle directory.
+  - `Evals deterministic smoke`: fails with
+    `factory.errors.ConfigError: no design doctrine examples match
+    'docs/frontend/design-doctrine-lesson*.html'`; the reset removed those example HTML
+    files while the evals checker still references them.
+  - `Dashboard image`: fails with
+    `Error loading ASGI app. Could not import module "dashboard.app"` because the reset
+    deleted `dashboard/app.py` and the dashboard templates.
+  - `Frontend image build + smoke`: fails on the stale `Dockerfile.frontend` COPY paths
+    listed above (expected for this concept).
+  These are base-branch/reset gaps outside the concept's remit; no factory, CI,
+  dashboard or pipeline files were changed and no removed dashboard/skill/doctrine files
+  were restored here. The new concept code passes `ruff check`, `ruff format --check`
+  and `mypy --ignore-missing-imports` (checked with mypy 2.4.1). A base/CI follow-up is
+  needed before those non-frontend jobs can go green.
 - Production must be served same-origin with `/v1` and `/voice` proxied so the app's
   cookies/CSRF and the voice WebSocket work; see the README.
 
