@@ -6,7 +6,7 @@ assembler actually delivered against the approved table, and it reports gaps in
 named units - series, chapter, paper - so the admin view and the next content
 batch can act on them.
 
-The prototype has banks for two chapters. That means several rules fire on real
+The prototype has banks for four chapters. That means several rules fire on real
 data today. That is the point: the gate is built and tested against a
 full-syllabus fixture (`evals/goldens/exam/volume/`) so it is proven to pass
 when the volume is real, and it names the real shortfall instead of hiding it

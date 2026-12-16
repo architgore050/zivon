@@ -47,7 +47,7 @@ them; the assessment and exam pipelines key on the ids):
 | 1 | `class-10-light-reflection-and-refraction` | Light – Reflection and Refraction | 7 | **generated** (founder-local, 2026-11-19) `[ASSUMPTION]` | seed bank tracked (15 items + 3 speaking prompts, EN/HI/Hinglish) `[STRONG]` | pending | pending |
 | 2 | `class-10-the-human-eye-and-the-colourful-world` | The Human Eye and the Colourful World | 5 | **generated** (founder-local, 2026-11-20) `[ASSUMPTION]` | seed bank tracked (18 items + 3 speaking prompts, EN/HI/Hinglish; live `--generator llm` run, 2026-11-21; seed-bank file reconstructed from the reviewed export pack on 2026-11-23 so E3 can consume it) `[STRONG]` | pending | pending |
 | 3 | `class-10-electricity` | Electricity | 5 | **generated** (founder-local, 2026-11-21) `[ASSUMPTION]` | seed bank tracked (18 items + 3 speaking prompts, EN/HI/Hinglish; live `--generator llm` run, 2026-11-21; seed-bank file reconstructed from the reviewed export pack on 2026-11-23 so E3 can consume it) `[STRONG]` | pending | pending |
-| 4 | `class-10-magnetic-effects-of-electric-current` | Magnetic Effects of Electric Current | 6 | **generated** (founder-local; 2026-12-16 regeneration: 6 sections / 41 blocks, all gates green) `[STRONG]` | seed bank tracked (60 question rows + 9 speaking prompts + 7 time priors, EN/HI/Hinglish; live `--generator llm` run, 2026-12-16; §5.4) `[STRONG]` | pending | pending |
+| 4 | `class-10-magnetic-effects-of-electric-current` | Magnetic Effects of Electric Current | 6 | **generated** (founder-local; 2026-12-16 regeneration: 6 sections / 41 blocks, all gates green) `[STRONG]` | seed bank tracked (60 question rows + 9 speaking prompts + 7 time-prior topics, EN/HI/Hinglish; live `--generator llm` run, 2026-12-16; §5.4) `[STRONG]` | pending | pending |
 
 State summary: **all four chapters generated.**
 
@@ -79,9 +79,11 @@ State summary: **all four chapters generated.**
   so the E3 series pipeline can consume the same P2 banks. Both chapters' lessons are
   registered in the syllabus (`lesson_topic_slug`) with tracked `section → curated concept`
   maps, so their block tagging is complete (43/43 and 45/45 blocks). **Magnetic Effects
-  joined on 2026-12-16** (60 question rows + 9 speaking prompts + 7 time priors, live
-  `--generator llm` run, mirrored into `sources/assessment/packs/` and importer-verified;
-  no `.items.json` series input yet). Its unblock path was
+  joined on 2026-12-16** (60 question rows + 9 speaking prompts + 7 time-prior topics, live
+  `--generator llm` run, mirrored into `sources/assessment/packs/` and importer-verified);
+  its seed bank (`sources/syllabus/chapters/class-10-magnetic-effects-of-electric-current.items.json`,
+  20 base items reconstructed from the reviewed A6 export pack) now exists, so E3 consumes
+  it like the other three. Its unblock path was
   registered rather than open: its lesson IS registered (`lesson_topic_slug`, tracked
   concept map) and was regenerated twice on 2026-11-21 with every gate green, but the
   cached NCERT Class X textbook is the rationalised edition — chapter 12 is 13 pages
@@ -103,11 +105,18 @@ State summary: **all four chapters generated.**
   (committed) performs fetch → ingest → regen → offline manifest verification → bank →
   pack mirror → importer dry-run in one command on the founder's machine.
 - **Series:** the Class 10 pack rebuilt on 2026-12-16 is still `publish: blocked` by the
-  volume/coverage gate (18 blockers) — correct behaviour, not a defect. It has 7 papers,
-  51 base items, 6 series and 153 question rows. Magnetic Effects now has a tracked
-  assessment pack, but E3 reads the per-chapter `.items.json` seed banks and Magnetic's
-  does not exist yet, so the series does not draw on it until that file is authored
-  (§5.4).
+  volume/coverage gate (15 blockers) — correct behaviour, not a defect. It has 7 papers,
+  71 base items, 6 series and 213 question rows, and all four chapters now contribute
+  (Magnetic Effects' seed bank is tracked, §5.4). The blockers are the five active series'
+  approved minimums plus per-paper chapter coverage, not a missing chapter bank; the pack
+  publishes only when the volume is real (§5.5).
+- Magnetic Effects' section→concept map is complete (A2 passes) but carries one
+  tagging debt: the rationalised NCERT edition removed the electric generator and
+  electromagnetic induction as titled sections, so the supplement blocks that teach
+  them are appended to the nearest existing sections (sec-03 Right-Hand Thumb Rule →
+  `electric-generator`, sec-04 Circular Loop and Solenoid → `electromagnetic-induction`).
+  A follow-up lesson re-render should give those topics honest sections and re-map the
+  concept map; the map's `notes` records the same rationale.
 - Light's block-level concept tagging is recorded as `pending_lesson` debt in the W3 P2
   assessment run; the published Light page exists, but a complete section→concept map is
   not expressible today because its sec-08 folds NCERT 9.3.6/9.3.7/9.3.8 (lens formula,
@@ -214,14 +223,15 @@ for **each** of the four chapters. Light's seed bank exists; the Human Eye and
 Electricity banks were generated live on 2026-11-21, are tracked under
 `sources/assessment/packs/`, and now also have authored seed-bank files under
 `sources/syllabus/chapters/` reconstructed from those reviewed export packs. Magnetic
-Effects' unblock is registered (2026-11-22): the
-CC BY 3.0 Siyavula Grade 11/12 physical-sciences books now carry the motor /
+Effects completed the same path on 2026-12-16: the
+CC BY 3.0 Siyavula Grade 11/12 physical-sciences books carry the motor /
 electromagnetic-induction / generator topics the rationalised NCERT textbook removed
 (`sources/catalog.json` + `scripts/fetch_siyavula.py`), and the founder-local run of
-`scripts/magnetic_founder_local.sh` regenerates the lesson over the new sources, then
-runs the bank the same way the Human Eye and Electricity packs were produced (the A2
-orphan rule passes offline first via `scripts/verify_magnetic_manifest.py`).
-Contract: [`assessment.md`](assessment.md).
+`scripts/magnetic_founder_local.sh` regenerated the lesson over the new sources, then
+ran the bank the same way the Human Eye and Electricity packs were produced (the A2
+orphan rule passes offline first via `scripts/verify_magnetic_manifest.py`). Its
+export pack and `.items.json` seed bank are now tracked. Contract:
+[`assessment.md`](assessment.md).
 
 ### 5.5 Series gate — the Class 10 pack publishes only when coverage is real
 
@@ -269,10 +279,10 @@ catalogue with `missing_locales: []`.
 
 | Gate → | Lesson (00–10) | Translation (10a–10d) | Narration (12) | Assessment bank | Series pack contribution | Published in snapshot |
 |---|---|---|---|---|---|---|
-| Light – Reflection and Refraction | generated (founder-local) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ blocked (§5.3: tranche spent, single-locale v1) | ✅ seed bank | ✅ contributes (pack still blocked only by Magnetic) | ✅ |
-| The Human Eye and the Colourful World | generated (founder-local, 2026-11-20) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack still blocked only by Magnetic) | ✅ |
-| Electricity | generated (founder-local, 2026-11-21) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack still blocked only by Magnetic) | ✅ |
-| Magnetic Effects of Electric Current | generated (founder-local, 2026-12-16 regeneration) `[STRONG]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (60 question rows + 9 speaking + 7 priors, live llm run 2026-12-16) | ⬜ (no `.items.json` series input yet; pack blocked by volume) | ✅ |
+| Light – Reflection and Refraction | generated (founder-local) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ blocked (§5.3: tranche spent, single-locale v1) | ✅ seed bank | ✅ contributes (pack blocked by volume) | ✅ |
+| The Human Eye and the Colourful World | generated (founder-local, 2026-11-20) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack blocked by volume) | ✅ |
+| Electricity | generated (founder-local, 2026-11-21) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack blocked by volume) | ✅ |
+| Magnetic Effects of Electric Current | generated (founder-local, 2026-12-16 regeneration) `[STRONG]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (60 question rows + 9 speaking + 7 time-prior topics, live llm run 2026-12-16) | ✅ contributes (pack blocked by volume) | ✅ |
 
 ## 8. Records
 
