@@ -101,6 +101,169 @@
 
   var lastCheckState = null;
 
+  /* Session-only tally for the end-of-lesson check summary ("How sure?"
+     concept). Nothing here is stored, synced or emitted; a reload starts a
+     fresh session. Keyed by block id so a retry does not double-count a
+     check, and confidence is recorded once per check (the first rated
+     attempt). */
+  var checkSessionStats = {
+    tried: {},
+    firstTryRight: {},
+    confidence: {}
+  };
+
+  function checkConfidenceSentence(correct, level) {
+    if (correct) {
+      if (level === 2) return shellString("ui.check.sure_2_right", "Right, and you were sure.");
+      if (level === 1) return shellString("ui.check.sure_1_right", "Right, and close to what you thought.");
+      return shellString("ui.check.sure_0_right", "You weren't sure, and you were right \u2014 hold onto that.");
+    }
+    if (level === 2) {
+      return shellString("ui.check.sure_2_wrong", "You were sure, so read the explanation carefully.");
+    }
+    if (level === 1) {
+      return shellString("ui.check.sure_1_wrong", "Not yet \u2014 the explanation below is worth a look.");
+    }
+    return shellString("ui.check.sure_0_wrong", "Not yet \u2014 a guess is a fine place to start.");
+  }
+
+  /* One-tap confidence row. Progressive disclosure: hidden until the student
+     has committed to an answer (picked an option or typed a number), so the
+     un-answered card looks exactly as it did before. Optional by design: a
+     student who ignores it still gets the normal check; Check never blocks
+     on it. Buttons follow the language-bar radiogroup pattern (doctrine
+     §10.5): roving tabindex, arrow keys move and select, Space/Enter select. */
+  function checkBuildSureRow(fieldset, blockId) {
+    if (fieldset.querySelector(".zn-sure")) return null;
+    var wrap = document.createElement("div");
+    wrap.className = "zn-sure";
+    wrap.hidden = true;
+    /* Shell-injected chrome inside the ruled paper: LessonKit must neither
+       draw rules behind it nor baseline-normalise its text (the same
+       contract as the per-block "Ask about this" chip). */
+    wrap.setAttribute("data-ruled-skip", "true");
+    var qId = "zn-sure-q-" + String(blockId).replace(/[^A-Za-z0-9_-]/g, "-");
+    /* A span, not a <p>: on a content-only fixture with no paragraph before
+       the check, a new <p> would become LessonKit's reference line and shift
+       the card's legend; the authored empty feedback <p> has no text. */
+    var prompt = document.createElement("span");
+    prompt.className = "zn-sure-q";
+    prompt.id = qId;
+    prompt.textContent = shellString("ui.check.sure_prompt", "How sure are you?");
+    wrap.appendChild(prompt);
+    var row = document.createElement("div");
+    row.className = "zn-sure-row";
+    row.setAttribute("role", "radiogroup");
+    row.setAttribute("aria-labelledby", qId);
+    var labels = ["Not sure", "Think so", "Sure"];
+    var keys = ["ui.check.sure_0", "ui.check.sure_1", "ui.check.sure_2"];
+    var buttons = [];
+    var state = { wrap: wrap, value: -1 };
+
+    function select(idx) {
+      state.value = idx;
+      buttons.forEach(function (b, i) {
+        b.setAttribute("aria-checked", i === idx ? "true" : "false");
+        b.setAttribute("tabindex", i === idx ? "0" : "-1");
+      });
+    }
+    function reset() {
+      if (state.value === -1) return;
+      state.value = -1;
+      buttons.forEach(function (b, i) {
+        b.setAttribute("aria-checked", "false");
+        b.setAttribute("tabindex", i === 0 ? "0" : "-1");
+      });
+    }
+    state.reset = reset;
+
+    labels.forEach(function (label, idx) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "zn-sure-opt";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", "false");
+      b.setAttribute("tabindex", idx === 0 ? "0" : "-1");
+      b.setAttribute("data-sure", String(idx));
+      b.textContent = shellString(keys[idx], label);
+      b.addEventListener("click", function () { select(idx); });
+      b.addEventListener("keydown", function (ev) {
+        var next = -1;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") next = (idx + 1) % buttons.length;
+        else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") next = (idx - 1 + buttons.length) % buttons.length;
+        else if (ev.key === "Home") next = 0;
+        else if (ev.key === "End") next = buttons.length - 1;
+        if (next !== -1) {
+          ev.preventDefault();
+          select(next);
+          buttons[next].focus();
+        }
+      });
+      buttons.push(b);
+      row.appendChild(b);
+    });
+    wrap.appendChild(row);
+    var btn = fieldset.querySelector(".zn-check-btn");
+    if (btn && btn.parentNode === fieldset) fieldset.insertBefore(wrap, btn);
+    else fieldset.appendChild(wrap);
+    return state;
+  }
+
+  /* Update the end-of-lesson "this session" line when a check is answered. */
+  function updateCheckSessionSummary() {
+    var el = document.getElementById("zn-check-summary");
+    if (!el) return;
+    var tried = Object.keys(checkSessionStats.tried).length;
+    if (!tried) {
+      el.hidden = true;
+      el.textContent = "";
+      return;
+    }
+    var firstRight = 0;
+    Object.keys(checkSessionStats.firstTryRight).forEach(function (key) {
+      if (checkSessionStats.firstTryRight[key]) firstRight += 1;
+    });
+    var text = shellFormat(
+      "ui.check.session_base",
+      "Checks this session: {n}. Right on the first try: {r}.",
+      { n: tried, r: firstRight }
+    );
+    var confKeys = Object.keys(checkSessionStats.confidence);
+    if (confKeys.length) {
+      var confRight = 0;
+      var sure = 0;
+      var sureRight = 0;
+      confKeys.forEach(function (key) {
+        var rec = checkSessionStats.confidence[key];
+        if (rec.correct) confRight += 1;
+        if (rec.level === 2) {
+          sure += 1;
+          if (rec.correct) sureRight += 1;
+        }
+      });
+      text += " " + shellFormat(
+        "ui.check.session_confidence",
+        "Confidence tapped on {k}: {c} right.",
+        { k: confKeys.length, c: confRight }
+      );
+      if (sure > 0) {
+        text += " " + shellFormat(
+          "ui.check.session_sure",
+          "You were sure on {s}: {c} right.",
+          { s: sure, c: sureRight }
+        );
+        if (sure > sureRight) {
+          text += " " + shellString(
+            "ui.check.session_sure_miss",
+            "The misses are worth a slow re-read."
+          );
+        }
+      }
+    }
+    el.textContent = text;
+    el.hidden = false;
+  }
+
   function wireCheck(fieldset) {
     var format = fieldset.getAttribute("data-format");
     var button = fieldset.querySelector(".zn-check-btn");
@@ -108,6 +271,35 @@
     if (!button || !feedback) return;
     var attempts = 0;
     var blockId = fieldset.id || fieldset.getAttribute("data-block-id") || "check";
+    /* Prediction before reveal: the authored "Why?" explanation is not
+       readable until the student has committed to an answer once. The node
+       stays in the DOM (no content change); it is unhidden after the first
+       Check, and opened for the student after a second miss. */
+    var why = fieldset.querySelector(".zn-check-why");
+    if (why) {
+      why.hidden = true;
+      why.open = false;
+    }
+    var sure = checkBuildSureRow(fieldset, blockId);
+    function revealSure() { if (sure) sure.wrap.hidden = false; }
+    function resetSure() { if (sure) sure.reset(); }
+
+    if (format === "mcq") {
+      fieldset.addEventListener("change", function (ev) {
+        var target = ev.target;
+        if (!target || !target.matches || !target.matches('input[type="radio"]')) return;
+        revealSure();
+        resetSure();
+      });
+    } else {
+      fieldset.addEventListener("input", function (ev) {
+        var target = ev.target;
+        if (!target || !target.matches || !target.matches(".zn-numeric-input")) return;
+        if (String(target.value || "").trim()) revealSure();
+        else if (sure) sure.wrap.hidden = true;
+        resetSure();
+      });
+    }
 
     button.addEventListener("click", function () {
       var correct;
@@ -131,9 +323,35 @@
       fieldset.setAttribute("data-attempts", String(attempts));
       fieldset.setAttribute("data-check-state", correct ? "answered-correct" : "answered-wrong");
       lastCheckState = { block_id: blockId, format: String(format || "mcq"), correct: Boolean(correct), attempts: attempts };
+      var confidence = sure && typeof sure.value === "number" ? sure.value : -1;
+      var baseFeedback = correct ? "\u2713 Correct." : "\u2717 Not yet - try again.";
+      var extra = "";
+      if (confidence >= 0) {
+        extra = checkConfidenceSentence(Boolean(correct), confidence);
+      }
+      if (why) {
+        why.hidden = false;
+        if (!correct && attempts >= 2) {
+          why.open = true;
+          if (confidence < 0) {
+            extra += (extra ? " " : "") + shellString(
+              "ui.check.why_open_hint",
+              "The explanation is open below \u2014 read it, then try once more."
+            );
+          }
+        }
+      }
       // \u-escaped: charset-proof no matter how the embedding page loads this file
-      feedback.textContent = correct ? "\u2713 Correct." : "\u2717 Not yet - try again.";
+      feedback.textContent = baseFeedback + (extra ? " " + extra : "");
       feedback.className = correct ? "zn-check-feedback correct" : "zn-check-feedback wrong";
+      if (!checkSessionStats.tried[blockId]) {
+        checkSessionStats.tried[blockId] = true;
+        if (correct) checkSessionStats.firstTryRight[blockId] = true;
+      }
+      if (confidence >= 0 && !checkSessionStats.confidence[blockId]) {
+        checkSessionStats.confidence[blockId] = { level: confidence, correct: Boolean(correct) };
+      }
+      updateCheckSessionSummary();
       if (window.ZivonEvents && typeof window.ZivonEvents.recordCheck === "function") {
         window.ZivonEvents.recordCheck(blockId, String(format || "mcq"), Boolean(correct), attempts);
       }
@@ -6225,6 +6443,10 @@
     list.appendChild(shellNextRow("ui.shell.explain_back", "Explain it back", "EL-LES-01-106"));
     list.appendChild(shellEl("li", "zn-next-chapter", { id: "zn-next-chapter" }));
     box.appendChild(list);
+
+    /* Session-only evidence of what the checks just showed (no storage):
+       filled in by wireCheck when the student answers; hidden until then. */
+    box.appendChild(shellEl("p", "zn-next-checks", { id: "zn-check-summary", hidden: "" }));
 
     var note = shellEl("p", "zn-next-note");
     shellI18nText(
