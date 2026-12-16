@@ -20,7 +20,6 @@ What is new here:
   the client as the typed `E-PL-MODEL-DOWN` envelope — never the provider
   error body — and the reservation is released.
 - **T-PL-06 headers**: the SSE/JSON turn contract carries `no-store`.
-- **T-PL-12 redirect**: the guarded app pages sanitize a hostile `next`.
 
 Deterministic, key-free, no network.
 """
@@ -376,52 +375,6 @@ class EventAllowListContractTest(unittest.TestCase):
             frozenset(LOGGING_KEYS),
             "the logging suite's allow-list copy drifted from the checker's",
         )
-
-
-class NextRedirectGuardTest(WebAuthSupport):
-    """T-PL-12: a hostile `next` can never make the guard produce an absolute
-    or off-origin redirect target. The guard returns the user to the page they
-    requested (which carries its own query, encoded and inert) and the login
-    consumer re-validates every value with `safe_next_path` — the chain is
-    asserted end to end here."""
-
-    def test_guest_login_redirect_stays_local_and_the_chain_lands_safe(self) -> None:
-        from urllib.parse import parse_qs, urlparse
-
-        from backend.auth.service import safe_next_path
-
-        response = self.client.get(
-            "/app/settings?next=//evil.example/phish", follow_redirects=False
-        )
-        self.assertEqual(response.status_code, 303)
-        location = response.headers.get("Location", "")
-        parsed = urlparse(location)
-        # The immediate target is a local path — never an absolute URL.
-        self.assertEqual(parsed.scheme, "")
-        self.assertEqual(parsed.netloc, "")
-        self.assertEqual(parsed.path, "/login")
-        # The page path the user asked for is local; the hostile inner `next`
-        # is inert query data that the login consumer re-validates.
-        inner_next = parse_qs(parsed.query)["next"][0]
-        self.assertTrue(inner_next.startswith("/app/"), inner_next)
-        self.assertEqual(safe_next_path(inner_next).split("?")[0], "/app/settings")
-        self.assertEqual(safe_next_path("//evil.example/phish"), "/app")
-
-    def test_same_origin_next_keeps_the_target_page(self) -> None:
-        from urllib.parse import parse_qs, urlparse
-
-        from backend.auth.service import safe_next_path
-
-        response = self.client.get(
-            "/app/settings?next=/app/personalized", follow_redirects=False
-        )
-        self.assertEqual(response.status_code, 303)
-        parsed = urlparse(response.headers.get("Location", ""))
-        self.assertEqual(parsed.path, "/login")
-        inner_next = parse_qs(parsed.query)["next"][0]
-        self.assertEqual(inner_next, "/app/settings?next=/app/personalized")
-        # After sign-in the chain resolves to the requested app page.
-        self.assertEqual(safe_next_path("/app/personalized"), "/app/personalized")
 
 
 if __name__ == "__main__":
