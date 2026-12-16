@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" class="no-js" data-concept="edition">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zivon — App</title>
+<meta name="description" content="Your Zivon editions: practice, saved learning conversations, progress, explain-back attempts, tests and settings.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; frame-src 'none';">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/app.js" defer></script>
+</head>
+<body class="app-body" data-page="app">
+<a class="skip-link" href="#main" data-skip-link>Skip to content</a>
+
+<header class="site-header app-header">
+  <div class="wrap app-header-inner">
+    <a class="brand" href="/" aria-label="Zivon home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">ZIVON</span></a>
+    <nav class="app-nav" id="app-nav" aria-label="App sections" hidden>
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#/dashboard" data-path="/dashboard">Dashboard</a></li>
+        <li><a class="nav-link" href="#/personalized" data-path="/personalized">Learn</a></li>
+        <li><a class="nav-link" href="#/practice" data-path="/practice">Practice</a></li>
+        <li><a class="nav-link" href="#/speaking" data-path="/speaking">Speaking</a></li>
+        <li><a class="nav-link" href="#/tests" data-path="/tests">Tests</a></li>
+        <li><a class="nav-link" href="#/progress" data-path="/progress">Progress</a></li>
+        <li><a class="nav-link" href="#/swot" data-path="/swot">SWOT</a></li>
+        <li><a class="nav-link" href="#/settings" data-path="/settings">Settings</a></li>
+      </ul>
+    </nav>
+    <div class="app-account" id="app-account" hidden>
+      <span class="app-user" id="app-user"></span>
+      <button class="btn btn-ghost btn-small" type="button" id="signout-button">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<div class="app-banner" id="service-banner" role="status" aria-live="polite" hidden></div>
+<p class="offline-chip app-offline" id="offline-banner" role="status" hidden>You are offline — this app needs the Zivon service. Lessons on the public site may still work.</p>
+
+<main id="main" tabindex="-1">
+  <div class="wrap app-shell" id="view">
+    <p class="app-state" role="status">Loading your Zivon…</p>
+  </div>
+</main>
+
+<footer class="app-footer">
+  <div class="wrap app-footer-inner">
+    <p class="micro-label">ZIVON · THE EDITIONS</p>
+    <nav aria-label="Zivon site">
+      <ul class="app-footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/courses/">Lessons</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<p class="app-toast" id="app-toast" role="status" aria-live="polite" hidden></p>
+
+<noscript>
+  <div class="wrap app-noscript">
+    <h2>The Zivon app needs JavaScript.</h2>
+    <p>This app loads your practice, progress, saved conversations and settings from the Zivon service using JavaScript. Without it those screens cannot run.</p>
+    <p>You can still use the public pages: <a href="/courses/">Lessons</a> · <a href="/login/">Sign in</a> · <a href="/reset-password/">Reset password</a>.</p>
+  </div>
+</noscript>
+</body>
+</html>

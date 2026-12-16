@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-concept="edition">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reset password — Zivon</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; object-src 'none'; frame-src 'none';">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/app.css">
+<script src="/assets/account-pages.js" defer></script>
+</head>
+<body class="app-body" data-page="account" data-account-page="reset-password">
+<header class="site-header app-header">
+  <div class="wrap app-header-inner">
+    <a class="brand" href="/" aria-label="Zivon home"><span class="brand-mark" aria-hidden="true"><span></span></span><span class="brand-name">ZIVON</span></a>
+    <a class="btn btn-ghost btn-small" href="/app/">Open app</a>
+  </div>
+</header>
+<main id="main" class="wrap app-shell">
+  <section class="app-view">
+    <header class="app-view-head">
+      <p class="section-index">ACCOUNT / PASSWORD</p>
+      <h1>Reset your password.</h1>
+      <p class="page-lead" id="reset-intro">Enter the email on your account or choose a new password from your reset link.</p>
+    </header>
+    <div class="app-view-body">
+      <section class="app-panel">
+        <div class="app-panel-head">
+          <div class="app-panel-titles">
+            <p class="micro-label">EMAIL + PASSWORD</p>
+            <h2 class="app-panel-title">Password reset</h2>
+          </div>
+        </div>
+        <div class="app-panel-body">
+          <form id="reset-email-form" class="app-form" novalidate>
+            <div class="field">
+              <label class="field-label" for="reset-email">Email</label>
+              <input id="reset-email" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" required class="app-input">
+              <p class="field-help">If an account exists for this address, Zivon sends a reset link. The response does not reveal whether the address is registered.</p>
+            </div>
+            <p id="reset-email-status" class="form-status" role="status" aria-live="polite" hidden></p>
+            <div class="app-actions">
+              <button type="submit" class="btn btn-primary btn-large">Send reset link</button>
+            </div>
+          </form>
+
+          <form id="reset-password-form" class="app-form" novalidate hidden>
+            <div class="field">
+              <label class="field-label" for="reset-new-password">New password</label>
+              <input id="reset-new-password" name="new_password" type="password" autocomplete="new-password" minlength="10" required class="app-input">
+              <p class="field-help">At least 10 characters. Avoid common or easy-to-guess passwords.</p>
+            </div>
+            <div class="field">
+              <label class="field-label" for="reset-confirm-password">Repeat new password</label>
+              <input id="reset-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="10" required class="app-input">
+            </div>
+            <p id="reset-password-status" class="form-status" role="status" aria-live="polite" hidden></p>
+            <div class="app-actions">
+              <button type="submit" class="btn btn-primary btn-large">Save new password</button>
+            </div>
+          </form>
+
+          <p><a class="text-link" href="/app/#/login">Back to sign in</a></p>
+          <p id="reset-next" hidden><a class="btn btn-primary" href="/app/#/login">Sign in with your new password</a></p>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+<noscript>
+  <div class="wrap app-noscript">
+    <h2>JavaScript is needed to reset your password here.</h2>
+    <p>Open the <a href="/app/#/login">Zivon app</a> instead.</p>
+  </div>
+</noscript>
+<footer class="app-footer">
+  <div class="wrap app-footer-inner">
+    <p class="micro-label">ZIVON · THE EDITIONS</p>
+    <nav aria-label="Zivon site">
+      <ul class="app-footer-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/courses/">Lessons</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/accessibility/">Accessibility</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -39,8 +39,9 @@ merged** (PR #77, 2026-11-17), **PL2 merged** (PR #79, 2026-11-18; the replay-co
 fix landed as PR #87, 2026-11-20), **PL3 (generated
 artifacts) merged** (PR #80, 2026-11-19) and **PL4 (frontend) landed 2026-11-19** (the
 `/app/personalized` hub + session screens, the settings instructions section, the
-artifact viewer integration, the `Learn` nav entry; contract:
-`docs/specs/frontend/personalized.md`); **PL5 (evals/security/QA) merged** (PR #86,
+artifact viewer integration, the `Learn` nav entry; the PL4 code and its contract were
+removed in the 2026-12-16 clean-room reset, and replacement concepts live under
+`docs/frontend/`); **PL5 (evals/security/QA) merged** (PR #86,
 2026-11-20) — `EV-PL-001…005` authored and green key-free (18 deterministic
 `DET-PL04/05` security checkers, instruction/quota goldens, the security matrix
 tests, and the key-free `scripts/pl-smoke.sh` merge gate; the full-suite judge run
@@ -107,6 +108,7 @@ acceptance criteria.
 `docs/` is the home for all project documentation. This section is the map to it — it lists the top-level layout and when to consult each area; it deliberately does not describe what individual docs contain. Read the relevant docs themselves.
 
 - `docs/DECISIONS-and-RESEARCH/` — consult before making product, positioning, or Gnani-related decisions.
+- `docs/frontend/` — consult before any frontend or design work: the clean-room concept doctrines (thesis, visual system, tokens, type, layout, components, motion, states, accessibility, content rendering, implementation notes, library basis) plus concept reviews and QA evidence. The legacy Field Notes design doctrine and frontend specs were removed in the 2026-12-16 clean-room reset.
 - `docs/deployment/` — consult before any Docker, Kubernetes, CI/CD, or infrastructure work; the folder holds the decided infra stack and pipeline inventory.
 - `docs/content-factory/` — consult before any content-factory or pipeline work (architecture, config reference, block schema, runbook, source catalog, the separate assessment pipeline (`assessment.md`: practice items, speaking rubrics, concept tagging, time priors, export pack), the separate exam/series pipeline (`exam.md`: paper metadata ingest, blueprint, the six series, volume/coverage gate, blueprint-only compliance), and the Class 10 campaign record (`class-10-campaign.md`: the prototype's one-class scope decision, the four chapter ids, current state, the local-only generation rule, the per-chapter publish gates, and the exact env names)).
 - `docs/compliance/` — consult before any exam-paper ingest, reproduction, attribution, or user-facing notice work: the compliance research memo (Indian copyright, CBSE past/sample-paper terms, government-work exceptions, educational-use boundaries), the source register, the exact EN/HI notice copy, the decisions (`DEC-COMP-*`) and counsel flags. Landed 2026-11-15; the operative rule is blueprint-only (`DEC-COMP-001`), P3 ingest/publish stays behind a feature flag, and verbatim publishing needs a clearance record.
