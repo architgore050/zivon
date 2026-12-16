@@ -143,7 +143,9 @@ def main() -> int:
     concept_map = cmap.get("section_concept_map") or {}
     known = [c["concept_id"] for c in chapter["concepts"]]
 
-    print(f"manifest sections: {len(sections)}  blocks: {len(manifest.get('blocks') or {})}")
+    print(
+        f"manifest sections: {len(sections)}  blocks: {len(manifest.get('blocks') or {})}"
+    )
     for s in sections:
         print(f"  {s.get('id')}  {s.get('title')}")
 
