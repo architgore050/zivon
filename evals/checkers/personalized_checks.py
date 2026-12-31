@@ -3333,6 +3333,8 @@ def check_no_secrets_in_logs(
         if not name.startswith("ZIVON_PERSONALIZED_")
     }
     base["ZIVON_DB_URL"] = "sqlite:///:memory:"
+    # Shared model id satisfies the enabled-route validation without any key.
+    base["ZIVON_MODEL"] = "test-model"
     base["ZIVON_PERSONALIZED_TURN_ENGINE_ENABLED"] = "true"
     base["ZIVON_PERSONALIZED_BASE_URL"] = "https://opencode.example/v1"
     base["ZIVON_PERSONALIZED_API_KEY"] = SECRET_CANARY
