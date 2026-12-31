@@ -8,8 +8,9 @@ pins the artifact output contract (`interactive-artifacts.md` §4), and runs the
 hard lint INSIDE the retry loop — the model sees its own violations and gets up
 to 2 rebuilds, exactly like `05-interactive`.
 
-The route is the accepted founder decision D-PL-07 (ADR-0030): DeepSeek V4.1
-Flash via the OpenCode API through the in-process `llm_manager` OpenAI-format
+The route is the accepted founder decision D-PL-07 (ADR-0030, model id linked
+to the shared `ZIVON_MODEL` on 2026-12-31, superseding the historical DeepSeek
+V4.1 Flash default): OpenCode Go via the in-process `llm_manager` OpenAI-format
 path, its own runtime secret/config (`ZIVON_PERSONALIZED_*`), one model call at
 `reasoning_effort=medium` with a 120 s wall-clock deadline (the D-PL-06
 recommendation). No completion cap is ever sent (repo law: the deadline is the
