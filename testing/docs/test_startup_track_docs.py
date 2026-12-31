@@ -94,7 +94,7 @@ class TestModelRoutingTable(unittest.TestCase):
     REQUIRED: ClassVar[dict[str, tuple[str, ...]]] = {
         "Student-facing tutor": ("Gemma 4 26B A4B", "Gemini API"),
         "Voice STT / TTS": ("Prisma v3.0", "Timbre v3.0"),
-        "Internal content generation": ("DeepSeek V4.1 Flash", "OpenCode"),
+        "Internal content generation": ("Muse Ember 1.1", "OpenCode Go"),
         "Translation": ("Evon",),
     }
 
