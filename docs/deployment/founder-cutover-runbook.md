@@ -140,6 +140,13 @@ python3 -c "import secrets; print(secrets.token_hex(32))"
 | `ZIVON_SMTP_HOST`, `ZIVON_SMTP_PORT`, `ZIVON_SMTP_USER`, `ZIVON_SMTP_PASSWORD` | mail-server settings — **only if `ZIVON_EMAIL_BACKEND=smtp`** | your email provider's "SMTP settings" page (host like `smtp.gmail.com`, port `587`, plus an app-password the provider issues) |
 | `ZIVON_RESEND_API_KEY` | mail-API key — **only if `ZIVON_EMAIL_BACKEND=resend`** | a resend.com account → API keys (Resend is an email-delivery service; it also needs your domain added as a sender) |
 
+> **Founder decision (2026-12-31) — Google OAuth is optional/deferred:** users
+> do **NOT** bring their own Google OAuth; Zivon provides inference via the
+> linked Gemini key (`ZIVON_VOICE_GEMINI_API_KEY`). Google OAuth is
+> optional/deferred and **NOT required for user testing** — leave the three
+> `GOOGLE_*` values empty. The rows above (and the optional OAuth code) stay as
+> record; email+password sign-in works without them.
+
 Mail is **required in production**: the app refuses to start in the deployed
 mode without a real mail transport, because verification and password-reset
 emails must actually send. Choose `smtp` (use an inbox you already have) or
@@ -200,7 +207,7 @@ The machine check for the REQUIRED rows is `scripts/validate_prod_compose.py`
 | `ZIVON_EMAIL_FROM` | the sender address on outgoing mail | §c.2 | validator WARN; mail carries the code default `Zivon <no-reply@zivon.local>`, which providers may refuse |
 | `ZIVON_SMTP_HOST` / `ZIVON_SMTP_PORT` / `ZIVON_SMTP_USER` / `ZIVON_SMTP_PASSWORD` / `ZIVON_SMTP_STARTTLS` | the SMTP server (only when `ZIVON_EMAIL_BACKEND=smtp`) | §c.2 (your mail provider) | validator FAIL without `ZIVON_SMTP_HOST`; backend boot refuses an incomplete transport. Port default `587`, STARTTLS default on |
 | `ZIVON_RESEND_API_KEY` | the mail API key (only when `ZIVON_EMAIL_BACKEND=resend`) | §c.2 (resend.com) | validator FAIL; backend boot refuses |
-| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REDIRECT_URI` | "Sign in with Google" (optional until enabled) | §c.2 (Google Cloud Console) | routes degrade honestly: `/v1/auth/google/start` → 503, the login page hides the Google button; email+password still works |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` / `GOOGLE_REDIRECT_URI` | "Sign in with Google" (**optional/deferred; NOT required for user testing — founder decision 2026-12-31**) | §c.2 (Google Cloud Console) | routes degrade honestly: `/v1/auth/google/start` → 503, the login page hides the Google button; email+password still works; users do NOT bring their own Google OAuth — Zivon provides inference via the linked Gemini key |
 | `ZIVON_VOICE_GEMINI_API_KEY` | the tutor brain (Gemini) | §c.3 (Google AI Studio) | voice dock degrades to the text path; everything else works |
 | `GNANI_PRISMA_API_KEY` | speech-to-text (Gnani Prisma) | §c.3 (Gnani dashboard) | the voice turn cannot start (text path); honest degradation, no crash |
 | `GNANI_TIMBRE_API_KEY` | text-to-speech (Gnani Timbre) | §c.3 (Gnani dashboard) | the tutor can think but not speak; text path |
@@ -626,6 +633,12 @@ repoint DNS.
 Names only (values are runtime secrets; generate/obtain them at §c on your
 machine and never paste them anywhere shared):
 
+> **Founder decision (2026-12-31) — OAuth note for the checklist:** users do
+> **NOT** bring their own Google OAuth; Zivon provides inference via the linked
+> Gemini key (`ZIVON_VOICE_GEMINI_API_KEY`). Rows 8–10 below are
+> optional/deferred and **NOT required for user testing** — keep them blank.
+> The historical rows stay as record so the optional OAuth path is not lost.
+
 | # | Variable | Needed for | Status |
 |---|---|---|---|
 | 1 | `ZIVON_DOMAIN` | the site address + the TLS certificate | **MISSING — founder decision** |
@@ -635,9 +648,9 @@ machine and never paste them anywhere shared):
 | 5 | `ZIVON_SMTP_HOST` / `ZIVON_SMTP_PORT` / `ZIVON_SMTP_USER` / `ZIVON_SMTP_PASSWORD` | mail, if `smtp` | **MISSING — if #4 = smtp** |
 | 6 | `ZIVON_RESEND_API_KEY` | mail, if `resend` | **MISSING — if #4 = resend** |
 | 7 | `ZIVON_EMAIL_FROM` | the sender address on outgoing mail | **MISSING — founder confirms** |
-| 8 | `GOOGLE_CLIENT_ID` | "Sign in with Google" | **MISSING — optional until enabled** |
-| 9 | `GOOGLE_CLIENT_SECRET` | "Sign in with Google" | **MISSING — optional until enabled** |
-| 10 | `GOOGLE_REDIRECT_URI` | Google callback (`https://<domain>/auth/google/callback`) | **MISSING — follows from #1** |
+| 8 | `GOOGLE_CLIENT_ID` | "Sign in with Google" | **MISSING — optional/deferred (2026-12-31); NOT needed for user testing** |
+| 9 | `GOOGLE_CLIENT_SECRET` | "Sign in with Google" | **MISSING — optional/deferred (2026-12-31); NOT needed for user testing** |
+| 10 | `GOOGLE_REDIRECT_URI` | Google callback (`https://<domain>/auth/google/callback`) | **MISSING — follows from #1; optional/deferred (2026-12-31)** |
 | 11 | `ZIVON_VOICE_GEMINI_API_KEY`, `GNANI_PRISMA_API_KEY`, `GNANI_TIMBRE_API_KEY` | a live voice turn | optional until voice goes live |
 
 Self-generated on the host at cutover (not founder-provided):
@@ -691,8 +704,13 @@ Three flows are implemented and unit-tested with mocked seams, but are
 **BLOCKED on founder inputs or a founder-local run** — no live verification
 has been run or claimed from the build sandbox:
 
+> **Founder decision (2026-12-31):** Google OAuth is optional/deferred and
+> **NOT required for user testing** — users do NOT bring their own Google OAuth;
+> Zivon provides inference via the linked Gemini key. The Google OAuth row stays
+> as honest record for the optional path only.
+
 | Flow | Blocked on | Honest state until then |
 |---|---|---|
-| Live Google OAuth E2E | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` (§j #8–10) | routes degrade honestly (`/v1/auth/google/start` → 503, the login page hides the Google button); email+password sign-in works |
+| Live Google OAuth E2E *(optional/deferred — founder decision 2026-12-31: NOT required for user testing; users do NOT bring their own Google OAuth; Zivon provides inference via the linked Gemini key)* | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI` (§j #8–10) | routes degrade honestly (`/v1/auth/google/start` → 503, the login page hides the Google button); email+password sign-in works |
 | Production email delivery | `ZIVON_EMAIL_BACKEND` (`smtp`\|`resend`) + the matching `ZIVON_SMTP_*` values or `ZIVON_RESEND_API_KEY`, `ZIVON_EMAIL_FROM` (§j #4–7) | the deployed mode refuses to boot without a real transport (the `dev` sink is refused in prod); adapters and mocked-transport tests are green |
 | The live voice turn (Gemini region-blocked from the build sandbox) | a founder-local run: the §g step-3 real-phone check on cutover day, with `ZIVON_VOICE_GEMINI_API_KEY`, `GNANI_PRISMA_API_KEY`, `GNANI_TIMBRE_API_KEY` configured | the voice path degrades to the text-only mode; no live STT→tutor→TTS turn has been verified from here |
