@@ -1,12 +1,15 @@
-"""Core-backend image contract: `llm_manager` is packaged in-process (PL3).
+"""Core-backend image contract: `llm_manager` + design assets ship in-process (PL3).
 
-`backend/app.py::_wire_artifact_builder` and
-`backend/personalized/artifact_prompt.py` import `llm_manager` at boot/import
-time (D-PL-07, ADR-0030). The core-backend monolith has no llm-manager service
-node, so `Dockerfile.backend` must COPY the library and `backend/requirements.txt`
-must carry its compatible transport pins. Without either, the artifact builder
-silently fails closed (`503`/fallback) in the shipped image even though the
-local/CI test environment (root `requirements.txt`) hides the gap.
+`backend/app.py::_wire_artifact_builder` imports `llm_manager.LLMConfig` and
+calls `default_design_context()` (`backend/personalized/artifact_prompt.py`) at
+boot when artifact builds are enabled. The core-backend monolith has no
+llm-manager service node, so `Dockerfile.backend` must COPY the library, its
+compatible transport pins (`backend/requirements.txt`), AND the live design
+assets (the §10.6/§10.7 doctrine and the shell CSS palette). Without any of
+them, the shipped image catches the error in `_wire_artifact_builder`'s broad
+`except` and silently fails closed (`personalized_artifact_builder = None`)
+even with valid `ZIVON_PERSONALIZED_*` config. Local/CI tests on the full repo
+hide the gap unless they exercise the Dockerfile's exact COPY set.
 
 Key-free and deterministic: no model calls, no image build required.
 """
@@ -14,6 +17,7 @@ Key-free and deterministic: no model calls, no image build required.
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -40,6 +44,11 @@ BANNED_DEPS = (
     "fastembed",
     "sentence-transformers",
 )
+REQUIRED_COPY_LINES = (
+    "COPY llm_manager ./llm_manager",
+    "COPY docs/frontend/design-doctrine.md ./docs/frontend/design-doctrine.md",
+    "COPY frontend/assets/zivon.css ./frontend/assets/zivon.css",
+)
 
 
 def _requirement_lines() -> list[str]:
@@ -53,18 +62,45 @@ def _requirement_lines() -> list[str]:
     ]
 
 
+def _dockerfile_copy_specs() -> list[tuple[str, str]]:
+    """Parse active `COPY <src> <dest>` lines from Dockerfile.backend."""
+    specs: list[tuple[str, str]] = []
+    for line in (ROOT / "Dockerfile.backend").read_text(encoding="utf-8").splitlines():
+        parts = line.split()
+        if len(parts) >= 3 and parts[0] == "COPY":
+            specs.append((parts[1], parts[2].removeprefix("./")))
+    return specs
+
+
 class BackendImageLlmManagerContractTest(unittest.TestCase):
-    """Static packaging contract plus a clean subprocess import check."""
+    """Static packaging contract plus simulated-image subprocess checks."""
 
     def test_dockerfile_copies_llm_manager_onto_pythonpath(self) -> None:
         dockerfile = (ROOT / "Dockerfile.backend").read_text(encoding="utf-8")
         self.assertIn("ENV PYTHONUNBUFFERED=1", dockerfile)
         self.assertIn("PYTHONPATH=/app", dockerfile)
-        self.assertIn("COPY llm_manager ./llm_manager", dockerfile)
+        self.assertIn(REQUIRED_COPY_LINES[0], dockerfile)
         # Code COPY must follow the deps install for layer caching.
         self.assertLess(
             dockerfile.index("RUN pip install --no-cache-dir"),
-            dockerfile.index("COPY llm_manager ./llm_manager"),
+            dockerfile.index(REQUIRED_COPY_LINES[0]),
+        )
+
+    def test_dockerfile_copies_runtime_design_assets(self) -> None:
+        dockerfile = (ROOT / "Dockerfile.backend").read_text(encoding="utf-8")
+        for line in REQUIRED_COPY_LINES[1:]:
+            self.assertIn(line, dockerfile)
+            self.assertGreater(
+                dockerfile.index(line),
+                dockerfile.index("RUN pip install --no-cache-dir"),
+            )
+        specs = dict(_dockerfile_copy_specs())
+        self.assertEqual(
+            specs["docs/frontend/design-doctrine.md"],
+            "docs/frontend/design-doctrine.md",
+        )
+        self.assertEqual(
+            specs["frontend/assets/zivon.css"], "frontend/assets/zivon.css"
         )
 
     def test_backend_requirements_pin_compatible_llm_manager_transport(self) -> None:
@@ -84,18 +120,24 @@ class BackendImageLlmManagerContractTest(unittest.TestCase):
             )
 
     def test_imports_succeed_under_slim_backend_dependencies(self) -> None:
-        # Fresh interpreter with the heavy optional packages poisoned (absent),
-        # matching Dockerfile.backend. Proves the shipped dependency set is
-        # sufficient to import llm_manager and the artifact builder module.
+        # Fresh interpreter with the heavy optional packages and other service
+        # packages poisoned (absent), matching Dockerfile.backend. Residual:
+        # site-packages are inherited from the test runner, so exact installed
+        # versions are arbitrated by CI's backend-image build + trivy gate;
+        # this checks the import surface and compatible httpx2 transport.
         script = """
 import sys
-for banned in ("torch", "pdfplumber", "playwright", "fastembed", "sentence_transformers"):
+for banned in ("torch", "pdfplumber", "playwright", "fastembed",
+               "sentence_transformers", "factory", "dashboard",
+               "llm_manager.service"):
     sys.modules[banned] = None
 import httpx
 import llm_manager
+import llm_manager.client as client
 import backend.personalized.artifact_prompt as prompt
 
 assert httpx.__version__.startswith("0.28."), httpx.__version__
+assert client.httpx.__name__ == "httpx2", "llm_manager must use httpx2 transport"
 assert hasattr(llm_manager, "LLMConfig")
 assert hasattr(llm_manager, "LLMManager")
 assert callable(prompt.builder_from_config)
@@ -119,26 +161,66 @@ print("ok")
         )
         self.assertIn("ok", result.stdout)
 
-    def test_create_app_wires_the_artifact_builder_when_route_configured(self) -> None:
-        from backend import BackendConfig, create_app
-        from backend.personalized.artifact_prompt import LLMManagerArtifactBuilder
+    def test_create_app_wires_the_artifact_builder_in_simulated_image_copy_set(
+        self,
+    ) -> None:
+        """Boot with artifact builds enabled using ONLY Dockerfile.backend's COPY set.
 
+        Recreates `/app` in a temp dir from every active COPY line, so a missing
+        `llm_manager`, doctrine, or CSS COPY makes boot wiring fail closed here
+        exactly as it would in the shipped image (no model calls).
+        """
         with tempfile.TemporaryDirectory() as tmp:
-            cfg = BackendConfig(
-                db_url="sqlite:///:memory:",
-                env="test",
-                runs_dir=str(Path(tmp) / "runs"),
-                cold_staging_dir=str(Path(tmp) / "cold"),
-                auth_cookie_secure=True,
-                app_base_url="https://app.test",
-                personalized_artifact_build_enabled=True,
-                personalized_llm_base_url="https://opencode.example/v1",
-                personalized_llm_api_key="runtime-secret",
+            image_root = Path(tmp) / "app"
+            image_root.mkdir()
+            for src, dest in _dockerfile_copy_specs():
+                source = ROOT / src
+                target = image_root / dest
+                target.parent.mkdir(parents=True, exist_ok=True)
+                if source.is_dir():
+                    shutil.copytree(source, target, dirs_exist_ok=True)
+                else:
+                    shutil.copy2(source, target)
+
+            script = """
+from backend import BackendConfig, create_app
+from backend.personalized.artifact_prompt import LLMManagerArtifactBuilder
+
+cfg = BackendConfig(
+    db_url="sqlite:///:memory:",
+    env="test",
+    runs_dir="runs",
+    cold_staging_dir="cold",
+    auth_cookie_secure=True,
+    app_base_url="https://app.test",
+    personalized_artifact_build_enabled=True,
+    personalized_llm_base_url="https://opencode.example/v1",
+    personalized_llm_api_key="runtime-secret",
+)
+app = create_app(cfg)
+builder = app.state.personalized_artifact_builder
+assert isinstance(builder, LLMManagerArtifactBuilder), builder
+assert len(builder._design.doctrine_hash) == 64
+assert builder._design.palette_block
+print("ok")
+"""
+            env = dict(os.environ)
+            env["PYTHONPATH"] = str(image_root)
+            result = subprocess.run(
+                [sys.executable, "-c", script],
+                cwd=image_root,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
             )
-            app = create_app(cfg)
-            self.assertIsInstance(
-                app.state.personalized_artifact_builder, LLMManagerArtifactBuilder
+            self.assertEqual(
+                result.returncode,
+                0,
+                f"simulated image boot wiring failed:\n"
+                f"stdout={result.stdout}\nstderr={result.stderr}",
             )
+            self.assertIn("ok", result.stdout)
 
 
 if __name__ == "__main__":

@@ -60,6 +60,11 @@ COPY llm_manager ./llm_manager
 COPY backend ./backend
 COPY web ./web
 COPY voice ./voice
+# Runtime design assets read at boot by `default_design_context()`
+# (`backend/personalized/artifact_prompt.py`) when artifact builds are enabled:
+# the live §10.6/§10.7 doctrine and the shell CSS palette tokens.
+COPY docs/frontend/design-doctrine.md ./docs/frontend/design-doctrine.md
+COPY frontend/assets/zivon.css ./frontend/assets/zivon.css
 COPY scripts/trigger-tests.sh ./scripts/trigger-tests.sh
 COPY scripts/trigger-factory-run.sh ./scripts/trigger-factory-run.sh
 COPY scripts/logs-factory-run.sh ./scripts/logs-factory-run.sh

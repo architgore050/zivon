@@ -283,7 +283,7 @@ Where the code lives:
 - `Dockerfile`, `.dockerignore`, `docker/smoke_test.py`, `docker-compose.yml` — the content factory container
 - `Dockerfile.llm-manager` — the llm-manager NODE image (slim: `llm_manager/` + fastapi only, no torch/pdfplumber/playwright); the isolated model-access node every consumer talks to
 - `Dockerfile.dashboard` — the admin DASHBOARD image (slim: `dashboard/` + `logging_manager/` + fastapi/jinja2/psycopg, + pinned kubectl for the Job views and the two trigger buttons); config env-only, secrets runtime-only
-- `Dockerfile.backend` — the core-backend monolith image (`backend/`, `db/`, `guard/`, `alembic/`, `web/`, plus `voice/` mount seam; slim, non-root UID 1000)
+- `Dockerfile.backend` — the core-backend monolith image (`backend/`, `db/`, `guard/`, `alembic/`, `web/`, the in-process `llm_manager/` library and its runtime design assets `docs/frontend/design-doctrine.md` + `frontend/assets/zivon.css`, plus `voice/` mount seam; slim, non-root UID 1000)
 - `web/` — the server-rendered consumer shell (FastAPI routers + Jinja2 templates) mounted by `backend.app.create_app`: `/app` today, auth/app pages from F2/F3/F5/F6/F7/F8. Contract: `docs/specs/frontend/web-shell.md`
 - `Dockerfile.frontend`, `docker/nginx.conf` — the frontend nginx image (static-site hosting; bakes only the hand-maintained shell, never generated pages)
 - `docker-compose.prod.yml`, `.env.prod.example`, `docker/caddy/Caddyfile` — the NON-cluster prototype deployment path (small-VPS compose: web + core-backend + Postgres + one-shot migrate; optional `edge` profile for Caddy TLS); `k8s/` stays the decided cluster stack — runbook: `docs/deployment/prototype-deployment.md`

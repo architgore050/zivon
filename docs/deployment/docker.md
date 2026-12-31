@@ -216,6 +216,16 @@ D-PL-07 / ADR-0030) imports it **in-process** at boot
 isolated `Dockerfile.llm-manager` node for the factory and is never started by
 the monolith, and no model call leaves this route without the runtime-only
 `ZIVON_PERSONALIZED_*` config/secret.
+- **Runtime design-asset dependency:** `_wire_artifact_builder` also calls
+  `default_design_context()` (`backend/personalized/artifact_prompt.py`), which
+  resolves `repo_root = Path(__file__).resolve().parents[2]` → `/app` in the
+  image and reads `/app/docs/frontend/design-doctrine.md` (live §10.6/§10.7
+  device rules + doctrine hash) and `/app/frontend/assets/zivon.css` (CSS
+  custom-property palette tokens). Both are COPY'd explicitly into the
+  monolith (`COPY docs/frontend/design-doctrine.md ...` and
+  `COPY frontend/assets/zivon.css ...`) — they are runtime inputs, not build-
+  time factory files, and missing either makes boot wiring fail closed with
+  `FileNotFoundError` even with valid `ZIVON_PERSONALIZED_*` config.
 
 - **Compatible pins, one requirements file:** `backend/requirements.txt` carries
   the node-compatible transport pins (`langchain-openai==1.8.4`,
@@ -233,8 +243,10 @@ the monolith, and no model call leaves this route without the runtime-only
   fails closed (artifact requests get the honest fallback) if the route is not
   configured.
 - **Contract test:** `testing/backend/test_backend_image_llm_manager.py` checks
-  the Dockerfile `COPY`, the pinned dependency set, and a clean subprocess import
-  of `llm_manager` + `backend.personalized.artifact_prompt` with the heavy
-  optional packages poisoned, so CI catches a missing `COPY` or pin before the
-  image build. CI's `backend-image` job still builds, smokes, and trivy-scans the
-  real image.
+  the Dockerfile `COPY` lines (including the two design assets), the pinned
+  dependency set, a clean subprocess import of `llm_manager` +
+  `backend.personalized.artifact_prompt` with the heavy optional packages
+  poisoned, and a boot of `create_app` against a simulated root built from
+  `Dockerfile.backend`'s exact `COPY` set with artifact builds enabled — so CI
+  catches a missing `COPY` or pin before the image build. CI's `backend-image`
+  job still builds, smokes, and trivy-scans the real image.
