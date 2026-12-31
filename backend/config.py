@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Final
 
 SUPPORTED_LOCALES: Final[tuple[str, ...]] = (
@@ -123,6 +123,17 @@ def _env_int(name: str, default: int) -> int:
 def _optional_env(name: str) -> str | None:
     value = os.environ.get(name, "").strip()
     return value or None
+
+
+def _pipeline_model_from_env() -> str:
+    """The single source of truth for the factory/personalized model id
+    (founder decision 2026-12-31). No model id is hardcoded here."""
+    return os.environ.get("ZIVON_MODEL", "").strip()
+
+
+def _personalized_model_from_env(override_name: str) -> str:
+    """An optional explicit override, defaulting to the shared `ZIVON_MODEL`."""
+    return os.environ.get(override_name, "").strip() or _pipeline_model_from_env()
 
 
 def _env_float(name: str, default: float) -> float:
@@ -249,31 +260,33 @@ class BackendConfig:
     personalized_retention_artifact_days: int = 30
     personalized_retention_artifact_failed_days: int = 7
     personalized_retention_usage_days: int = 90
-    # Personalized-learning model route (W5.5 PL2, D-PL-07 / ADR-0030):
-    # DeepSeek V4.1 Flash via the OpenCode OpenAI-format API, called through
-    # the in-process `llm_manager` library with its OWN secret/config —
-    # separate from the voice tutor (Gemini) and the factory. Secrets are
-    # runtime-only; the API key lives in the `zivon-personalized-env` K8s
-    # Secret. Boot refuses to wire the turn engine when the switch is on and
-    # the route is incomplete (loud, no silent default, §7.3).
+    # Personalized-learning model route (W5.5 PL2, D-PL-07 / ADR-0030, amended
+    # 2026-12-31): the OpenCode OpenAI-format API, called through the in-process
+    # `llm_manager` library with its OWN secret/config — separate from the
+    # voice tutor (Gemini) and the factory route. The MODEL ID follows the
+    # single shared `ZIVON_MODEL` value (currently `muse-ember-1.1`), with an
+    # optional explicit override; no separate model choice is maintained.
+    # Secrets are runtime-only; the API key lives in the `zivon-personalized-env`
+    # K8s Secret. Boot refuses to wire the turn engine when the switch is on and
+    # the route or model is incomplete (loud, no silent default, §7.3).
     personalized_model_base_url: str | None = None
     personalized_model_api_key: str | None = None
-    personalized_model: str = "deepseek-v4.1-flash"
+    personalized_model: str = field(default_factory=_pipeline_model_from_env)
     personalized_model_extra_headers: dict[str, str] | None = None
     personalized_model_user_agent: str = "zivon-personalized/1"
     personalized_model_timeout_s: float = 8.0
     personalized_model_deadline_s: float = 30.0
     personalized_model_reasoning_effort: str = "low"
     personalized_index_dir: str | None = None
-    # The D-PL-07 route (ADR-0030): one DeepSeek/OpenCode config + secret for
-    # the personalized-learning model calls, separate from both the voice
-    # tutor and the factory. `personalized_artifact_build_enabled` is the PL3
-    # build switch: fail-closed OFF, and boot refuses the ON state without the
-    # route configured (loud, no silent default — ADR-0030 consequence).
+    # The D-PL-07 route (ADR-0030): separate OpenCode config + secret for the
+    # personalized-learning model calls, sharing the `ZIVON_MODEL` model id.
+    # `personalized_artifact_build_enabled` is the PL3 build switch: fail-closed
+    # OFF, and boot refuses the ON state without the route or model configured
+    # (loud, no silent default — ADR-0030 consequence).
     personalized_artifact_build_enabled: bool = False
     personalized_llm_base_url: str | None = None
     personalized_llm_api_key: str | None = None
-    personalized_llm_model: str = "deepseek-v4.1-flash"
+    personalized_llm_model: str = field(default_factory=_pipeline_model_from_env)
     personalized_llm_call_deadline_s: int = 120
 
     @classmethod
@@ -424,10 +437,7 @@ class BackendConfig:
             ),
             personalized_model_base_url=_optional_env("ZIVON_PERSONALIZED_BASE_URL"),
             personalized_model_api_key=_optional_env("ZIVON_PERSONALIZED_API_KEY"),
-            personalized_model=os.environ.get(
-                "ZIVON_PERSONALIZED_MODEL", "deepseek-v4.1-flash"
-            ).strip()
-            or "deepseek-v4.1-flash",
+            personalized_model=_personalized_model_from_env("ZIVON_PERSONALIZED_MODEL"),
             personalized_model_extra_headers=_json_env(
                 "ZIVON_PERSONALIZED_EXTRA_HEADERS"
             ),
@@ -451,10 +461,9 @@ class BackendConfig:
             ),
             personalized_llm_base_url=_optional_env("ZIVON_PERSONALIZED_LLM_BASE_URL"),
             personalized_llm_api_key=_optional_env("ZIVON_PERSONALIZED_API_KEY"),
-            personalized_llm_model=os.environ.get(
-                "ZIVON_PERSONALIZED_LLM_MODEL", "deepseek-v4.1-flash"
-            ).strip()
-            or "deepseek-v4.1-flash",
+            personalized_llm_model=_personalized_model_from_env(
+                "ZIVON_PERSONALIZED_LLM_MODEL"
+            ),
             personalized_llm_call_deadline_s=_env_int(
                 "ZIVON_PERSONALIZED_CALL_DEADLINE_S", 120
             ),
@@ -468,12 +477,27 @@ class BackendConfig:
                 "(ZIVON_PERSONALIZED_LLM_BASE_URL + ZIVON_PERSONALIZED_API_KEY); "
                 "boot refuses an enabled build path without its own secret"
             )
+        if (
+            config.personalized_artifact_build_enabled
+            and not config.personalized_llm_model
+        ):
+            raise BackendConfigError(
+                "ZIVON_PERSONALIZED_ARTIFACT_BUILDS=true requires a model id via "
+                "ZIVON_MODEL (shared with the factory) or ZIVON_PERSONALIZED_LLM_MODEL; "
+                "boot refuses an enabled build path without a model"
+            )
         return config
 
     @staticmethod
     def _validate_personalized_route(config: BackendConfig) -> None:
-        """Boot refusal when the turn engine is switched on without a route
-        (§7.3: loud, no silent default). The error never quotes the key."""
+        """Boot refusal when the turn engine is switched on without a route or
+        model id (§7.3: loud, no silent default). The error never quotes the key."""
+        if config.personalized_turn_engine_enabled and not config.personalized_model:
+            raise BackendConfigError(
+                "ZIVON_PERSONALIZED_TURN_ENGINE_ENABLED is set but no model id is "
+                "configured; set ZIVON_MODEL (the shared pipeline model) or "
+                "ZIVON_PERSONALIZED_MODEL"
+            )
         if config.personalized_turn_engine_enabled and (
             not config.personalized_model_base_url
             or not config.personalized_model_api_key

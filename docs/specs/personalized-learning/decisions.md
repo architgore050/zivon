@@ -223,10 +223,14 @@ surfaces); the factory's key/config (shared blast radius); the llm-manager node
 **Owner:** founder. **Status:** closed — **accepted** (founder, 2026-11-18;
 recorded in [`ADR-0030`](../../backend/adr/0030-personalized-learning.md) and in
 the `AGENTS.md` model-routing table, which no longer labels the row open):
-DeepSeek V4.1 Flash via the OpenCode API through the in-process `llm_manager`
+the OpenCode API through the in-process `llm_manager`
 OpenAI-format path, its own runtime secret/config, separate from the Gemma/Gemini
 tutor and the factory; no paywall; login required. The teaching turn ships no
 model call on this route until PL2 wires it (`503 E-PL-MODEL-DOWN` until then).
+**Amendment (founder, 2026-12-31):** the model id is no longer a separate
+`deepseek-v4.1-flash` choice — it defaults to the shared `ZIVON_MODEL`
+(currently `muse-ember-1.1`), with optional overrides; the route/secret
+separation above is unchanged.
 **Revisit:** cost/latency breach, or a second consumer.
 
 ---

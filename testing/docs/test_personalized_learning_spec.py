@@ -388,5 +388,62 @@ class NoPlaceholders(unittest.TestCase):
         self.assertEqual(hits, [], "placeholders are not allowed: " + ", ".join(hits))
 
 
+class SharedModelIdLink(unittest.TestCase):
+    """Founder decision 2026-12-31: personalized learning follows the single
+    `ZIVON_MODEL` value (currently `muse-ember-1.1`) while D-PL-07's route and
+    secret separation stays. No separate `deepseek-v4.1-flash` default."""
+
+    def test_no_hardcoded_deepseek_default_in_config_or_deploy_templates(self) -> None:
+        for name in (
+            "backend/config.py",
+            ".env.prod.example",
+            "docker-compose.prod.yml",
+        ):
+            with self.subTest(file=name):
+                self.assertNotIn(
+                    "deepseek-v4.1-flash",
+                    (REPO / name).read_text(encoding="utf-8"),
+                )
+
+    def test_config_and_compose_link_to_zivon_model(self) -> None:
+        config = (REPO / "backend/config.py").read_text(encoding="utf-8")
+        self.assertIn("_pipeline_model_from_env()", config)
+        self.assertIn('os.environ.get("ZIVON_MODEL", "").strip()', config)
+        compose = (REPO / "docker-compose.prod.yml").read_text(encoding="utf-8")
+        self.assertIn("- ZIVON_MODEL=${ZIVON_MODEL:-}", compose)
+        self.assertIn(
+            "- ZIVON_PERSONALIZED_MODEL=${ZIVON_PERSONALIZED_MODEL:-}", compose
+        )
+        apply_k8s = (REPO / "scripts/apply-k8s.sh").read_text(encoding="utf-8")
+        self.assertIn(
+            '--from-literal=ZIVON_MODEL="$ZIVON_MODEL" \\\n  --from-literal=ZIVON_ENV="cluster"',
+            apply_k8s,
+        )
+
+    def test_spec_and_binding_docs_record_the_supersession(self) -> None:
+        spec = read("agent-and-rag.md")
+        self.assertIn("| `ZIVON_MODEL` |", spec)
+        self.assertIn("| `ZIVON_PERSONALIZED_MODEL` | optional explicit override", spec)
+        self.assertIn("2026-12-31", spec)
+        for name in (
+            "AGENTS.md",
+            "TIMELINE.md",
+            "docs/backend/adr/0030-personalized-learning.md",
+        ):
+            with self.subTest(file=name):
+                text = (REPO / name).read_text(encoding="utf-8")
+                self.assertIn("2026-12-31", text)
+                self.assertIn("ZIVON_MODEL", text)
+        self.assertNotIn(
+            "deepseek-v4.1-flash",
+            "\n".join(
+                p.read_text(encoding="utf-8")
+                for p in (
+                    REPO / "evals" / "goldens" / "personalized" / "sessions"
+                ).rglob("*.json")
+            ),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

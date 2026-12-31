@@ -196,9 +196,9 @@ def _wire_personalized_agent(app: FastAPI, cfg: BackendConfig) -> None:
     Honest degradation (§7.5): no index ⇒ the catalog seam stays None (the
     routes answer 503 E-CONTENT-UNAVAILABLE and the turn engine is not wired);
     an unavailable embedding backend ⇒ lexical retrieval fallback, marked on
-    every turn; the turn engine is wired only when the DeepSeek route is
-    fully configured (`BackendConfig` already refuses an incomplete route at
-    boot)."""
+    every turn; the turn engine is wired only when the shared `ZIVON_MODEL`
+    route is fully configured (`BackendConfig` already refuses an incomplete
+    route or missing model id at boot)."""
     if app.state.db is None:
         return
     from pathlib import Path

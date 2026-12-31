@@ -571,19 +571,23 @@ class UsageAndQuotaTest(PersonalizedAgentSupport):
     def test_model_route_config_carries_the_session_header_and_no_max_tokens(
         self,
     ) -> None:
+        import os
+        from unittest import mock
+
         from backend.config import BackendConfig
         from backend.personalized.agent import build_llm_config, session_affinity_hash
 
-        cfg = BackendConfig(
-            db_url="sqlite:///:memory:",
-            personalized_model_base_url="https://opencode.example/v1",
-            personalized_model_api_key="runtime-secret",
-            personalized_turn_engine_enabled=True,
-        )
+        with mock.patch.dict(os.environ, {"ZIVON_MODEL": "shared-pipeline-model"}):
+            cfg = BackendConfig(
+                db_url="sqlite:///:memory:",
+                personalized_model_base_url="https://opencode.example/v1",
+                personalized_model_api_key="runtime-secret",
+                personalized_turn_engine_enabled=True,
+            )
         config = build_llm_config(
             cfg, json_mode=True, session_hash=session_affinity_hash(self.session_id)
         )
-        self.assertEqual(config.model, "deepseek-v4.1-flash")
+        self.assertEqual(config.model, "shared-pipeline-model")
         self.assertTrue(config.json_mode)
         self.assertFalse(config.stream)
         self.assertEqual(
@@ -603,6 +607,7 @@ class UsageAndQuotaTest(PersonalizedAgentSupport):
         base = dict(os.environ)
         base["ZIVON_PERSONALIZED_TURN_ENGINE_ENABLED"] = "true"
         base["ZIVON_DB_URL"] = "sqlite:///:memory:"
+        base["ZIVON_MODEL"] = "shared-pipeline-model"
         # No base URL, no key → boot refusal (loud, no silent default).
         with (
             mock.patch.dict(os.environ, dict(base), clear=True),
@@ -622,6 +627,73 @@ class UsageAndQuotaTest(PersonalizedAgentSupport):
             cfg = BackendConfig.from_env()
         self.assertTrue(cfg.personalized_turn_engine_enabled)
         self.assertEqual(cfg.personalized_model_base_url, "https://opencode.example/v1")
+        self.assertEqual(cfg.personalized_model, "shared-pipeline-model")
+        self.assertEqual(cfg.personalized_llm_model, "shared-pipeline-model")
+
+    def test_model_id_follows_shared_zivon_model_with_optional_overrides(self) -> None:
+        """Founder decision 2026-12-31: one model id for the factory and
+        personalized learning; D-PL-07 route/secret separation stays."""
+        import os
+        from unittest import mock
+
+        from backend.config import BackendConfig, BackendConfigError
+
+        base = dict(os.environ)
+        for key in (
+            "ZIVON_MODEL",
+            "ZIVON_PERSONALIZED_MODEL",
+            "ZIVON_PERSONALIZED_LLM_MODEL",
+        ):
+            base.pop(key, None)
+        base["ZIVON_DB_URL"] = "sqlite:///:memory:"
+
+        # No shared model id: default is empty (no hardcoded model), and an
+        # enabled turn engine refuses to boot loudly.
+        with mock.patch.dict(os.environ, dict(base), clear=True):
+            cfg = BackendConfig.from_env()
+            self.assertEqual(cfg.personalized_model, "")
+            self.assertEqual(cfg.personalized_llm_model, "")
+        engine_on = {**base, "ZIVON_PERSONALIZED_TURN_ENGINE_ENABLED": "true"}
+        with (
+            mock.patch.dict(os.environ, engine_on, clear=True),
+            self.assertRaises(BackendConfigError) as caught,
+        ):
+            BackendConfig.from_env()
+        self.assertIn("ZIVON_MODEL", str(caught.exception))
+
+        # ZIVON_MODEL drives BOTH the teaching turn and the artifact builder.
+        base["ZIVON_PERSONALIZED_TURN_ENGINE_ENABLED"] = "false"
+        base["ZIVON_MODEL"] = "muse-ember-1.1"
+        with mock.patch.dict(os.environ, dict(base), clear=True):
+            cfg = BackendConfig.from_env()
+            self.assertEqual(cfg.personalized_model, "muse-ember-1.1")
+            self.assertEqual(cfg.personalized_llm_model, "muse-ember-1.1")
+            # Direct construction follows the same env default.
+            direct = BackendConfig(db_url="sqlite:///:memory:")
+            self.assertEqual(direct.personalized_model, "muse-ember-1.1")
+            self.assertEqual(direct.personalized_llm_model, "muse-ember-1.1")
+
+        # Explicit overrides remain available without changing the shared value.
+        base["ZIVON_PERSONALIZED_MODEL"] = "override-teach"
+        base["ZIVON_PERSONALIZED_LLM_MODEL"] = "override-artifact"
+        with mock.patch.dict(os.environ, dict(base), clear=True):
+            cfg = BackendConfig.from_env()
+            self.assertEqual(cfg.personalized_model, "override-teach")
+            self.assertEqual(cfg.personalized_llm_model, "override-artifact")
+
+        # Artifact builds enabled without any model id fail loudly.
+        base.pop("ZIVON_MODEL")
+        base.pop("ZIVON_PERSONALIZED_MODEL")
+        base.pop("ZIVON_PERSONALIZED_LLM_MODEL")
+        base["ZIVON_PERSONALIZED_ARTIFACT_BUILDS"] = "true"
+        base["ZIVON_PERSONALIZED_LLM_BASE_URL"] = "https://opencode.example/v1"
+        base["ZIVON_PERSONALIZED_API_KEY"] = "runtime-secret"
+        with (
+            mock.patch.dict(os.environ, dict(base), clear=True),
+            self.assertRaises(BackendConfigError) as caught,
+        ):
+            BackendConfig.from_env()
+        self.assertIn("ZIVON_MODEL", str(caught.exception))
 
 
 class TenantScopeTest(PersonalizedAgentSupport):

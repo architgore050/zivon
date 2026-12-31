@@ -1012,7 +1012,8 @@ def ensure_artifact(
     quota → build → lint → render → store.
 
     PL2 calls this from the teaching turn; the default `builder` runs the
-    DeepSeek/OpenCode route (`artifact_prompt.py`) and tests inject fakes.
+    OpenCode Go route with the shared `ZIVON_MODEL` id (`artifact_prompt.py`)
+    and tests inject fakes.
     `available_claims` maps the retrieved claim ids to their records (only
     cited ones reach the builder prompt). The turn itself is never blocked by
     an artifact failure: every rejection path raises
