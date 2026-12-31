@@ -1,4 +1,4 @@
-# Customer-readiness todo — ready-to-prototype lock-in list (2026-11-23)
+# Customer-readiness todo — ready-to-prototype lock-in list (2026-11-23; reordered 2026-12-31)
 
 **Read this before declaring the Zivon prototype customer-ready.**
 
@@ -9,6 +9,12 @@ The prototype is customer-ready only when:
 - the basic prototype deployment is not crashed or redirecting, and
 - every item left below is either done or has an honest blocker + ready-when.
 
+**Order of work (founder directive, 2026-12-31):** build-out items (P1, M2) come first;
+**deployment is the LAST phase before user testing**, not part of the current build-out.
+Users do NOT bring their own Google OAuth credentials — Zivon provides inference (the
+Gemini API key is already linked). Google OAuth is not a customer-readiness item; the
+existing OAuth code stays optional/deferred and working code is untouched.
+
 This is the lock-in list for ready-to-prototype with customers + basic deployment.
 
 ## Ready criteria
@@ -17,19 +23,55 @@ This is the lock-in list for ready-to-prototype with customers + basic deploymen
 - Free lesson shell: `/app/class-10-physics/*`; free voice loop: speak a doubt → hear a spoken tutor response.
 - Basic deploy smoke: `curl -I https://<public-base>/app`, no 500s, frontend serves, backend up, deploy not in dev/mock.
 
-## What is left (lock-in list)
+## Ready (locked in)
+
+| # | Item | Status / verification |
+|---|---|---|
+| M1 | Magnetic Effects lesson regen + assessment bank | **ready** — PR #150 merged; `python scripts/verify_magnetic_manifest.py` exit 0, importer dry-run with Magnetic (60 rows), Magnetic `.items.json` A3-pass (2 minor warnings), 63 docs tests OK |
+
+## Active build-out (current phase)
 
 | # | Left work | Owner | Blocker / verification | Ready when |
 |---|---|---|---|---|
-| M1 | Magnetic Effects lesson regen + assessment bank | ready | PR #150 merged; `python scripts/verify_magnetic_manifest.py` exit 0, importer dry-run with Magnetic (60 rows), Magnetic `.items.json` A3-pass (2 minor warnings), 63 docs tests OK | done |
-| M2 | Class 10 exam/series pack | founder-local/QA | 2026-12-31: with Magnetic `.items.json`, 71 items / 213 rows, 15 volume blockers left. Needs subjective-item schema support, a higher A3 per-chapter cap, and more content | `python -m factory.exam --class 10 --require-publishable` green or explicitly blocked |
 | P1 | PL5 live judge + real teach-check-adapt session | founder-local | Key-free checks green (`bash scripts/pl-smoke.sh --fast`, mock full suite); backend image now ships `llm_manager` + design assets (PR #170). Real session blocked: `ZIVON_PERSONALIZED_*` unset and RAG index not built; judge route reachable, quota unverified | one real session recorded with timings/defects |
+| M2 | Class 10 exam/series pack | founder-local/QA | 2026-12-31: with Magnetic `.items.json`, 71 items / 213 rows, 15 volume blockers left. Needs subjective-item schema support, a higher A3 per-chapter cap, and more content — see the plain-English note below | `python -m factory.exam --class 10 --require-publishable` green or explicitly blocked |
+
+### M2 volume blockers, in plain English
+
+The exam/series volume gate checks two things before a Class 10 pack can publish:
+**minimum question counts** for each series (notably 100 hard questions for Challenge and
+100 frequent-pattern questions for Loop, plus full-paper and per-chapter minimums) and
+**per-paper chapter coverage** (every chapter must appear in every full-paper series).
+Two content-pipeline limits make those counts unreachable today:
+
+- The P2 item schema (`factory/assessment/__init__.py`, `ITEM_TYPES`) only expresses
+  `mcq`, `numeric`, and `assertion_reason`. It cannot express the `short`, `case_based`,
+  and `long` items that the exam blueprint assigns to papers.
+- The A3 bank gate caps items at 20 per chapter
+  (`factory/assessment/config.py`, `max_items_per_chapter`), so the 100-question
+  Challenge and Loop minimums cannot be reached from the bank.
+
+With Magnetic Effects banked (71 items / 213 rows), **15 blockers remain: 5 series
+minimums + 10 chapter-coverage**. Exact PYQ stays dark until `DEC-COMP-001` clearance.
+
+## Deployment — final phase before user testing
+
+Deployment is the LAST phase before user testing, not part of the current build-out.
+It covers **robustness, efficiency, security, expansive testing, and the actual setup
+step** (domain/DNS/host, Postgres, secrets, TLS, email transport, and a real-device
+voice smoke). The **email support code exists and is tested** — SMTP/Resend adapters and
+mocked-transport tests in `testing/backend/test_auth_email.py`, verification/reset
+lifecycle tests in `testing/backend/test_auth.py`, and the signup → verification → login
+and password-reset flows in `testing/e2e/test_flow_login.py` — but its **live setup
+belongs in deployment**, not in the current build-out.
+
+| # | Left work | Owner | Blocker / verification | Ready when |
+|---|---|---|---|---|
 | D1 | Domain/DNS/host + SSH | founder | access/values missing | `curl -I https://<public>/app` + `ssh <host> true` |
 | D2 | Postgres prod credentials + migration | founder/deploy | Local `.env.prod` validates 80/0/0 with generated secrets; real host + migration still missing | `docker compose --env-file .env.prod config` green + `alembic upgrade-from-empty` green |
 | D3 | Session/admin secrets (`ZIVON_SESSION_TOKEN_KEY`, `ZIVON_IP_HASH_SALT`, `ZIVON_ADMIN_TOKEN`) | founder | Generated into `~/.config/zivon/prod-secrets.env` (0600); validator green locally | `python scripts/validate_prod_compose.py --env .env.prod` green on the VPS |
 | D4 | TLS/ACME email | founder | values missing | Caddy cert request works; not staging |
-| O1 | Google OAuth creds + redirect URI | founder | values missing | `/sign-in/google` redirects correctly |
-| E1 | Email transport (SMTP/Resend) | founder | values missing | signup/reset returns 201; no SMTP errors |
+| E1 | Email transport (SMTP/Resend) | founder | values missing (code + mocked tests already exist; see above) | signup/reset returns 201; no SMTP errors |
 | V1 | Free voice loop customer smoke | QA/customer | 218 voice tests + 22/22 local WebSocket smoke pass (PR #157 merged); needs HTTPS origin (D1–D4) and a phone | real-device audio round-trip works |
 
 ## Lock-down process

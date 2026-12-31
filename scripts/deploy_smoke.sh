@@ -17,8 +17,9 @@
 #                          or a redirect means the admin guard is broken
 #
 # What it deliberately does NOT prove: a live voice turn (needs the Gnani +
-# Gemini keys and a human on a real phone — runbook §g step 3), email delivery,
-# or Google sign-in (both founder-input-blocked, runbook §j).
+# Gemini keys and a human on a real phone — runbook §g step 3), live email
+# delivery (deployment setup), or Google sign-in (optional/deferred; users do
+# not bring their own OAuth credentials).
 #
 # Usage: scripts/deploy_smoke.sh <base-url>
 #   scripts/deploy_smoke.sh https://zivon.example.com

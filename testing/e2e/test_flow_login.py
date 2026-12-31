@@ -246,7 +246,7 @@ class LoginFlowTests(E2EFlow):
         self.request_reset(browser, f"ghost-{uuid7_str()}@example.com")
         self.assertIsNone(self.app.state.auth.email.last("reset"))
 
-    # -- Google honesty (blocked on founder credentials) ----------------------
+    # -- Google honesty (optional/deferred OAuth path) ------------------------
 
     def test_unconfigured_google_has_no_dead_button(self) -> None:
         browser = self.guest_client()

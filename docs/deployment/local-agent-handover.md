@@ -3,6 +3,13 @@
 Single handover file for the next local agent session. Everything below reflects
 pushed GitHub state only — no disk-only facts.
 
+> **Correction (founder directive, 2026-12-31):** Google OAuth credentials are **not
+> required** for user testing or customer readiness. Users do NOT bring their own Google
+> OAuth; Zivon provides inference (the Gemini API key is already linked). The Google
+> sign-in references below are dated 2026-11-21/22/23 handover snapshots of an
+> optional/deferred OAuth code path — do not act on them as current blockers. The
+> current lock-in list is `docs/deployment/customer-readiness-todo.md`.
+
 ## Where the project stands
 
 Merged into `main` (in order): #94 auth/email, #96 series importer, #95 Class 10

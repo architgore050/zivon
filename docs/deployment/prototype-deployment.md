@@ -167,6 +167,14 @@ here — the values are runtime secrets):
   before any real deployment. Adapter + mocked-transport tests are green; no
   production delivery is verified yet.
 
+**2026-12-31 founder correction (Google OAuth):** users do NOT bring their own Google
+OAuth credentials; Zivon provides inference (the Gemini API key is already linked), so
+Google OAuth is **not a requirement** for user testing or customer readiness. The
+2026-11-21 status above is preserved for the historical record; the working OAuth code
+and `GOOGLE_*` env vars stay optional/deferred (routes degrade honestly when unset),
+and no OAuth code was removed. Live email setup remains part of the final deployment
+phase (`docs/deployment/customer-readiness-todo.md`).
+
 ```bash
 docker compose --env-file .env.prod -f docker-compose.prod.yml config
 ```
