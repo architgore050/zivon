@@ -104,7 +104,6 @@ class ManifestTests(SeriesTestBase):
         )
         rules = {issue.rule for issue in volume["issues"]}
         self.assertIn("series.minimum.challenge", rules)
-        self.assertIn("series.chapter_floor", rules)
         self.assertIn("series.chapter_coverage", rules)
         self.assertIn("series.minimum.board_practice", rules)
 
@@ -287,12 +286,9 @@ class SlotPlanTests(SeriesTestBase):
         self.assertGreater(board["gap"]["filled_slots"], 0)
         self.assertEqual(board["gap"]["full_papers"], 5)
 
-    def test_the_remaining_class_10_chapter_is_reported_as_a_bank_gap(self) -> None:
+    def test_no_class_10_chapter_is_reported_as_a_bank_gap(self) -> None:
         gaps = self.result["bank_gaps"]
-        self.assertIn("class-10-magnetic-effects-of-electric-current", gaps)
-        self.assertNotIn("class-10-electricity", gaps)
-        self.assertNotIn("class-10-the-human-eye-and-the-colourful-world", gaps)
-        self.assertNotIn("class-10-light-reflection-and-refraction", gaps)
+        self.assertEqual(gaps, {})
 
 
 class CopyGateTests(SeriesTestBase):

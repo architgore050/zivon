@@ -21,16 +21,16 @@ This is the lock-in list for ready-to-prototype with customers + basic deploymen
 
 | # | Left work | Owner | Blocker / verification | Ready when |
 |---|---|---|---|---|
-| M1 | Magnetic Effects lesson regen + assessment bank | founder-local | OpenCode Go route 429 (`GoUsageLimitError`); run `bash scripts/magnetic_founder_local.sh` | regen + bank merged, `python scripts/verify_magnetic_manifest.py` passes, importer dry-run has Magnetic |
-| M2 | Class 10 exam/series pack | founder-local/QA | Magnetic bank above; pack is not customer-facing unless publishable | `python -m factory.exam --class 10 --require-publishable` green or explicitly blocked |
-| P1 | PL5 live judge + real teach-check-adapt session | founder-local | OpenCode Go route 429 and/or `ZIVON_PERSONALIZED_*` missing | one real session recorded with timings/defects |
+| M1 | Magnetic Effects lesson regen + assessment bank | in review (PR #150) | Branch: `verify_magnetic_manifest.py` exit 0, importer dry-run with Magnetic (60 rows), Magnetic `.items.json` A3-pass (2 minor warnings) | PR #150 merged |
+| M2 | Class 10 exam/series pack | founder-local/QA | 2026-12-16: with Magnetic `.items.json`, 71 items / 213 rows, 15 volume blockers left. Needs subjective-item schema support, a higher A3 per-chapter cap, and more content | `python -m factory.exam --class 10 --require-publishable` green or explicitly blocked |
+| P1 | PL5 live judge + real teach-check-adapt session | founder-local | Key-free checks green (personalized suites green via `bash scripts/pl-smoke.sh --fast`, mock full suite). Real session blocked: `ZIVON_PERSONALIZED_*` unset and RAG index not built; judge route reachable, quota unverified | one real session recorded with timings/defects |
 | D1 | Domain/DNS/host + SSH | founder | access/values missing | `curl -I https://<public>/app` + `ssh <host> true` |
-| D2 | Postgres prod credentials + migration | founder/deploy | values missing/unsafe | `docker compose --env-file .env.prod config` green + `alembic upgrade-from-empty` green |
-| D3 | Session/admin secrets (`ZIVON_SESSION_TOKEN_KEY`, `ZIVON_IP_HASH_SALT`, `ZIVON_ADMIN_TOKEN`) | founder | values missing | `python scripts/validate_prod_compose.py --env .env.prod` green |
+| D2 | Postgres prod credentials + migration | founder/deploy | Local `.env.prod` validates 80/0/0 with generated secrets; real host + migration still missing | `docker compose --env-file .env.prod config` green + `alembic upgrade-from-empty` green |
+| D3 | Session/admin secrets (`ZIVON_SESSION_TOKEN_KEY`, `ZIVON_IP_HASH_SALT`, `ZIVON_ADMIN_TOKEN`) | founder | Generated into `~/.config/zivon/prod-secrets.env` (0600); validator green locally | `python scripts/validate_prod_compose.py --env .env.prod` green on the VPS |
 | D4 | TLS/ACME email | founder | values missing | Caddy cert request works; not staging |
 | O1 | Google OAuth creds + redirect URI | founder | values missing | `/sign-in/google` redirects correctly |
 | E1 | Email transport (SMTP/Resend) | founder | values missing | signup/reset returns 201; no SMTP errors |
-| V1 | Free voice loop customer smoke | QA/customer | Gnani keys present | real-device audio round-trip works |
+| V1 | Free voice loop customer smoke | QA/customer | 215 voice tests + 22/22 local WebSocket smoke pass; needs HTTPS origin (D1–D4) and a phone | real-device audio round-trip works |
 
 ## Lock-down process
 

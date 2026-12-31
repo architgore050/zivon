@@ -210,8 +210,9 @@ Numeric items use `{"value", "tolerance", "unit"}` and carry no options.
 Assertion-reason items carry the four standard options. Every source section
 must start with the chapter number; the book must be in `sources/catalog.json`.
 
-Tracked seed banks now exist for Motion, Light, The Human Eye, and Electricity.
-For The Human Eye and Electricity, the authored seed-bank file was reconstructed
+Tracked seed banks now exist for Motion, Light, The Human Eye, Electricity, and
+Magnetic Effects of Electric Current. For The Human Eye, Electricity, and
+Magnetic Effects, the authored seed-bank file was reconstructed
 from the reviewed A6 export pack (`questions.json` grouped by `base_item_id`,
 with `computation_steps` taken from `time-priors.json`) and validated by the A3
 bank gate before committing it, so the E3 series pipeline can consume the same

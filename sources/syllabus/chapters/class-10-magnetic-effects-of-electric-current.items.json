@@ -1,0 +1,979 @@
+{
+  "schema_version": 1,
+  "chapter_id": "class-10-magnetic-effects-of-electric-current",
+  "class": 10,
+  "generator": "llm-asm-1",
+  "source": {
+    "book_id": "ncert-science-10",
+    "chapter_number": 12,
+    "chapter_title": "Magnetic Effects of Electric Current",
+    "source_type": "generated",
+    "note": "Reconstructed from the reviewed A6 export pack (questions.json + time-priors.json) so the E3 series pipeline can consume the P2 bank."
+  },
+  "items": [
+    {
+      "item_id": "q-ar-earth-wire-020",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: The earth wire is connected to the metallic body of an electric iron.\nReason: The earth wire carries the working current of the appliance back to the mains.",
+          "explanation": "A is true: the green earth wire is joined to the metallic body as a safety measure. R is false: in normal working the earth wire carries no current; if leakage occurs, it carries that leakage to the earth and keeps the body at earth potential. Option (A) is tempting because the earth wire is indeed a wire in the circuit, but it is not the return path for the working current.",
+          "options": [
+            "(A) Both A and R are true and R is the correct explanation of A.",
+            "(B) Both A and R are true but R is not the correct explanation of A.",
+            "(C) A is true but R is false.",
+            "(D) A is false but R is true."
+          ]
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): भू-तार को प्रेस के धातु के शरीर से जोड़ा जाता है।\nकारण (R): भू-तार उपकरण की कार्यकारी धारा को मुख्य आपूर्ति तक वापस ले जाता है।",
+          "explanation": "A सत्य है: हरे भू-तार को सुरक्षा उपाय के रूप में धातु के शरीर से जोड़ा जाता है। R असत्य है: सामान्य कार्य में भू-तार में धारा नहीं बहती; रिसाव होने पर वह रिसाव धारा को भूमि तक ले जाता है और शरीर को भू-संभाव पर रखता है। विकल्प (A) आकर्षक है क्योंकि भू-तार परिपथ का तार तो है, पर वह कार्यकारी धारा का वापसी मार्ग नहीं है।",
+          "options": [
+            "(A) A और R दोनों सत्य हैं और R, A की सही व्याख्या है।",
+            "(B) A और R दोनों सत्य हैं परंतु R, A की सही व्याख्या नहीं है।",
+            "(C) A सत्य है परंतु R असत्य है।",
+            "(D) A असत्य है परंतु R सत्य है।"
+          ]
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Earth taar ko press ke metal body se joda jaata hai.\nReason (R): Earth taar appliance ki working current ko main supply tak wapas le jaata hai.",
+          "explanation": "A sach hai: hara earth taar safety ke liye metal body se joda jaata hai. R galat hai: normal working mein earth taar mein current nahi behti; leakage hone par woh leakage current ko earth tak le jaata hai aur body ko earth potential par rakhta hai. Option (A) tempting hai kyunki earth taar circuit ka taar to hai, par woh working current ka return path nahi hai.",
+          "options": [
+            "(A) A aur R dono sach hain aur R, A ki sahi vyakhya hai.",
+            "(B) A aur R dono sach hain lekin R, A ki sahi vyakhya nahi hai.",
+            "(C) A sach hai lekin R galat hai.",
+            "(D) A galat hai lekin R sach hai."
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "q-ar-field-distance-017",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "assertion_reason",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.1"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: The deflection of a compass needle placed near a straight current-carrying wire decreases when the compass is moved farther from the wire.\nReason: The magnitude of the magnetic field produced by the wire decreases as the distance from the wire increases.",
+          "explanation": "Both statements are true and the reason is exactly why the deflection falls: the compass needle turns in proportion to the field acting on it, and the field of a straight wire becomes weaker at larger distances. Option (B) would be chosen if one thought the two facts were unrelated, but they are cause and effect.",
+          "options": [
+            "(A) Both A and R are true and R is the correct explanation of A.",
+            "(B) Both A and R are true but R is not the correct explanation of A.",
+            "(C) A is true but R is false.",
+            "(D) A is false but R is true."
+          ]
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): सीधे धारावाही तार के पास रखी कंपास सुई का विक्षेप तब घटता है जब कंपास को तार से दूर ले जाया जाता है।\nकारण (R): तार से दूरी बढ़ने पर तार द्वारा उत्पन्न चुंबकीय क्षेत्र का परिमाण घटता है।",
+          "explanation": "दोनों कथन सत्य हैं और कारण ही विक्षेप घटने का मुख्य कारण है: कंपास सुई उतनी ही मुड़ती है जितना उस पर क्षेत्र कार्य करता है, और सीधे तार का क्षेत्र दूरी बढ़ने पर कमजोर होता है। विकल्प (B) तब चुना जाता है जब दोनों तथ्यों को असंबंधित समझा जाए, पर यहाँ कारण-प्रभाव संबंध है।",
+          "options": [
+            "(A) A और R दोनों सत्य हैं और R, A की सही व्याख्या है।",
+            "(B) A और R दोनों सत्य हैं परंतु R, A की सही व्याख्या नहीं है।",
+            "(C) A सत्य है परंतु R असत्य है।",
+            "(D) A असत्य है परंतु R सत्य है।"
+          ]
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Seedhe current-carrying taar ke paas rakhi compass sui ka deflection tab ghatta hai jab compass ko taar se door le jaate hain.\nReason (R): Taar se doori badhne par taar dwara paida hone wale magnetic field ka magnitude ghatta hai.",
+          "explanation": "Dono statements sach hain aur reason hi deflection girne ki wajah hai: compass sui utni hi ghumti hai jitna field us par kaam karta hai, aur seedhe taar ki field doori badhne par kamzor hoti hai. Option (B) tab chunte hain jab dono facts ko unrelated samjhein, par yahan cause-effect rishta hai.",
+          "options": [
+            "(A) A aur R dono sach hain aur R, A ki sahi vyakhya hai.",
+            "(B) A aur R dono sach hain lekin R, A ki sahi vyakhya nahi hai.",
+            "(C) A sach hai lekin R galat hai.",
+            "(D) A galat hai lekin R sach hai."
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "q-ar-field-lines-cross-019",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.1"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: Two magnetic field lines can never intersect.\nReason: At the point of intersection a compass needle would have to point in two directions at once, which is not possible.",
+          "explanation": "Both are true and R explains A: the field line direction is the direction a north pole would move, so an intersection would demand two directions at one point, which a compass needle cannot show. Option (C) is tempting if one thinks field lines may cross in weak-field regions, but the argument holds at every point where the field is not zero.",
+          "options": [
+            "(A) Both A and R are true and R is the correct explanation of A.",
+            "(B) Both A and R are true but R is not the correct explanation of A.",
+            "(C) A is true but R is false.",
+            "(D) A is false but R is true."
+          ]
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): दो चुंबकीय क्षेत्र रेखाएँ कभी एक-दूसरे को नहीं काट सकतीं।\nकारण (R): कटान बिंदु पर कंपास सुई को एक साथ दो दिशाओं में इंगित करना पड़ता, जो संभव नहीं है।",
+          "explanation": "दोनों सत्य हैं और R, A की व्याख्या करता है: क्षेत्र रेखा की दिशा वही है जिसमें उत्तरी ध्रुव जाएगा, इसलिए कटान पर एक ही बिंदु के लिए दो दिशाएँ माँगी जाएँगी, जो कंपास सुई नहीं दिखा सकती। विकल्प (C) आकर्षक है यदि लगे कि दुर्बल क्षेत्र में रेखाएँ काट सकती हैं, पर तर्क हर उस बिंदु पर लागू होता है जहाँ क्षेत्र शून्य नहीं है।",
+          "options": [
+            "(A) A और R दोनों सत्य हैं और R, A की सही व्याख्या है।",
+            "(B) A और R दोनों सत्य हैं परंतु R, A की सही व्याख्या नहीं है।",
+            "(C) A सत्य है परंतु R असत्य है।",
+            "(D) A असत्य है परंतु R सत्य है।"
+          ]
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Do magnetic field lines kabhi ek dusre ko nahi kaat sakti hain.\nReason (R): Intersection point par compass sui ko ek saath do dishaon mein point karna padega, jo possible nahi hai.",
+          "explanation": "Dono sach hain aur R, A ki vyakhya karta hai: field line ki disha wahi hai jis mein north pole jaayega, isliye intersection par ek hi point ke liye do dishayein maangi jaayengi, jo compass sui nahi dikha sakti. Option (C) tempting hai agar lage ki weak field mein lines cross kar sakti hain, par tark har us point par lagu hota hai jahan field zero nahi hai.",
+          "options": [
+            "(A) A aur R dono sach hain aur R, A ki sahi vyakhya hai.",
+            "(B) A aur R dono sach hain lekin R, A ki sahi vyakhya nahi hai.",
+            "(C) A sach hai lekin R galat hai.",
+            "(D) A galat hai lekin R sach hai."
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "q-ar-solenoid-zero-018",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "assertion_reason",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.4"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: The magnetic field inside a long current-carrying solenoid is zero.\nReason: Inside a long solenoid, the magnetic field lines are parallel straight lines.",
+          "explanation": "A is false: inside a long solenoid the field is not zero, it is uniform and the same at all points. R is true: the field lines inside are parallel straight lines, which is exactly why the field is uniform. Option (A) is tempting because the reason is a true statement about the solenoid, but it does not support the false assertion.",
+          "options": [
+            "(A) Both A and R are true and R is the correct explanation of A.",
+            "(B) Both A and R are true but R is not the correct explanation of A.",
+            "(C) A is true but R is false.",
+            "(D) A is false but R is true."
+          ]
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): लंबी धारावाही परिनालिका के अंदर चुंबकीय क्षेत्र शून्य होता है।\nकारण (R): लंबी परिनालिका के अंदर चुंबकीय क्षेत्र रेखाएँ समांतर सीधी रेखाएँ होती हैं।",
+          "explanation": "A असत्य है: लंबी परिनालिका के अंदर क्षेत्र शून्य नहीं, बल्कि एकसमान होता है और हर बिंदु पर समान होता है। R सत्य है: अंदर क्षेत्र रेखाएँ समांतर सीधी रेखाएँ होती हैं, और इसी कारण क्षेत्र एकसमान होता है। विकल्प (A) आकर्षक है क्योंकि कारण परिनालिका के बारे में सत्य कथन है, पर वह असत्य अभिकथन का समर्थन नहीं करता।",
+          "options": [
+            "(A) A और R दोनों सत्य हैं और R, A की सही व्याख्या है।",
+            "(B) A और R दोनों सत्य हैं परंतु R, A की सही व्याख्या नहीं है।",
+            "(C) A सत्य है परंतु R असत्य है।",
+            "(D) A असत्य है परंतु R सत्य है।"
+          ]
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Lambi current-carrying solenoid ke andar magnetic field zero hota hai.\nReason (R): Lambi solenoid ke andar magnetic field lines parallel seedhi lines hoti hain.",
+          "explanation": "A galat hai: lambi solenoid ke andar field zero nahi, balki uniform hoti hai aur har point par barabar hoti hai. R sach hai: andar field lines parallel seedhi lines hoti hain, aur isi wajah se field uniform hoti hai. Option (A) tempting hai kyunki reason solenoid ke baare mein sach hai, par woh galat assertion ko support nahi karta.",
+          "options": [
+            "(A) A aur R dono sach hain aur R, A ki sahi vyakhya hai.",
+            "(B) A aur R dono sach hain lekin R, A ki sahi vyakhya nahi hai.",
+            "(C) A sach hai lekin R galat hai.",
+            "(D) A galat hai lekin R sach hai."
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "q-circular-coil-turns-008",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.3"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "A circular coil has 10 turns and carries a current I. How does the magnetic field at its centre compare with that of a single turn carrying the same current I?",
+          "explanation": "In every turn the current flows in the same direction, so the field due to each turn adds up at the centre: n turns give n times the field of one turn. Option 4 is tempting if you think of a coil as having current going both ways, but all turns are wound in the same sense.",
+          "options": [
+            "It is 10 times as large.",
+            "It is one-tenth as large.",
+            "It is the same.",
+            "It is zero, because the fields of the turns cancel."
+          ],
+          "misconception": "More turns do not change the field because the turns oppose each other."
+        },
+        "hi": {
+          "prompt": "एक वृत्तीय कुंडली में 10 फेरे हैं और उसमें धारा I बहती है। उसी धारा I वाले एक फेरे की तुलना में केंद्र पर चुंबकीय क्षेत्र कैसा होगा?",
+          "explanation": "प्रत्येक फेर में धारा एक ही दिशा में बहती है, इसलिए केंद्र पर प्रत्येक फेर का क्षेत्र जुड़ जाता है: n फेरे एक फेर के क्षेत्र का n गुना देते हैं। विकल्प 4 तब आकर्षक लगता है जब कुंडली में धारा दोनों ओर बहती मानी जाए, पर सभी फेरे एक ही दिशा में लिपटे होते हैं।",
+          "options": [
+            "10 गुना अधिक",
+            "एक-दसवाँ",
+            "समान",
+            "शून्य, क्योंकि फेरों के क्षेत्र काट जाते हैं"
+          ],
+          "misconception": "अधिक फेरों से क्षेत्र नहीं बदलता क्योंकि फेरे एक-दूसरे का विरोध करते हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek circular coil mein 10 turns hain aur usme current I behti hai. Usi current I wale ek turn ke mukable centre par magnetic field kaisa hoga?",
+          "explanation": "Har turn mein current ek hi disha mein behti hai, isliye centre par har turn ka field jud jaata hai: n turns ek turn ke field ka n guna dete hain. Option 4 tab tempting lagta hai jab coil mein current dono or behti maan li jaaye, par saare turns ek hi sense mein lipte hote hain.",
+          "options": [
+            "10 guna zyada",
+            "ek-daswa hissa",
+            "barabar",
+            "zero, kyunki turns ke fields cancel ho jaate hain"
+          ],
+          "misconception": "Zyada turns se field nahi badalti kyunki turns ek dusre ka virodh karte hain."
+        }
+      },
+      "distractor_index": 3
+    },
+    {
+      "item_id": "q-coil-turns-numeric-014",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.3"
+      },
+      "answer": {
+        "tolerance": 0.002,
+        "unit": "T",
+        "value": 0.05
+      },
+      "locales": {
+        "en": {
+          "prompt": "A circular coil has 25 turns. With the same current, a single turn produces a magnetic field of 2.0 mT at the centre of the coil. What is the field at the centre due to all 25 turns? Give your answer in tesla (T).",
+          "explanation": "At the centre every turn gives a field in the same direction, so the fields add: 25 x 2.0 mT = 50 mT = 0.05 T."
+        },
+        "hi": {
+          "prompt": "एक वृत्तीय कुंडली में 25 फेरे हैं। उसी धारा के लिए एक फेरा कुंडली के केंद्र पर 2.0 mT का चुंबकीय क्षेत्र बनाता है। सभी 25 फेरों के कारण केंद्र पर क्षेत्र कितना होगा? उत्तर टेस्ला (T) में दीजिए।",
+          "explanation": "केंद्र पर प्रत्येक फेरा एक ही दिशा में क्षेत्र देता है, इसलिए क्षेत्र जुड़ जाते हैं: 25 x 2.0 mT = 50 mT = 0.05 T।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek circular coil mein 25 turns hain. Same current ke liye ek turn coil ke centre par 2.0 mT ka magnetic field banata hai. Saare 25 turns ki wajah se centre par field kitna hoga? Answer tesla (T) mein dijiye.",
+          "explanation": "Centre par har turn ek hi disha mein field deta hai, isliye fields add ho jaate hain: 25 x 2.0 mT = 50 mT = 0.05 T."
+        }
+      }
+    },
+    {
+      "item_id": "q-current-scaling-numeric-015",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.1"
+      },
+      "answer": {
+        "tolerance": 1e-05,
+        "unit": "T",
+        "value": 0.00015
+      },
+      "locales": {
+        "en": {
+          "prompt": "At a fixed point near a long straight wire, the magnetic field is 6.0 x 10^-5 T when the current is 2 A. What is the field at the same point when the current is raised to 5 A?",
+          "explanation": "At a given point the field is directly proportional to the current, so B = 6.0 x 10^-5 T x (5 A / 2 A) = 1.5 x 10^-4 T."
+        },
+        "hi": {
+          "prompt": "एक लंबे सीधे तार के निकट किसी निश्चित बिंदु पर, जब धारा 2 A है, चुंबकीय क्षेत्र 6.0 x 10^-5 T है। जब धारा बढ़ाकर 5 A कर दी जाए तो उसी बिंदु पर क्षेत्र कितना होगा?",
+          "explanation": "किसी निश्चित बिंदु पर क्षेत्र धारा के सीधे अनुपात में होता है, इसलिए B = 6.0 x 10^-5 T x (5 A / 2 A) = 1.5 x 10^-4 T।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek lambe seedhe taar ke paas kisi fixed point par, jab current 2 A hai, magnetic field 6.0 x 10^-5 T hai. Jab current badha kar 5 A kar diya jaaye to usi point par field kitni hogi?",
+          "explanation": "Kisi fixed point par field current ke seedhe proportion mein hoti hai, isliye B = 6.0 x 10^-5 T x (5 A / 2 A) = 1.5 x 10^-4 T."
+        }
+      }
+    },
+    {
+      "item_id": "q-domestic-wires-011",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "In a domestic circuit in India, which wire is the live wire and what is the potential difference between the live and neutral wires?",
+          "explanation": "The live wire is the one with red insulation, the neutral wire has black insulation and the earth wire has green insulation; the potential difference between live and neutral is 220 V in our country. Option 2 is tempting because the black wire is also a main supply wire, but it is the neutral wire.",
+          "options": [
+            "Red insulation, 220 V",
+            "Black insulation, 220 V",
+            "Green insulation, 110 V",
+            "Red insulation, 50 V"
+          ],
+          "misconception": "The black insulated wire is the live wire."
+        },
+        "hi": {
+          "prompt": "भारत में घरेलू परिपथ में कौन-सा तार लाइव तार है और लाइव तथा न्यूट्रल तारों के बीच विभवांतर कितना है?",
+          "explanation": "लाइव तार पर लाल, न्यूट्रल तार पर काला और भू-तार पर हरा विद्युतरोधन होता है; हमारे देश में लाइव और न्यूट्रल के बीच विभवांतर 220 V है। विकल्प 2 आकर्षक है क्योंकि काला तार भी मुख्य आपूर्ति का तार है, पर वह न्यूट्रल है।",
+          "options": [
+            "लाल विद्युतरोधन वाला तार, 220 V",
+            "काले विद्युतरोधन वाला तार, 220 V",
+            "हरे विद्युतरोधन वाला तार, 110 V",
+            "लाल विद्युतरोधन वाला तार, 50 V"
+          ],
+          "misconception": "काले विद्युतरोधन वाला तार लाइव तार है।"
+        },
+        "hi-Latn": {
+          "prompt": "India ke domestic circuit mein kaun-sa taar live wire hai aur live aur neutral taaron ke beech potential difference kitna hai?",
+          "explanation": "Live taar par laal, neutral taar par kaala aur earth taar par hara insulation hota hai; hamare desh mein live aur neutral ke beech potential difference 220 V hai. Option 2 tempting hai kyunki kaala taar bhi main supply ka taar hai, par woh neutral hai.",
+          "options": [
+            "Laal insulation wala taar, 220 V",
+            "Kaala insulation wala taar, 220 V",
+            "Hara insulation wala taar, 110 V",
+            "Laal insulation wala taar, 50 V"
+          ],
+          "misconception": "Kaale insulation wala taar live wire hai."
+        }
+      },
+      "distractor_index": 1
+    },
+    {
+      "item_id": "q-earth-wire-safety-013",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Why is the metallic body of an electric press connected to the earth wire?",
+          "explanation": "The earth wire is a safety measure: if current leaks to the metallic body, it flows to the earth through this low-resistance path, keeping the body at earth potential so the user is not shocked. Option 2 is tempting because a wire is associated with current, but in normal working the earth wire carries no current.",
+          "options": [
+            "It gives a low-resistance path, so the body stays at the potential of the earth and the user does not get a severe shock.",
+            "It increases the current in the appliance so that it works faster.",
+            "It stores charge for later use.",
+            "It makes the fuse of the appliance blow immediately."
+          ],
+          "misconception": "The earth wire supplies extra current to the appliance."
+        },
+        "hi": {
+          "prompt": "प्रेस के धातु के शरीर को भू-तार से क्यों जोड़ते हैं?",
+          "explanation": "भू-तार एक सुरक्षा उपाय है: यदि धारा धातु के शरीर में रिसती है, तो यह कम प्रतिरोध के मार्ग से भूमि तक चली जाती है और शरीर भू-संभाव पर रहता है, जिससे उपयोगकर्ता को झटका नहीं लगता। विकल्प 2 आकर्षक है क्योंकि तार को धारा से जोड़कर देखा जाता है, पर सामान्य कार्य में भू-तार में धारा नहीं बहती।",
+          "options": [
+            "यह कम प्रतिरोध का मार्ग देता है, जिससे शरीर भू-संभाव पर रहता है और उपयोगकर्ता को तेज झटका नहीं लगता।",
+            "यह उपकरण में धारा बढ़ाकर उसे तेज चलाता है।",
+            "यह बाद के उपयोग के लिए आवेश संचित करता है।",
+            "यह उपकरण का फ्यूज तुरंत उड़ा देता है।"
+          ],
+          "misconception": "भू-तार उपकरण को अतिरिक्त धारा देता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Press ke metal body ko earth taar se kyun jodte hain?",
+          "explanation": "Earth taar ek safety measure hai: agar current metal body mein leak hoti hai, to yeh kam resistance ke raaste se earth tak chali jaati hai aur body earth potential par rehti hai, jisse user ko jhatka nahi lagta. Option 2 tempting hai kyunki taar ko current se joda jaata hai, par normal working mein earth taar mein current nahi behti.",
+          "options": [
+            "Yeh kam resistance ka raasta deta hai, jisse body earth potential par rehti hai aur user ko tez jhatka nahi lagta.",
+            "Yeh appliance mein current badha kar use tez chalata hai.",
+            "Yeh baad ke use ke liye charge store karta hai.",
+            "Yeh appliance ka fuse turant uda deta hai."
+          ],
+          "misconception": "Earth taar appliance ko extra current deta hai."
+        }
+      },
+      "distractor_index": 1
+    },
+    {
+      "item_id": "q-field-line-direction-001",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.1"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "A field line is drawn around a bar magnet. Which statement about its direction is correct?",
+          "explanation": "The direction of the field is taken as the direction in which the north pole of a compass needle moves. Outside the magnet this is north to south, and inside the magnet the lines return from south to north, so field lines are closed curves. Option 4 is tempting because the arrows we draw outside the magnet point north to south, but the line continues inside the magnet as well.",
+          "options": [
+            "Outside the magnet it goes from the north pole to the south pole, and inside the magnet from the south pole to the north pole.",
+            "It goes from the south pole to the north pole everywhere.",
+            "It goes from the north pole to the south pole everywhere.",
+            "It begins at the north pole and ends at the south pole, so it is not a closed curve."
+          ],
+          "misconception": "Field lines start at the north pole and stop at the south pole."
+        },
+        "hi": {
+          "prompt": "एक छड़ चुंबक के चारों ओर एक क्षेत्र रेखा खींची गई है। इसकी दिशा के बारे में कौन-सा कथन सही है?",
+          "explanation": "चुंबकीय क्षेत्र की दिशा वह दिशा मानी जाती है जिसमें कंपास सुई का उत्तरी ध्रुव गति करता है। चुंबक के बाहर यह उत्तर से दक्षिण की ओर होती है और अंदर दक्षिण से उत्तर की ओर, इसलिए क्षेत्र रेखाएँ बंद वक्र होती हैं। विकल्प 4 आकर्षक है क्योंकि बाहर खींचे गए तीर उत्तर से दक्षिण दिखते हैं, पर रेखा चुंबक के अंदर भी चलती रहती है।",
+          "options": [
+            "चुंबक के बाहर यह उत्तरी ध्रुव से दक्षिणी ध्रुव की ओर जाती है, और चुंबक के अंदर दक्षिणी ध्रुव से उत्तरी ध्रुव की ओर।",
+            "यह हर जगह दक्षिणी ध्रुव से उत्तरी ध्रुव की ओर जाती है।",
+            "यह हर जगह उत्तरी ध्रुव से दक्षिणी ध्रुव की ओर जाती है।",
+            "यह उत्तरी ध्रुव पर शुरू होकर दक्षिणी ध्रुव पर समाप्त होती है, इसलिए यह बंद वक्र नहीं है।"
+          ],
+          "misconception": "क्षेत्र रेखाएँ उत्तरी ध्रुव पर शुरू होकर दक्षिणी ध्रुव पर रुक जाती हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek bar magnet ke chaaron or ek field line khinchi gayi hai. Iski disha ke baare mein kaun-sa kathan sahi hai?",
+          "explanation": "Magnetic field ki disha wahi maani jaati hai jis disha mein compass sui ka north pole badhta hai. Magnet ke bahar yeh north se south ki or hoti hai aur andar south se north ki or, isliye field lines closed curves hoti hain. Option 4 tempting hai kyunki bahar ke arrows north se south dikhte hain, par line magnet ke andar bhi chalti rehti hai.",
+          "options": [
+            "Magnet ke bahar yeh north pole se south pole ki or jaati hai, aur magnet ke andar south pole se north pole ki or.",
+            "Yeh har jagah south pole se north pole ki or jaati hai.",
+            "Yeh har jagah north pole se south pole ki or jaati hai.",
+            "Yeh north pole par shuru hokar south pole par khatam hoti hai, isliye yeh closed curve nahi hai."
+          ],
+          "misconception": "Field lines north pole par shuru hokar south pole par ruk jaati hain."
+        }
+      },
+      "distractor_index": 3
+    },
+    {
+      "item_id": "q-field-lines-cross-002",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.1"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "Why do two magnetic field lines never intersect each other?",
+          "explanation": "A field line gives the direction of the magnetic field at every point on it. At a crossing there would be two directions for the same point, but a compass needle can show only one direction, so crossing is impossible. Option 1 is tempting because two opposite fields might seem to cancel, but the chapter's reason is about direction, not about the field becoming zero.",
+          "options": [
+            "Because the magnetic field is zero at the point of intersection.",
+            "Because at the point of intersection a compass needle would have to point in two directions at once, which is not possible.",
+            "Because magnetic field lines are always straight lines.",
+            "Because each field line belongs to a different magnet."
+          ],
+          "misconception": "Field lines cross where two fields cancel each other."
+        },
+        "hi": {
+          "prompt": "दो चुंबकीय क्षेत्र रेखाएँ कभी एक-दूसरे को क्यों नहीं काटतीं?",
+          "explanation": "क्षेत्र रेखा अपने प्रत्येक बिंदु पर चुंबकीय क्षेत्र की दिशा बताती है। यदि दो रेखाएँ काटें तो उसी बिंदु के लिए दो दिशाएँ हो जातीं, जबकि कंपास सुई केवल एक दिशा दिखा सकती है। विकल्प 1 आकर्षक है क्योंकि लगता है दो विपरीत क्षेत्र मिलकर शून्य हो जाएँगे, पर कारण दिशा से जुड़ा है।",
+          "options": [
+            "क्योंकि कटान बिंदु पर चुंबकीय क्षेत्र शून्य होता है।",
+            "क्योंकि कटान बिंदु पर कंपास सुई को एक साथ दो दिशाओं में इंगित करना पड़ता, जो संभव नहीं है।",
+            "क्योंकि चुंबकीय क्षेत्र रेखाएँ सदैव सीधी रेखाएँ होती हैं।",
+            "क्योंकि प्रत्येक क्षेत्र रेखा भिन्न चुंबक की होती है।"
+          ],
+          "misconception": "जहाँ दो क्षेत्र काटते हैं वहाँ क्षेत्र शून्य हो जाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Do magnetic field lines ek dusre ko kabhi kyun nahi kaatte?",
+          "explanation": "Field line apne har point par magnetic field ki disha batati hai. Agar do lines cross karein to usi point ke liye do dishayein ho jaati, jabki compass sui sirf ek disha dikha sakti hai. Option 1 tempting hai kyunki lagta hai do opposite fields mil kar zero ho jayenge, par asli reason disha se juda hai.",
+          "options": [
+            "Kyunki intersection point par magnetic field zero hota hai.",
+            "Kyunki intersection point par compass sui ko ek saath do dishaon mein point karna padega, jo possible nahi hai.",
+            "Kyunki magnetic field lines hamesha seedhi lines hoti hain.",
+            "Kyunki har field line alag magnet ki hoti hai."
+          ],
+          "misconception": "Jahan do fields cross karte hain wahan field zero ho jaata hai."
+        }
+      },
+      "distractor_index": 0
+    },
+    {
+      "item_id": "q-fleming-force-largest-010",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.3"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "A current-carrying rod is placed in a magnetic field. The force on the rod is largest when",
+          "explanation": "The displacement of the rod is largest when the current is at right angles to the field; then the force is perpendicular to both and is given by Fleming's left-hand rule. Option 2 is tempting because the rod still sits inside the field, but when current and field are along the same line there is no such perpendicular force.",
+          "options": [
+            "the rod (and so the current) is at right angles to the magnetic field",
+            "the rod is parallel to the magnetic field",
+            "the current in the rod is reduced to zero",
+            "the rod lies along the field but with current in the opposite direction"
+          ],
+          "misconception": "The force on a conductor is largest when the conductor lies along the field."
+        },
+        "hi": {
+          "prompt": "धारावाही छड़ को चुंबकीय क्षेत्र में रखा गया है। छड़ पर बल अधिकतम तब होता है जब",
+          "explanation": "छड़ का विस्थापन सबसे अधिक तब होता है जब धारा चुंबकीय क्षेत्र के लंबवत हो; तब बल दोनों के लंबवत होता है और फ्लेमिंग के बाएँ हाथ के नियम से दिशा मिलती है। विकल्प 2 आकर्षक है क्योंकि छड़ फिर भी क्षेत्र में रहती है, पर जब धारा और क्षेत्र एक ही रेखा में हों तो ऐसा लंबवत बल नहीं होता।",
+          "options": [
+            "छड़ (अर्थात् धारा) चुंबकीय क्षेत्र के लंबवत हो",
+            "छड़ चुंबकीय क्षेत्र के समांतर हो",
+            "छड़ में धारा शून्य कर दी जाए",
+            "छड़ क्षेत्र के अनुदिश हो पर धारा विपरीत दिशा में हो"
+          ],
+          "misconception": "चालक पर बल तब सबसे अधिक होता है जब वह क्षेत्र के अनुदिश हो।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek current-carrying rod magnetic field mein rakhi gayi hai. Rod par force sabse zyada tab hoti hai jab",
+          "explanation": "Rod ka displacement sabse zyada tab hota hai jab current magnetic field ke perpendicular ho; tab force dono ke perpendicular hoti hai aur Fleming ke left-hand rule se disha milti hai. Option 2 tempting hai kyunki rod phir bhi field ke andar hoti hai, par jab current aur field ek hi line mein hon to aisi perpendicular force nahi hoti.",
+          "options": [
+            "rod (yaani current) magnetic field ke perpendicular ho",
+            "rod magnetic field ke parallel ho",
+            "rod mein current zero kar diya jaaye",
+            "rod field ke along ho par current ulti disha mein ho"
+          ],
+          "misconception": "Conductor par force tab sabse zyada hoti hai jab woh field ke along ho."
+        }
+      },
+      "distractor_index": 1
+    },
+    {
+      "item_id": "q-generator-slip-rings-022",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electric-generator",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.6"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "In an AC generator, the coil rotates in a magnetic field and is connected to an external circuit through slip rings. What is the function of the slip rings?",
+          "explanation": "Slip rings are continuous rings: as the coil turns, each end stays connected to the same terminal, so the induced current reverses every half rotation and we get AC. Option 2 describes the split-ring commutator used in a DC generator, which is why it is tempting.",
+          "options": [
+            "They keep each end of the coil connected to the same external terminal while the coil rotates.",
+            "They reverse the connections after every half rotation.",
+            "They increase the magnetic field of the magnet.",
+            "They convert the induced current into a direct current."
+          ],
+          "misconception": "Slip rings reverse the connections every half turn, like a commutator."
+        },
+        "hi": {
+          "prompt": "AC जनित्र में कुंडली चुंबकीय क्षेत्र में घूमती है और स्लिप रिंगों के माध्यम से बाहरी परिपथ से जुड़ी रहती है। स्लिप रिंगों का कार्य क्या है?",
+          "explanation": "स्लिप रिंग सतत वलय होती हैं: कुंडली घूमने पर भी प्रत्येक सिरा उसी टर्मिनल से जुड़ा रहता है, इसलिए प्रेरित धारा हर आधे घूर्णन में उलट जाती है और AC मिलती है। विकल्प 2 विभाजित वलय (कम्युटेटर) का वर्णन है जो DC जनित्र में प्रयुक्त होता है, इसलिए वह आकर्षक है।",
+          "options": [
+            "वे घूमती हुई कुंडली के प्रत्येक सिरे को उसी बाहरी टर्मिनल से जुड़ा रखती हैं।",
+            "वे प्रत्येक आधे घूर्णन के बाद संयोजन उलट देती हैं।",
+            "वे चुंबक का चुंबकीय क्षेत्र बढ़ाती हैं।",
+            "वे प्रेरित धारा को दिष्ट धारा में बदल देती हैं।"
+          ],
+          "misconception": "स्लिप रिंग कम्युटेटर की तरह हर आधे घूर्णन में संयोजन उलट देती हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "AC generator mein coil magnetic field mein ghumti hai aur slip rings ke through external circuit se judi rehti hai. Slip rings ka kaam kya hai?",
+          "explanation": "Slip rings continuous rings hoti hain: coil ghumne par bhi har sira usi terminal se juda rehta hai, isliye induced current har aadhe rotation mein ulat jaati hai aur AC milti hai. Option 2 split ring commutator ka description hai jo DC generator mein use hota hai, isliye woh tempting hai.",
+          "options": [
+            "Yeh ghumti coil ke har sire ko usi external terminal se juda rakhti hain.",
+            "Yeh har aadhe rotation ke baad connections ulat deti hain.",
+            "Yeh magnet ka magnetic field badhati hain.",
+            "Yeh induced current ko direct current mein badal deti hain."
+          ],
+          "misconception": "Slip rings commutator ki tarah har aadhe turn par connections ulat deti hain."
+        }
+      },
+      "distractor_index": 1
+    },
+    {
+      "item_id": "q-induction-reverse-021",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "A bar magnet is pushed towards a coil connected to a galvanometer, and the galvanometer deflects to the right. Which action alone will make the galvanometer deflect to the left?",
+          "explanation": "The direction of the induced current depends on the direction of the change in magnetic field through the coil. Reversing the relative motion (or reversing the magnet's poles) reverses the induced current. Pushing faster or using more turns increases the deflection but does not reverse it; changing the meter does not change the direction of the induced current.",
+          "options": [
+            "Pulling the magnet away from the coil instead of pushing it towards it",
+            "Pushing the same magnet towards the coil faster",
+            "Using a coil with more turns",
+            "Replacing the galvanometer with an ammeter"
+          ],
+          "misconception": "A stronger induced current always means the deflection direction changes."
+        },
+        "hi": {
+          "prompt": "एक छड़ चुंबक को गैल्वेनोमीटर से जुड़ी कुंडली की ओर धकेला जाता है और गैल्वेनोमीटर दाहिनी ओर विक्षेपित होता है। अकेले कौन-सी क्रिया गैल्वेनोमीटर को बाईं ओर विक्षेपित करेगी?",
+          "explanation": "प्रेरित धारा की दिशा कुंडली में चुंबकीय क्षेत्र के परिवर्तन की दिशा पर निर्भर करती है। सापेक्ष गति उलटने (या चुंबक के ध्रुव उलटने) से प्रेरित धारा की दिशा उलट जाती है। तेज़ धकेलने या अधिक फेरों से विक्षेप बढ़ता है, उलटता नहीं; मीटर बदलने से दिशा नहीं बदलती।",
+          "options": [
+            "चुंबक को धकेलने के बजाय कुंडली से दूर खींचना",
+            "उसी चुंबक को अधिक तेज़ी से कुंडली की ओर धकेलना",
+            "अधिक फेरों वाली कुंडली लेना",
+            "गैल्वेनोमीटर के स्थान पर अमीटर लगाना"
+          ],
+          "misconception": "अधिक प्रबल प्रेरित धारा का अर्थ है विक्षेप की दिशा बदल जाना।"
+        },
+        "hi-Latn": {
+          "prompt": "A bar magnet ko galvanometer se judi coil ki or dhakela jaata hai aur galvanometer dahini or deflect hota hai. Akela kaun-sa action galvanometer ko baayin or deflect karega?",
+          "explanation": "Induced current ki disha coil mein magnetic field ke change ki disha par depend karti hai. Relative motion ulatne (ya magnet ke poles ulatne) se induced current ki disha ulat jaati hai. Tez dhakelne ya zyada turns se deflection badhta hai, ulta nahi hota; meter badalne se direction nahi badalti.",
+          "options": [
+            "Chumbak ko dhakelne ke bajay coil se door khinchna",
+            "Usi chumbak ko zyada tezi se coil ki or dhakelna",
+            "Zyada turns wali coil lena",
+            "Galvanometer ki jagah ammeter lagana"
+          ],
+          "misconception": "Zyada strong induced current ka matlab hai deflection ki direction badal jaana."
+        }
+      },
+      "distractor_index": 1
+    },
+    {
+      "item_id": "q-oersted-compass-004",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "A compass needle is placed near a straight copper wire. When the key is closed, the needle deflects. What does this observation show?",
+          "explanation": "The needle of a compass is a small magnet, and it turns only when a magnetic field acts on it. So the deflection means the current-carrying wire has produced a magnetic field. Option 4 is tempting because current does heat a wire, but heating would not turn a compass needle.",
+          "options": [
+            "The copper wire becomes electrically charged.",
+            "The current in the wire produces a magnetic field around it.",
+            "The compass needle is faulty.",
+            "The current produces only a heating effect in the wire."
+          ],
+          "misconception": "A current only heats a wire; a magnet is needed to deflect a compass."
+        },
+        "hi": {
+          "prompt": "एक सीधे ताँबे के तार के पास कंपास सुई रखी है। कुंजी बंद करने पर सुई विक्षेपित हो जाती है। यह प्रेक्षण क्या दर्शाता है?",
+          "explanation": "कंपास सुई एक छोटा चुंबक है और वह तभी घूमती है जब उस पर चुंबकीय क्षेत्र कार्य करे। अतः विक्षेप का अर्थ है कि धारावाही तार ने चुंबकीय क्षेत्र बनाया। विकल्प 4 आकर्षक है क्योंकि धारा से तार गर्म होता है, पर ताप से कंपास सुई नहीं घूमेगी।",
+          "options": [
+            "ताँबे का तार आवेशित हो जाता है।",
+            "तार में बहती धारा उसके चारों ओर चुंबकीय क्षेत्र उत्पन्न करती है।",
+            "कंपास सुई खराब है।",
+            "धारा तार में केवल ताप प्रभाव उत्पन्न करती है।"
+          ],
+          "misconception": "धारा केवल तार को गर्म करती है; कंपास सुई विक्षेपित करने के लिए चुंबक चाहिए।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek seedhe copper taar ke paas compass sui rakhi hai. Key band karne par sui deflect ho jaati hai. Yeh observation kya dikhata hai?",
+          "explanation": "Compass sui ek chhota magnet hai aur woh tabhi ghumti hai jab us par magnetic field kaam kare. Matlab deflection se pata chalta hai ki current-carrying taar ne magnetic field banaya. Option 4 tempting hai kyunki current se taar garam hota hai, par heat se compass sui nahi ghumegi.",
+          "options": [
+            "Copper taar charged ho jaata hai.",
+            "Taar mein behti current uske chaaron or magnetic field paida karti hai.",
+            "Compass sui kharab hai.",
+            "Current taar mein sirf heating effect paida karti hai."
+          ],
+          "misconception": "Current sirf taar ko garam karti hai; compass sui deflect karne ke liye magnet chahiye."
+        }
+      },
+      "distractor_index": 3
+    },
+    {
+      "item_id": "q-short-circuit-012",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "What happens when a short circuit occurs in a domestic circuit?",
+          "explanation": "Short-circuiting happens when the insulation of the wires is damaged or an appliance is faulty, so the live and neutral wires touch directly; the resistance becomes very small and the current increases heavily, which is why a fuse is used. Option 2 is tempting because 'short' sounds like 'less', but a shorter path means less resistance, not more.",
+          "options": [
+            "The live and neutral wires come into direct contact and the current rises abruptly.",
+            "The resistance of the circuit increases and the current falls.",
+            "The current stays the same but the voltage doubles.",
+            "The earth wire begins to carry the normal working current."
+          ],
+          "misconception": "In a short circuit the current decreases because the path is shorter."
+        },
+        "hi": {
+          "prompt": "घरेलू परिपथ में लघु-परिपथ (short circuit) होने पर क्या होता है?",
+          "explanation": "लघु-परिपथ तब होता है जब तारों का विद्युतरोधन टूट जाए या उपकरण में खराबी हो, जिससे लाइव और न्यूट्रल सीधे मिल जाते हैं; प्रतिरोध बहुत कम होने से धारा बहुत बढ़ जाती है, इसी कारण फ्यूज लगाया जाता है। विकल्प 2 आकर्षक है क्योंकि 'शॉर्ट' से 'कम' लगता है, पर छोटा मार्ग कम प्रतिरोध देता है, अधिक नहीं।",
+          "options": [
+            "लाइव और न्यूट्रल तार सीधे संपर्क में आ जाते हैं और धारा अचानक बहुत बढ़ जाती है।",
+            "परिपथ का प्रतिरोध बढ़ जाता है और धारा घट जाती है।",
+            "धारा वही रहती है पर वोल्टता दोगुनी हो जाती है।",
+            "भू-तार सामान्य कार्यकारी धारा लेने लगता है।"
+          ],
+          "misconception": "लघु-परिपथ में मार्ग छोटा होने से धारा घट जाती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Domestic circuit mein short circuit hone par kya hota hai?",
+          "explanation": "Short circuit tab hota hai jab taaron ka insulation toot jaaye ya appliance mein fault ho, jisse live aur neutral seedhe mil jaate hain; resistance bahut kam hone se current bahut badh jaati hai, isi liye fuse lagaya jaata hai. Option 2 tempting hai kyunki 'short' se 'kam' lagta hai, par chhota path kam resistance deta hai, zyada nahi.",
+          "options": [
+            "Live aur neutral taar seedhe contact mein aa jaate hain aur current achanak bahut badh jaati hai.",
+            "Circuit ka resistance badh jaata hai aur current ghat jaati hai.",
+            "Current wahi rehti hai par voltage double ho jaata hai.",
+            "Earth taar normal working current lene lagta hai."
+          ],
+          "misconception": "Short circuit mein path chhota hone se current ghat jaati hai."
+        }
+      },
+      "distractor_index": 1
+    },
+    {
+      "item_id": "q-solenoid-inside-field-009",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.4"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Inside a long solenoid carrying a current, the magnetic field lines are",
+          "explanation": "Inside a long solenoid the field lines are parallel straight lines, so the field is uniform there. Option 2 is tempting because the field around a straight wire is circular, but inside a solenoid the contributions of the turns give a field along the axis.",
+          "options": [
+            "parallel straight lines, so the field is the same at all points inside",
+            "concentric circles",
+            "radial lines meeting at the centre",
+            "absent, since the field exists only outside"
+          ],
+          "misconception": "The field inside a solenoid is circular, like that around a single wire."
+        },
+        "hi": {
+          "prompt": "धारावाही लंबी परिनालिका के अंदर चुंबकीय क्षेत्र रेखाएँ होती हैं",
+          "explanation": "लंबी परिनालिका के अंदर क्षेत्र रेखाएँ समांतर सीधी रेखाएँ होती हैं, इसलिए वहाँ क्षेत्र एकसमान होता है। विकल्प 2 आकर्षक है क्योंकि सीधे तार के चारों ओर क्षेत्र वृत्तीय होता है, पर परिनालिका के अंदर सभी फेरों का योगदान अक्ष के अनुदिश क्षेत्र देता है।",
+          "options": [
+            "समांतर सीधी रेखाएँ, इसलिए अंदर हर बिंदु पर क्षेत्र समान होता है",
+            "संकेंद्री वृत्त",
+            "केंद्र पर मिलने वाली त्रिज्य रेखाएँ",
+            "अनुपस्थित, क्योंकि क्षेत्र केवल बाहर होता है"
+          ],
+          "misconception": "परिनालिका के अंदर क्षेत्र एक तार की तरह वृत्तीय होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Current-carrying lambi solenoid ke andar magnetic field lines hoti hain",
+          "explanation": "Lambi solenoid ke andar field lines parallel seedhi lines hoti hain, isliye wahan field uniform hoti hai. Option 2 tempting hai kyunki seedhe taar ke chaaron or field circular hoti hai, par solenoid ke andar saare turns ka contribution axis ke along field deta hai.",
+          "options": [
+            "parallel seedhi lines, isliye andar har point par field barabar hoti hai",
+            "concentric circles",
+            "centre par milti radial lines",
+            "absent, kyunki field sirf bahar hoti hai"
+          ],
+          "misconception": "Solenoid ke andar field ek taar ki tarah circular hoti hai."
+        }
+      },
+      "distractor_index": 1
+    },
+    {
+      "item_id": "q-straight-wire-current-distance-006",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.1"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "In the activity with a long straight wire, the current is first increased, and then the compass is moved farther from the wire while the current is kept the same. Which observation is correct?",
+          "explanation": "At a given point the magnitude of the field is larger for a larger current, so the deflection increases. At a larger distance from the same current the field is weaker, so the deflection decreases. Option 2 is tempting if you think moving away spreads the field out and makes it stronger, but the field lines become larger and the field weaker with distance.",
+          "options": [
+            "The deflection increases when the current increases, and decreases when the compass is moved away.",
+            "The deflection increases in both cases.",
+            "The deflection decreases in both cases.",
+            "The deflection does not change in either case."
+          ],
+          "misconception": "Moving the compass away from the wire increases the field."
+        },
+        "hi": {
+          "prompt": "लंबे सीधे तार वाले क्रियाकलाप में पहले धारा बढ़ाई जाती है, फिर धारा समान रखते हुए कंपास को तार से दूर ले जाया जाता है। कौन-सा प्रेक्षण सही है?",
+          "explanation": "किसी निश्चित बिंदु पर अधिक धारा से क्षेत्र का परिमाण अधिक होता है, इसलिए विक्षेप बढ़ता है। उसी धारा के लिए अधिक दूरी पर क्षेत्र कमजोर पड़ जाता है, इसलिए विक्षेप घटता है। विकल्प 2 तब आकर्षक लगता है जब लगे कि दूर जाने से क्षेत्र फैलकर प्रबल हो जाता है, पर दूरी के साथ क्षेत्र कमजोर होता है।",
+          "options": [
+            "धारा बढ़ाने पर विक्षेप बढ़ता है और कंपास दूर ले जाने पर घटता है।",
+            "दोनों स्थितियों में विक्षेप बढ़ता है।",
+            "दोनों स्थितियों में विक्षेप घटता है।",
+            "किसी भी स्थिति में विक्षेप नहीं बदलता।"
+          ],
+          "misconception": "तार से दूर ले जाने पर क्षेत्र बढ़ता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Lambe seedhe taar wali activity mein pehle current badhaya jaata hai, phir current same rakhte hue compass ko taar se door le jaate hain. Kaun-sa observation sahi hai?",
+          "explanation": "Kisi fixed point par zyada current se field ka magnitude zyada hota hai, isliye deflection badhta hai. Usi current ke liye zyada doori par field kamzor ho jaati hai, isliye deflection ghatta hai. Option 2 tab tempting lagta hai jab lage ki door jaane se field fail kar strong ho jaata hai, par doori ke saath field kamzor hoti hai.",
+          "options": [
+            "Current badhane par deflection badhta hai aur compass door le jaane par ghatta hai.",
+            "Dono cases mein deflection badhta hai.",
+            "Dono cases mein deflection ghatta hai.",
+            "Kisi bhi case mein deflection nahi badalta."
+          ],
+          "misconception": "Taar se door le jaane par field badhti hai."
+        }
+      },
+      "distractor_index": 1
+    },
+    {
+      "item_id": "q-straight-wire-pattern-005",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.1"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "The magnetic field lines around a long straight current-carrying wire are",
+          "explanation": "Iron filings sprinkled on a cardboard around a straight wire line up in concentric circles centred on the wire, as shown in the activity. Option 2 is tempting because we often say the field is 'around' the wire in the direction of the current, but the field lines do not run along the wire.",
+          "options": [
+            "concentric circles centred on the wire",
+            "straight lines parallel to the wire",
+            "radial lines coming out of the wire",
+            "straight lines perpendicular to the wire"
+          ],
+          "misconception": "The magnetic field of a straight wire runs along the wire, like the current."
+        },
+        "hi": {
+          "prompt": "लंबे सीधे धारावाही तार के चारों ओर चुंबकीय क्षेत्र रेखाएँ होती हैं",
+          "explanation": "सीधे तार के चारों ओर कार्डबोर्ड पर बिखरे लोहे के बुरादे तार पर केंद्रित संकेंद्री वृत्तों में व्यवस्थित हो जाते हैं, जैसा क्रियाकलाप में दिखाया गया है। विकल्प 2 आकर्षक है क्योंकि हम कहते हैं कि क्षेत्र तार के 'चारों ओर' है, पर क्षेत्र रेखाएँ तार के अनुदिश नहीं चलतीं।",
+          "options": [
+            "तार पर केंद्रित संकेंद्री वृत्त",
+            "तार के समांतर सीधी रेखाएँ",
+            "तार से निकलती त्रिज्य रेखाएँ",
+            "तार के लंबवत सीधी रेखाएँ"
+          ],
+          "misconception": "सीधे तार का चुंबकीय क्षेत्र धारा की तरह तार के अनुदिश होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Lambe seedhe current-carrying taar ke chaaron or magnetic field lines hoti hain",
+          "explanation": "Seedhe taar ke chaaron or cardboard par bikhere iron filings taar par centred concentric circles mein arrange ho jaate hain, jaise activity mein dikhaya gaya hai. Option 2 tempting hai kyunki hum kehte hain field taar ke 'chaaron or' hai, par field lines taar ke along nahi chalti.",
+          "options": [
+            "taar par centred concentric circles",
+            "taar ke parallel seedhi lines",
+            "taar se nikalne wali radial lines",
+            "taar ke perpendicular seedhi lines"
+          ],
+          "misconception": "Seedhe taar ka magnetic field current ki tarah taar ke along hota hai."
+        }
+      },
+      "distractor_index": 1
+    },
+    {
+      "item_id": "q-turns-current-numeric-016",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.3"
+      },
+      "answer": {
+        "tolerance": 0.2,
+        "unit": "mT",
+        "value": 6
+      },
+      "locales": {
+        "en": {
+          "prompt": "With a current of 2 A, a single turn of a coil produces 0.25 mT at its centre. What is the field at the centre when the coil has 8 turns and carries 6 A? Give your answer in mT.",
+          "explanation": "The field at the centre is proportional to the number of turns and to the current: 0.25 mT x (6 A / 2 A) x 8 = 0.25 x 3 x 8 = 6 mT."
+        },
+        "hi": {
+          "prompt": "2 A धारा से कुंडली का एक फेरा उसके केंद्र पर 0.25 mT उत्पन्न करता है। जब कुंडली में 8 फेरे हों और वह 6 A धारा ले, तो केंद्र पर क्षेत्र कितना होगा? उत्तर mT में दीजिए।",
+          "explanation": "केंद्र पर क्षेत्र फेरों की संख्या और धारा दोनों के समानुपाती होता है: 0.25 mT x (6 A / 2 A) x 8 = 0.25 x 3 x 8 = 6 mT।"
+        },
+        "hi-Latn": {
+          "prompt": "2 A current se coil ka ek turn uske centre par 0.25 mT paida karta hai. Jab coil mein 8 turns hon aur woh 6 A current le, to centre par field kitni hogi? Answer mT mein dijiye.",
+          "explanation": "Centre par field turns ki sankhya aur current dono ke proportional hoti hai: 0.25 mT x (6 A / 2 A) x 8 = 0.25 x 3 x 8 = 6 mT."
+        }
+      }
+    }
+  ]
+}

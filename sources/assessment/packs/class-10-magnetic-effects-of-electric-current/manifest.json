@@ -1,0 +1,82 @@
+{
+  "assessment_pipeline_version": "1",
+  "chapter_id": "class-10-magnetic-effects-of-electric-current",
+  "chapter_title": "Magnetic Effects of Electric Current",
+  "class_level": 10,
+  "content_hash": "sha256:c5b68797d18a8e1617115f4be6578f1e46523fc7653e6ebea94cfae8ebde9644",
+  "counts": {
+    "base_items": 20,
+    "blocks_tagged": 41,
+    "concepts": 6,
+    "question_rows": 60,
+    "speaking_prompts": 3
+  },
+  "coverage": {
+    "block_tagging": "complete",
+    "by_concept": {
+      "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits": 4,
+      "class-10-magnetic-effects-of-electric-current-electric-generator": 1,
+      "class-10-magnetic-effects-of-electric-current-electromagnetic-induction": 1,
+      "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor": 1,
+      "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines": 3,
+      "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current": 10
+    },
+    "by_difficulty": {
+      "easy": 5,
+      "hard": 3,
+      "medium": 12
+    },
+    "by_language": {
+      "en": 20,
+      "hi": 20,
+      "hi-Latn": 20
+    },
+    "by_type": {
+      "assertion_reason": 4,
+      "mcq": 13,
+      "numeric": 3
+    },
+    "speaking_by_language": {
+      "en": 3,
+      "hi": 3,
+      "hi-Latn": 3
+    }
+  },
+  "files": {
+    "concepts.json": {
+      "bytes": 17299,
+      "sha256": "6ad60f8f714c783bf347ed32082688d504dc81b11c3e1fbdb2781398c67d558f"
+    },
+    "questions.json": {
+      "bytes": 113398,
+      "sha256": "f6b1c82b03a63a028c068e58244fe69a8d524df1dc2e33e664486cb88cf7d8b3"
+    },
+    "speaking.json": {
+      "bytes": 24877,
+      "sha256": "68f540281321ac679f41ad15a88e07a5c0b79b5294dad02110ce5ea9111eaef1"
+    },
+    "syllabus.json": {
+      "bytes": 50553,
+      "sha256": "1cdaa354869431d7a31ac0cea883cc7a533572d6da7b984737fb2e70aef170cb"
+    },
+    "time-priors.json": {
+      "bytes": 21295,
+      "sha256": "a2528c088b8fb8c1aac12c0efe2d681fae30999b6ce3df5187a899c8bc3a6839"
+    }
+  },
+  "gate": {
+    "error_count": 0,
+    "verdict": "pass",
+    "warning_count": 2
+  },
+  "generated_at": "2026-12-15T20:02:37+00:00",
+  "generator": "llm-asm-1",
+  "languages": [
+    "en",
+    "hi",
+    "hi-Latn"
+  ],
+  "pack_version": 1,
+  "run_id": "assessment-class-10-magnetic-effects-of-electric-current",
+  "subject": "physics"
+}
