@@ -88,7 +88,10 @@ kubectl create configmap zivon-factory-config -n zivon \
   --dry-run=client -o yaml | kubectl apply -f -
 
 kubectl apply -f k8s/28-backend-config.yaml
+# ZIVON_MODEL is the single shared model id (founder decision 2026-12-31):
+# core-backend reads it for personalized learning on its own D-PL-07 route.
 kubectl create configmap zivon-voice-config -n zivon \
+  --from-literal=ZIVON_MODEL="$ZIVON_MODEL" \
   --from-literal=ZIVON_ENV="cluster" \
   --from-literal=ZIVON_BACKEND_HOST="0.0.0.0" \
   --from-literal=ZIVON_BACKEND_PORT="8000" \

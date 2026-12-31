@@ -141,19 +141,21 @@ feature or refactor PR.
 | Surface | Model / provider | Notes |
 |---|---|---|
 | Student-facing tutor | **Gemma 4 26B A4B** via the **Gemini API** | User-facing conversation, anchored to the lesson page. |
-| Personalized learning (product runtime) | **DeepSeek V4.1 Flash** via the **OpenCode API key** — **accepted founder decision: D-PL-07 (ADR-0030, 2026-11-18)** | Login-required teach → check → adapt loop at `/app/personalized`; text-first; its own runtime secret and route through the in-process `llm_manager` OpenAI-format path, separate from both the voice tutor and the factory. No model call ships on this route outside its own secret/config, and no paywall: free prototype, login the only gate. The teaching turn stays an honest `503 E-PL-MODEL-DOWN` until PL2 wires it. |
+| Personalized learning (product runtime) | **`ZIVON_MODEL`** (currently **Muse Ember 1.1**, `muse-ember-1.1`) via its own OpenCode Go route — **accepted founder decision: D-PL-07 (ADR-0030, 2026-11-18), model linked to `ZIVON_MODEL` 2026-12-31** | Login-required teach → check → adapt loop at `/app/personalized`; text-first; its own runtime secret and route through the in-process `llm_manager` OpenAI-format path, separate from both the voice tutor and the factory. The model id follows the single shared `ZIVON_MODEL` value by default (optional `ZIVON_PERSONALIZED_MODEL` / `ZIVON_PERSONALIZED_LLM_MODEL` override); no separate model choice. No model call ships on this route outside its own secret/config, and no paywall: free prototype, login the only gate. |
 | Voice STT / TTS | **Gnani Prisma v3.0** (STT) / **Timbre v3.0** (TTS) | Best available for Indian languages and code-mixed speech. |
-| Internal content generation | **Muse Ember 1.1** (`muse-ember-1.1`) via the **OpenCode Go** OpenAI-compatible endpoint — **founder decision 2026-12-31, recorded in `TIMELINE.md`** | Build-time pipeline generation only; supersedes DeepSeek V4.1 Flash and the old local `qwen3.8-flash-next-iq3_xxs` fallback for the factory. Personalized learning keeps its separate DeepSeek V4.1 Flash route above (D-PL-07, accepted — ADR-0030). |
+| Internal content generation | **Muse Ember 1.1** (`muse-ember-1.1`) via the **OpenCode Go** OpenAI-compatible endpoint — **founder decision 2026-12-31, recorded in `TIMELINE.md`** | Build-time pipeline generation only; supersedes DeepSeek V4.1 Flash and the old local `qwen3.8-flash-next-iq3_xxs` fallback for the factory. Personalized learning shares this `ZIVON_MODEL` model id while keeping its own D-PL-07 route/secret. |
 | Translation | **Gnani Evon** | Backs the `10a`–`10d` translation pipeline (EN/HI/Hinglish). |
 
 Rules that follow from the table:
 
-- **Three model paths stay separate.** The tutor calls the Gemini API. Personalized
-  learning calls the OpenCode/DeepSeek endpoint through the in-process `llm_manager`
-  OpenAI-format path with its own runtime secret (D-PL-07, **accepted — ADR-0030**;
-  `ZIVON_PERSONALIZED_*` config, the key only in the `zivon-personalized-env` K8s
-  Secret). The factory keeps its own OpenCode route and credentials. Do
-  not point one at the other's credentials or config.
+- **Three model paths stay separate; two share one model id.** The tutor calls
+  the Gemini API. Personalized learning calls the OpenCode Go endpoint through
+  the in-process `llm_manager` OpenAI-format path with its own runtime secret
+  (D-PL-07, **accepted — ADR-0030**; `ZIVON_PERSONALIZED_*` config, the key
+  only in the `zivon-personalized-env` K8s Secret) and the shared `ZIVON_MODEL`
+  model ID (2026-12-31 founder decision). The factory keeps its own OpenCode
+  route and credentials. Do not point one at the other's credentials or config,
+  and do not maintain a second model default for personalized learning.
 - **Secrets are runtime-only** (env vars / K8s Secrets); never commit them, never print them.
   CI must pass key-free.
 - **A deployment deviation is recorded, never silent.** The challenge demo ran

@@ -30,12 +30,42 @@ superseding comment and historical-ladder marker), `.env.example`, `README.md`
 **`PIPELINE_VERSION` stays 9** — model config does not enter the fingerprint,
 so this is a config + docs change with no pipeline code or image change.
 
-**Explicitly unchanged:** the personalized-learning route
+**Explicitly unchanged (at the time of this decision; superseded later the same
+day by the subsection below):** the personalized-learning route
 (`ZIVON_PERSONALIZED_MODEL` / D-PL-07, DeepSeek V4.1 Flash via its own
 `ZIVON_PERSONALIZED_*` secret) and the voice tutor (Gemma 4 26B A4B via the
 Gemini API). Key-free checks on the isolated branch: `testing/docs` (63/63 OK),
 `testing/content_factory/unit/test_config.py` (30/30 OK), and `git diff --check`
 clean. No secrets in files, commits, or PR.
+
+## Status 2026-12-31 (later) — personalized learning follows `ZIVON_MODEL`
+
+**Founder decision 2026-12-31:** personalized learning must use the SAME
+"intelligent" pipeline model as the rest of the factory — currently OpenCode Go
+`muse-ember-1.1` via `ZIVON_MODEL` — and link back to that **single config
+value** rather than maintain a separate model choice (`deepseek-v4.1-flash`).
+
+- **Model ID:** `backend/config.py` now resolves `personalized_model` (teach /
+  decide, `ZIVON_PERSONALIZED_MODEL`) and `personalized_llm_model` (artifact
+  builder, `ZIVON_PERSONALIZED_LLM_MODEL`) to `ZIVON_MODEL` by default, with
+  no hardcoded model ID anywhere in `backend/config.py`, `.env.prod.example`,
+  or `docker-compose.prod.yml`. Explicit override env vars remain for the code
+  that already supports them; an enabled turn engine or artifact builder with
+  no resolved model ID refuses to boot loudly.
+- **D-PL-07 route / secret separation stays:** personalized learning still
+  uses its own `ZIVON_PERSONALIZED_*` base URL and `zivon-personalized-env`
+  runtime secret, in-process `llm_manager`, separate from both the voice tutor
+  and the factory. Only the model ID follows `ZIVON_MODEL`.
+- **Propagation:** `scripts/apply-k8s.sh` renders `ZIVON_MODEL` into
+  `zivon-voice-config` (consumed by `k8s/27-core-backend.yaml`, which is
+  rollout-restarted on apply); the compose path passes `ZIVON_MODEL` into
+  `core-backend` from `.env.prod`.
+- **Docs updated:** `AGENTS.md`, `docs/backend/adr/0030-personalized-learning.md`
+  (dated amendment), `docs/specs/personalized-learning/agent-and-rag.md` §5/§7,
+  `docs/content-factory/config-reference.md`,
+  `docs/deployment/founder-cutover-runbook.md`, `docs/deployment/kubernetes.md`,
+  `k8s/infra.env`, `.env.prod.example`, `docker-compose.prod.yml`, and the
+  personalized session eval goldens (`muse-ember-1.1`).
 
 ## Status 2026-11-19 — startup track
 

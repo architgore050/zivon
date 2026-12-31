@@ -379,7 +379,7 @@ The `personalized_message.payload` of a tutor turn is the union of both calls:
   "mastery": {"concept_id": "…", "status": "practising", "evidence": "first_try_correct"},
   "next_action": "advance_concept",
   "artifact": {"artifact_id": "art-…", "status": "pending"},
-  "model": {"teach": "deepseek-v4.1-flash", "decide": "deepseek-v4.1-flash"},
+  "model": {"teach": "muse-ember-1.1", "decide": "muse-ember-1.1"},
   "rag_index_version": "20261117-7f3a9c2e",
   "prompt_version": "pl-1"
 }
@@ -499,15 +499,28 @@ third-party text outside the source packs.
 
 ---
 
-## 7. Model routing — DeepSeek V4.1 Flash via the OpenCode API
+## 7. Model routing — shared `ZIVON_MODEL` via the OpenCode API
 
 ### 7.1 Decision
 
-Personalized learning is served by **DeepSeek V4.1 Flash** through the
-**OpenCode API key**, in a **separate route** from:
+> **Amendment (founder decision 2026-12-31, recorded in `TIMELINE.md`):** the
+> personalized-learning model id is no longer a separate choice. Both the
+> teaching turn and the artifact builder default to **`ZIVON_MODEL`** — the
+> single shared "intelligent" pipeline model (currently OpenCode Go
+> **`muse-ember-1.1`**, `k8s/infra.env`) — so changing `ZIVON_MODEL` updates
+> the factory and personalized learning together. The D-PL-07 **route and
+> runtime secret separation stays**: personalized learning still calls through
+> its own `ZIVON_PERSONALIZED_*` config and `zivon-personalized-env` secret,
+> separate from both the voice tutor and the factory. Explicit
+> `ZIVON_PERSONALIZED_MODEL` / `ZIVON_PERSONALIZED_LLM_MODEL` overrides remain
+> available, but there is no hardcoded model default in `backend/config.py` or
+> `.env.prod.example`. The earlier `deepseek-v4.1-flash` default is superseded.
+
+Personalized learning is served through the **OpenCode API key** on a
+**separate route** from:
 
 - the student-facing lesson tutor (Gemma 4 26B A4B via the Gemini API), and
-- the content factory (DeepSeek via the factory's own OpenCode secret/config).
+- the content factory (the same `ZIVON_MODEL` via the factory's own OpenCode secret/config).
 
 This is a founder-directed extension of the model-routing table (recorded as
 `D-PL-07` in [`decisions.md`](decisions.md); it supersedes the "never
@@ -519,7 +532,8 @@ drive-by swap.
 | Reason | Detail |
 |---|---|
 | Voice SLO isolation | The Gemma/Gemini path carries the 4 s voice turn. A 10–30 s teaching call on the same key/route would contend with it and blur the SLO. |
-| Structured teaching + RAG | The decide call needs JSON mode and a long context (excerpts + state); the factory route already runs this model with JSON mode, validation rounds, and reasoning-effort control. |
+| Structured teaching + RAG | The decide call needs JSON mode and a long context (excerpts + state); the shared pipeline model already runs with JSON mode, validation rounds, and reasoning-effort control. |
+| One intelligent model | Sourcing the model id from `ZIVON_MODEL` (2026-12-31 founder decision) keeps the factory's chosen model and the personalized tutor in sync with one config value, with no separate model choice to drift. |
 | Existing discipline | `llm_manager` already implements streaming, inactivity/deadline, transport retries, validation rounds, and the OpenCode session-affinity header. No new client is invented. |
 | Cost containment | The OpenCode subscription is already the factory's route; quotas + caching keep this consumer bounded. |
 | Separation of secrets | A separate runtime secret means a leak or rotation on one surface does not touch the other. |
@@ -528,9 +542,11 @@ drive-by swap.
 
 | Variable | Meaning | Default |
 |---|---|---|
+| `ZIVON_MODEL` | **shared model id** for the factory and personalized learning (single source of truth, `k8s/infra.env` / `.env.prod`) | no hardcoded default; currently `muse-ember-1.1` in `k8s/infra.env` |
 | `ZIVON_PERSONALIZED_ENABLED` | feature kill switch | `false` until PL2 lands, then `true` |
 | `ZIVON_PERSONALIZED_BASE_URL` | OpenCode OpenAI-format base | required at boot if enabled |
-| `ZIVON_PERSONALIZED_MODEL` | model id | `deepseek-v4.1-flash` |
+| `ZIVON_PERSONALIZED_MODEL` | optional explicit override for the teach/decide model id | `ZIVON_MODEL` |
+| `ZIVON_PERSONALIZED_LLM_MODEL` | optional explicit override for the artifact-builder model id | `ZIVON_MODEL` |
 | `ZIVON_PERSONALIZED_API_KEY` | runtime secret (K8s Secret `zivon-personalized-env`) | required if enabled |
 | `ZIVON_PERSONALIZED_EXTRA_HEADERS` | JSON object; `x-opencode-session` per conversation | `{}` |
 | `ZIVON_PERSONALIZED_USER_AGENT` | gateway identity header | `zivon-personalized/1` |
@@ -542,6 +558,11 @@ drive-by swap.
 | `ZIVON_PERSONALIZED_ARTIFACT_DAILY` | per-user artifact cap | `12` |
 | `ZIVON_PERSONALIZED_CONCURRENCY` | global model-call slots | `8` |
 
+- `ZIVON_MODEL` is rendered into the backend's env (`zivon-voice-config` ConfigMap
+  in cluster; `.env.prod` + `docker-compose.prod.yml` on the compose path), so
+  a model switch propagates on `scripts/apply-k8s.sh` / compose restart.
+- An enabled turn engine or artifact builder refuses to boot loudly when no
+  model id resolves (`ZIVON_MODEL` and no override) — no silent fallback.
 - The API key is runtime-only: never in an image, manifest, log, or artifact.
 - `x-opencode-session` is a stable per-session id (the personalized session id,
   hashed) so the gateway can route/cache affinity; it is not a secret.

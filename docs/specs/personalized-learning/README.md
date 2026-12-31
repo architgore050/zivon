@@ -144,8 +144,10 @@ the resume slice implemented (2026-11-20), PL5 implemented (PR #86, 2026-11-20).
 
 **ADR gate: satisfied (2026-11-18).** [`ADR-0030`](../../backend/adr/0030-personalized-learning.md)
 is accepted and records exactly what this gate required: (a) the runtime model route and its
-secret boundary (`D-PL-07` — DeepSeek V4.1 Flash via the OpenCode API through the in-process
-`llm_manager` OpenAI-format path, its own runtime secret, no paywall, login required), (b) the
+secret boundary (`D-PL-07` — the OpenCode API through the in-process
+`llm_manager` OpenAI-format path, its own runtime secret, no paywall, login required;
+**amended 2026-12-31:** the model id now follows the shared `ZIVON_MODEL` value,
+currently `muse-ember-1.1`, rather than a separate `deepseek-v4.1-flash` choice), (b) the
 artifact serving origin (`D-PL-09` — dedicated origin in production, same-origin acceptable for
 local/compose, artifacts always sandboxed and never sharing the app origin), and (c) the
 child-free-text retention class (`D-PL-05` — 90 days from last activity, no cold copy, explicit

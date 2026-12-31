@@ -1,6 +1,17 @@
-# ADR-0030: Personalized learning — child-free-text retention, the DeepSeek/OpenCode model route, and the artifact origin
+# ADR-0030: Personalized learning — child-free-text retention, the OpenCode model route, and the artifact origin
 
-- Status: accepted (2026-11-18, founder decision)
+> **Amendment 2026-12-31 (founder decision, recorded in `TIMELINE.md`):** the
+> D-PL-07 **route and runtime secret separation is unchanged**, but the model
+> id is no longer a separate choice. Personalized learning (teaching turn and
+> artifact builder) now defaults to the shared pipeline value **`ZIVON_MODEL`**
+> (currently OpenCode Go `muse-ember-1.1`), the same "intelligent" model as the
+> content factory. `backend/config.py` has no hardcoded model default; explicit
+> `ZIVON_PERSONALIZED_MODEL` / `ZIVON_PERSONALIZED_LLM_MODEL` overrides remain
+> available. The text below keeps the original `deepseek-v4.1-flash` decision
+> as historical record; where it names that model as the active choice, the
+> amendment wins.
+
+- Status: accepted (2026-11-18, founder decision); model id amended 2026-12-31 (founder decision)
 - Date / deciders: 2026-11-18 · founder (the three decisions), recorded by the W5.5 PL1 ADR agent
 - Driving requirements: `docs/specs/personalized-learning/` (README ADR gate; `decisions.md` D-PL-05/07/09; `data-and-api.md` §1/§4.8; `security-privacy.md` §4.3/§9; `interactive-artifacts.md` §5.3); the W5.5 founder correction (free prototype, no paywall, login required); `AGENTS.md` model routing; migration `0005_personalized_learning` (PL1, landed 2026-11-17)
 - Scope note: this ADR records exactly the three decisions the personalized-learning spec's ADR gate names — the runtime model route and its secret boundary (`D-PL-07`), the artifact serving origin (`D-PL-09`), and the child-free-text retention class (`D-PL-05`) — plus the free-prototype scope that binds them. The remaining founder decisions (`D-PL-01/02/03/04/06/08/10/11`) stay open recommendations in `docs/specs/personalized-learning/decisions.md`.

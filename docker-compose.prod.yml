@@ -207,14 +207,18 @@ services:
       - ZIVON_VOICE_BRAIN_FALLBACK_API_KEY=${ZIVON_VOICE_BRAIN_FALLBACK_API_KEY:-}
 
       # --- personalized learning (PL1/PL2, D-PL-01/D-PL-07, ADR-0030) -------
+      # The model id is the SINGLE shared pipeline value ZIVON_MODEL (founder
+      # decision 2026-12-31; currently muse-ember-1.1); ZIVON_PERSONALIZED_MODEL
+      # is an optional override, not a separate model choice.
       # The turn engine stays OFF until both route values exist; enabling it
       # without them makes boot REFUSE (backend/config.py §7.3 — loud, no
       # silent default). OFF = the teach route answers 503 E-PL-MODEL-DOWN.
+      - ZIVON_MODEL=${ZIVON_MODEL:-}
       - ZIVON_PERSONALIZED_ENABLED=${ZIVON_PERSONALIZED_ENABLED:-true}
       - ZIVON_PERSONALIZED_TURN_ENGINE_ENABLED=${ZIVON_PERSONALIZED_TURN_ENGINE_ENABLED:-false}
       - ZIVON_PERSONALIZED_BASE_URL=${ZIVON_PERSONALIZED_BASE_URL:-}
       - ZIVON_PERSONALIZED_API_KEY=${ZIVON_PERSONALIZED_API_KEY:-}
-      - ZIVON_PERSONALIZED_MODEL=${ZIVON_PERSONALIZED_MODEL:-deepseek-v4.1-flash}
+      - ZIVON_PERSONALIZED_MODEL=${ZIVON_PERSONALIZED_MODEL:-}
       - ZIVON_PERSONALIZED_INDEX_DIR=/app/personalized-index
       # Free-tier quotas (D-PL-01 recommendations; a founder change is an env
       # change, never a migration — data-and-api.md §2.6).

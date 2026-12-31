@@ -68,8 +68,8 @@
     },
     "next_action": "ask_check",
     "model": {
-     "teach": "deepseek-v4.1-flash",
-     "decide": "deepseek-v4.1-flash"
+     "teach": "muse-ember-1.1",
+     "decide": "muse-ember-1.1"
     },
     "rag_index_version": "911e4eb9dbedd8d1",
     "prompt_version": "pl-1",

@@ -205,7 +205,7 @@ The machine check for the REQUIRED rows is `scripts/validate_prod_compose.py`
 | `GNANI_PRISMA_API_KEY` | speech-to-text (Gnani Prisma) | §c.3 (Gnani dashboard) | the voice turn cannot start (text path); honest degradation, no crash |
 | `GNANI_TIMBRE_API_KEY` | text-to-speech (Gnani Timbre) | §c.3 (Gnani dashboard) | the tutor can think but not speak; text path |
 | `ZIVON_OPENROUTER_API_KEY` + `ZIVON_VOICE_BRAIN_FALLBACK_TRANSPORT` / `ZIVON_VOICE_BRAIN_FALLBACK_MODEL` / `ZIVON_VOICE_BRAIN_FALLBACK_BASE_URL` / `ZIVON_VOICE_BRAIN_FALLBACK_API_KEY` | optional OpenRouter fallback transport for the tutor brain | openrouter.ai → API keys; leave the rest of the `ZIVON_VOICE_BRAIN_FALLBACK_*` defaults | unset = no fallback (the brain just fails its turn when Gemini is down) |
-| `ZIVON_PERSONALIZED_BASE_URL` + `ZIVON_PERSONALIZED_API_KEY` (then flip `ZIVON_PERSONALIZED_TURN_ENGINE_ENABLED` to `true`) | the personalized-teaching model route (DeepSeek via OpenCode) | §c.2-adjacent: your OpenCode account's OpenAI-format base URL + API key | engine stays OFF and the teach route answers 503 `E-PL-MODEL-DOWN` honestly; enabling the engine with an INCOMPLETE route makes boot REFUSE — set both or neither |
+| `ZIVON_MODEL` + `ZIVON_PERSONALIZED_BASE_URL` + `ZIVON_PERSONALIZED_API_KEY` (then flip `ZIVON_PERSONALIZED_TURN_ENGINE_ENABLED` to `true`) | the personalized-teaching model route (shared `ZIVON_MODEL`, currently `muse-ember-1.1`, via OpenCode Go on its own D-PL-07 secret) | `.env.prod` (`ZIVON_MODEL`, §c.5 table) + §c.2-adjacent: your OpenCode account's OpenAI-format base URL + API key | engine stays OFF and the teach route answers 503 `E-PL-MODEL-DOWN` honestly; enabling the engine with an INCOMPLETE route or no `ZIVON_MODEL` makes boot REFUSE — set all three or none |
 
 **Database naming (defaults are right for the prototype):**
 
@@ -231,7 +231,7 @@ The machine check for the REQUIRED rows is `scripts/validate_prod_compose.py`
 
 | Variable | Default |
 |---|---|
-| `ZIVON_PERSONALIZED_ENABLED` / `ZIVON_PERSONALIZED_MODEL` | `true` / `deepseek-v4.1-flash` |
+| `ZIVON_PERSONALIZED_ENABLED` / `ZIVON_MODEL` | `true` / `muse-ember-1.1` (single shared model id with the factory; personalized learning follows it, optional `ZIVON_PERSONALIZED_MODEL` override) |
 | `ZIVON_PERSONALIZED_TURNS_PER_USER_DAY` / `ZIVON_PERSONALIZED_TURN_CONCURRENCY` | `40` / `2` |
 | `ZIVON_PERSONALIZED_SESSIONS_PER_USER_DAY` / `ZIVON_PERSONALIZED_ARTIFACTS_PER_USER_DAY` | `5` / `12` |
 | `ZIVON_PERSONALIZED_TURNS_GLOBAL_DAY` / `ZIVON_PERSONALIZED_ARTIFACTS_GLOBAL_DAY` | `1500` / `300` |
@@ -247,10 +247,14 @@ The machine check for the REQUIRED rows is `scripts/validate_prod_compose.py`
 **Build-time only — do NOT put these in `.env.prod`** (they belong to the
 content factory / cluster model route, `k8s/infra.env` +
 `docs/content-factory/config-reference.md`; this deployment never reads
-them): `ZIVON_BASE_URL`, `ZIVON_MODEL`, `ZIVON_API_KEY`,
-`ZIVON_EXTRA_HEADERS`, `ZIVON_NARRATION_ENABLED`, `ZIVON_LLM_MANAGER_URL`,
-`ZIVON_TIMEOUT_S`. If you paste them here nothing reads them — the
-compose-path model route is the `ZIVON_PERSONALIZED_*` pair above.
+them): `ZIVON_BASE_URL`, `ZIVON_API_KEY`, `ZIVON_EXTRA_HEADERS`,
+`ZIVON_NARRATION_ENABLED`, `ZIVON_LLM_MANAGER_URL`, `ZIVON_TIMEOUT_S`. If you
+paste them here nothing reads them — the compose-path model route is the
+`ZIVON_PERSONALIZED_*` pair above. **`ZIVON_MODEL` is the exception** (founder
+decision 2026-12-31): it is the single shared model id, set in `.env.prod` as
+shown above and passed to `core-backend` by `docker-compose.prod.yml`; leave
+it at the factory's `ZIVON_MODEL` value (`muse-ember-1.1`) unless a new
+founder decision changes it.
 
 Everything else in the template keeps its default — you only fill REQUIRED
 and founder-owned values. The machine-checkable version of this section is

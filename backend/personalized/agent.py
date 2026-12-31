@@ -16,10 +16,11 @@ the bank has no candidate, and its key is stored server-side
 serialized. The model's `next_action`/`mastery_signal` are advisory; the state
 machine owns every transition.
 
-Model route (D-PL-07, ADR-0030): DeepSeek V4.1 Flash via the OpenCode
-OpenAI-format API through the **in-process** `llm_manager` library, with its
-own `ZIVON_PERSONALIZED_*` secret/config — separate from the voice tutor and
-the factory. The `x-opencode-session` affinity header carries the hashed
+Model route (D-PL-07, ADR-0030, amended 2026-12-31): the shared `ZIVON_MODEL`
+model id (currently `muse-ember-1.1`) via the OpenCode OpenAI-format API
+through the **in-process** `llm_manager` library, with its own
+`ZIVON_PERSONALIZED_*` secret/config — separate from the voice tutor and the
+factory route. The `x-opencode-session` affinity header carries the hashed
 session id (not a credential). No `max_tokens` is ever sent (repo law); the
 deadline and the format contract bound the output.
 
