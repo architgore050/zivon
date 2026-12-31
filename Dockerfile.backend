@@ -2,9 +2,11 @@
 # Zivon core backend monolith image (ADR-0005, ADR-0020):
 # FastAPI modular monolith (`backend/`, `db/`, `guard/`, `alembic/`, `web/`)
 # with the voice loop mounted in-process (`voice/`, EX1-VOICE — one image, no
-# separate voice deployment per ADR-0020). `web/` is the server-rendered
-# consumer shell (`/app`, Jinja2 templates); it needs no separate frontend
-# build or service.
+# separate voice deployment per ADR-0020) and the shared `llm_manager` library
+# shipped in-process for the personalized-learning artifact builder (D-PL-07,
+# ADR-0030; `backend/app.py::_wire_artifact_builder` imports it at boot).
+# `web/` is the server-rendered consumer shell (`/app`, Jinja2 templates); it
+# needs no separate frontend build or service.
 #
 #   Build:  docker build -f Dockerfile.backend -t zivon-backend:0.1.0 .
 #   Smoke:  docker run --rm zivon-backend:0.1.0 python -m backend --smoke
@@ -31,7 +33,10 @@ RUN apt-get update \
 
 # Install dependencies BEFORE copying application code for layer caching. The
 # voice loop owns its own small requirements file (google-genai, websockets) so
-# backend/ stays the slim FastAPI+DB set; both install in one layer.
+# backend/ stays the slim FastAPI+DB+llm_manager-transport set; both install in
+# one layer. llm_manager's compatible transport pins live in
+# backend/requirements.txt (not a separate requirements file, so the node's
+# service extras never enter the monolith).
 COPY backend/requirements.txt ./backend/requirements.txt
 COPY voice/requirements.txt ./voice/requirements.txt
 RUN pip install --no-cache-dir \
@@ -39,7 +44,9 @@ RUN pip install --no-cache-dir \
         -r voice/requirements.txt
 
 # Copy the backend monolith packages, the mounted voice package (which also
-# imports the shared logging_manager contract — no local fallback), the
+# imports the shared logging_manager contract — no local fallback), the shared
+# llm_manager library (in-process import by
+# backend/personalized/artifact_prompt.py and backend/app.py), the
 # server-rendered web shell (FastAPI routers + Jinja2 templates), and the
 # Alembic migration assets (alembic.ini's version_locations spans both
 # alembic/versions and migrations/versions).
@@ -49,9 +56,15 @@ COPY migrations ./migrations
 COPY db ./db
 COPY guard ./guard
 COPY logging_manager ./logging_manager
+COPY llm_manager ./llm_manager
 COPY backend ./backend
 COPY web ./web
 COPY voice ./voice
+# Runtime design assets read at boot by `default_design_context()`
+# (`backend/personalized/artifact_prompt.py`) when artifact builds are enabled:
+# the live §10.6/§10.7 doctrine and the shell CSS palette tokens.
+COPY docs/frontend/design-doctrine.md ./docs/frontend/design-doctrine.md
+COPY frontend/assets/zivon.css ./frontend/assets/zivon.css
 COPY scripts/trigger-tests.sh ./scripts/trigger-tests.sh
 COPY scripts/trigger-factory-run.sh ./scripts/trigger-factory-run.sh
 COPY scripts/logs-factory-run.sh ./scripts/logs-factory-run.sh
