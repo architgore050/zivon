@@ -44,7 +44,11 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any
 
-import httpx
+# openai>=3 and langchain-openai's client plumbing are backed by httpx2, which
+# rejects classic httpx.Timeout / httpx.Client. Use httpx2 here without aliasing
+# sys.modules['httpx'], so FastAPI TestClient and the other httpx consumers keep
+# the classic library.
+import httpx2 as httpx
 import openai
 from langchain_openai import ChatOpenAI
 

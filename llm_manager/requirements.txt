@@ -11,6 +11,9 @@
 langchain-openai==1.8.4
 langchain-core==1.8.3
 openai==3.56.0
+# openai>=3 requires httpx2 for its SDK transport (Timeout/Client); classic httpx
+# stays pinned for the CI service tests' FastAPI TestClient.
+httpx2==2.18.4
 httpx==0.28.1
 fastapi==0.165.0
 uvicorn==0.54.0
