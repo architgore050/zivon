@@ -1,7 +1,8 @@
 # Zivon core backend monolith - Python dependencies (Dockerfile.backend).
 #
-# Deliberately SLIM: FastAPI + Uvicorn + PostgreSQL drivers + SQLAlchemy/Alembic.
-# No torch, no pdfplumber, no playwright.
+# Deliberately SLIM: FastAPI + Uvicorn + PostgreSQL drivers + SQLAlchemy/Alembic
+# + the compatible llm_manager transport pins (W5.5 PL3 artifact builder).
+# No torch, no pdfplumber, no playwright, no llm_manager/service extras.
 # Install:  pip install -r backend/requirements.txt
 
 fastapi==0.165.0
@@ -23,3 +24,16 @@ argon2-cffi==25.1.0
 # degrades retrieval to the honestly-marked lexical fallback (agent-and-rag.md
 # §7.5.5), never a silent 503 when an index exists.
 numpy>=2.5.5
+# Personalized-learning artifact builder (W5.5 PL3, D-PL-07 / ADR-0030):
+# `backend/app.py::_wire_artifact_builder` and
+# `backend/personalized/artifact_prompt.py` import the in-process `llm_manager`
+# library, which ships in Dockerfile.backend. Compatible pins from
+# llm_manager/requirements.txt (same langchain/openai/httpx2/jsonschema lines);
+# fastapi + uvicorn above already match. `httpx==0.28.1` stays for FastAPI
+# TestClient and the other classic-httpx consumers; `httpx2` backs openai>=3's
+# SDK transport without aliasing sys.modules['httpx'].
+langchain-openai==1.8.4
+langchain-core==1.8.3
+openai==3.56.0
+httpx2==2.18.4
+jsonschema>=4.26.0

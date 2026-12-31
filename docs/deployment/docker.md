@@ -203,3 +203,38 @@ The weld is landed in `Dockerfile.backend` (EX6-CICD):
 - Credit-guard knobs (`ZIVON_VOICE_CREDIT_*`) are unit-placeholder until OQ-06 pins the Gnani
   vendor unit — the founder calibrates the defaults after the first live sessions; the guard
   math itself is unit-agnostic.
+
+## `llm_manager` ships in the core-backend image (personalized artifact builder)
+
+The shared model-call library (`llm_manager/`) is **not** a separate service for
+the core backend: `Dockerfile.backend` copies `./llm_manager` onto
+`PYTHONPATH=/app` so the personalized-learning artifact builder (W5.5 PL3,
+D-PL-07 / ADR-0030) imports it **in-process** at boot
+(`backend/app.py::_wire_artifact_builder` → `llm_manager.LLMConfig`, and
+`backend/personalized/artifact_prompt.py` → `LLMConfig`, `LLMManager`, errors,
+`run_validation_rounds`). Only the library ships — `llm_manager/service/` is the
+isolated `Dockerfile.llm-manager` node for the factory and is never started by
+the monolith, and no model call leaves this route without the runtime-only
+`ZIVON_PERSONALIZED_*` config/secret.
+
+- **Compatible pins, one requirements file:** `backend/requirements.txt` carries
+  the node-compatible transport pins (`langchain-openai==1.8.4`,
+  `langchain-core==1.8.3`, `openai==3.56.0`, `httpx2==2.18.4`,
+  `jsonschema>=4.26.0`), with `fastapi`, `uvicorn`, and `httpx==0.28.1` already
+  pinned at the same versions as `llm_manager/requirements.txt`. `httpx2` backs
+  `openai>=3`'s SDK transport (`httpx2.Timeout` / `httpx2.Client`) while classic
+  `httpx` stays for FastAPI `TestClient` and the other `httpx` consumers; there
+  is no `sys.modules['httpx']` alias. Keep the shared `httpx2/httpx` pins in sync
+  across `llm_manager/requirements.txt`, `requirements.txt` (factory), and
+  `backend/requirements.txt` (see `docs/logs/2026-12-31-httpx2-ci-hang-fix.md`).
+- **Slim boundary unchanged:** no `torch`, `pdfplumber`, `playwright`,
+  `fastembed`, or `sentence-transformers`, and no duplicate `uvicorn` line;
+  `Dockerfile.llm-manager`'s service extras stay out of the monolith. Boot wiring
+  fails closed (artifact requests get the honest fallback) if the route is not
+  configured.
+- **Contract test:** `testing/backend/test_backend_image_llm_manager.py` checks
+  the Dockerfile `COPY`, the pinned dependency set, and a clean subprocess import
+  of `llm_manager` + `backend.personalized.artifact_prompt` with the heavy
+  optional packages poisoned, so CI catches a missing `COPY` or pin before the
+  image build. CI's `backend-image` job still builds, smokes, and trivy-scans the
+  real image.
