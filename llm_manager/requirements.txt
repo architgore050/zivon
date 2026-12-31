@@ -3,8 +3,9 @@
 #
 # Deliberately SLIM: no torch, no pdfplumber, no playwright - the node is an
 # isolated, fast-cold-start proxy in front of the inference server. The
-# factory's requirements.txt installs these SAME pins plus the heavy factory
-# deps; keep the two lists in sync (same pins, same comment).
+# factory's requirements.txt installs COMPATIBLE pins plus the heavy factory
+# deps (openai/langchain versions differ deliberately between node and factory);
+# keep the shared transport pins (httpx2/httpx) and comments in sync.
 #
 # Install:  pip install -r llm_manager/requirements.txt
 
