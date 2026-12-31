@@ -372,6 +372,14 @@ data loss, not cleanup.
   any PR/agent action that proposes or performs one, and the merge agent must
   not restore a "clean" tree by deleting ignored files.
 
+### Inference engine & heavy-workload autonomy guardrail (2026-11-25)
+
+The agent must **not** start or stop the inference engine autonomously, and must
+not start or stop any GPU/CPU-heavy workload (pipeline runs, generations, server
+loads) without permission. When the engine or a heavy run needs to be started or
+stopped, give the user the exact command(s) to run and wait — do it on the user's
+behalf only with explicit go-ahead.
+
 ---
 
 ## Skills
