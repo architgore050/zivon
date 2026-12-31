@@ -34,6 +34,12 @@ FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24
 # EXACT PIN below.
 # Round 4 (2026-11-21, CI unblock): libxml2 (CVE-2026-86144, information
 # disclosure/SSRF/DoS; base ships 2.13.9-r2, Alpine v3.24 carries 2.13.9-r3).
+# Round 5 (2026-12-16, CI unblock): busybox + its busybox-binsh/ssl_client
+# subpackages (CVE-2026-140044; base ships 1.37.0-r31, Alpine v3.24 carries
+# 1.37.0-r32) and libcrypto3/libssl3 (CVE-2026-107494 / -124709; base ships
+# 3.5.9-r0, Alpine v3.24 carries 3.5.10-r0). These are the openssl package's
+# installed subpackages in this base (the openssl CLI itself is not installed,
+# so it is not in the upgrade list).
 # The apk update is required: the base ships a frozen index from its build date,
 # so the newer fixes are invisible to apk without it. The freshening upgrades
 # are targeted + unpinned on purpose: Alpine repos keep only the newest -r
@@ -47,7 +53,7 @@ FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24
 # final USER stays non-root.
 # hadolint ignore=DL3018
 USER 0
-RUN apk update && apk add --no-cache libxslt=1.1.43-r4 && apk upgrade --no-cache brotli-libs curl libcurl libexpat libxml2 musl musl-utils zlib
+RUN apk update && apk add --no-cache libxslt=1.1.43-r4 && apk upgrade --no-cache brotli-libs busybox busybox-binsh curl libcrypto3 libcurl libexpat libssl3 libxml2 musl musl-utils ssl_client zlib
 USER 101
 
 # Replace the stock default site with the Zivon site config.
