@@ -60,7 +60,7 @@ WORKDIR /src
 
 # Shallow clone of the exact release tag: deterministic content (the tag
 # pins vendor/ too, so the vendored module versions are exactly upstream's —
-# the three documented .trivyignore-dashboard entries survive this change),
+# the documented .trivyignore-dashboard entries survive this change),
 # git describe stamps the release version, and the checkout is ~10x smaller
 # than a full clone. git ships in the golang image; nothing is installed
 # here — the builder runs upstream's build scripts unmodified.

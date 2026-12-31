@@ -127,7 +127,7 @@ Runtime shape is the repo's standard: `python:3.12-slim`, deps-before-code, fixe
   "wait for the patch release", available today: the binary stays v1.37.2 (no
   behavior change), the embedded stdlib is patched (the finding clears), and the
   gate stays untouched — no entry was added to the ignore file for CVE-2026-97054.
-  The ignore file's three existing entries remain REQUIRED: they are vendored-module
+  The ignore file's existing vendored-module entries remain REQUIRED: they are vendored-module
   findings (x/net 0.57.0, x/text 0.40.0) pinned by the tag's `vendor/`, which a
   compiler bump does not change; its scope rule now covers both code paths
   (source-built tag + prebuilt binary).
@@ -151,14 +151,14 @@ Runtime shape is the repo's standard: `python:3.12-slim`, deps-before-code, fixe
   fixed version it no longer sees — the same bump-deliberately ritual as the CI
   tool pins in `cicd.md`. When upstream ships a kubectl release built with the
   fixed vendored modules, re-pin `KUBECTL_VERSION` (staying within ±1 minor of the
-  cluster version, together with the cluster upgrade) and re-check the three
-  vendored-module ignores.
+  cluster version, together with the cluster upgrade) and re-check the documented
+  vendored-module ignores in `docker/.trivyignore-dashboard`.
 - **Residual after the 2026-12-16 bump (1.27.4 → 1.27.5):** the Go stdlib and the
   Debian runtime scan clean, but trivy still reports two HIGHs against the tag's
   vendored `golang.org/x/net` v0.57.0 (CVE-2026-97044, CVE-2026-97047; fixed in
   x/net 0.64.0). No kubectl release vendors 0.64.0 yet (v1.37.4 ships 0.62.0,
-  v1.38.0 ships 0.63.0), so this is the same vendored-module class as the three
-  entries in `docker/.trivyignore-dashboard`; under that file's scope rule and the
+  v1.38.0 ships 0.63.0), so this is the same vendored-module class as the entries
+  in `docker/.trivyignore-dashboard`; under that file's scope rule and the
   founder decision of 2026-12-16 both are now documented entries there, to be
   removed when a kubectl release vendors x/net >= 0.64.0.
 - **`APT_FRESHEN` cache-buster (2026-12-16):** the Debian freshening `RUN` is a
