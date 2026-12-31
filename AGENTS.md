@@ -143,7 +143,7 @@ feature or refactor PR.
 | Student-facing tutor | **Gemma 4 26B A4B** via the **Gemini API** | User-facing conversation, anchored to the lesson page. |
 | Personalized learning (product runtime) | **DeepSeek V4.1 Flash** via the **OpenCode API key** — **accepted founder decision: D-PL-07 (ADR-0030, 2026-11-18)** | Login-required teach → check → adapt loop at `/app/personalized`; text-first; its own runtime secret and route through the in-process `llm_manager` OpenAI-format path, separate from both the voice tutor and the factory. No model call ships on this route outside its own secret/config, and no paywall: free prototype, login the only gate. The teaching turn stays an honest `503 E-PL-MODEL-DOWN` until PL2 wires it. |
 | Voice STT / TTS | **Gnani Prisma v3.0** (STT) / **Timbre v3.0** (TTS) | Best available for Indian languages and code-mixed speech. |
-| Internal content generation | **DeepSeek V4.1 Flash** via the **OpenCode API key** | Build-time pipeline generation only; the only student-facing use of this model is the personalized-learning row above (D-PL-07, accepted — ADR-0030). |
+| Internal content generation | **Muse Ember 1.1** (`muse-ember-1.1`) via the **OpenCode Go** OpenAI-compatible endpoint — **founder decision 2026-12-31, recorded in `TIMELINE.md`** | Build-time pipeline generation only; supersedes DeepSeek V4.1 Flash and the old local `qwen3.8-flash-next-iq3_xxs` fallback for the factory. Personalized learning keeps its separate DeepSeek V4.1 Flash route above (D-PL-07, accepted — ADR-0030). |
 | Translation | **Gnani Evon** | Backs the `10a`–`10d` translation pipeline (EN/HI/Hinglish). |
 
 Rules that follow from the table:
