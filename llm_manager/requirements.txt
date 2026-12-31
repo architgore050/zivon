@@ -3,14 +3,18 @@
 #
 # Deliberately SLIM: no torch, no pdfplumber, no playwright - the node is an
 # isolated, fast-cold-start proxy in front of the inference server. The
-# factory's requirements.txt installs these SAME pins plus the heavy factory
-# deps; keep the two lists in sync (same pins, same comment).
+# factory's requirements.txt installs COMPATIBLE pins plus the heavy factory
+# deps (openai/langchain versions differ deliberately between node and factory);
+# keep the shared transport pins (httpx2/httpx) and comments in sync.
 #
 # Install:  pip install -r llm_manager/requirements.txt
 
 langchain-openai==1.8.4
 langchain-core==1.8.3
 openai==3.56.0
+# openai>=3 requires httpx2 for its SDK transport (Timeout/Client); classic httpx
+# stays pinned for the CI service tests' FastAPI TestClient.
+httpx2==2.18.4
 httpx==0.28.1
 fastapi==0.165.0
 uvicorn==0.54.0

@@ -66,6 +66,7 @@ THIRD_PARTY = [
     "requests",
     "jsonschema",
     "httpx",
+    "httpx2",
     "langchain_openai",
     "pdfplumber",
     "psutil",

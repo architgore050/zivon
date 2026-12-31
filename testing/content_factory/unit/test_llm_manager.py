@@ -549,5 +549,31 @@ class TestPackageIsolation(unittest.TestCase):
         self.assertIn("ISOLATED", result.stdout)
 
 
+class TestHttpx2Transport(unittest.TestCase):
+    def test_sdk_client_and_timeout_use_httpx2(self):
+        # openai>=3 is backed by httpx2 and rejects classic httpx.Timeout /
+        # httpx.Client. Passing the classic types to ChatOpenAI raises inside a
+        # background feed thread, which hung CI's Tests job. Keep this module
+        # on httpx2 while global `httpx` stays intact for FastAPI TestClient.
+        import httpx
+        import httpx2
+
+        manager = LLMManager(
+            _silent_config(base_url="http://127.0.0.1:9/v1", model="mock-model")
+        )
+        client = manager._build_http_client()
+        self.addCleanup(client.close)
+        self.assertIsInstance(client, httpx2.Client)
+        self.assertIsInstance(client.timeout, httpx2.Timeout)
+        chat = manager._build_chat(
+            temperature=0.2,
+            max_tokens=None,
+            streaming=True,
+            http_client=client,
+        )
+        self.assertIsInstance(chat.http_client, httpx2.Client)
+        self.assertIsNot(httpx, httpx2)
+
+
 if __name__ == "__main__":
     unittest.main()
