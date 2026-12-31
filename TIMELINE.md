@@ -6,6 +6,37 @@
 > The challenge plan and the dated execution log are preserved as the record, not the current
 > plan (the only edits are the status block and the historical markers on closed sections).
 
+## Status 2026-12-31 — factory model switch to OpenCode Go `muse-ember-1.1`
+
+**Founder decision 2026-12-31 (no silent model swap):** the content factory's
+model is now OpenCode Go **`muse-ember-1.1`** (catalog name "Muse Ember 1.1";
+variants minimal/low/medium/high/xhigh/max; $0.07/$0.35, billed to the Go
+subscription) on the existing OpenAI-compatible endpoint
+`https://opencode.ai/inference/go/openai/v1` (`ZIVON_BASE_URL` unchanged).
+**Live probe evidence:** with the current valid runtime key, HTTP 200,
+`finish_reason=stop`, content `42`, `usage.opencode.billing_source='go'`, 108
+reasoning tokens — tiny `max_tokens` such as 32 can return empty content, while
+normal pipeline caps are unaffected. It replaces **`deepseek-v4.1-flash`** and
+the old local **`qwen3.8-flash-next-iq3_xxs`** fallback for the factory
+pipeline; the historical comments in `k8s/infra.env` are preserved as record,
+with the current setting marked as authoritative.
+
+**Files changed:** `k8s/infra.env` (`ZIVON_MODEL="muse-ember-1.1"` + dated
+superseding comment and historical-ladder marker), `.env.example`, `README.md`
+(current stack bullet, quick-start export, tech-stack row),
+`docs/content-factory/config-reference.md` (`ZIVON_MODEL` row),
+`AGENTS.md` (current-stack routing table), and the gitignored local
+`/home/archit-gore/projects/zivon/.env` (`ZIVON_MODEL` line only).
+**`PIPELINE_VERSION` stays 9** — model config does not enter the fingerprint,
+so this is a config + docs change with no pipeline code or image change.
+
+**Explicitly unchanged:** the personalized-learning route
+(`ZIVON_PERSONALIZED_MODEL` / D-PL-07, DeepSeek V4.1 Flash via its own
+`ZIVON_PERSONALIZED_*` secret) and the voice tutor (Gemma 4 26B A4B via the
+Gemini API). Key-free checks on the isolated branch: `testing/docs` (63/63 OK),
+`testing/content_factory/unit/test_config.py` (30/30 OK), and `git diff --check`
+clean. No secrets in files, commits, or PR.
+
 ## Status 2026-11-19 — startup track
 
 **Founder scope decision (2026-11-19): the working prototype covers one class only —

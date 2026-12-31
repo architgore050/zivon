@@ -98,8 +98,8 @@ backup, not a continuously replicated store.
         └───────────────────────────────────────────────────────────────────────┘
 ```
 
-- **Voice loop (current stack by choice):** Gnani **Prisma** + **Timbre** for speech I/O, **Gemma 4 26B A4B** (Gemini API) for reasoning. **Translation (build-time):** Gnani **Evon**. **Content generation (build-time):** **DeepSeek V4.1 Flash** via the OpenCode API. `AGENTS.md` carries the routing table and the rule that a change is a recorded founder decision.
-- **Content factory** is build-time tooling (`pipeline.py` + `factory/`) that runs on any OpenAI-format model endpoint — all model calls go through the standalone **`llm_manager/`** module (streaming transport, honest inactivity timeouts, a per-call wall-clock deadline), which also ships as an isolated **llm-manager node** (own image + K8s Deployment/Service) that every consumer talks to. Server wiring via environment variables, pipeline behaviour via `config.json` (see `.env.example`). The build-time path and the tutor path are deliberately separate: the factory talks to the OpenCode/DeepSeek endpoint through `llm_manager`, the tutor talks to the Gemini API, and neither shares the other's credentials.
+- **Voice loop (current stack by choice):** Gnani **Prisma** + **Timbre** for speech I/O, **Gemma 4 26B A4B** (Gemini API) for reasoning. **Translation (build-time):** Gnani **Evon**. **Content generation (build-time):** **Muse Ember 1.1** (`muse-ember-1.1`) via the OpenCode Go endpoint (founder decision 2026-12-31, superseding DeepSeek V4.1 Flash). `AGENTS.md` carries the routing table and the rule that a change is a recorded founder decision.
+- **Content factory** is build-time tooling (`pipeline.py` + `factory/`) that runs on any OpenAI-format model endpoint — all model calls go through the standalone **`llm_manager/`** module (streaming transport, honest inactivity timeouts, a per-call wall-clock deadline), which also ships as an isolated **llm-manager node** (own image + K8s Deployment/Service) that every consumer talks to. Server wiring via environment variables, pipeline behaviour via `config.json` (see `.env.example`). The build-time path and the tutor path are deliberately separate: the factory talks to the OpenCode Go `muse-ember-1.1` endpoint through `llm_manager`, the tutor talks to the Gemini API, and neither shares the other's credentials.
 
 ## Run the content factory
 
@@ -107,8 +107,8 @@ backup, not a continuously replicated store.
 pip install -r requirements.txt
 python -m playwright install chromium      # once, for the perf gate
 # server settings come from the environment (never from files):
-export ZIVON_BASE_URL=http://127.0.0.1:8080/v1     # your inference server (host loopback is fine HERE)
-export ZIVON_MODEL=qwen3.8-flash-next-iq3_xxs      # exactly as GET /v1/models reports
+export ZIVON_BASE_URL=https://opencode.ai/inference/go/openai/v1  # OpenCode Go (set ZIVON_API_KEY in your shell)
+export ZIVON_MODEL=muse-ember-1.1                  # exact catalog id (founder decision 2026-12-31)
 python pipeline.py "Motion" --class 9
 python pipeline.py "Motion" --class 9 --locales hi,hi-Latn   # optional: build Hindi + Hinglish localized routes
 ```
@@ -148,7 +148,7 @@ Every run keeps full evidence (requests, responses, retries, reports) under `run
 | STT | Gnani **Prisma v3.0** (streaming, code-mixed, noisy-audio strong) |
 | Tutor LLM | **Gemma 4 26B A4B** via the Gemini API (current choice; a recorded deployment may run another model) |
 | TTS | Gnani **Timbre v3.0** (streaming, expressive tags) |
-| Content generation (build-time) | **DeepSeek V4.1 Flash** via the OpenCode API, through `llm_manager` |
+| Content generation (build-time) | **Muse Ember 1.1** (`muse-ember-1.1`) via OpenCode Go, through `llm_manager` (supersedes DeepSeek V4.1 Flash, 2026-12-31) |
 | Translation (build-time) | Gnani **Evon** |
 | Backend | Python — FastAPI + WebSockets |
 | Frontend | Web UI with mic; static interactive pages (canvas/SVG) |

@@ -29,7 +29,7 @@ the cluster, or the server directly on a local host):
 | Variable | Required | Default | Meaning |
 |---|---|---|---|
 | `ZIVON_BASE_URL` | yes | — | OpenAI-format base, e.g. `http://127.0.0.1:8000/v1`. `/chat/completions` is appended. WHAT it points at depends on the plane: locally the server (or the node on `:18090`); in the cluster the llm-manager Service for the factory, and the router for the node (see `k8s/infra.env`). |
-| `ZIVON_MODEL` | yes | — | Model name exactly as your server reports it (e.g. via `GET /v1/models`). |
+| `ZIVON_MODEL` | yes | — | Model name exactly as your server reports it (e.g. via `GET /v1/models`). Current factory value (founder decision 2026-12-31): `muse-ember-1.1` on OpenCode Go (`https://opencode.ai/inference/go/openai/v1`, `k8s/infra.env`), superseding `deepseek-v4.1-flash` and the old local `qwen3.8-flash-next-iq3_xxs` fallback; personalized learning keeps its own `ZIVON_PERSONALIZED_MODEL` (D-PL-07). |
 | `ZIVON_API_KEY` | no | unset | The key itself. Unset = no Authorization header. Never written to any file or artifact. Read by BOTH the factory leg and the node's upstream leg. |
 | `ZIVON_JSON_MODE` | no | `true` | Send `response_format: {"type": "json_object"}`. If your server rejects it you get a 400 with a hint to set this false — the pipeline never downgrades on its own. On the node this is node policy (a body `response_format` from a consumer is accepted for wire compatibility but ignored); in the cluster the knob is rendered into the llm-manager ConfigMap from `k8s/infra.env` — the 400 hint points THERE, not at the factory side. |
 | `ZIVON_TEMPERATURE` | no | `0.2` | Default sampling temperature (per-stage override below). |
