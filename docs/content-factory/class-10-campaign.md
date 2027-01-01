@@ -104,12 +104,13 @@ State summary: **all four chapters generated.**
   `GoUsageLimitError` (weekly quota) on 2026-11-22, so `scripts/magnetic_founder_local.sh`
   (committed) performs fetch → ingest → regen → offline manifest verification → bank →
   pack mirror → importer dry-run in one command on the founder's machine.
-- **Series:** the Class 10 pack rebuilt on 2026-12-16 is still `publish: blocked` by the
-  volume/coverage gate (15 blockers) — correct behaviour, not a defect. It has 7 papers,
-  71 base items, 6 series and 213 question rows, and all four chapters now contribute
-  (Magnetic Effects' seed bank is tracked, §5.4). The blockers are the five active series'
-  approved minimums plus per-paper chapter coverage, not a missing chapter bank; the pack
-  publishes only when the volume is real (§5.5).
+- **Series:** the Class 10 pack is now `publish: ready`: 7 papers, 211 series items
+  from 298 tracked bank items, 6 series and 617 question rows, with every chapter in
+  every full-paper series and all five active series meeting their approved minimums
+  (`python -m factory.exam --class 10 --require-publishable` exit 0). The original
+  15 volume blockers were resolved by adding written-response item types, raising the
+  A3 bank cap, expanding the four trilingual banks and rotating per-slot buckets so
+  the five full papers are distinct. Exact PYQ remains dark pending `DEC-COMP-001`.
 - Magnetic Effects' section→concept map is complete (A2 passes) but carries one
   tagging debt: the rationalised NCERT edition removed the electric generator and
   electromagnetic induction as titled sections, so the supplement blocks that teach
@@ -279,10 +280,17 @@ catalogue with `missing_locales: []`.
 
 | Gate → | Lesson (00–10) | Translation (10a–10d) | Narration (12) | Assessment bank | Series pack contribution | Published in snapshot |
 |---|---|---|---|---|---|---|
-| Light – Reflection and Refraction | generated (founder-local) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ blocked (§5.3: tranche spent, single-locale v1) | ✅ seed bank | ✅ contributes (pack blocked by volume) | ✅ |
-| The Human Eye and the Colourful World | generated (founder-local, 2026-11-20) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack blocked by volume) | ✅ |
-| Electricity | generated (founder-local, 2026-11-21) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack blocked by volume) | ✅ |
-| Magnetic Effects of Electric Current | generated (founder-local, 2026-12-16 regeneration) `[STRONG]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (60 question rows + 9 speaking + 7 time-prior topics, live llm run 2026-12-16) | ✅ contributes (pack blocked by volume) | ✅ |
+| Light – Reflection and Refraction | generated (founder-local) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ blocked (§5.3: tranche spent, single-locale v1) | ✅ seed bank | ✅ contributes (pack ready) | ✅ |
+| The Human Eye and the Colourful World | generated (founder-local, 2026-11-20) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack ready) | ✅ |
+| Electricity | generated (founder-local, 2026-11-21) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack ready) | ✅ |
+| Magnetic Effects of Electric Current | generated (founder-local, 2026-12-16 regeneration) `[STRONG]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (60 question rows + 9 speaking + 7 time-prior topics, live llm run 2026-12-16) | ✅ contributes (pack ready) | ✅ |
+
+**Update 2027-01-01:** the "pack blocked by volume" state above is resolved — all
+four chapters contribute to the Class 10 series pack, now `publish: ready` (7 papers,
+211 series items from 298 tracked bank items, 6 series, 617 question rows;
+`python -m factory.exam --class 10 --require-publishable` exit 0, 0 volume blockers).
+See §3 and `docs/deployment/customer-readiness-todo.md` M2; Exact PYQ stays dark
+pending `DEC-COMP-001`.
 
 ## 8. Records
 

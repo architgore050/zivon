@@ -1272,6 +1272,22 @@ def apply_defect(artifact: dict[str, Any], defect: Mapping[str, Any]) -> dict[st
         series["item_ids"] = series["item_ids"][
             : max(0, len(series["item_ids"]) - count)
         ]
+        # The delivered counts must follow the mutation: otherwise a defect
+        # that drops items leaves the volume gate reading stale numbers.
+        delivered = series.get("delivered") or {}
+        if "questions" in delivered:
+            delivered["questions"] = len(series["item_ids"])
+        if "sets" in delivered:
+            kept_ids = set(series["item_ids"])
+            sets = []
+            for entry in series["sets"]:
+                remaining = [
+                    item_id for item_id in entry["item_ids"] if item_id in kept_ids
+                ]
+                if remaining:
+                    sets.append({**entry, "item_ids": remaining})
+            series["sets"] = sets
+            delivered["sets"] = len(sets)
         for paper in series["papers"]:
             removed = 0
             kept = []

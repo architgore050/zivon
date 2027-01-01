@@ -19,7 +19,8 @@ deterministic_checks:
   severity_on_fail: fatal
   reuses_factory_rule: factory.assessment.validators:validate_time_priors
   description: Asserts the golden item count, per-type minimums and ranges, the
-    difficulty-share bands, the 1-2 practice marks band, one prior per question row
+    difficulty-share bands, the golden's practice marks band (1-2 for objective-only
+    banks, 1-5 when written-response items are present), one prior per question row
     inside the golden bounds with no orphan row, topic priors for the chapter and
     every concept, and that a hard item is never predicted to be faster than an
     easy item of the same type. Seeded defect SD-ASM-006 (a 900 s prior) must fail

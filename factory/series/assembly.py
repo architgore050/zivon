@@ -226,28 +226,27 @@ def slot_accepts(item: Mapping[str, Any], slot: Mapping[str, Any]) -> bool:
 def rotate_pool(
     pool: Sequence[Mapping[str, Any]], *, paper_index: int, paper_count: int
 ) -> list[Mapping[str, Any]]:
-    """Rotate every chapter's items for paper `paper_index`.
+    """Rotate each `(chapter, type, marks)` bucket for paper `paper_index`.
 
-    A single rotation of the whole pool only moves the one chapter whose block
-    straddles the cut, so every paper still chooses the same first item per
-    (chapter, type) and the "five papers" come out identical. Rotating inside
-    each chapter - by a stride derived from the paper count - changes the first
-    available item for every chapter, which is what makes the papers different.
-    The result is deterministic: chapter order is first appearance in the pool,
-    which `load_pool` sorts by chapter id.
+    Rotating a whole chapter block by a stride skips over narrow type buckets,
+    so the first eligible item of a given `(type, marks)` can stay identical
+    across several papers and produce duplicate "full" papers. Rotating inside
+    each slot-compatible bucket by one item per paper changes the first pick
+    whenever the bucket has at least `paper_count` distinct items, while keeping
+    the output deterministic (bucket order is first appearance in `load_pool`,
+    which sorts by chapter id, type and base_item_id).
     """
-    blocks: dict[str, list[Mapping[str, Any]]] = defaultdict(list)
-    order: list[str] = []
+    blocks: dict[tuple[str, str, int], list[Mapping[str, Any]]] = defaultdict(list)
+    order: list[tuple[str, str, int]] = []
     for item in pool:
-        chapter_id = str(item["chapter_id"])
-        if chapter_id not in blocks:
-            order.append(chapter_id)
-        blocks[chapter_id].append(item)
+        key = (str(item["chapter_id"]), str(item["type"]), int(item["marks"]))
+        if key not in blocks:
+            order.append(key)
+        blocks[key].append(item)
     rotated: list[Mapping[str, Any]] = []
-    for chapter_id in order:
-        block = blocks[chapter_id]
-        stride = max(1, len(block) // max(1, paper_count))
-        shift = (paper_index * stride) % len(block)
+    for key in order:
+        block = blocks[key]
+        shift = (paper_index % max(1, paper_count)) % len(block)
         rotated.extend(block[shift:] + block[:shift])
     return rotated
 

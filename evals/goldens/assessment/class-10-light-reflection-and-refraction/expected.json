@@ -4,20 +4,32 @@
   "class_level": 10,
   "item_count": {
     "min": 15,
-    "max": 20
+    "max": 85
   },
   "type_counts": {
     "mcq": {
       "min": 5,
-      "max": 12
+      "max": 35
     },
     "numeric": {
       "min": 2,
-      "max": 8
+      "max": 20
     },
     "assertion_reason": {
       "min": 1,
-      "max": 6
+      "max": 12
+    },
+    "short": {
+      "min": 2,
+      "max": 20
+    },
+    "case_based": {
+      "min": 1,
+      "max": 15
+    },
+    "long": {
+      "min": 2,
+      "max": 15
     }
   },
   "difficulty_share": {
@@ -44,5 +56,13 @@
     "min": 15000,
     "max": 300000
   },
-  "speaking_prompts_min": 3
+  "speaking_prompts_min": 3,
+  "marks_band": {
+    "min": 1,
+    "max": 5
+  },
+  "mean_marks_band": {
+    "min": 1.0,
+    "max": 3.0
+  }
 }

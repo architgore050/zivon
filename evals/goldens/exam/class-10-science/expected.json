@@ -69,13 +69,7 @@
     },
     "expected_gaps": {
       "chapter_floor": [],
-      "below_minimum": [
-        "ai_lesson",
-        "pyq_pattern",
-        "board_practice",
-        "challenge",
-        "loop"
-      ]
+      "below_minimum": []
     },
     "dark": [
       "exact_pyq"

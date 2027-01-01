@@ -20,7 +20,7 @@ from typing import Any
 
 import jsonschema
 
-from . import DIFFICULTIES, ITEM_TYPES, LANGUAGES
+from . import DEFAULT_MAX_ITEMS_PER_CHAPTER, DIFFICULTIES, ITEM_TYPES, LANGUAGES
 from .schemas import (
     ASSESSMENT_DEFECT_SAMPLE,
     ASSESSMENT_ITEM,
@@ -34,6 +34,7 @@ _SEVERITY_RANK = {"minor": 1, "major": 2, "fatal": 3}
 _DEVANAGARI_RE = re.compile(r"[\u0900-\u097f]")
 
 LANGUAGES_ORDER = tuple(LANGUAGES)
+_WRITTEN_TYPES = frozenset({"short", "case_based", "long"})
 
 
 @dataclass(frozen=True)
@@ -64,7 +65,7 @@ class ItemGatePolicy:
     """The tunable part of the assessment gate (config `assessment.*`)."""
 
     min_items: int = 15
-    max_items: int = 20
+    max_items: int = DEFAULT_MAX_ITEMS_PER_CHAPTER
     min_type_counts: Mapping[str, int] = field(
         default_factory=lambda: {"mcq": 5, "numeric": 2, "assertion_reason": 1}
     )
@@ -75,7 +76,7 @@ class ItemGatePolicy:
             "hard": (0.10, 0.35),
         }
     )
-    max_items_per_concept: int = 6
+    max_items_per_concept: int = 35
     speaking_prompts_min: int = 3
     time_prior_min_ms: int = 15_000
     time_prior_max_ms: int = 300_000
@@ -457,9 +458,38 @@ def validate_item(
         )
 
     answer = item["answer"]
+    item_type = item["type"]
+    if item_type in _WRITTEN_TYPES and answer.get("kind") != "open":
+        issues.append(
+            Issue(
+                "item.answer.open",
+                "fatal",
+                f"{item_id}: a written-response item needs answer.kind='open'",
+                item_id=item_id,
+            )
+        )
     for lang, payload in item["locales"].items():
         options = payload.get("options") or []
-        if item["type"] == "numeric":
+        if item_type in _WRITTEN_TYPES:
+            if options:
+                issues.append(
+                    Issue(
+                        "item.answer.options",
+                        "fatal",
+                        f"{item_id}[{lang}]: a written-response item must not carry options",
+                        item_id=item_id,
+                    )
+                )
+            if not str(payload.get("model_answer") or "").strip():
+                issues.append(
+                    Issue(
+                        "item.answer.model_answer",
+                        "fatal",
+                        f"{item_id}[{lang}]: a written-response item needs a model_answer",
+                        item_id=item_id,
+                    )
+                )
+        elif item_type == "numeric":
             if options:
                 issues.append(
                     Issue(
@@ -507,7 +537,7 @@ def validate_item(
                     item_id=item_id,
                 )
             )
-        if item["type"] == "numeric":
+        if item_type == "numeric":
             if "value" not in answer:
                 issues.append(
                     Issue(
@@ -529,12 +559,12 @@ def validate_item(
 
     distractor = item.get("distractor_index")
     if distractor is not None:
-        if item["type"] == "numeric":
+        if item_type in _WRITTEN_TYPES or item_type == "numeric":
             issues.append(
                 Issue(
                     "item.answer.distractor",
                     "fatal",
-                    f"{item_id}: numeric items do not have distractor options",
+                    f"{item_id}: {item_type} items do not have distractor options",
                     item_id=item_id,
                 )
             )
@@ -576,7 +606,11 @@ def _language_issues(item_id: str, locales: Mapping[str, Any]) -> list[Issue]:
         return issues
     for lang, payload in locales.items():
         text = " ".join(
-            [payload.get("prompt", ""), payload.get("explanation", "")]
+            [
+                payload.get("prompt", ""),
+                payload.get("explanation", ""),
+                payload.get("model_answer", ""),
+            ]
             + list(payload.get("options") or [])
         )
         has_devanagari = bool(_DEVANAGARI_RE.search(text))

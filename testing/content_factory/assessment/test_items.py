@@ -45,7 +45,7 @@ class ItemTestBase(unittest.TestCase):
             for chapter in entry["chapters"]
         }
         cls.book_ids = catalog_book_ids(cls.cfg.catalog_path)
-        cls.policy = ItemGatePolicy()
+        cls.policy = cls.cfg.policy
 
     def bank(self, chapter_id: str) -> dict:
         return json.loads(
@@ -87,11 +87,14 @@ class TestShippedBanks(ItemTestBase):
                 report = gate_report(issues)
                 self.assertEqual(report["verdict"], "pass", report["issues"])
 
-    def test_each_chapter_has_fifteen_items_with_type_and_difficulty_mix(self) -> None:
+    def test_each_chapter_is_within_the_bank_bounds_with_type_and_difficulty_mix(
+        self,
+    ) -> None:
         for chapter_id in GOLDEN_CHAPTERS:
             bank = self.bank(chapter_id)
             counts = bank_counts(bank)
-            self.assertEqual(counts["items"], 15)
+            self.assertGreaterEqual(counts["items"], 15)
+            self.assertLessEqual(counts["items"], self.policy.max_items)
             self.assertGreaterEqual(counts["by_type"]["mcq"], 5)
             self.assertGreaterEqual(counts["by_type"]["numeric"], 2)
             self.assertGreaterEqual(counts["by_type"]["assertion_reason"], 1)

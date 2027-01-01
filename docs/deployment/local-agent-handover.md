@@ -241,4 +241,10 @@ agent reverses it in a follow-up PR.
   claim above is superseded: Class 10 exam assembly uses 71 base items / 213
   question rows across all four chapter banks and is blocked by the
   volume/coverage minimums, not by a missing chapter bank.
+- **Update 2027-01-01:** M2 is ready — the volume/coverage blocker above is
+  resolved (298 tracked items, 211 series items / 617 question rows,
+  `python -m factory.exam --class 10 --require-publishable` exit 0, 0 blockers).
+  See `docs/deployment/customer-readiness-todo.md` M2 and
+  `docs/content-factory/class-10-campaign.md` §3/§7; Exact PYQ stays dark
+  pending `DEC-COMP-001`.
 

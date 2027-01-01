@@ -34,7 +34,14 @@ FORMULA_VERSION = "tp-v1"
 # skimming options, not a fluent adult).
 _READING_MS_PER_WORD = 260
 _STEP_MS = 12_000
-_BASE_MS = {"mcq": 45_000, "numeric": 75_000, "assertion_reason": 60_000}
+_BASE_MS = {
+    "mcq": 45_000,
+    "numeric": 75_000,
+    "assertion_reason": 60_000,
+    "short": 120_000,
+    "case_based": 150_000,
+    "long": 210_000,
+}
 _DIFFICULTY_FACTOR = {"easy": 0.8, "medium": 1.0, "hard": 1.35}
 _MARK_FACTOR_STEP = 0.15
 # Devanagari reading is slower per word for most of this cohort; Hinglish is

@@ -834,6 +834,2340 @@
         }
       },
       "distractor_index": 1
+    },
+    {
+      "item_id": "q-elec-a-01",
+      "concept_id": "class-10-electricity-electric-current-and-potential",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.1"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "A charge of 1.5 C passes through a wire in 0.5 s. What is the electric current in the wire?",
+          "explanation": "Electric current is charge flowing per unit time, I = Q/t = 1.5 C / 0.5 s = 3 A. Option A comes from multiplying charge by time instead of dividing.",
+          "options": [
+            "0.75 A",
+            "3 A",
+            "1 A",
+            "0.33 A"
+          ],
+          "misconception": "Multiplying charge by time instead of dividing charge by time."
+        },
+        "hi": {
+          "prompt": "0.5 s में किसी तार से 1.5 C आवेश गुजरता है। तार में विद्युत धारा कितनी है?",
+          "explanation": "विद्युत धारा प्रति एकांक समय बहने वाला आवेश है, I = Q/t = 1.5 C / 0.5 s = 3 A। विकल्प A आवेश और समय को गुणा करने से आता है, भाग करने से नहीं।",
+          "options": [
+            "0.75 A",
+            "3 A",
+            "1 A",
+            "0.33 A"
+          ],
+          "misconception": "आवेश को समय से भाग करने के बजाय गुणा कर देना।"
+        },
+        "hi-Latn": {
+          "prompt": "0.5 s mein kisi taar se 1.5 C charge guzarta hai. Taar mein electric current kitni hai?",
+          "explanation": "Electric current per unit time behte hue charge ko kehte hain, I = Q/t = 1.5 C / 0.5 s = 3 A. Option A charge aur time ko multiply karne se aata hai, divide karne se nahi.",
+          "options": [
+            "0.75 A",
+            "3 A",
+            "1 A",
+            "0.33 A"
+          ],
+          "misconception": "Charge ko time se divide karne ke bajaye multiply kar dena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-02",
+      "concept_id": "class-10-electricity-electric-current-and-potential",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.2"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "One volt is equal to which of the following?",
+          "explanation": "Potential difference is work done per unit charge, so 1 V = 1 J/C. Option C mixes up the numerator and denominator in V = W/Q.",
+          "options": [
+            "1 C per J",
+            "1 J per A",
+            "1 J per C",
+            "1 W per C"
+          ],
+          "misconception": "Reversing the ratio of work to charge in the definition of the volt."
+        },
+        "hi": {
+          "prompt": "एक वोल्ट निम्नलिखित में से किसके बराबर है?",
+          "explanation": "विभवांतर प्रति एकांक आवेश किया गया कार्य है, अतः 1 V = 1 J/C। विकल्प C में V = W/Q के अंश और हर उलट गए हैं।",
+          "options": [
+            "1 C प्रति J",
+            "1 J प्रति A",
+            "1 J प्रति C",
+            "1 W प्रति C"
+          ],
+          "misconception": "वोल्ट की परिभाषा में कार्य और आवेश का अनुपात उलट देना।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek volt nimnalikhit mein se kiske barabar hai?",
+          "explanation": "Potential difference per unit charge kiya gaya work hai, isliye 1 V = 1 J/C. Option C mein V = W/Q ka numerator aur denominator ult gaye hain.",
+          "options": [
+            "1 C prati J",
+            "1 J prati A",
+            "1 J prati C",
+            "1 W prati C"
+          ],
+          "misconception": "Volt ki paribhasha mein work aur charge ka ratio ulta kar dena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-03",
+      "concept_id": "class-10-electricity-electric-current-and-potential",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.3"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "How must a voltmeter be connected to measure the potential difference across a resistor?",
+          "explanation": "A voltmeter measures the potential difference between two points, so it is connected in parallel across the resistor. Connecting it in series would alter the current in the circuit.",
+          "options": [
+            "In parallel across the resistor",
+            "In series with the resistor",
+            "In series before the battery only",
+            "Either in series or in parallel"
+          ],
+          "misconception": "Connecting a voltmeter in series like an ammeter."
+        },
+        "hi": {
+          "prompt": "किसी प्रतिरोधक के सिरों पर विभवांतर मापने के लिए वोल्टमीटर को कैसे जोड़ा जाना चाहिए?",
+          "explanation": "वोल्टमीटर दो बिंदुओं के बीच विभवांतर मापता है, इसलिए इसे प्रतिरोधक के समांतर जोड़ा जाता है। इसे श्रेणी में जोड़ने से परिपथ की धारा बदल जाएगी।",
+          "options": [
+            "प्रतिरोधक के समांतर",
+            "प्रतिरोधक के श्रेणी में",
+            "केवल बैटरी से पहले श्रेणी में",
+            "श्रेणी या समांतर दोनों में से कोई भी"
+          ],
+          "misconception": "वोल्टमीटर को अमीटर की तरह श्रेणी में जोड़ देना।"
+        },
+        "hi-Latn": {
+          "prompt": "Kisi resistor ke across potential difference mapne ke liye voltmeter ko kaise jodna chahiye?",
+          "explanation": "Voltmeter do points ke beech potential difference maapta hai, isliye ise resistor ke parallel joda jata hai. Ise series mein jodne se circuit ki current badal jayegi.",
+          "options": [
+            "Resistor ke parallel mein",
+            "Resistor ke series mein",
+            "Sirf battery se pehle series mein",
+            "Series ya parallel kisi bhi tarah"
+          ],
+          "misconception": "Voltmeter ko ammeter ki tarah series mein jod dena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-04",
+      "concept_id": "class-10-electricity-ohms-law",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.4"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "For a metallic conductor kept at constant temperature, the potential difference across it is increased from 4 V to 8 V. What happens to its resistance?",
+          "explanation": "At constant temperature a metallic conductor obeys Ohm's law, so V/I is constant: doubling V doubles I while R = V/I remains unchanged. Resistance depends on the conductor, not on the applied voltage.",
+          "options": [
+            "It doubles",
+            "It halves",
+            "It becomes four times",
+            "It remains unchanged"
+          ],
+          "misconception": "Assuming that increasing the applied voltage increases the resistance."
+        },
+        "hi": {
+          "prompt": "स्थिर ताप पर रखे किसी धात्विक चालक के सिरों पर विभवांतर 4 V से बढ़ाकर 8 V कर दिया जाता है। इसका प्रतिरोध क्या होगा?",
+          "explanation": "स्थिर ताप पर धात्विक चालक ओम का नियम मानता है, अतः V/I स्थिर रहता है: V दोगुना होने पर I दोगुनी होती है और R = V/I अपरिवर्तित रहता है। प्रतिरोध लगे विभवांतर पर निर्भर नहीं करता।",
+          "options": [
+            "यह दोगुना हो जाता है",
+            "यह आधा हो जाता है",
+            "यह चार गुना हो जाता है",
+            "यह अपरिवर्तित रहता है"
+          ],
+          "misconception": "यह मान लेना कि अधिक विभवांतर लगाने से प्रतिरोध बढ़ता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Constant temperature par rakhe kisi metallic conductor ke across potential difference 4 V se badhakar 8 V kar diya jata hai. Iska resistance kya hoga?",
+          "explanation": "Constant temperature par metallic conductor Ohm's law maanta hai, isliye V/I constant rehta hai: V double hone par I double hoti hai aur R = V/I unchanged rehta hai. Resistance lage potential difference par depend nahi karta.",
+          "options": [
+            "Yeh double ho jata hai",
+            "Yeh aadha ho jata hai",
+            "Yeh chaar guna ho jata hai",
+            "Yeh unchanged rehta hai"
+          ],
+          "misconception": "Yeh maan lena ki zyada potential difference lagane se resistance badhta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-05",
+      "concept_id": "class-10-electricity-ohms-law",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.4"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Two conductors A and B obey Ohm's law. Their V-I graphs are drawn with V on the vertical axis and I on the horizontal axis. The straight line for A is steeper than the line for B. Which conclusion is correct?",
+          "explanation": "With V on the vertical axis, the slope of the V-I line is V/I, which equals resistance. A steeper line means a larger slope and hence a larger resistance, so R_A is greater than R_B.",
+          "options": [
+            "A has smaller resistance than B",
+            "Both have equal resistance",
+            "A has larger resistance than B",
+            "Resistance cannot be compared from the graph"
+          ],
+          "misconception": "Reading the slope of a V-I graph as conductance when V is plotted on the vertical axis."
+        },
+        "hi": {
+          "prompt": "दो चालक A और B ओम का नियम मानते हैं। उनके V-I ग्राफ में V लंबवत अक्ष पर और I क्षैतिज अक्ष पर है। A की सरल रेखा B की रेखा से अधिक ढलानदार है। कौन-सा निष्कर्ष सही है?",
+          "explanation": "जब V लंबवत अक्ष पर हो, V-I रेखा की ढाल V/I होती है जो प्रतिरोध के बराबर है। अधिक ढलान का अर्थ बड़ा प्रतिरोध है, अतः A का प्रतिरोध B से बड़ा है।",
+          "options": [
+            "A का प्रतिरोध B से छोटा है",
+            "दोनों का प्रतिरोध समान है",
+            "A का प्रतिरोध B से बड़ा है",
+            "ग्राफ से प्रतिरोध की तुलना नहीं की जा सकती"
+          ],
+          "misconception": "V ऊपर रखे जाने पर V-I ग्राफ की ढाल को चालकता समझ लेना।"
+        },
+        "hi-Latn": {
+          "prompt": "Do conductor A aur B Ohm's law maante hain. Unke V-I graph mein V vertical axis par aur I horizontal axis par hai. A ki straight line B ki line se zyada steep hai. Kaun-sa nishkarsh sahi hai?",
+          "explanation": "Jab V vertical axis par ho, V-I line ki slope V/I hoti hai jo resistance ke barabar hai. Zyada slope ka matlab bada resistance hai, isliye A ka resistance B se bada hai.",
+          "options": [
+            "A ka resistance B se chhota hai",
+            "Dono ka resistance barabar hai",
+            "A ka resistance B se bada hai",
+            "Graph se resistance ki tulna nahi ki ja sakti"
+          ],
+          "misconception": "V upar rakhne par V-I graph ki slope ko conductance samajh lena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-06",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "Two wires of the same material and the same length have diameters 1 mm and 2 mm. What is the ratio of the resistance of the thinner wire to that of the thicker wire?",
+          "explanation": "Since R = ρl/A and A = πd²/4, resistance is inversely proportional to d². Halving the diameter makes the area one-fourth, so the thinner wire has four times the resistance: 4 : 1.",
+          "options": [
+            "1 : 2",
+            "4 : 1",
+            "2 : 1",
+            "1 : 4"
+          ],
+          "misconception": "Assuming resistance is inversely proportional to diameter instead of to the square of the diameter."
+        },
+        "hi": {
+          "prompt": "समान पदार्थ और समान लंबाई के दो तारों के व्यास 1 mm और 2 mm हैं। पतले तार के प्रतिरोध का मोटे तार के प्रतिरोध से अनुपात क्या है?",
+          "explanation": "चूँकि R = ρl/A और A = πd²/4, प्रतिरोध d² के व्युत्क्रमानुपाती है। व्यास आधा करने पर क्षेत्रफल एक-चौथाई हो जाता है, इसलिए पतले तार का प्रतिरोध चार गुना है: 4 : 1।",
+          "options": [
+            "1 : 2",
+            "4 : 1",
+            "2 : 1",
+            "1 : 4"
+          ],
+          "misconception": "प्रतिरोध को व्यास के व्युत्क्रमानुपाती मानना, व्यास के वर्ग के व्युत्क्रमानुपाती नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Same material aur same length ke do taaron ke diameters 1 mm aur 2 mm hain. Patle taar ke resistance ka mote taar ke resistance se ratio kya hai?",
+          "explanation": "Chunki R = ρl/A aur A = πd²/4, resistance d² ke inversely proportional hai. Diameter aadha karne par area ek-chauthaai ho jata hai, isliye patle taar ka resistance chaar guna hai: 4 : 1.",
+          "options": [
+            "1 : 2",
+            "4 : 1",
+            "2 : 1",
+            "1 : 4"
+          ],
+          "misconception": "Resistance ko diameter ke inversely proportional maan lena, diameter ke square ke nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-07",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "What is the SI unit of resistivity?",
+          "explanation": "From R = ρl/A we get ρ = RA/l, so the SI unit is (Ω × m²)/m = Ω m. Confusing resistivity with resistance per unit length gives ohm per metre.",
+          "options": [
+            "ohm per metre",
+            "ohm metre squared",
+            "ohm per metre squared",
+            "ohm metre"
+          ],
+          "misconception": "Writing ohm per metre, which is resistance per unit length, not resistivity."
+        },
+        "hi": {
+          "prompt": "प्रतिरोधकता का SI मात्रक क्या है?",
+          "explanation": "R = ρl/A से ρ = RA/l मिलता है, अतः SI मात्रक (Ω × m²)/m = Ω m है। प्रतिरोधकता को प्रति एकांक लंबाई का प्रतिरोध समझने से ओम प्रति मीटर गलती होती है।",
+          "options": [
+            "ओम प्रति मीटर",
+            "ओम मीटर वर्ग",
+            "ओम प्रति मीटर वर्ग",
+            "ओम मीटर"
+          ],
+          "misconception": "ओम प्रति मीटर लिख देना, जो प्रति एकांक लंबाई का प्रतिरोध है, प्रतिरोधकता नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Resistivity ka SI unit kya hai?",
+          "explanation": "R = ρl/A se ρ = RA/l milta hai, isliye SI unit (Ω × m²)/m = Ω m hai. Resistivity ko per unit length ka resistance samajhne se ohm prati metre ki galti hoti hai.",
+          "options": [
+            "ohm prati metre",
+            "ohm metre squared",
+            "ohm prati metre squared",
+            "ohm metre"
+          ],
+          "misconception": "Ohm prati metre likh dena, jo per unit length ka resistance hai, resistivity nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-08",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Heating elements in electric irons and toasters are made of nichrome rather than copper. Which property of nichrome is the main reason?",
+          "explanation": "Nichrome has much higher resistivity than copper, so a coil of practical length gives the required resistance, and it does not oxidise or burn easily when red hot. Copper's very low resistivity would draw excessive current.",
+          "options": [
+            "Its high resistivity and resistance to burning at high temperatures",
+            "Its very low resistivity",
+            "Its ability to conduct heat away quickly",
+            "Its low melting point"
+          ],
+          "misconception": "Thinking a heating element should have very low resistivity like a connecting wire."
+        },
+        "hi": {
+          "prompt": "विद्युत इस्त्री और टोस्टर के तापन तत्व ताँबे के बजाय नाइक्रोम के बनाए जाते हैं। इसका मुख्य कारण नाइक्रोम की कौन-सी विशेषता है?",
+          "explanation": "नाइक्रोम की प्रतिरोधकता ताँबे से बहुत अधिक है, इसलिए उचित लंबाई के कुंडल से आवश्यक प्रतिरोध मिलता है, और लाल गर्म होने पर यह आसानी से ऑक्सीकरित या जलता नहीं। ताँबे की बहुत कम प्रतिरोधकता अत्यधिक धारा खींचेगी।",
+          "options": [
+            "उसकी उच्च प्रतिरोधकता और उच्च ताप पर न जलने की क्षमता",
+            "उसकी बहुत कम प्रतिरोधकता",
+            "ऊष्मा शीघ्र बाहर चालित करने की क्षमता",
+            "उसका कम गलनांक"
+          ],
+          "misconception": "यह सोचना कि तापन तत्व की प्रतिरोधकता जोड़ने वाले तार की तरह बहुत कम होनी चाहिए।"
+        },
+        "hi-Latn": {
+          "prompt": "Electric iron aur toaster ke heating elements copper ke bajaye nichrome ke bante hain. Iska mukhya kaaran nichrome ki kaun-si visheshta hai?",
+          "explanation": "Nichrome ki resistivity copper se bahut zyada hai, isliye uchit length ke coil se zaroori resistance milta hai, aur red-hot hone par yeh aasani se oxidise ya jalta nahi. Copper ki bahut kam resistivity zyada current kheenchegi.",
+          "options": [
+            "Uski high resistivity aur high temperature par na jalne ki kshamata",
+            "Uski bahut kam resistivity",
+            "Garmi jaldi bahar chalane ki kshamata",
+            "Usko kam galnank"
+          ],
+          "misconception": "Yeh sochna ki heating element ki resistivity connecting wire ki tarah bahut kam honi chahiye."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-09",
+      "concept_id": "class-10-electricity-electric-current-and-potential",
+      "type": "assertion_reason",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.3"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: A potential difference must be maintained across a conductor for a steady current to flow through it.\nReason: Potential difference does work per unit charge in moving charges through the conductor.",
+          "explanation": "Both statements are true. The work done per unit charge sustains the movement of charges against the conductor's resistance, which is why a voltage source is needed for a steady current; the reason explains the assertion.",
+          "options": [
+            "(A) Both Assertion and Reason are true, and Reason explains Assertion.",
+            "(B) Both Assertion and Reason are true, but Reason does not explain Assertion.",
+            "(C) Assertion is true, but Reason is false.",
+            "(D) Assertion is false, but Reason is true."
+          ]
+        },
+        "hi": {
+          "prompt": "अभिकथन: किसी चालक में निरंतर धारा बहने के लिए उसके सिरों पर विभवांतर बनाए रखना आवश्यक है।\nकारण: चालक से आवेशों को ले जाने में विभवांतर प्रति एकांक आवेश कार्य करता है।",
+          "explanation": "दोनों कथन सत्य हैं। प्रति एकांक आवेश किया गया कार्य चालक के प्रतिरोध के विरुद्ध आवेशों की गति बनाए रखता है, इसलिए निरंतर धारा हेतु विभव स्रोत आवश्यक होता है; कारण अभिकथन की व्याख्या करता है।",
+          "options": [
+            "(A) अभिकथन और कारण दोनों सत्य हैं, और कारण अभिकथन की व्याख्या करता है।",
+            "(B) अभिकथन और कारण दोनों सत्य हैं, परंतु कारण अभिकथन की व्याख्या नहीं करता।",
+            "(C) अभिकथन सत्य है, परंतु कारण असत्य है।",
+            "(D) अभिकथन असत्य है, परंतु कारण सत्य है।"
+          ]
+        },
+        "hi-Latn": {
+          "prompt": "Assertion: Kisi conductor mein nirantar current behene ke liye uske across potential difference banaye rakhna aavashyak hai.\nReason: Conductor se chargeon ko le jaane mein potential difference per unit charge work karta hai.",
+          "explanation": "Dono kathan true hain. Per unit charge kiya gaya work conductor ke resistance ke viruddh chargeon ki gati banaye rakhta hai, isliye nirantar current ke liye voltage source zaroori hota hai; reason assertion ko explain karta hai.",
+          "options": [
+            "(A) Assertion aur Reason dono true hain, aur Reason Assertion ko explain karta hai.",
+            "(B) Assertion aur Reason dono true hain, lekin Reason Assertion ko explain nahi karta.",
+            "(C) Assertion true hai, lekin Reason false hai.",
+            "(D) Assertion false hai, lekin Reason true hai."
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-10",
+      "concept_id": "class-10-electricity-ohms-law",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.4"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: For a metallic wire kept at constant temperature, the ratio V/I is constant.\nReason: The resistance of a metallic wire is directly proportional to the potential difference applied across it.",
+          "explanation": "The assertion is true by Ohm's law at constant temperature. The reason is false: resistance is a property of the wire and does not depend on the applied voltage; when V increases, I increases in the same proportion so V/I stays fixed.",
+          "options": [
+            "(A) Both Assertion and Reason are true, and Reason explains Assertion.",
+            "(B) Both Assertion and Reason are true, but Reason does not explain Assertion.",
+            "(C) Assertion is true, but Reason is false.",
+            "(D) Assertion is false, but Reason is true."
+          ]
+        },
+        "hi": {
+          "prompt": "अभिकथन: स्थिर ताप पर रखे किसी धात्विक तार के लिए V/I अनुपात स्थिर होता है।\nकारण: धात्विक तार का प्रतिरोध उसके सिरों पर लगे विभवांतर के समानुपाती होता है।",
+          "explanation": "अभिकथन स्थिर ताप पर ओम के नियम से सत्य है। कारण असत्य है: प्रतिरोध तार का गुण है और लगे विभवांतर पर निर्भर नहीं करता; V बढ़ने पर I उसी अनुपात में बढ़ती है जिससे V/I स्थिर रहता है।",
+          "options": [
+            "(A) अभिकथन और कारण दोनों सत्य हैं, और कारण अभिकथन की व्याख्या करता है।",
+            "(B) अभिकथन और कारण दोनों सत्य हैं, परंतु कारण अभिकथन की व्याख्या नहीं करता।",
+            "(C) अभिकथन सत्य है, परंतु कारण असत्य है।",
+            "(D) अभिकथन असत्य है, परंतु कारण सत्य है।"
+          ]
+        },
+        "hi-Latn": {
+          "prompt": "Assertion: Constant temperature par rakhe kisi metallic taar ke liye V/I ratio constant hota hai.\nReason: Metallic taar ka resistance uske across lage potential difference ke directly proportional hota hai.",
+          "explanation": "Assertion constant temperature par Ohm's law se true hai. Reason false hai: resistance taar ka property hai aur lage voltage par depend nahi karta; V badhne par I usi ratio mein badhti hai jisse V/I constant rehta hai.",
+          "options": [
+            "(A) Assertion aur Reason dono true hain, aur Reason Assertion ko explain karta hai.",
+            "(B) Assertion aur Reason dono true hain, lekin Reason Assertion ko explain nahi karta.",
+            "(C) Assertion true hai, lekin Reason false hai.",
+            "(D) Assertion false hai, lekin Reason true hai."
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-11",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "assertion_reason",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: Stretching a copper wire to double its length reduces its resistivity to half.\nReason: The resistivity of a material does not depend on the length or area of cross-section of the wire.",
+          "explanation": "The assertion is false: stretching changes the length and area, so the resistance changes, but the material and temperature stay the same and resistivity is unchanged. The reason is true.",
+          "options": [
+            "(A) Both Assertion and Reason are true, and Reason explains Assertion.",
+            "(B) Both Assertion and Reason are true, but Reason does not explain Assertion.",
+            "(C) Assertion is true, but Reason is false.",
+            "(D) Assertion is false, but Reason is true."
+          ]
+        },
+        "hi": {
+          "prompt": "अभिकथन: किसी ताँबे के तार को खींचकर उसकी लंबाई दोगुनी करने से उसकी प्रतिरोधकता आधी हो जाती है।\nकारण: किसी पदार्थ की प्रतिरोधकता तार की लंबाई या अनुप्रस्थ काट के क्षेत्रफल पर निर्भर नहीं करती।",
+          "explanation": "अभिकथन असत्य है: खींचने से लंबाई और क्षेत्रफल बदलते हैं, इसलिए प्रतिरोध बदलता है, पर पदार्थ और ताप समान रहने से प्रतिरोधकता अपरिवर्तित रहती है। कारण सत्य है।",
+          "options": [
+            "(A) अभिकथन और कारण दोनों सत्य हैं, और कारण अभिकथन की व्याख्या करता है।",
+            "(B) अभिकथन और कारण दोनों सत्य हैं, परंतु कारण अभिकथन की व्याख्या नहीं करता।",
+            "(C) अभिकथन सत्य है, परंतु कारण असत्य है।",
+            "(D) अभिकथन असत्य है, परंतु कारण सत्य है।"
+          ]
+        },
+        "hi-Latn": {
+          "prompt": "Assertion: Kisi copper taar ko kheenchkar uski length double karne se uski resistivity aadhi ho jati hai.\nReason: Kisi material ki resistivity taar ki length ya cross-section area par depend nahi karti.",
+          "explanation": "Assertion false hai: kheenchne se length aur area badalte hain, isliye resistance badalta hai, par material aur temperature same rehne se resistivity unchanged rehti hai. Reason true hai.",
+          "options": [
+            "(A) Assertion aur Reason dono true hain, aur Reason Assertion ko explain karta hai.",
+            "(B) Assertion aur Reason dono true hain, lekin Reason Assertion ko explain nahi karta.",
+            "(C) Assertion true hai, lekin Reason false hai.",
+            "(D) Assertion false hai, lekin Reason true hai."
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-12",
+      "concept_id": "class-10-electricity-electric-current-and-potential",
+      "type": "numeric",
+      "difficulty": "easy",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.1"
+      },
+      "answer": {
+        "value": 0.5,
+        "tolerance": 0.01,
+        "unit": "A"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A charge of 60 C flows through an electric bulb in 2 minutes. Calculate the current flowing through the bulb.",
+          "explanation": "First convert time to seconds: 2 min = 120 s. Then I = Q/t = 60 C / 120 s = 0.5 A."
+        },
+        "hi": {
+          "prompt": "2 मिनट में किसी विद्युत बल्ब से 60 C आवेश बहता है। बल्ब से बहने वाली धारा ज्ञात कीजिए।",
+          "explanation": "पहले समय को सेकंड में बदलें: 2 मिनट = 120 s। फिर I = Q/t = 60 C / 120 s = 0.5 A।"
+        },
+        "hi-Latn": {
+          "prompt": "2 minute mein kisi electric bulb se 60 C charge behta hai. Bulb se behte hue current ko nikaliye.",
+          "explanation": "Pehle time ko seconds mein badlein: 2 minute = 120 s. Phir I = Q/t = 60 C / 120 s = 0.5 A."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-13",
+      "concept_id": "class-10-electricity-electric-current-and-potential",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.2"
+      },
+      "answer": {
+        "value": 8,
+        "tolerance": 0.1,
+        "unit": "V"
+      },
+      "locales": {
+        "en": {
+          "prompt": "200 J of work is done in moving a charge of 25 C from one point to another in a circuit. Find the potential difference between the points.",
+          "explanation": "Potential difference is work done per unit charge: V = W/Q = 200 J / 25 C = 8 V."
+        },
+        "hi": {
+          "prompt": "किसी परिपथ में 25 C आवेश को एक बिंदु से दूसरे बिंदु तक ले जाने में 200 J कार्य किया जाता है। बिंदुओं के बीच विभवांतर ज्ञात कीजिए।",
+          "explanation": "विभवांतर प्रति एकांक आवेश किया गया कार्य है: V = W/Q = 200 J / 25 C = 8 V।"
+        },
+        "hi-Latn": {
+          "prompt": "Kisi circuit mein 25 C charge ko ek point se doosre point tak le jaane mein 200 J work kiya jata hai. Points ke beech potential difference nikaliye.",
+          "explanation": "Potential difference per unit charge kiya gaya work hai: V = W/Q = 200 J / 25 C = 8 V."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-14",
+      "concept_id": "class-10-electricity-ohms-law",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.4"
+      },
+      "answer": {
+        "value": 15,
+        "tolerance": 0.1,
+        "unit": "ohm"
+      },
+      "locales": {
+        "en": {
+          "prompt": "When a potential difference of 9 V is applied across a metallic resistor, a current of 0.6 A flows through it. Find the resistance of the resistor.",
+          "explanation": "By Ohm's law, R = V/I = 9 V / 0.6 A = 15 Ω. The ratio V/I gives the resistance at that temperature."
+        },
+        "hi": {
+          "prompt": "किसी धात्विक प्रतिरोधक के सिरों पर 9 V विभवांतर लगाने पर उसमें 0.6 A धारा बहती है। प्रतिरोधक का प्रतिरोध ज्ञात कीजिए।",
+          "explanation": "ओम के नियम से, R = V/I = 9 V / 0.6 A = 15 Ω। V/I उस ताप पर प्रतिरोध देता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Kisi metallic resistor ke across 9 V potential difference lagane par usmein 0.6 A current behti hai. Resistor ka resistance nikaliye.",
+          "explanation": "Ohm's law se, R = V/I = 9 V / 0.6 A = 15 Ω. V/I us temperature par resistance deta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-15",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "numeric",
+      "difficulty": "hard",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "value": 0.032,
+        "tolerance": 0.001,
+        "unit": "ohm"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A copper wire of length 2 m has a cross-sectional area of 1.0 × 10^-6 m². Given the resistivity of copper as 1.6 × 10^-8 Ω m, calculate the resistance of the wire.",
+          "explanation": "Using R = ρl/A = (1.6 × 10^-8 Ω m × 2 m) / (1.0 × 10^-6 m²) = 3.2 × 10^-2 Ω = 0.032 Ω."
+        },
+        "hi": {
+          "prompt": "2 m लंबाई और 1.0 × 10^-6 m² अनुप्रस्थ काट क्षेत्रफल वाले ताँबे के तार की प्रतिरोधकता 1.6 × 10^-8 Ω m है। तार का प्रतिरोध ज्ञात कीजिए।",
+          "explanation": "R = ρl/A = (1.6 × 10^-8 Ω m × 2 m) / (1.0 × 10^-6 m²) = 3.2 × 10^-2 Ω = 0.032 Ω।"
+        },
+        "hi-Latn": {
+          "prompt": "2 m length aur 1.0 × 10^-6 m² cross-section area wale copper taar ki resistivity 1.6 × 10^-8 Ω m hai. Taar ka resistance nikaliye.",
+          "explanation": "R = ρl/A = (1.6 × 10^-8 Ω m × 2 m) / (1.0 × 10^-6 m²) = 3.2 × 10^-2 Ω = 0.032 Ω."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-16",
+      "concept_id": "class-10-electricity-electric-current-and-potential",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Define electric current and write its SI unit. State the relation between current, charge and time.",
+          "explanation": "Current measures how fast charge flows; the defining relation is I = Q/t and the SI unit is the ampere (1 A = 1 C/s).",
+          "model_answer": "Electric current is the rate of flow of electric charge through a cross-section of a conductor: I = Q/t, where Q is the charge in coulombs passing in time t seconds. Its SI unit is the ampere (A), and 1 A equals 1 coulomb per second. In a metal, conventional current flows opposite to the drift of electrons.",
+          "misconception": "Describing current as total charge rather than charge per unit time."
+        },
+        "hi": {
+          "prompt": "विद्युत धारा की परिभाषा लिखिए और उसका SI मात्रक बताइए। धारा, आवेश और समय में संबंध भी लिखिए।",
+          "explanation": "धारा आवेश के प्रवाह की दर है: I = Q/t, और इसका SI मात्रक ऐम्पियर (1 A = 1 C/s) है।",
+          "model_answer": "विद्युत धारा किसी चालक की अनुप्रस्थ काट से प्रति एकांक समय बहने वाले आवेश की दर है: I = Q/t, जहाँ Q कूलॉम में आवेश और t सेकंड में समय है। इसका SI मात्रक ऐम्पियर (A) है, और 1 A = 1 C प्रति सेकंड। धातु में परंपरागत धारा की दिशा इलेक्ट्रॉनों के विसर्पण के विपरीत होती है।",
+          "misconception": "धारा को कुल आवेश मान लेना, प्रति एकांक समय का आवेश नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Electric current ki paribhasha likhiye aur uska SI unit bataiye. Current, charge aur time ka sambandh bhi likhiye.",
+          "explanation": "Current charge flow ki dar hai: I = Q/t, aur iska SI unit ampere hai (1 A = 1 C/s).",
+          "model_answer": "Electric current kisi conductor ki cross-section se per unit time behte hue charge ki dar hai: I = Q/t, jahan Q coulomb mein charge aur t seconds mein time hai. Iska SI unit ampere (A) hai, aur 1 A = 1 C prati second. Dhatu mein conventional current ki disha electron ke drift ke ulti hoti hai.",
+          "misconception": "Current ko total charge samajhna, per unit time ka charge nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-17",
+      "concept_id": "class-10-electricity-electric-current-and-potential",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.2"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Define potential difference between two points and state its SI unit. Write the formula connecting work, charge and potential difference.",
+          "explanation": "Potential difference is the work done per unit charge, V = W/Q, measured in volts (1 V = 1 J/C).",
+          "model_answer": "The potential difference between two points is the work done in moving a unit positive charge from one point to the other: V = W/Q, where W is the work in joules and Q is the charge in coulombs. Its SI unit is the volt (V), with 1 V = 1 J/C. Potential difference is measured by a voltmeter connected in parallel across the two points.",
+          "misconception": "Giving the total work instead of the work per unit charge."
+        },
+        "hi": {
+          "prompt": "दो बिंदुओं के बीच विभवांतर की परिभाषा लिखिए और उसका SI मात्रक बताइए। कार्य, आवेश और विभवांतर का सूत्र लिखिए।",
+          "explanation": "विभवांतर प्रति एकांक आवेश किया गया कार्य है, V = W/Q, और इसका SI मात्रक वोल्ट (1 V = 1 J/C) है।",
+          "model_answer": "दो बिंदुओं के बीच विभवांतर एकांक धन आवेश को एक बिंदु से दूसरे बिंदु तक ले जाने में किए गए कार्य के बराबर होता है: V = W/Q, जहाँ W जूल में कार्य और Q कूलॉम में आवेश है। इसका SI मात्रक वोल्ट (V) है, और 1 V = 1 J/C। विभवांतर वोल्टमीटर से मापा जाता है जिसे दो बिंदुओं के समांतर जोड़ा जाता है।",
+          "misconception": "कुल कार्य को विभवांतर मान लेना, प्रति एकांक आवेश कार्य नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Do points ke beech potential difference ki paribhasha likhiye aur uska SI unit bataiye. Work, charge aur potential difference ka formula likhiye.",
+          "explanation": "Potential difference per unit charge kiya gaya work hai, V = W/Q, aur iska SI unit volt hai (1 V = 1 J/C).",
+          "model_answer": "Do points ke beech potential difference ek unit positive charge ko ek point se doosre point tak le jaane mein kiye gaye work ke barabar hota hai: V = W/Q, jahan W joule mein work aur Q coulomb mein charge hai. Iska SI unit volt (V) hai, aur 1 V = 1 J/C. Potential difference voltmeter se mapa jata hai jise do points ke parallel joda jata hai.",
+          "misconception": "Total work ko potential difference maan lena, per unit charge work nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-18",
+      "concept_id": "class-10-electricity-ohms-law",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State Ohm's law. Write the mathematical relation between potential difference, current and resistance, and describe the V-I graph for an ohmic conductor.",
+          "explanation": "Ohm's law holds at constant temperature: V is proportional to I, so V = IR with R constant; the V-I graph is a straight line through the origin whose slope is R.",
+          "model_answer": "Ohm's law states that at constant temperature, the current through a metallic conductor is directly proportional to the potential difference applied across it: I ∝ V, or V = IR. Here R is the constant resistance of the conductor. On a V-I graph with V on the vertical axis and I on the horizontal axis, an ohmic conductor gives a straight line passing through the origin, and the slope V/I equals its resistance.",
+          "misconception": "Stating Ohm's law without the constant-temperature condition."
+        },
+        "hi": {
+          "prompt": "ओम का नियम लिखिए। विभवांतर, धारा और प्रतिरोध में गणितीय संबंध लिखिए तथा ओमिक चालक का V-I ग्राफ वर्णित कीजिए।",
+          "explanation": "स्थिर ताप पर V ∝ I, अतः V = IR और R स्थिर है; V-I ग्राफ मूल बिंदु से गुजरने वाली सरल रेखा है जिसकी ढाल R है।",
+          "model_answer": "ओम का नियम कहता है कि स्थिर ताप पर किसी धात्विक चालक से बहने वाली धारा उसके सिरों पर लगे विभवांतर के समानुपाती होती है: I ∝ V, या V = IR, जहाँ R चालक का स्थिर प्रतिरोध है। V लंबवत अक्ष और I क्षैतिज अक्ष पर लेने पर ओमिक चालक का V-I ग्राफ मूल बिंदु से गुजरने वाली सरल रेखा होता है, और इसकी ढाल V/I प्रतिरोध के बराबर होती है।",
+          "misconception": "स्थिर ताप की शर्त को छोड़कर ओम का नियम लिख देना।"
+        },
+        "hi-Latn": {
+          "prompt": "Ohm's law likhiye. Potential difference, current aur resistance ka mathematical sambandh likhiye aur ohmic conductor ka V-I graph varnit kijiye.",
+          "explanation": "Constant temperature par V ∝ I, isliye V = IR aur R constant hai; V-I graph origin se guzarne wali straight line hai jiski slope R hai.",
+          "model_answer": "Ohm's law kehta hai ki constant temperature par kisi metallic conductor se behte hue current uske across lage potential difference ke directly proportional hote hain: I ∝ V, ya V = IR, jahan R conductor ka constant resistance hai. V vertical axis aur I horizontal axis par lene par ohmic conductor ka V-I graph origin se guzarne wali straight line hota hai, aur iski slope V/I resistance ke barabar hoti hai.",
+          "misconception": "Constant temperature ki shart chhodkar Ohm's law likh dena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-19",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Distinguish between the resistance and the resistivity of a conductor. Write the formula relating them and give their SI units.",
+          "explanation": "Resistance is a property of a particular object and depends on its dimensions, while resistivity is a property of the material alone at a given temperature.",
+          "model_answer": "Resistance (R) is the opposition offered by a particular conductor to the flow of current; it depends on its length l, cross-sectional area A, material and temperature: R = ρl/A, and its SI unit is the ohm (Ω). Resistivity (ρ) is an intrinsic property of the material of the conductor, independent of its length and cross-sectional area but varying with temperature, and its SI unit is ohm metre (Ω m). Doubling a wire's length doubles its resistance while its resistivity stays unchanged.",
+          "misconception": "Treating resistance and resistivity as the same quantity with the same unit."
+        },
+        "hi": {
+          "prompt": "किसी चालक के प्रतिरोध और प्रतिरोधकता में अंतर बताइए। उनके बीच का सूत्र लिखिए और दोनों के SI मात्रक दीजिए।",
+          "explanation": "प्रतिरोध किसी विशेष वस्तु का गुण है और उसकी विमाओं पर निर्भर करता है, जबकि प्रतिरोधकता निश्चित ताप पर केवल पदार्थ का गुण है।",
+          "model_answer": "प्रतिरोध (R) किसी विशेष चालक द्वारा धारा के प्रवाह में दी जाने वाली बाधा है; यह उसकी लंबाई l, अनुप्रस्थ काट क्षेत्रफल A, पदार्थ और ताप पर निर्भर करता है: R = ρl/A, और इसका SI मात्रक ओम (Ω) है। प्रतिरोधकता (ρ) चालक के पदार्थ का अंतर्निहित गुण है, जो लंबाई और क्षेत्रफल पर निर्भर नहीं करती पर ताप के साथ बदलती है, और इसका SI मात्रक ओम मीटर (Ω m) है। तार की लंबाई दोगुनी करने से प्रतिरोध दोगुना होता है, प्रतिरोधकता नहीं बदलती।",
+          "misconception": "प्रतिरोध और प्रतिरोधकता को एक ही राशि और एक ही मात्रक समझना।"
+        },
+        "hi-Latn": {
+          "prompt": "Kisi conductor ke resistance aur resistivity mein antar bataiye. Unke beech ka formula likhiye aur dono ke SI units dijiye.",
+          "explanation": "Resistance kisi vishesh vastu ka property hai aur uski dimensions par depend karta hai, jabki resistivity fixed temperature par sirf material ka property hai.",
+          "model_answer": "Resistance (R) kisi vishesh conductor dwara current ke flow mein di gayi rokavat hai; yeh uski length l, cross-section area A, material aur temperature par depend karti hai: R = ρl/A, aur iska SI unit ohm (Ω) hai. Resistivity (ρ) conductor ke material ka intrinsic property hai, jo length aur area par depend nahi karti par temperature ke saath badalti hai, aur iska SI unit ohm metre (Ω m) hai. Taar ki length double karne se resistance double hota hai, resistivity nahi badalti.",
+          "misconception": "Resistance aur resistivity ko ek hi quantity aur ek hi unit samajhna."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-20",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Wire B has a resistance of 3 Ω. Wire A is made of the same material at the same temperature, is three times as long as B, and has half the cross-sectional area of B. Find the resistance of wire A.",
+          "explanation": "With the same ρ, R = ρl/A gives R_A/R_B = (l_A/l_B)(A_B/A_A) = 3 × 2 = 6, so R_A = 6 × 3 Ω = 18 Ω.",
+          "model_answer": "For the same material and temperature, ρ is the same, so R = ρl/A gives R_A/R_B = (l_A/l_B) × (A_B/A_A). Wire A is three times longer (l_A/l_B = 3) and has half the cross-sectional area (A_B/A_A = 2), so R_A/R_B = 3 × 2 = 6. Therefore R_A = 6 × 3 Ω = 18 Ω. Both the greater length and the smaller area increase the resistance.",
+          "misconception": "Adding the length and area factors instead of multiplying their ratios."
+        },
+        "hi": {
+          "prompt": "तार B का प्रतिरोध 3 Ω है। उसी पदार्थ और उसी ताप पर बना तार A, B से तिगुना लंबा है और उसका अनुप्रस्थ काट क्षेत्रफल B का आधा है। तार A का प्रतिरोध ज्ञात कीजिए।",
+          "explanation": "R = ρl/A से R_A/R_B = (l_A/l_B)(A_B/A_A) = 3 × 2 = 6, अतः R_A = 6 × 3 Ω = 18 Ω।",
+          "model_answer": "समान पदार्थ और ताप पर ρ समान रहता है, इसलिए R = ρl/A से R_A/R_B = (l_A/l_B) × (A_B/A_A) होता है। तार A तिगुना लंबा है (l_A/l_B = 3) और क्षेत्रफल आधा है (A_B/A_A = 2), अतः R_A/R_B = 3 × 2 = 6। इसलिए R_A = 6 × 3 Ω = 18 Ω। लंबाई बढ़ने और क्षेत्रफल घटने दोनों से प्रतिरोध बढ़ता है।",
+          "misconception": "लंबाई और क्षेत्रफल के अनुपातों को जोड़ देना, गुणा करने के बजाय।"
+        },
+        "hi-Latn": {
+          "prompt": "Taar B ka resistance 3 Ω hai. Usi material aur usi temperature par bana taar A, B se 3 guna lamba hai aur uska cross-section area B ka aadha hai. Taar A ka resistance nikaliye.",
+          "explanation": "R = ρl/A se R_A/R_B = (l_A/l_B)(A_B/A_A) = 3 × 2 = 6, isliye R_A = 6 × 3 Ω = 18 Ω.",
+          "model_answer": "Same material aur temperature par ρ same rehta hai, isliye R = ρl/A se R_A/R_B = (l_A/l_B) × (A_B/A_A) hota hai. Taar A 3 guna lamba hai (l_A/l_B = 3) aur area aadha hai (A_B/A_A = 2), isliye R_A/R_B = 3 × 2 = 6. Isliye R_A = 6 × 3 Ω = 18 Ω. Length badhne aur area ghatne dono se resistance badhta hai.",
+          "misconception": "Length aur area ke ratios ko jod dena, multiply karne ke bajaye."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-21",
+      "concept_id": "class-10-electricity-ohms-law",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A student measures the current through a nichrome wire kept at constant temperature for different potential differences: 2 V gives 0.5 A, 4 V gives 1.0 A, and 6 V gives 1.5 A. (a) Find the resistance of the wire. (b) Predict the current at 8 V. (c) State the law used and the condition required for it to hold.",
+          "explanation": "Each V/I pair gives 4 Ω, so the resistance is constant; at 8 V, I = 8/4 = 2 A. This uses Ohm's law, which requires constant temperature.",
+          "model_answer": "(a) Using R = V/I for each reading: 2/0.5 = 4 Ω, 4/1.0 = 4 Ω and 6/1.5 = 4 Ω, so the resistance of the wire is 4 Ω. (b) At 8 V, I = V/R = 8 V / 4 Ω = 2 A. (c) This follows Ohm's law: at constant temperature, the current through a metallic conductor is directly proportional to the potential difference across it, so V/I stays constant and equals the resistance. If the wire heats up, this condition fails.",
+          "misconception": "Assuming the resistance changes with each voltage reading."
+        },
+        "hi": {
+          "prompt": "एक विद्यार्थी स्थिर ताप पर रखे नाइक्रोम तार से विभिन्न विभवांतरों पर धारा मापता है: 2 V पर 0.5 A, 4 V पर 1.0 A और 6 V पर 1.5 A। (क) तार का प्रतिरोध ज्ञात कीजिए। (ख) 8 V पर धारा की भविष्यवाणी कीजिए। (ग) उपयोग किए गए नियम और उसके लागू होने की शर्त लिखिए।",
+          "explanation": "प्रत्येक पठन में V/I = 4 Ω है, अतः 8 V पर I = 8/4 = 2 A। यह ओम का नियम है जो स्थिर ताप पर लागू होता है।",
+          "model_answer": "(क) R = V/I से हर पठन पर 2/0.5 = 4 Ω, 4/1.0 = 4 Ω और 6/1.5 = 4 Ω मिलता है, अतः तार का प्रतिरोध 4 Ω है। (ख) 8 V पर I = V/R = 8 V / 4 Ω = 2 A होगी। (ग) यह ओम के नियम पर आधारित है: स्थिर ताप पर धात्विक चालक में धारा विभवांतर के समानुपाती होती है और V/I स्थिर प्रतिरोध होता है; तार गर्म होने पर यह शर्त पूरी नहीं होती।",
+          "misconception": "हर विभवांतर पर प्रतिरोध बदल जाता है ऐसा मान लेना।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek student constant temperature par rakhe nichrome taar se alag-alag potential differences par current maapta hai: 2 V par 0.5 A, 4 V par 1.0 A aur 6 V par 1.5 A. (a) Taar ka resistance nikaliye. (b) 8 V par current ki bhavishyavani kijiye. (c) Use kiye gaye niyam aur uske lagu hone ki shart likhiye.",
+          "explanation": "Har reading mein V/I = 4 Ω hai, isliye 8 V par I = 8/4 = 2 A. Yeh Ohm's law hai jo constant temperature par lagu hota hai.",
+          "model_answer": "(a) R = V/I se har reading par 2/0.5 = 4 Ω, 4/1.0 = 4 Ω aur 6/1.5 = 4 Ω milta hai, isliye taar ka resistance 4 Ω hai. (b) 8 V par I = V/R = 8 V / 4 Ω = 2 A hogi. (c) Yeh Ohm's law par aadharit hai: constant temperature par metallic conductor mein current potential difference ke directly proportional hoti hai aur V/I constant resistance hota hai; taar garam hone par yeh shart poori nahi hoti.",
+          "misconception": "Har voltage par resistance badal jata hai aisa maan lena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-22",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Two wires P and Q of the same material and equal length are connected one at a time across the same 6 V battery. Wire P has diameter 0.5 mm and wire Q has diameter 1.0 mm. (a) Which wire has greater resistance and why? (b) Find the ratio R_P : R_Q. (c) Which wire draws more current from the battery?",
+          "explanation": "For the same ρ and l, R is proportional to 1/A and hence to 1/d². Doubling the diameter makes the area four times larger and the resistance one-fourth, so R_P : R_Q = 4 : 1 and Q draws four times the current.",
+          "model_answer": "(a) Wire P has greater resistance because for the same material and length, R = ρl/A, and P has the smaller diameter and therefore the smaller cross-sectional area. (b) Since A ∝ d², doubling the diameter from 0.5 mm to 1.0 mm makes A_Q = 4 A_P, so R_Q = R_P/4 and R_P : R_Q = 4 : 1. (c) Both wires receive the same 6 V, and I = V/R, so the lower-resistance wire Q draws four times as much current as P.",
+          "misconception": "Comparing resistances using diameter directly instead of cross-sectional area proportional to d²."
+        },
+        "hi": {
+          "prompt": "समान पदार्थ और समान लंबाई के दो तार P और Q को एक-एक कर समान 6 V बैटरी से जोड़ा जाता है। तार P का व्यास 0.5 mm और तार Q का व्यास 1.0 mm है। (क) किस तार का प्रतिरोध अधिक है और क्यों? (ख) R_P : R_Q ज्ञात कीजिए। (ग) कौन-सा तार बैटरी से अधिक धारा लेता है?",
+          "explanation": "समान ρ और l पर R ∝ 1/A ∝ 1/d²। व्यास दोगुना करने पर क्षेत्रफल चार गुना और प्रतिरोध एक-चौथाई, अतः R_P : R_Q = 4 : 1 और Q चार गुनी धारा लेता है।",
+          "model_answer": "(क) तार P का प्रतिरोध अधिक है क्योंकि समान पदार्थ और लंबाई पर R = ρl/A होता है, और P का व्यास छोटा होने से उसका अनुप्रस्थ काट क्षेत्रफल छोटा है। (ख) A ∝ d² से व्यास 0.5 mm से 1.0 mm दोगुना करने पर A_Q = 4 A_P, अतः R_Q = R_P/4 और R_P : R_Q = 4 : 1। (ग) दोनों तारों पर 6 V समान है और I = V/R से कम प्रतिरोध वाला तार Q, P की तुलना में चार गुनी अधिक धारा लेता है।",
+          "misconception": "प्रतिरोध की तुलना व्यास से सीधे करना, d² के समानुपाती क्षेत्रफल से नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Same material aur same length ke do taar P aur Q ko ek-ek karke same 6 V battery se joda jata hai. Taar P ka diameter 0.5 mm aur taar Q ka diameter 1.0 mm hai. (a) Kis taar ka resistance zyada hai aur kyun? (b) R_P : R_Q nikaliye. (c) Kaun-sa taar battery se zyada current leta hai?",
+          "explanation": "Same ρ aur l par R ∝ 1/A ∝ 1/d². Diameter double karne par area chaar guna aur resistance ek-chauthaai, isliye R_P : R_Q = 4 : 1 aur Q chaar guna current leta hai.",
+          "model_answer": "(a) Taar P ka resistance zyada hai kyunki same material aur length par R = ρl/A hota hai, aur P ka diameter chhota hone se uska cross-section area chhota hai. (b) A ∝ d² se diameter 0.5 mm se 1.0 mm double karne par A_Q = 4 A_P, isliye R_Q = R_P/4 aur R_P : R_Q = 4 : 1. (c) Dono taaron par 6 V same hai aur I = V/R se kam resistance wala taar Q, P se chaar guna zyada current leta hai.",
+          "misconception": "Resistance ki tulna diameter se seedha karna, d² ke proportional area se nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-23",
+      "concept_id": "class-10-electricity-ohms-law",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A torch bulb is connected to one 1.5 V cell and draws 0.3 A. When two identical cells are connected in series to give 3 V, the current is 0.5 A (not 0.6 A). (a) Calculate the bulb's resistance in each case. (b) Does the bulb obey Ohm's law here? (c) Explain the difference in resistance.",
+          "explanation": "R = 1.5/0.3 = 5 Ω at 1.5 V and R = 3/0.5 = 6 Ω at 3 V. Since V/I is not constant, Ohm's law is not obeyed: the hotter filament has higher resistance.",
+          "model_answer": "(a) With one cell, R = V/I = 1.5 V / 0.3 A = 5 Ω. With two cells, R = 3 V / 0.5 A = 6 Ω. (b) No, because doubling the potential difference does not double the current, so V/I is not constant and Ohm's law is not obeyed. (c) The higher voltage heats the thin tungsten filament to a higher temperature, and the resistance of a metal increases with temperature; hence the resistance rises from 5 Ω to 6 Ω and the current is less than the 0.6 A predicted for constant resistance.",
+          "misconception": "Assuming the bulb's resistance stays fixed at 5 Ω as the filament gets hotter."
+        },
+        "hi": {
+          "prompt": "एक टॉर्च बल्ब को एक 1.5 V सेल से जोड़ने पर 0.3 A धारा बहती है। दो समान सेलों को श्रेणी में जोड़कर 3 V देने पर धारा 0.5 A (0.6 A नहीं) होती है। (क) दोनों स्थितियों में बल्ब का प्रतिरोध ज्ञात कीजिए। (ख) क्या बल्ब ओम का नियम मानता है? (ग) प्रतिरोध के अंतर की व्याख्या कीजिए।",
+          "explanation": "R = 1.5/0.3 = 5 Ω और R = 3/0.5 = 6 Ω। V/I स्थिर नहीं है, इसलिए ओम का नियम नहीं माना जाता; ताप बढ़ने से धात्विक तंतु का प्रतिरोध बढ़ता है।",
+          "model_answer": "(क) एक सेल पर R = V/I = 1.5 V / 0.3 A = 5 Ω, और दो सेलों पर R = 3 V / 0.5 A = 6 Ω। (ख) नहीं, क्योंकि विभवांतर दोगुना करने पर धारा दोगुनी नहीं होती, अतः V/I स्थिर नहीं रहता और ओम का नियम लागू नहीं होता। (ग) अधिक विभवांतर से पतला टंगस्टन तंतु अधिक गर्म होता है, और धातु का प्रतिरोध ताप के साथ बढ़ता है; इसलिए प्रतिरोध 5 Ω से 6 Ω हो जाता है और धारा 0.6 A से कम रहती है।",
+          "misconception": "तंतु गर्म होने पर भी बल्ब का प्रतिरोध 5 Ω ही मान लेना।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek torch bulb ko ek 1.5 V cell se jodne par 0.3 A current behti hai. Do same cellon ko series mein jodkar 3 V dene par current 0.5 A (0.6 A nahi) hoti hai. (a) Dono sthitiyon mein bulb ka resistance nikaliye. (b) Kya bulb Ohm's law maanta hai? (c) Resistance ke antar ki vyakhya kijiye.",
+          "explanation": "R = 1.5/0.3 = 5 Ω aur R = 3/0.5 = 6 Ω. V/I constant nahi hai, isliye Ohm's law nahi maana jata; temperature badhne se metallic filament ka resistance badhta hai.",
+          "model_answer": "(a) Ek cell par R = V/I = 1.5 V / 0.3 A = 5 Ω, aur do cellon par R = 3 V / 0.5 A = 6 Ω. (b) Nahi, kyunki potential difference double karne par current double nahi hoti, isliye V/I constant nahi rehta aur Ohm's law lagu nahi hota. (c) Zyada potential difference se patla tungsten filament zyada garam hota hai, aur metal ka resistance temperature ke saath badhta hai; isliye resistance 5 Ω se 6 Ω ho jata hai aur current 0.6 A se kam rehti hai.",
+          "misconception": "Filament garam hone par bhi bulb ka resistance 5 Ω hi maan lena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-24",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 4,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Using R = ρl/A, explain how the resistance of a uniform metallic wire depends on its length, area of cross-section, material and temperature. A wire of resistance 9 Ω is drawn out uniformly so that its length becomes three times its original length. Calculate its new resistance, assuming constant volume and temperature.",
+          "explanation": "R is proportional to l, inversely proportional to A, and ρ depends on material and temperature. At constant volume, stretching to 3l makes A = A/3, so R' = 9R = 81 Ω.",
+          "model_answer": "For a uniform wire, R = ρl/A. At a fixed temperature, resistance is directly proportional to length l (a longer wire offers more opposition), inversely proportional to cross-sectional area A (a thicker wire allows easier flow), and depends on the material through resistivity ρ. For metals, ρ and hence R increase with temperature. When the wire is stretched uniformly to three times its length at constant volume, A l must stay constant, so the new area is A/3. Thus R' = ρ(3l)/(A/3) = 9(ρl/A) = 9 × 9 Ω = 81 Ω. Resistivity ρ is unchanged because the material and temperature are unchanged.",
+          "misconception": "Multiplying the resistance by 3 alone after stretching, ignoring the decrease in cross-sectional area."
+        },
+        "hi": {
+          "prompt": "R = ρl/A का उपयोग कर बताइए कि किसी एकसमान धात्विक तार का प्रतिरोध उसकी लंबाई, अनुप्रस्थ काट के क्षेत्रफल, पदार्थ और ताप पर कैसे निर्भर करता है। 9 Ω प्रतिरोध के तार को समान रूप से खींचकर उसकी लंबाई तिगुनी कर दी जाती है। आयतन और ताप स्थिर मानकर नया प्रतिरोध ज्ञात कीजिए।",
+          "explanation": "R ∝ l, R ∝ 1/A और ρ पदार्थ व ताप पर निर्भर करता है। आयतन स्थिर रखकर l तिगुना करने पर A = A/3, अतः R' = 9R = 81 Ω।",
+          "model_answer": "एकसमान तार के लिए R = ρl/A। निश्चित ताप पर प्रतिरोध लंबाई l के समानुपाती (लंबा तार अधिक बाधा), क्षेत्रफल A के व्युत्क्रमानुपाती (मोटा तार सरल प्रवाह) होता है और पदार्थ की प्रतिरोधकता ρ पर निर्भर करता है; धातुओं में ताप बढ़ने पर ρ और R दोनों बढ़ते हैं। आयतन स्थिर रहने पर l तिगुना करने से A = A/3 हो जाता है। अतः R' = ρ(3l)/(A/3) = 9(ρl/A) = 9 × 9 Ω = 81 Ω। पदार्थ और ताप न बदलने से ρ अपरिवर्तित रहता है।",
+          "misconception": "खींचने के बाद केवल लंबाई तिगुनी मानकर प्रतिरोध 3 गुना लिख देना, क्षेत्रफल घटने को उपेक्षित करना।"
+        },
+        "hi-Latn": {
+          "prompt": "R = ρl/A ka upyog kar bataiye ki kisi uniform metallic taar ka resistance uski length, cross-section area, material aur temperature par kaise depend karta hai. 9 Ω resistance ke taar ko uniformly kheenchkar uski length 3 guna kar di jati hai. Volume aur temperature constant maankar naya resistance nikaliye.",
+          "explanation": "R ∝ l, R ∝ 1/A aur ρ material aur temperature par depend karta hai. Volume constant rakhkar l 3 guna karne par A = A/3, isliye R' = 9R = 81 Ω.",
+          "model_answer": "Uniform taar ke liye R = ρl/A. Fixed temperature par resistance length l ke directly proportional (lamba taar zyada rokavat), area A ke inversely proportional (mota taar aasaan flow) hota hai aur material ki resistivity ρ par depend karta hai; metals mein temperature badhne par ρ aur R dono badhte hain. Volume constant rehne par l 3 guna karne se A = A/3 ho jata hai. Isliye R' = ρ(3l)/(A/3) = 9(ρl/A) = 9 × 9 Ω = 81 Ω. Material aur temperature na badalne se ρ unchanged rehta hai.",
+          "misconception": "Kheenchne ke baad sirf length 3 guna maankar resistance 3 guna likh dena, area ghatne ko ignore karke."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-a-25",
+      "concept_id": "class-10-electricity-ohms-law",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State Ohm's law. Describe an experimental activity to verify it for a metallic conductor, stating the circuit connections, observations and the expected graph. Also explain why a filament lamp does not obey Ohm's law at high currents.",
+          "explanation": "Ohm's law (V = IR at constant temperature) is verified by varying current through a resistance wire with a rheostat and recording V and I with a voltmeter in parallel and an ammeter in series; a straight line through the origin confirms constant R. A hot filament's resistance rises with temperature.",
+          "model_answer": "Ohm's law: at constant temperature, the current through a metallic conductor is directly proportional to the potential difference across it, so V = IR with R constant. To verify it, connect a resistance wire (such as nichrome) in series with a battery, a plug key, a rheostat and an ammeter, and connect a voltmeter in parallel across the wire. Vary the rheostat and record several pairs of potential difference V and current I while keeping the wire cool. Plot I against V (or V against I): the points lie on a straight line through the origin, and V/I has the same value for every pair, equal to the resistance R. A filament lamp does not obey Ohm's law at high currents because the thin filament becomes very hot, so its resistance increases with temperature and V/I no longer stays constant.",
+          "misconception": "Connecting the voltmeter in series, or ignoring the heating of the conductor during verification."
+        },
+        "hi": {
+          "prompt": "ओम का नियम लिखिए। किसी धात्विक चालक के लिए इसे सत्यापित करने की प्रयोगात्मक क्रिया का वर्णन कीजिए, जिसमें परिपथ जुड़ाव, प्रेक्षण और अपेक्षित ग्राफ शामिल हों। साथ ही बताइए कि फिलामेंट बल्ब उच्च धारा पर ओम का नियम क्यों नहीं मानता।",
+          "explanation": "स्थिर ताप पर V = IR; अमीटर श्रेणी में और वोल्टमीटर समांतर में जोड़कर V-I माप ली जाती है, मूल बिंदु से गुजरती सरल रेखा R की स्थिरता दर्शाती है; बल्ब का तंतु गर्म होने से R बढ़ता है।",
+          "model_answer": "ओम का नियम: स्थिर ताप पर किसी धात्विक चालक से बहने वाली धारा उसके सिरों पर लगे विभवांतर के समानुपाती होती है, अर्थात् V = IR, जहाँ R स्थिर है। सत्यापन के लिए नाइक्रोम तार को बैटरी, कुंजी, रियोस्टैट और अमीटर के साथ श्रेणी में तथा वोल्टमीटर को तार के समांतर जोड़ें। रियोस्टैट बदलकर कई V और I के मान दर्ज करें और तार को ठंडा रखें। V-I ग्राफ मूल बिंदु से गुजरने वाली सरल रेखा होगी और हर पठन पर V/I समान (R के बराबर) रहेगा। फिलामेंट बल्ब में उच्च धारा पर पतला तंतु बहुत गर्म हो जाता है, जिससे उसका प्रतिरोध ताप के साथ बढ़ता है और V/I स्थिर नहीं रहता; इसलिए वह ओम का नियम नहीं मानता।",
+          "misconception": "वोल्टमीटर को श्रेणी में जोड़ना या सत्यापन में चालक के गर्म होने को अनदेखा करना।"
+        },
+        "hi-Latn": {
+          "prompt": "Ohm's law likhiye. Kisi metallic conductor ke liye ise verify karne ki experimental activity ka varnan kijiye, jisme circuit connections, observations aur expected graph shamil hon. Saath hi bataiye ki filament bulb high current par Ohm's law kyun nahi maanta.",
+          "explanation": "Constant temperature par V = IR; ammeter series mein aur voltmeter parallel mein jodkar V-I maapi jaati hai, origin se guzarne wali straight line constant R dikhati hai; bulb ka filament garam hone se R badhta hai.",
+          "model_answer": "Ohm's law: constant temperature par kisi metallic conductor se behte hue current uske across lage potential difference ke directly proportional hote hain, arthaat V = IR, jahan R constant hai. Verify karne ke liye nichrome taar ko battery, key, rheostat aur ammeter ke saath series mein aur voltmeter ko taar ke parallel jodein. Rheostat badalkar kai V aur I ke values record karein aur taar ko thanda rakhein. V-I graph origin se guzarne wali straight line hoga aur har reading par V/I same (R ke barabar) rahega. Filament bulb mein high current par patla filament bahut garam ho jata hai, jisse uska resistance temperature ke saath badhta hai aur V/I constant nahi rehta; isliye woh Ohm's law nahi maanta.",
+          "misconception": "Voltmeter ko series mein jodna ya verification mein conductor ka garam hona ignore karna."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-series-three-resistors",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.1"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Resistors of 2 ohm, 3 ohm and 5 ohm are connected in series. What is their equivalent resistance?",
+          "explanation": "In series, the same current passes through every resistor and the total potential difference is the sum of individual drops, so the equivalent resistance is the sum: 2 + 3 + 5 = 10 ohm. Adding reciprocals would give the parallel result instead.",
+          "options": [
+            "10 ohm",
+            "0.97 ohm",
+            "3.3 ohm",
+            "30 ohm"
+          ],
+          "misconception": "Adding reciprocals of resistances for a series connection."
+        },
+        "hi": {
+          "prompt": "2 ओम, 3 ओम और 5 ओम के प्रतिरोधक श्रेणी में जुड़े हैं। उनका समतुल्य प्रतिरोध कितना होगा?",
+          "explanation": "श्रेणी में हर प्रतिरोधक से समान धारा बहती है और कुल विभवांतर सभी के विभवांतरों का योग होता है, इसलिए समतुल्य प्रतिरोध योग होता है: 2 + 3 + 5 = 10 ओम। व्युत्क्रमों का योग लेना समांतर संयोजन की विधि है।",
+          "options": [
+            "10 ओम",
+            "0.97 ओम",
+            "3.3 ओम",
+            "30 ओम"
+          ],
+          "misconception": "श्रेणी संयोजन में प्रतिरोधों के व्युत्क्रम जोड़ देना।"
+        },
+        "hi-Latn": {
+          "prompt": "2 ohm, 3 ohm aur 5 ohm ke resistors series mein jude hain. Unka equivalent resistance kitna hoga?",
+          "explanation": "Series mein har resistor se same current behti hai aur total potential difference sabke drops ka sum hota hai, isliye equivalent resistance sum hota hai: 2 + 3 + 5 = 10 ohm. Reciprocals jodna parallel ka tareeka hai.",
+          "options": [
+            "10 ohm",
+            "0.97 ohm",
+            "3.3 ohm",
+            "30 ohm"
+          ],
+          "misconception": "Series connection mein resistances ke reciprocals jod dena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-parallel-same-voltage",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.2"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Resistors of 3 ohm and 6 ohm are connected in parallel across a 12 V battery. What is the potential difference across the 3 ohm resistor?",
+          "explanation": "Parallel branches share the same two end points, so the potential difference across every branch equals the supply voltage, 12 V. The branch currents differ (4 A and 2 A), not the voltages.",
+          "options": [
+            "4 V",
+            "6 V",
+            "12 V",
+            "18 V"
+          ],
+          "misconception": "Dividing the supply voltage in the ratio of resistances even in a parallel circuit."
+        },
+        "hi": {
+          "prompt": "3 ओम और 6 ओम के प्रतिरोधक 12 V की बैटरी के समांतर जुड़े हैं। 3 ओम प्रतिरोधक के सिरों पर विभवांतर कितना है?",
+          "explanation": "समांतर शाखाओं के दोनों सिरे समान बिंदुओं से जुड़े होते हैं, इसलिए प्रत्येक शाखा का विभवांतर आपूर्ति वोल्टता के बराबर 12 V होता है। शाखाओं की धाराएँ अलग-अलग (4 A और 2 A) होती हैं, विभवांतर नहीं।",
+          "options": [
+            "4 V",
+            "6 V",
+            "12 V",
+            "18 V"
+          ],
+          "misconception": "समांतर परिपथ में भी वोल्टता को प्रतिरोध के अनुपात में बाँट देना।"
+        },
+        "hi-Latn": {
+          "prompt": "3 ohm aur 6 ohm ke resistors 12 V ki battery ke parallel jude hain. 3 ohm resistor ke dono siron par potential difference kitna hai?",
+          "explanation": "Parallel branches ke dono sire same points se jude hote hain, isliye har branch ka potential difference supply voltage ke barabar 12 V hota hai. Branch currents alag-alag (4 A aur 2 A) hote hain, voltage nahi.",
+          "options": [
+            "4 V",
+            "6 V",
+            "12 V",
+            "18 V"
+          ],
+          "misconception": "Parallel circuit mein bhi voltage ko resistance ke ratio mein baant dena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-series-voltage-division",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.1"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "A 4 ohm resistor and a 6 ohm resistor are connected in series across a 20 V supply. What is the potential difference across the 6 ohm resistor?",
+          "explanation": "Series equivalent is 4 + 6 = 10 ohm, so the current is I = 20/10 = 2 A. The p.d. across 6 ohm is IR = 2 × 6 = 12 V; the 4 ohm resistor gets the other 8 V, which sums to 20 V.",
+          "options": [
+            "8 V",
+            "12 V",
+            "20 V",
+            "24 V"
+          ],
+          "misconception": "Assuming the full supply voltage appears across the larger resistor."
+        },
+        "hi": {
+          "prompt": "4 ओम और 6 ओम के प्रतिरोधक 20 V की आपूर्ति के साथ श्रेणी में जुड़े हैं। 6 ओम प्रतिरोधक पर विभवांतर कितना है?",
+          "explanation": "श्रेणी समतुल्य 4 + 6 = 10 ओम है, इसलिए धारा I = 20/10 = 2 A है। 6 ओम पर विभवांतर IR = 2 × 6 = 12 V है; 4 ओम पर 8 V पड़ता है, और दोनों का योग 20 V होता है।",
+          "options": [
+            "8 V",
+            "12 V",
+            "20 V",
+            "24 V"
+          ],
+          "misconception": "बड़े प्रतिरोधक पर पूरी आपूर्ति वोल्टता पड़ने की धारणा रखना।"
+        },
+        "hi-Latn": {
+          "prompt": "4 ohm aur 6 ohm ke resistors 20 V ki supply ke saath series mein jude hain. 6 ohm resistor par potential difference kitna hai?",
+          "explanation": "Series equivalent 4 + 6 = 10 ohm hai, isliye current I = 20/10 = 2 A hai. 6 ohm par p.d. IR = 2 × 6 = 12 V hai; 4 ohm par 8 V padta hai, aur dono ka jog 20 V hota hai.",
+          "options": [
+            "8 V",
+            "12 V",
+            "20 V",
+            "24 V"
+          ],
+          "misconception": "Bade resistor par poori supply voltage padne ki dharana rakhna."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-three-identical-parallel",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.2"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "Three identical resistors of 12 ohm each are connected in parallel. What is their equivalent resistance?",
+          "explanation": "For three equal resistors in parallel, 1/Rp = 3/12 = 1/4, so Rp = 4 ohm. In general, n equal resistors r in parallel give r/n, which is always less than the smallest individual resistance.",
+          "options": [
+            "36 ohm",
+            "12 ohm",
+            "6 ohm",
+            "4 ohm"
+          ],
+          "misconception": "Dividing by two as if there were only two branches."
+        },
+        "hi": {
+          "prompt": "12 ओम के तीन समान प्रतिरोधक समांतर में जुड़े हैं। उनका समतुल्य प्रतिरोध कितना है?",
+          "explanation": "तीन समान प्रतिरोधकों के समांतर में 1/Rp = 3/12 = 1/4, अतः Rp = 4 ओम। सामान्यतः n समान प्रतिरोधक r समांतर में रखने पर r/n मिलता है, जो सबसे छोटे प्रतिरोध से भी कम होता है।",
+          "options": [
+            "36 ओम",
+            "12 ओम",
+            "6 ओम",
+            "4 ओम"
+          ],
+          "misconception": "केवल दो शाखाएँ मानकर दो से भाग दे देना।"
+        },
+        "hi-Latn": {
+          "prompt": "12 ohm ke teen samaan resistors parallel mein jude hain. Unka equivalent resistance kitna hai?",
+          "explanation": "Teen samaan resistors ke parallel mein 1/Rp = 3/12 = 1/4, to Rp = 4 ohm. Aam taur par n samaan r resistors parallel mein r/n dete hain, jo sabse chhote resistance se bhi kam hota hai.",
+          "options": [
+            "36 ohm",
+            "12 ohm",
+            "6 ohm",
+            "4 ohm"
+          ],
+          "misconception": "Sirf do branches maan kar do se divide kar dena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-parallel-bulbs-brightness",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.8"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "A 40 W, 220 V bulb and a 100 W, 220 V bulb are connected in parallel to a 220 V supply. Which bulb glows brighter, and why?",
+          "explanation": "In parallel each bulb gets the full 220 V, so each works at its rated power. The 100 W bulb dissipates 100 W while the 40 W bulb dissipates 40 W (its resistance V²/P is higher, 1210 ohm versus 484 ohm), so the 100 W bulb glows brighter.",
+          "options": [
+            "The 40 W bulb, because its resistance is lower",
+            "The 100 W bulb, because it receives full rated voltage and dissipates more power",
+            "Both equally bright, because the voltage is the same",
+            "Neither, because parallel connection stops current"
+          ],
+          "misconception": "Thinking equal voltage in parallel means equal brightness, ignoring different rated powers."
+        },
+        "hi": {
+          "prompt": "40 W, 220 V का बल्ब और 100 W, 220 V का बल्ब 220 V की आपूर्ति के समांतर जुड़े हैं। कौन-सा बल्ब अधिक चमकेगा और क्यों?",
+          "explanation": "समांतर में प्रत्येक बल्ब को पूरा 220 V मिलता है, इसलिए दोनों अपनी रेटेड शक्ति पर चलते हैं। 100 W बल्ब 100 W शक्ति व्यय करता है जबकि 40 W बल्ब 40 W (उसका प्रतिरोध V²/P = 1210 ओम अधिक है, 100 W का 484 ओम), अतः 100 W बल्ब अधिक चमकेगा।",
+          "options": [
+            "40 W बल्ब, क्योंकि उसका प्रतिरोध कम है",
+            "100 W बल्ब, क्योंकि उसे पूरा रेटेड वोल्टता मिलता है और वह अधिक शक्ति व्यय करता है",
+            "दोनों समान चमकेंगे, क्योंकि वोल्टता समान है",
+            "कोई नहीं चमकेगा, क्योंकि समांतर में धारा रुक जाती है"
+          ],
+          "misconception": "समांतर में समान वोल्टता का अर्थ समान चमक मान लेना, रेटेड शक्ति को अनदेखा करना।"
+        },
+        "hi-Latn": {
+          "prompt": "40 W, 220 V ka bulb aur 100 W, 220 V ka bulb 220 V ki supply ke parallel jude hain. Kaun-sa bulb zyada chamkega aur kyun?",
+          "explanation": "Parallel mein har bulb ko poora 220 V milta hai, isliye dono apni rated power par chalte hain. 100 W bulb 100 W power kharch karta hai jabki 40 W bulb 40 W (uska resistance V²/P = 1210 ohm zyada hai, 100 W ka 484 ohm), isliye 100 W bulb zyada chamkega.",
+          "options": [
+            "40 W bulb, kyunki uska resistance kam hai",
+            "100 W bulb, kyunki use poora rated voltage milta hai aur woh zyada power kharch karta hai",
+            "Dono equally chamkenge, kyunki voltage same hai",
+            "Koi nahi chamkega, kyunki parallel mein current ruk jati hai"
+          ],
+          "misconception": "Parallel mein same voltage ka matlab same brightness samajhna, rated power ko ignore karna."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-series-parallel-combination",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.2"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "A 4 ohm and a 12 ohm resistor are connected in parallel, and this combination is connected in series with a 2 ohm resistor. What is the total equivalent resistance?",
+          "explanation": "First reduce the parallel pair: Rp = (4 × 12)/(4 + 12) = 48/16 = 3 ohm. Then add the series resistor: R = 3 + 2 = 5 ohm. Do not add all three as if they were in series.",
+          "options": [
+            "14 ohm",
+            "6 ohm",
+            "5 ohm",
+            "3 ohm"
+          ],
+          "misconception": "Adding all three resistances directly without simplifying the parallel branch first."
+        },
+        "hi": {
+          "prompt": "4 ओम और 12 ओम के प्रतिरोधक समांतर में हैं, और इस संयोजन को 2 ओम के प्रतिरोधक के साथ श्रेणी में जोड़ा गया है। कुल समतुल्य प्रतिरोध कितना है?",
+          "explanation": "पहले समांतर युग्म को सरल करें: Rp = (4 × 12)/(4 + 12) = 48/16 = 3 ओम। फिर श्रेणी का 2 ओम जोड़ें: R = 3 + 2 = 5 ओम। तीनों को सीधे श्रेणी मानकर जोड़ना गलत है।",
+          "options": [
+            "14 ओम",
+            "6 ओम",
+            "5 ओम",
+            "3 ओम"
+          ],
+          "misconception": "समांतर शाखा को सरल किए बिना तीनों प्रतिरोधों का सीधा योग कर देना।"
+        },
+        "hi-Latn": {
+          "prompt": "4 ohm aur 12 ohm ke resistors parallel mein hain, aur is combination ko 2 ohm ke resistor ke saath series mein joda gaya hai. Total equivalent resistance kitna hai?",
+          "explanation": "Pehle parallel pair simplify karein: Rp = (4 × 12)/(4 + 12) = 48/16 = 3 ohm. Phir series ka 2 ohm jodein: R = 3 + 2 = 5 ohm. Teeno ko seedha series maan kar jodna galat hai.",
+          "options": [
+            "14 ohm",
+            "6 ohm",
+            "5 ohm",
+            "3 ohm"
+          ],
+          "misconception": "Parallel branch simplify kiye bina teeno resistances ka seedha sum kar dena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-nichrome-heating-element",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.7.1"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "Why is an alloy such as nichrome commonly used for the heating element of an electric heater?",
+          "explanation": "Heating elements need high resistivity to produce ample heat (H = I²Rt) and must not oxidise or burn away quickly at high temperatures. Nichrome has high resistivity and resists oxidation; a low-resistivity metal like copper would draw excessive current and is less suitable.",
+          "options": [
+            "Because it has very high electrical conductivity and a low melting point",
+            "Because it has high resistivity and does not oxidise easily at high temperature",
+            "Because its resistance is zero at room temperature",
+            "Because it conducts heat away faster than copper"
+          ],
+          "misconception": "Thinking a good conductor such as copper makes the best heating element."
+        },
+        "hi": {
+          "prompt": "विद्युत हीटर के तापन अवयव के लिए नाइक्रोम जैसी मिश्रधातु का उपयोग क्यों किया जाता है?",
+          "explanation": "तापन अवयव में पर्याप्त ऊष्मा उत्पन्न करने के लिए उच्च प्रतिरोधकता (H = I²Rt) आवश्यक है और उच्च ताप पर यह जल्दी ऑक्सीकृत या जल नहींना चाहिए। नाइक्रोम की प्रतिरोधकता अधिक है तथा वह ऑक्सीकरण का प्रतिरोध करता है; ताँबे जैसी कम प्रतिरोधकता वाली धातु अधिक धारा लेती है और उपयुक्त नहीं है।",
+          "options": [
+            "क्योंकि इसकी विद्युत चालकता बहुत अधिक और गलनांक कम है",
+            "क्योंकि इसकी प्रतिरोधकता अधिक है और यह उच्च ताप पर आसानी से ऑक्सीकृत नहीं होता",
+            "क्योंकि कमरे के ताप पर इसका प्रतिरोध शून्य है",
+            "क्योंकि यह ताँबे से तेज़ी से ऊष्मा बाहर निकालता है"
+          ],
+          "misconception": "ताँबे जैसे अच्छे चालक को ही सबसे अच्छा तापन अवयव मान लेना।"
+        },
+        "hi-Latn": {
+          "prompt": "Electric heater ke heating element ke liye nichrome jaisi alloy kyun use hoti hai?",
+          "explanation": "Heating element mein enough heat banane ke liye high resistivity (H = I²Rt) chahiye aur high temperature par woh jaldi oxidise ya burn nahi hona chahiye. Nichrome ki resistivity high hai aur woh oxidation ka resist karta hai; copper jaisi low resistivity wali metal zyada current leti hai aur suitable nahi hai.",
+          "options": [
+            "Kyunki iski electrical conductivity bahut high aur melting point kam hai",
+            "Kyunki iski resistivity high hai aur yeh high temperature par asaani se oxidise nahi hota",
+            "Kyunki room temperature par iska resistance zero hai",
+            "Kyunki yeh copper se tez heat bahar nikalta hai"
+          ],
+          "misconception": "Copper jaisa achha conductor hi best heating element samajh lena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-series-total-power",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.8"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "A 6 ohm and a 12 ohm resistor are connected in series across an 18 V supply. What is the total power dissipated by the combination?",
+          "explanation": "The series equivalent is 6 + 12 = 18 ohm, so I = 18/18 = 1 A and the total power is P = I²R = 1² × 18 = 18 W (equivalently V²/R = 18²/18 = 18 W). Using only one resistor's value gives an incorrect total.",
+          "options": [
+            "27 W",
+            "36 W",
+            "54 W",
+            "18 W"
+          ],
+          "misconception": "Computing V²/R with only one of the two resistors instead of the equivalent resistance."
+        },
+        "hi": {
+          "prompt": "6 ओम और 12 ओम के प्रतिरोधक 18 V की आपूर्ति के साथ श्रेणी में जुड़े हैं। संयोजन द्वारा व्यय की गई कुल शक्ति कितनी है?",
+          "explanation": "श्रेणी समतुल्य 6 + 12 = 18 ओम है, अतः I = 18/18 = 1 A और कुल शक्ति P = I²R = 1² × 18 = 18 W (या V²/R = 18²/18 = 18 W)। केवल एक प्रतिरोधक का मान लेने से गलत कुल शक्ति मिलती है।",
+          "options": [
+            "27 W",
+            "36 W",
+            "54 W",
+            "18 W"
+          ],
+          "misconception": "समतुल्य प्रतिरोध के बजाय केवल एक प्रतिरोधक के लिए V²/R निकालना।"
+        },
+        "hi-Latn": {
+          "prompt": "6 ohm aur 12 ohm ke resistors 18 V ki supply ke saath series mein jude hain. Combination dwara kharch ki gayi total power kitni hai?",
+          "explanation": "Series equivalent 6 + 12 = 18 ohm hai, to I = 18/18 = 1 A aur total power P = I²R = 1² × 18 = 18 W (ya V²/R = 18²/18 = 18 W). Sirf ek resistor ka maan lene se galat total power milti hai.",
+          "options": [
+            "27 W",
+            "36 W",
+            "54 W",
+            "18 W"
+          ],
+          "misconception": "Equivalent resistance ke bajaye sirf ek resistor ke liye V²/R nikalna."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-parallel-voltage-ar",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "assertion_reason",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.2"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: In a parallel combination of resistors, the potential difference across every branch is equal to the applied voltage.\nReason: In a parallel circuit, the total current is equal to the sum of the currents in the individual branches.",
+          "explanation": "Both statements are true, but the Reason does not explain the Assertion. Equal voltage follows from every branch being connected across the same two points; the sum of branch currents follows from conservation of charge at the junction.",
+          "options": [
+            "(A) Assertion is true, but Reason is false.",
+            "(B) Both Assertion and Reason are true, and Reason explains Assertion.",
+            "(C) Both Assertion and Reason are true, but Reason does not explain Assertion.",
+            "(D) Assertion is false, but Reason is true."
+          ],
+          "misconception": "Assuming that because both statements are true, the Reason must explain the Assertion."
+        },
+        "hi": {
+          "prompt": "अभिकथन: प्रतिरोधकों के समांतर संयोजन में प्रत्येक शाखा पर विभवांतर लागू वोल्टता के बराबर होता है।\nकारण: समांतर परिपथ में कुल धारा पृथक-पृथक शाखाओं की धाराओं के योग के बराबर होती है।",
+          "explanation": "दोनों कथन सत्य हैं, परंतु कारण अभिकथन की व्याख्या नहीं करता। समान विभवांतर इसलिए है क्योंकि हर शाखा उन्हीं दो बिंदुओं के बीच जुड़ी है; धाराओं का योग संधि पर आवेश संरक्षण से मिलता है।",
+          "options": [
+            "(A) अभिकथन सत्य है, परंतु कारण असत्य है।",
+            "(B) अभिकथन और कारण दोनों सत्य हैं, और कारण अभिकथन की व्याख्या करता है।",
+            "(C) अभिकथन और कारण दोनों सत्य हैं, परंतु कारण अभिकथन की व्याख्या नहीं करता।",
+            "(D) अभिकथन असत्य है, परंतु कारण सत्य है।"
+          ],
+          "misconception": "दोनों कथन सत्य देखकर यह मान लेना कि कारण अवश्य अभिकथन समझाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion: Resistors ke parallel combination mein har branch ka potential difference applied voltage ke barabar hota hai.\nReason: Parallel circuit mein total current alag-alag branches ki currents ke sum ke barabar hota hai.",
+          "explanation": "Dono statements true hain, lekin Reason Assertion ko explain nahi karta. Same voltage isliye hai kyunki har branch unhi do points ke beech judi hai; current ka sum junction par charge conservation se aata hai.",
+          "options": [
+            "(A) Assertion true hai, lekin Reason false hai.",
+            "(B) Assertion aur Reason dono true hain, aur Reason Assertion ko explain karta hai.",
+            "(C) Assertion aur Reason dono true hain, lekin Reason Assertion ko explain nahi karta.",
+            "(D) Assertion false hai, lekin Reason true hai."
+          ],
+          "misconception": "Dono statements true dekh kar yeh maan lena ki Reason zaroor Assertion explain karta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-power-inverse-resistance-ar",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.8"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: When connected individually across the same supply voltage, a resistor of smaller resistance dissipates more electric power.\nReason: At constant potential difference, electric power is given by P = V²/R.",
+          "explanation": "Both are true and the Reason explains the Assertion: with V fixed, P is inversely proportional to R, so a smaller resistance draws more current (I = V/R) and dissipates more power.",
+          "options": [
+            "(A) Both Assertion and Reason are true, and Reason explains Assertion.",
+            "(B) Both Assertion and Reason are true, but Reason does not explain Assertion.",
+            "(C) Assertion is true, but Reason is false.",
+            "(D) Assertion is false, but Reason is true."
+          ],
+          "misconception": "Using P = I²R and wrongly assuming smaller R always means smaller power without fixing which quantity is constant."
+        },
+        "hi": {
+          "prompt": "अभिकथन: एक ही आपूर्ति वोल्टता से अलग-अलग जोड़ने पर कम प्रतिरोध वाला प्रतिरोधक अधिक विद्युत शक्ति व्यय करता है।\nकारण: स्थिर विभवांतर पर विद्युत शक्ति P = V²/R होती है।",
+          "explanation": "दोनों सत्य हैं और कारण अभिकथन की व्याख्या करता है: V नियत रहने पर P, R के व्युत्क्रमानुपाती होती है, इसलिए छोटा प्रतिरोध अधिक धारा (I = V/R) लेकर अधिक शक्ति व्यय करता है।",
+          "options": [
+            "(A) अभिकथन और कारण दोनों सत्य हैं, और कारण अभिकथन की व्याख्या करता है।",
+            "(B) अभिकथन और कारण दोनों सत्य हैं, परंतु कारण अभिकथन की व्याख्या नहीं करता।",
+            "(C) अभिकथन सत्य है, परंतु कारण असत्य है।",
+            "(D) अभिकथन असत्य है, परंतु कारण सत्य है।"
+          ],
+          "misconception": "P = I²R का उपयोग करके बिना यह तय किए कि कौन-सी राशि नियत है, छोटे R को हमेशा छोटी शक्ति मान लेना।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion: Ek hi supply voltage se alag-alag jodne par kam resistance wala resistor zyada electric power kharch karta hai.\nReason: Constant potential difference par electric power P = V²/R hoti hai.",
+          "explanation": "Dono true hain aur Reason Assertion ko explain karta hai: V fixed hone par P, R ke inversely proportional hoti hai, isliye chhota resistance zyada current (I = V/R) lekar zyada power kharch karta hai.",
+          "options": [
+            "(A) Assertion aur Reason dono true hain, aur Reason Assertion ko explain karta hai.",
+            "(B) Assertion aur Reason dono true hain, lekin Reason Assertion ko explain nahi karta.",
+            "(C) Assertion true hai, lekin Reason false hai.",
+            "(D) Assertion false hai, lekin Reason true hai."
+          ],
+          "misconception": "P = I²R use karke bina fix kiye ki kaunsi quantity constant hai, chhote R ko hamesha chhoti power maan lena."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-joule-heat-resistance-ar",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "assertion_reason",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.7"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: For the same current and the same duration, the heat produced in a conductor is inversely proportional to its resistance.\nReason: According to Joule's law of heating, the heat produced is H = I²Rt.",
+          "explanation": "The Assertion is false: with I and t fixed, H = I²Rt shows heat is directly proportional to R, not inversely proportional. The Reason correctly states Joule's law, so option (D) is right.",
+          "options": [
+            "(A) Both Assertion and Reason are true, and Reason explains Assertion.",
+            "(B) Both Assertion and Reason are true, but Reason does not explain Assertion.",
+            "(C) Assertion is true, but Reason is false.",
+            "(D) Assertion is false, but Reason is true."
+          ],
+          "misconception": "Confusing the constant-current case H ∝ R with the constant-voltage case H ∝ 1/R."
+        },
+        "hi": {
+          "prompt": "अभिकथन: समान धारा और समान समय के लिए किसी चालक में उत्पन्न ऊष्मा उसके प्रतिरोध के व्युत्क्रमानुपाती होती है।\nकारण: जूल के तापन नियम के अनुसार उत्पन्न ऊष्मा H = I²Rt होती है।",
+          "explanation": "अभिकथन असत्य है: I और t नियत रहने पर H = I²Rt से ऊष्मा R के समानुपाती होती है, व्युत्क्रमानुपाती नहीं। कारण जूल का नियम सही बताता है, इसलिए विकल्प (D) सही है।",
+          "options": [
+            "(A) अभिकथन और कारण दोनों सत्य हैं, और कारण अभिकथन की व्याख्या करता है।",
+            "(B) अभिकथन और कारण दोनों सत्य हैं, परंतु कारण अभिकथन की व्याख्या नहीं करता।",
+            "(C) अभिकथन सत्य है, परंतु कारण असत्य है।",
+            "(D) अभिकथन असत्य है, परंतु कारण सत्य है।"
+          ],
+          "misconception": "नियत धारा वाले H ∝ R को नियत वोल्टता वाले H ∝ 1/R से भ्रमित करना।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion: Same current aur same time ke liye conductor mein utpann heat uske resistance ke inversely proportional hoti hai.\nReason: Joule ke heating law ke hisaab se heat H = I²Rt hoti hai.",
+          "explanation": "Assertion false hai: I aur t fixed hone par H = I²Rt se heat R ke directly proportional hoti hai, inversely nahi. Reason Joule ka law sahi batata hai, isliye option (D) sahi hai.",
+          "options": [
+            "(A) Assertion aur Reason dono true hain, aur Reason Assertion ko explain karta hai.",
+            "(B) Assertion aur Reason dono true hain, lekin Reason Assertion ko explain nahi karta.",
+            "(C) Assertion true hai, lekin Reason false hai.",
+            "(D) Assertion false hai, lekin Reason true hai."
+          ],
+          "misconception": "Constant current wale H ∝ R ko constant voltage wale H ∝ 1/R se confuse karna."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-series-pd-across-10ohm",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "numeric",
+      "difficulty": "easy",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.1"
+      },
+      "answer": {
+        "value": 20,
+        "tolerance": 0.1,
+        "unit": "V"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Resistors of 5 ohm and 10 ohm are connected in series across a 30 V battery. Calculate the potential difference across the 10 ohm resistor.",
+          "explanation": "Series equivalent R = 5 + 10 = 15 ohm, so the circuit current is I = 30/15 = 2 A. Hence the p.d. across the 10 ohm resistor is V = IR = 2 × 10 = 20 V (and 10 V across the 5 ohm one)."
+        },
+        "hi": {
+          "prompt": "5 ओम और 10 ओम के प्रतिरोधक 30 V की बैटरी के साथ श्रेणी में जुड़े हैं। 10 ओम प्रतिरोधक पर विभवांतर ज्ञात कीजिए।",
+          "explanation": "श्रेणी समतुल्य R = 5 + 10 = 15 ओम है, इसलिए परिपथ धारा I = 30/15 = 2 A है। अतः 10 ओम पर विभवांतर V = IR = 2 × 10 = 20 V है (5 ओम पर 10 V)।"
+        },
+        "hi-Latn": {
+          "prompt": "5 ohm aur 10 ohm ke resistors 30 V ki battery ke saath series mein jude hain. 10 ohm resistor par potential difference nikaliye.",
+          "explanation": "Series equivalent R = 5 + 10 = 15 ohm hai, isliye circuit current I = 30/15 = 2 A hai. To 10 ohm par p.d. V = IR = 2 × 10 = 20 V hai (5 ohm par 10 V)."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-parallel-total-current",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.2"
+      },
+      "answer": {
+        "value": 4,
+        "tolerance": 0.1,
+        "unit": "A"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An 8 ohm resistor and a 24 ohm resistor are connected in parallel across a 24 V supply. Find the total current drawn from the supply.",
+          "explanation": "Each branch has 24 V across it: I1 = 24/8 = 3 A and I2 = 24/24 = 1 A. The total current is I = 3 + 1 = 4 A, which also agrees with Rp = (8 × 24)/32 = 6 ohm and I = 24/6 = 4 A."
+        },
+        "hi": {
+          "prompt": "8 ओम और 24 ओम के प्रतिरोधक 24 V की आपूर्ति के समांतर जुड़े हैं। आपूर्ति से ली गई कुल धारा ज्ञात कीजिए।",
+          "explanation": "प्रत्येक शाखा पर 24 V पड़ता है: I1 = 24/8 = 3 A और I2 = 24/24 = 1 A। कुल धारा I = 3 + 1 = 4 A है, जो Rp = (8 × 24)/32 = 6 ओम और I = 24/6 = 4 A से भी मेल खाती है।"
+        },
+        "hi-Latn": {
+          "prompt": "8 ohm aur 24 ohm ke resistors 24 V ki supply ke parallel jude hain. Supply se li gayi total current nikaliye.",
+          "explanation": "Har branch par 24 V padta hai: I1 = 24/8 = 3 A aur I2 = 24/24 = 1 A. Total current I = 3 + 1 = 4 A hai, jo Rp = (8 × 24)/32 = 6 ohm aur I = 24/6 = 4 A se bhi match karti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-series-power-in-8ohm",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "numeric",
+      "difficulty": "hard",
+      "marks": 2,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.8"
+      },
+      "answer": {
+        "value": 32,
+        "tolerance": 0.5,
+        "unit": "W"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A 4 ohm resistor and an 8 ohm resistor are connected in series across a 24 V supply. Calculate the power dissipated in the 8 ohm resistor.",
+          "explanation": "The series equivalent is 12 ohm, so the common current is I = 24/12 = 2 A. Since current is the same in series, use P = I²R = 2² × 8 = 32 W for the 8 ohm resistor (the 4 ohm resistor gets 16 W)."
+        },
+        "hi": {
+          "prompt": "4 ओम और 8 ओम के प्रतिरोधक 24 V की आपूर्ति के साथ श्रेणी में जुड़े हैं। 8 ओम प्रतिरोधक में व्यय शक्ति ज्ञात कीजिए।",
+          "explanation": "श्रेणी समतुल्य 12 ओम है, इसलिए समान धारा I = 24/12 = 2 A है। श्रेणी में धारा समान होती है, अतः P = I²R = 2² × 8 = 32 W (4 ओम में 16 W व्यय होगा)।"
+        },
+        "hi-Latn": {
+          "prompt": "4 ohm aur 8 ohm ke resistors 24 V ki supply ke saath series mein jude hain. 8 ohm resistor mein kharch hui power nikaliye.",
+          "explanation": "Series equivalent 12 ohm hai, isliye common current I = 24/12 = 2 A hai. Series mein current same hoti hai, to P = I²R = 2² × 8 = 32 W (4 ohm mein 16 W kharch hoga)."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-joule-heat-20ohm",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "numeric",
+      "difficulty": "hard",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.7"
+      },
+      "answer": {
+        "value": 24000,
+        "tolerance": 10,
+        "unit": "J"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A current of 2 A flows through a 20 ohm resistor for 5 minutes. Calculate the heat produced in joules.",
+          "explanation": "Convert time first: 5 min = 300 s. By Joule's law, H = I²Rt = (2)² × 20 × 300 = 4 × 20 × 300 = 24000 J (24 kJ). Forgetting to convert minutes to seconds is the common error."
+        },
+        "hi": {
+          "prompt": "20 ओम के प्रतिरोधक से 2 A धारा 5 मिनट तक बहती है। जूल में उत्पन्न ऊष्मा ज्ञात कीजिए।",
+          "explanation": "पहले समय बदलें: 5 मिनट = 300 s। जूल के नियम से, H = I²Rt = (2)² × 20 × 300 = 4 × 20 × 300 = 24000 J (24 kJ)। मिनट को सेकंड में न बदलना सामान्य त्रुटि है।"
+        },
+        "hi-Latn": {
+          "prompt": "20 ohm ke resistor se 2 A current 5 minute tak behti hai. Joules mein utpann heat nikaliye.",
+          "explanation": "Pehle time convert karein: 5 minute = 300 s. Joule ke law se, H = I²Rt = (2)² × 20 × 300 = 4 × 20 × 300 = 24000 J (24 kJ). Minute ko seconds mein na badalna aam galti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-why-series-resistance-greater",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Explain why the equivalent resistance of resistors connected in series is greater than each individual resistance, and write the governing expression.",
+          "explanation": "The same current must pass through each resistor in turn, so each adds its own opposition to the flow. Summing the potential drops V = IR1 + IR2 + IR3 = I(R1 + R2 + R3) gives Rs = R1 + R2 + R3, always larger than any single resistor.",
+          "model_answer": "In a series combination the same current I flows through every resistor because there is no alternate path. The total potential difference across the combination is the sum of individual drops: V = V1 + V2 + V3 = IR1 + IR2 + IR3 = I(R1 + R2 + R3). Comparing with V = I Rs gives Rs = R1 + R2 + R3, so Rs is greater than the largest individual resistance because all resistances add up."
+        },
+        "hi": {
+          "prompt": "समझाइए कि श्रेणी में जुड़े प्रतिरोधकों का समतुल्य प्रतिरोध प्रत्येक व्यक्तिगत प्रतिरोध से अधिक क्यों होता है, और इसका सूत्र लिखिए।",
+          "explanation": "समान धारा को हर प्रतिरोधक से क्रमशः गुजरना पड़ता है, इसलिए प्रत्येक अपना विरोध जोड़ता है। विभवांतरों का योग V = IR1 + IR2 + IR3 = I(R1 + R2 + R3) लेने पर Rs = R1 + R2 + R3 मिलता है, जो किसी एक प्रतिरोध से हमेशा बड़ा होता है।",
+          "model_answer": "श्रेणी संयोजन में किसी शाखा न होने के कारण समान धारा I हर प्रतिरोधक से बहती है। कुल विभवांतर व्यक्तिगत विभवांतरों का योग होता है: V = V1 + V2 + V3 = IR1 + IR2 + IR3 = I(R1 + R2 + R3)। V = I Rs से तुलना करने पर Rs = R1 + R2 + R3 प्राप्त होता है; सभी प्रतिरोध जुड़ने के कारण Rs सबसे बड़े व्यक्तिगत प्रतिरोध से भी अधिक होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Samjhaiye ki series mein jude resistors ka equivalent resistance har individual resistance se zyada kyun hota hai, aur iska formula likhiye.",
+          "explanation": "Same current ko har resistor se ek ke baad ek guzarna padta hai, isliye har resistor apna virodh jodta hai. Potential drops ka sum V = IR1 + IR2 + IR3 = I(R1 + R2 + R3) lene par Rs = R1 + R2 + R3 milta hai, jo kisi bhi ek resistor se hamesha bada hota hai.",
+          "model_answer": "Series combination mein koi alternate path nahi hota, isliye same current I har resistor se behti hai. Total potential difference individual drops ka sum hota hai: V = V1 + V2 + V3 = IR1 + IR2 + IR3 = I(R1 + R2 + R3). V = I Rs se compare karne par Rs = R1 + R2 + R3 milta hai; sab resistances jodne ki wajah se Rs sabse bade individual resistance se bhi zyada hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-why-parallel-resistance-smaller",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.2"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Explain why adding resistors in parallel decreases the equivalent resistance, and write the expression for two resistors.",
+          "explanation": "Parallel branches provide extra paths for charge, so for the same applied voltage a larger total current flows; hence R = V/I is smaller. From I = I1 + I2, we get 1/Rp = 1/R1 + 1/R2 = R1R2/(R1 + R2), so Rp is less than either R1 or R2.",
+          "model_answer": "In a parallel combination each branch is connected across the same potential difference V, giving extra paths for current. Total current I = I1 + I2 = V/R1 + V/R2 = V(1/R1 + 1/R2). Since I = V/Rp, we get 1/Rp = 1/R1 + 1/R2, or Rp = R1R2/(R1 + R2). Because the reciprocal of Rp is larger than either reciprocal, Rp is smaller than the smallest branch resistance."
+        },
+        "hi": {
+          "prompt": "समझाइए कि समांतर में प्रतिरोधक जोड़ने से समतुल्य प्रतिरोध क्यों घटता है, और दो प्रतिरोधकों के लिए सूत्र लिखिए।",
+          "explanation": "समांतर शाखाएँ आवेश के लिए अतिरिक्त पथ देती हैं, अतः समान वोल्टता पर कुल धारा बढ़ती है और R = V/I घटता है। I = I1 + I2 से 1/Rp = 1/R1 + 1/R2 = R1R2/(R1 + R2) मिलता है, जो R1 और R2 दोनों से छोटा है।",
+          "model_answer": "समांतर संयोजन में हर शाखा समान विभवांतर V पर होती है और धारा के लिए अतिरिक्त पथ उपलब्ध होते हैं। कुल धारा I = I1 + I2 = V/R1 + V/R2 = V(1/R1 + 1/R2) होती है। चूँकि I = V/Rp, अतः 1/Rp = 1/R1 + 1/R2 या Rp = R1R2/(R1 + R2)। Rp का व्युत्क्रम किसी भी एक शाखा के व्युत्क्रम से बड़ा होने के कारण Rp सबसे छोटे प्रतिरोध से भी कम होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Samjhaiye ki parallel mein resistors jodne se equivalent resistance kyun ghatta hai, aur do resistors ke liye formula likhiye.",
+          "explanation": "Parallel branches charge ke liye extra paths deti hain, isliye same voltage par total current badhti hai aur R = V/I ghatta hai. I = I1 + I2 se 1/Rp = 1/R1 + 1/R2 = R1R2/(R1 + R2) milta hai, jo R1 aur R2 dono se chhota hota hai.",
+          "model_answer": "Parallel combination mein har branch same potential difference V par hoti hai aur current ke liye extra paths milte hain. Total current I = I1 + I2 = V/R1 + V/R2 = V(1/R1 + 1/R2) hoti hai. Chunki I = V/Rp, isliye 1/Rp = 1/R1 + 1/R2 ya Rp = R1R2/(R1 + R2). Rp ka reciprocal kisi bhi branch ke reciprocal se bada hone ke karan Rp sabse chhote resistance se bhi kam hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-state-joules-law",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.7"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State Joule's law of heating and explain how the heat produced depends on current, resistance and time.",
+          "explanation": "A current-carrying resistor converts electrical energy into heat because collisions of electrons with the lattice transfer energy. The law quantifies this: H = I²Rt joules, so heat scales with the square of current, linearly with resistance and linearly with time.",
+          "model_answer": "Joule's law of heating states that the heat produced in a conductor of resistance R carrying current I for time t is H = I²Rt joules. The heat is proportional to the square of the current (doubling I makes heat four times), directly proportional to the resistance when current is fixed, and directly proportional to the time for which the current flows. For example, a 10 ohm resistor carrying 2 A for 10 s produces 2² × 10 × 10 = 400 J."
+        },
+        "hi": {
+          "prompt": "जूल का तापन नियम बताइए और समझाइए कि उत्पन्न ऊष्मा धारा, प्रतिरोध और समय पर कैसे निर्भर करती है।",
+          "explanation": "धारा ले जाने वाला प्रतिरोधक इलेक्ट्रॉनों और जालक की टक्करों के कारण विद्युत ऊर्जा को ऊष्मा में बदलता है। नियम H = I²Rt जूल बताता है: ऊष्मा धारा के वर्ग, प्रतिरोध और समय के समानुपाती होती है।",
+          "model_answer": "जूल का तापन नियम कहता है कि R प्रतिरोध वाले चालक में I धारा t समय तक बहने पर उत्पन्न ऊष्मा H = I²Rt जूल होती है। ऊष्मा धारा के वर्ग के समानुपाती है (I दोगुनी करने पर ऊष्मा चार गुनी), नियत धारा के लिए प्रतिरोध के समानुपाती है, और धारा बहने के समय के समानुपाती है। उदाहरण: 10 ओम में 2 A धारा 10 s तक बहने पर H = 2² × 10 × 10 = 400 J।"
+        },
+        "hi-Latn": {
+          "prompt": "Joule ka heating law batayiye aur samjhaiye ki utpann heat current, resistance aur time par kyun aur kaise depend karti hai.",
+          "explanation": "Current le jaane wala resistor electron aur lattice ki takkar se electrical energy ko heat mein badalta hai. Law H = I²Rt joules batata hai: heat current ke square, resistance aur time ke directly proportional hoti hai.",
+          "model_answer": "Joule ka heating law kehta hai ki R resistance wale conductor mein I current t time tak behne par utpann heat H = I²Rt joules hoti hai. Heat current ke square ke proportional hai (I double karne par heat chaar guni), fixed current ke liye resistance ke proportional hai, aur current behne ke time ke proportional hai. Udaharan: 10 ohm mein 2 A current 10 s tak behne par H = 2² × 10 × 10 = 400 J."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-two-bulbs-parallel-resistance",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.8"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Two bulbs are rated 6 W, 12 V and 12 W, 12 V. Find the resistance of each bulb and state which one dissipates more power when both are connected in parallel to a 12 V supply.",
+          "explanation": "From P = V²/R, the 6 W bulb has R = 144/6 = 24 ohm and the 12 W bulb has R = 144/12 = 12 ohm. In parallel both get 12 V, so each runs at its rating and the 12 W bulb dissipates more power because at fixed voltage P = V²/R is larger for smaller R.",
+          "model_answer": "Using R = V²/P: for the 6 W, 12 V bulb, R1 = 12²/6 = 144/6 = 24 ohm; for the 12 W, 12 V bulb, R2 = 12²/12 = 144/12 = 12 ohm. In parallel across 12 V both bulbs receive the full rated voltage, so P1 = 6 W and P2 = 12 W. The 12 W bulb has lower resistance and therefore dissipates more power (P = V²/R at constant V), so it glows brighter; it also draws 1 A compared with 0.5 A for the 6 W bulb."
+        },
+        "hi": {
+          "prompt": "दो बल्ब 6 W, 12 V और 12 W, 12 V के रेटेड हैं। प्रत्येक का प्रतिरोध ज्ञात कीजिए और बताइए कि दोनों को 12 V आपूर्ति के समांतर जोड़ने पर कौन-सा अधिक शक्ति व्यय करेगा।",
+          "explanation": "P = V²/R से 6 W बल्ब का R = 144/6 = 24 ओम और 12 W बल्ब का R = 144/12 = 12 ओम है। समांतर में दोनों को 12 V मिलता है, अतः 12 W बल्ब अधिक शक्ति व्यय करता है क्योंकि नियत V पर छोटे R के लिए P = V²/R अधिक होती है।",
+          "model_answer": "R = V²/P से: 6 W, 12 V बल्ब का R1 = 12²/6 = 144/6 = 24 ओम; 12 W, 12 V बल्ब का R2 = 12²/12 = 144/12 = 12 ओम। 12 V की आपूर्ति के समांतर जोड़ने पर दोनों बल्बों को पूरा रेटेड विभवांतर मिलता है, इसलिए P1 = 6 W और P2 = 12 W। 12 W बल्ब का प्रतिरोध कम है, अतः नियत वोल्टता पर P = V²/R के अनुसार वह अधिक शक्ति व्यय करता है और अधिक चमकता है; उसकी धारा 1 A है जबकि 6 W बल्ब की 0.5 A।"
+        },
+        "hi-Latn": {
+          "prompt": "Do bulbs 6 W, 12 V aur 12 W, 12 V rated hain. Har bulb ka resistance nikaliye aur batayiye ki dono ko 12 V supply ke parallel jodne par kaun-sa zyada power kharch karega.",
+          "explanation": "P = V²/R se 6 W bulb ka R = 144/6 = 24 ohm aur 12 W bulb ka R = 144/12 = 12 ohm hai. Parallel mein dono ko 12 V milta hai, isliye 12 W bulb zyada power kharch karta hai kyunki fixed V par chhote R ke liye P = V²/R zyada hoti hai.",
+          "model_answer": "R = V²/P se: 6 W, 12 V bulb ka R1 = 12²/6 = 144/6 = 24 ohm; 12 W, 12 V bulb ka R2 = 12²/12 = 144/12 = 12 ohm. 12 V supply ke parallel jodne par dono bulbs ko poora rated voltage milta hai, isliye P1 = 6 W aur P2 = 12 W. 12 W bulb ka resistance kam hai, to constant V par P = V²/R ke hisaab se woh zyada power kharch karta hai aur zyada chamkta hai; uski current 1 A hai jabki 6 W bulb ki 0.5 A."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-three-power-formulas",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.8"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Write the three expressions for electric power and state which form is most convenient for analysing a series combination and a parallel combination, with a reason.",
+          "explanation": "Starting from P = VI and using Ohm's law V = IR gives P = I²R (or substituting I = V/R gives P = V²/R). In series the current is common, so I²R is convenient; in parallel the voltage is common, so V²/R is convenient.",
+          "model_answer": "The three expressions are P = VI, P = I²R and P = V²/R; all follow from P = VI together with Ohm's law V = IR. For resistors in series the same current I flows through each, so P = I²R is most convenient and shows power is proportional to R. For resistors in parallel the same potential difference V appears across each branch, so P = V²/R is most convenient and shows power is inversely proportional to R. The SI unit of power is the watt (1 W = 1 V × 1 A)."
+        },
+        "hi": {
+          "prompt": "विद्युत शक्ति के तीन सूत्र लिखिए तथा बताइए कि श्रेणी और समांतर संयोजन के विश्लेषण के लिए कौन-सा रूप सबसे सुविधाजनक है, कारण सहित।",
+          "explanation": "P = VI में ओम का नियम लगाने पर P = I²R या P = V²/R मिलता है। श्रेणी में धारा समान होती है इसलिए I²R सुविधाजनक है; समांतर में वोल्टता समान होती है इसलिए V²/R सुविधाजनक है।",
+          "model_answer": "विद्युत शक्ति के तीन सूत्र हैं: P = VI, P = I²R और P = V²/R; ये सभी P = VI तथा ओम के नियम V = IR से निकलते हैं। श्रेणी संयोजन में हर प्रतिरोधक से समान धारा I बहती है, अतः P = I²R सबसे सुविधाजनक है और दर्शाता है कि शक्ति R के समानुपाती है। समांतर संयोजन में हर शाखा पर समान विभवांतर V होता है, अतः P = V²/R सुविधाजनक है और शक्ति R के व्युत्क्रमानुपाती होती है। शक्ति का SI मात्रक वाट (1 W = 1 V × 1 A) है।"
+        },
+        "hi-Latn": {
+          "prompt": "Electric power ke teen formulas likhiye aur batayiye ki series aur parallel combination ke analysis ke liye kaun-sa roop sabse convenient hai, kaaran ke saath.",
+          "explanation": "P = VI mein Ohm's law lagane par P = I²R ya P = V²/R milta hai. Series mein current same hoti hai isliye I²R convenient hai; parallel mein voltage same hoti hai isliye V²/R convenient hai.",
+          "model_answer": "Electric power ke teen expressions hain: P = VI, P = I²R aur P = V²/R; yeh sab P = VI aur Ohm's law V = IR se nikalte hain. Series combination mein har resistor se same current I behti hai, isliye P = I²R sabse convenient hai aur dikhata hai ki power R ke proportional hai. Parallel combination mein har branch par same potential difference V hota hai, isliye P = V²/R convenient hai aur power R ke inversely proportional hoti hai. Power ka SI unit watt hai (1 W = 1 V × 1 A)."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-household-parallel-energy",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "case_based",
+      "difficulty": "medium",
+      "marks": 4,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.8"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: In a room, a 60 W lamp and a 100 W fan are connected in parallel to a 220 V supply and both run for 5 hours each day. (a) Find the current drawn by each appliance. (b) Find the total electrical energy consumed in one day in kWh. (c) Why are household appliances connected in parallel rather than in series?",
+          "explanation": "In parallel both appliances get 220 V, so I = P/V gives 60/220 ≈ 0.27 A and 100/220 ≈ 0.45 A. Total power is 160 W = 0.16 kW, so energy in 5 h is 0.16 × 5 = 0.8 kWh. Parallel wiring gives each appliance the full rated voltage and lets one be switched off without stopping the other.",
+          "model_answer": "(a) Since both appliances have 220 V across them, I_lamp = P/V = 60/220 ≈ 0.27 A and I_fan = 100/220 ≈ 0.45 A; total current ≈ 0.73 A. (b) Total power = 60 + 100 = 160 W = 0.16 kW, so energy consumed in 5 h = 0.16 kW × 5 h = 0.8 kWh (or 2.88 × 10^6 J). (c) Household appliances are wired in parallel so each receives the full 220 V rated voltage, each works at its rated power, and switching off or failing of one does not break the circuit of the others; in series the voltage would be divided and every appliance would stop if one failed."
+        },
+        "hi": {
+          "prompt": "स्थिति: एक कमरे में 60 W का लैंप और 100 W का पंखा 220 V की आपूर्ति के समांतर जुड़े हैं और दोनों प्रतिदिन 5 घंटे चलते हैं। (क) प्रत्येक उपकरण द्वारा ली गई धारा ज्ञात कीजिए। (ख) एक दिन में कुल व्यय ऊर्जा kWh में ज्ञात कीजिए। (ग) घरेलू उपकरण श्रेणी के बजाय समांतर क्यों जोड़े जाते हैं?",
+          "explanation": "समांतर में दोनों को 220 V मिलता है, अतः I = P/V से 60/220 ≈ 0.27 A और 100/220 ≈ 0.45 A। कुल शक्ति 160 W = 0.16 kW है, इसलिए 5 घंटे में ऊर्जा 0.16 × 5 = 0.8 kWh। समांतर में हर उपकरण को पूरा रेटेड वोल्टता मिलता है और एक बंद होने पर दूसरा चलता रहता है।",
+          "model_answer": "(क) दोनों उपकरणों पर 220 V पड़ता है, इसलिए I_लैंप = P/V = 60/220 ≈ 0.27 A और I_पंखा = 100/220 ≈ 0.45 A; कुल धारा ≈ 0.73 A। (ख) कुल शक्ति = 60 + 100 = 160 W = 0.16 kW, अतः 5 घंटे में ऊर्जा = 0.16 kW × 5 h = 0.8 kWh (या 2.88 × 10^6 J)। (ग) घरेलू उपकरण समांतर में जोड़े जाते हैं ताकि प्रत्येक को पूरा 220 V रेटेड विभवांतर मिले, हर उपकरण अपनी रेटेड शक्ति पर चले, और एक को बंद या खराब होने पर अन्य का परिपथ न टूटे; श्रेणी में वोल्टता बँट जाती है और एक खराब होने पर सभी रुक जाते हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "Case: Ek kamre mein 60 W ka lamp aur 100 W ka fan 220 V ki supply ke parallel jude hain aur dono roz 5 ghante chalte hain. (a) Har appliance dwara li gayi current nikaliye. (b) Ek din mein total energy kWh mein nikaliye. (c) Gharlu appliances series ke bajaye parallel kyun jode jate hain?",
+          "explanation": "Parallel mein dono ko 220 V milta hai, to I = P/V se 60/220 ≈ 0.27 A aur 100/220 ≈ 0.45 A. Total power 160 W = 0.16 kW hai, isliye 5 h mein energy 0.16 × 5 = 0.8 kWh. Parallel wiring se har appliance ko poora rated voltage milta hai aur ek band hone par doosra chalta rehta hai.",
+          "model_answer": "(a) Dono appliances par 220 V padta hai, isliye I_lamp = P/V = 60/220 ≈ 0.27 A aur I_fan = 100/220 ≈ 0.45 A; total current ≈ 0.73 A. (b) Total power = 60 + 100 = 160 W = 0.16 kW, to 5 ghante mein energy = 0.16 kW × 5 h = 0.8 kWh (ya 2.88 × 10^6 J). (c) Gharlu appliances parallel isliye jode jate hain taaki har appliance ko poora 220 V rated voltage mile, har ek apni rated power par chale, aur ek ko band ya kharaab hone par doosron ka circuit na toote; series mein voltage divide ho jati hai aur ek fail hone par sab ruk jate hain."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-heater-coils-series-vs-parallel",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 4,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.8"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: An electric heater has two coils of 24 ohm and 12 ohm that can be wired either in series or in parallel across a 24 V supply. (a) Find the equivalent resistance in each arrangement. (b) Find the total power dissipated in each. (c) Which arrangement produces more heat per second and why?",
+          "explanation": "In series Rs = 24 + 12 = 36 ohm, giving P = V²/Rs = 576/36 = 16 W. In parallel Rp = (24 × 12)/36 = 8 ohm, giving P = 576/8 = 72 W. At the same supply voltage, P = V²/R is larger for the smaller equivalent resistance, so parallel produces more heat per second.",
+          "model_answer": "(a) Series: Rs = 24 + 12 = 36 ohm. Parallel: Rp = (24 × 12)/(24 + 12) = 288/36 = 8 ohm. (b) At V = 24 V, series power P_s = V²/Rs = 24²/36 = 576/36 = 16 W; parallel power P_p = V²/Rp = 576/8 = 72 W. (c) The parallel arrangement produces more heat per second (72 W versus 16 W) because at a fixed supply voltage P = V²/R, and the parallel equivalent resistance (8 ohm) is much smaller than the series one (36 ohm), so it draws a larger current (3 A instead of 2/3 A) and dissipates more power by Joule's law."
+        },
+        "hi": {
+          "prompt": "स्थिति: एक विद्युत हीटर में 24 ओम और 12 ओम की दो कुंडलियाँ हैं जिन्हें 24 V आपूर्ति के साथ श्रेणी या समांतर में जोड़ा जा सकता है। (क) प्रत्येक संयोजन का समतुल्य प्रतिरोध ज्ञात कीजिए। (ख) प्रत्येक में व्यय कुल शक्ति ज्ञात कीजिए। (ग) कौन-सा संयोजन प्रति सेकंड अधिक ऊष्मा देता है और क्यों?",
+          "explanation": "श्रेणी में Rs = 24 + 12 = 36 ओम, अतः P = V²/Rs = 576/36 = 16 W। समांतर में Rp = (24 × 12)/36 = 8 ओम, अतः P = 576/8 = 72 W। समान वोल्टता पर P = V²/R के अनुसार छोटे समतुल्य प्रतिरोध वाला समांतर संयोजन अधिक ऊष्मा देता है।",
+          "model_answer": "(क) श्रेणी: Rs = 24 + 12 = 36 ओम। समांतर: Rp = (24 × 12)/(24 + 12) = 288/36 = 8 ओम। (ख) V = 24 V पर, श्रेणी शक्ति P_s = V²/Rs = 24²/36 = 576/36 = 16 W; समांतर शक्ति P_p = V²/Rp = 576/8 = 72 W। (ग) समांतर संयोजन प्रति सेकंड अधिक ऊष्मा देता है (72 W बनाम 16 W), क्योंकि नियत आपूर्ति वोल्टता पर P = V²/R होती है और समांतर समतुल्य प्रतिरोध (8 ओम) श्रेणी (36 ओम) से बहुत छोटा है; इसलिए वह अधिक धारा (3 A बनाम 2/3 A) लेकर जूल के नियम से अधिक शक्ति व्यय करता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Case: Ek electric heater mein 24 ohm aur 12 ohm ki do coils hain jinhein 24 V supply ke saath series ya parallel mein joda ja sakta hai. (a) Har arrangement ka equivalent resistance nikaliye. (b) Har mein kharch hui total power nikaliye. (c) Kaun-sa arrangement per second zyada heat deta hai aur kyun?",
+          "explanation": "Series mein Rs = 24 + 12 = 36 ohm, to P = V²/Rs = 576/36 = 16 W. Parallel mein Rp = (24 × 12)/36 = 8 ohm, to P = 576/8 = 72 W. Same voltage par P = V²/R ke hisaab se chhote equivalent resistance wala parallel arrangement zyada heat deta hai.",
+          "model_answer": "(a) Series: Rs = 24 + 12 = 36 ohm. Parallel: Rp = (24 × 12)/(24 + 12) = 288/36 = 8 ohm. (b) V = 24 V par, series power P_s = V²/Rs = 24²/36 = 576/36 = 16 W; parallel power P_p = V²/Rp = 576/8 = 72 W. (c) Parallel arrangement per second zyada heat deta hai (72 W banam 16 W), kyunki fixed supply voltage par P = V²/R hoti hai aur parallel equivalent resistance (8 ohm) series (36 ohm) se bahut chhota hai; isliye woh zyada current (3 A banam 2/3 A) lekar Joule ke law se zyada power kharch karta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-series-6-12-case",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 4,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: A 6 ohm resistor and a 12 ohm resistor are connected in series across an 18 V battery. (a) Find the current in the circuit. (b) Find the potential difference across each resistor. (c) Find the power dissipated in each resistor. (d) Find the total power drawn from the battery.",
+          "explanation": "The series equivalent is 6 + 12 = 18 ohm, so I = 18/18 = 1 A. In series the current is common, giving V1 = 1 × 6 = 6 V and V2 = 1 × 12 = 12 V (which add to 18 V). Then P1 = I²R1 = 6 W and P2 = I²R2 = 12 W, so total power is 18 W = VI = 18 × 1 W.",
+          "model_answer": "(a) Series equivalent Rs = 6 + 12 = 18 ohm, so circuit current I = V/Rs = 18/18 = 1 A. (b) Potential difference across 6 ohm is V1 = IR1 = 1 × 6 = 6 V and across 12 ohm is V2 = IR2 = 1 × 12 = 12 V; their sum is 18 V, equal to the battery voltage. (c) Power in 6 ohm: P1 = I²R1 = 1² × 6 = 6 W; power in 12 ohm: P2 = I²R2 = 1² × 12 = 12 W. (d) Total power drawn = P1 + P2 = 6 + 12 = 18 W, agreeing with P = VI = 18 × 1 = 18 W; the larger resistor gets both the larger voltage drop and the larger power in series."
+        },
+        "hi": {
+          "prompt": "स्थिति: 6 ओम और 12 ओम के प्रतिरोधक 18 V की बैटरी के साथ श्रेणी में जुड़े हैं। (क) परिपथ में धारा ज्ञात कीजिए। (ख) प्रत्येक प्रतिरोधक पर विभवांतर ज्ञात कीजिए। (ग) प्रत्येक में व्यय शक्ति ज्ञात कीजिए। (घ) बैटरी से ली गई कुल शक्ति ज्ञात कीजिए।",
+          "explanation": "श्रेणी समतुल्य 6 + 12 = 18 ओम है, अतः I = 18/18 = 1 A। समान धारा से V1 = 1 × 6 = 6 V और V2 = 1 × 12 = 12 V (योग 18 V)। P1 = I²R1 = 6 W, P2 = I²R2 = 12 W, कुल 18 W = VI।",
+          "model_answer": "(क) श्रेणी समतुल्य Rs = 6 + 12 = 18 ओम है, इसलिए परिपथ धारा I = V/Rs = 18/18 = 1 A। (ख) 6 ओम पर विभवांतर V1 = IR1 = 1 × 6 = 6 V तथा 12 ओम पर V2 = IR2 = 1 × 12 = 12 V; इनका योग 18 V है जो बैटरी वोल्टता के बराबर है। (ग) 6 ओम में शक्ति P1 = I²R1 = 1² × 6 = 6 W; 12 ओम में P2 = I²R2 = 1² × 12 = 12 W। (घ) कुल शक्ति = P1 + P2 = 6 + 12 = 18 W, जो P = VI = 18 × 1 = 18 W से मेल खाती है; श्रेणी में बड़े प्रतिरोध पर अधिक विभवांतर और अधिक शक्ति पड़ती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Case: 6 ohm aur 12 ohm ke resistors 18 V ki battery ke saath series mein jude hain. (a) Circuit mein current nikaliye. (b) Har resistor par potential difference nikaliye. (c) Har resistor mein kharch hui power nikaliye. (d) Battery se li gayi total power nikaliye.",
+          "explanation": "Series equivalent 6 + 12 = 18 ohm hai, to I = 18/18 = 1 A. Same current se V1 = 1 × 6 = 6 V aur V2 = 1 × 12 = 12 V (jog 18 V). P1 = I²R1 = 6 W, P2 = I²R2 = 12 W, total 18 W = VI.",
+          "model_answer": "(a) Series equivalent Rs = 6 + 12 = 18 ohm hai, isliye circuit current I = V/Rs = 18/18 = 1 A. (b) 6 ohm par p.d. V1 = IR1 = 1 × 6 = 6 V aur 12 ohm par V2 = IR2 = 1 × 12 = 12 V; inka sum 18 V hai jo battery voltage ke barabar hai. (c) 6 ohm mein power P1 = I²R1 = 1² × 6 = 6 W; 12 ohm mein P2 = I²R2 = 1² × 12 = 12 W. (d) Total power = P1 + P2 = 6 + 12 = 18 W, jo P = VI = 18 × 1 = 18 W se match karti hai; series mein bade resistance par zyada voltage drop aur zyada power padti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-derive-series-parallel",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 5,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Using Ohm's law, derive the expressions for the equivalent resistance of two resistors R1 and R2 connected (i) in series and (ii) in parallel. Also compare how current and potential difference distribute in the two arrangements.",
+          "explanation": "In series the common current I makes the total voltage V = I(R1 + R2), so Rs = R1 + R2. In parallel the common voltage V makes the total current I = V/R1 + V/R2, so 1/Rp = 1/R1 + 1/R2. Series has one common current with divided voltage; parallel has one common voltage with divided current.",
+          "model_answer": "(i) Series: the same current I flows through R1 and R2. Total p.d. V = V1 + V2 = IR1 + IR2 = I(R1 + R2). Since V = I Rs, the equivalent resistance is Rs = R1 + R2, which is larger than either resistor. Voltage divides in the ratio R1 : R2, while current is the same everywhere. (ii) Parallel: both resistors have the same p.d. V. Branch currents are I1 = V/R1 and I2 = V/R2, and total current I = I1 + I2 = V(1/R1 + 1/R2). Since I = V/Rp, we get 1/Rp = 1/R1 + 1/R2, or Rp = R1R2/(R1 + R2), which is smaller than either resistor. Current divides inversely as resistance (I1 : I2 = R2 : R1), while voltage is the same across each branch."
+        },
+        "hi": {
+          "prompt": "ओम के नियम का उपयोग करके दो प्रतिरोधकों R1 और R2 के (i) श्रेणी तथा (ii) समांतर संयोजन के समतुल्य प्रतिरोध के सूत्र व्युत्पन्न कीजिए। दोनों संयोजनों में धारा और विभवांतर के वितरण की तुलना भी कीजिए।",
+          "explanation": "श्रेणी में समान धारा I के कारण V = I(R1 + R2) से Rs = R1 + R2 मिलता है। समांतर में समान V के कारण I = V/R1 + V/R2 से 1/Rp = 1/R1 + 1/R2 मिलता है। श्रेणी में धारा समान, वोल्टता बँटी; समांतर में वोल्टता समान, धारा बँटी।",
+          "model_answer": "(i) श्रेणी: R1 और R2 से समान धारा I बहती है। कुल विभवांतर V = V1 + V2 = IR1 + IR2 = I(R1 + R2)। चूँकि V = I Rs, अतः समतुल्य प्रतिरोध Rs = R1 + R2 होता है, जो दोनों में से किसी से बड़ा है। विभवांतर R1 : R2 के अनुपात में बँटता है जबकि धारा सर्वत्र समान रहती है। (ii) समांतर: दोनों पर समान विभवांतर V पड़ता है। शाखा धाराएँ I1 = V/R1, I2 = V/R2 हैं और कुल धारा I = I1 + I2 = V(1/R1 + 1/R2)। I = V/Rp से 1/Rp = 1/R1 + 1/R2 या Rp = R1R2/(R1 + R2) मिलता है, जो दोनों से छोटा है। धारा प्रतिरोध के व्युत्क्रम अनुपात में बँटती है (I1 : I2 = R2 : R1) जबकि विभवांतर प्रत्येक शाखा पर समान रहता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ohm's law use karke do resistors R1 aur R2 ke (i) series aur (ii) parallel combination ke equivalent resistance ke formulas derive kijiye. Dono arrangements mein current aur potential difference ke distribution ki tulna bhi kijiye.",
+          "explanation": "Series mein same current I ki wajah se V = I(R1 + R2) se Rs = R1 + R2 milta hai. Parallel mein same V ki wajah se I = V/R1 + V/R2 se 1/Rp = 1/R1 + 1/R2 milta hai. Series mein current same, voltage divide; parallel mein voltage same, current divide.",
+          "model_answer": "(i) Series: R1 aur R2 se same current I behti hai. Total p.d. V = V1 + V2 = IR1 + IR2 = I(R1 + R2). Chunki V = I Rs, isliye equivalent resistance Rs = R1 + R2 hota hai, jo dono mein se kisi se bada hai. Voltage R1 : R2 ke ratio mein divide hota hai jabki current har jagah same rehti hai. (ii) Parallel: dono par same p.d. V padta hai. Branch currents I1 = V/R1 aur I2 = V/R2 hain, aur total current I = I1 + I2 = V(1/R1 + 1/R2). I = V/Rp se 1/Rp = 1/R1 + 1/R2 ya Rp = R1R2/(R1 + R2) milta hai, jo dono se chhota hai. Current resistance ke inverse ratio mein divide hoti hai (I1 : I2 = R2 : R1) jabki voltage har branch par same rehta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-elec-b-series-vs-parallel-power-4-12",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 4,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.8"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Two resistors of 4 ohm and 12 ohm are available. (a) Find their equivalent resistance and the total power dissipated when they are connected in series across a 12 V supply. (b) Repeat for a parallel connection across the same 12 V supply. (c) Explain using electric power and Joule's law why the parallel arrangement dissipates more power.",
+          "explanation": "Series: Rs = 16 ohm, I = 12/16 = 0.75 A, P = V²/Rs = 144/16 = 9 W. Parallel: Rp = 48/16 = 3 ohm, P = 144/3 = 48 W. At fixed voltage P = V²/R, so the smaller parallel equivalent resistance draws more current and dissipates more heat per second by Joule's law H = I²Rt.",
+          "model_answer": "(a) Series: Rs = 4 + 12 = 16 ohm. Current I = V/Rs = 12/16 = 0.75 A. Total power P_s = V²/Rs = 12²/16 = 144/16 = 9 W (also I²Rs = 0.75² × 16 = 9 W); the 12 ohm resistor gets 6.75 W and the 4 ohm resistor 2.25 W. (b) Parallel: Rp = (4 × 12)/(4 + 12) = 48/16 = 3 ohm. Total power P_p = V²/Rp = 144/3 = 48 W (branch powers 36 W in 4 ohm and 12 W in 12 ohm, total current 4 A). (c) For a fixed supply voltage, P = V²/R and H = I²Rt, so the smaller equivalent resistance of the parallel circuit (3 ohm against 16 ohm) draws a much larger total current (4 A against 0.75 A), producing more heat per second; hence parallel dissipates 48 W, more than five times the series value of 9 W."
+        },
+        "hi": {
+          "prompt": "4 ओम और 12 ओम के दो प्रतिरोधक उपलब्ध हैं। (क) इन्हें 12 V आपूर्ति के श्रेणी में जोड़ने पर समतुल्य प्रतिरोध और कुल व्यय शक्ति ज्ञात कीजिए। (ख) उसी 12 V आपूर्ति के समांतर जोड़ने पर यही गणना दोहराइए। (ग) विद्युत शक्ति और जूल के नियम से समझाइए कि समांतर संयोजन अधिक शक्ति क्यों व्यय करता है।",
+          "explanation": "श्रेणी: Rs = 16 ओम, I = 12/16 = 0.75 A, P = 144/16 = 9 W। समांतर: Rp = 48/16 = 3 ओम, P = 144/3 = 48 W। नियत वोल्टता पर P = V²/R और H = I²Rt से छोटा समतुल्य प्रतिरोध अधिक धारा और अधिक ऊष्मा देता है।",
+          "model_answer": "(क) श्रेणी: Rs = 4 + 12 = 16 ओम। धारा I = V/Rs = 12/16 = 0.75 A। कुल शक्ति P_s = V²/Rs = 12²/16 = 144/16 = 9 W (या I²Rs = 0.75² × 16 = 9 W); 12 ओम में 6.75 W और 4 ओम में 2.25 W व्यय होते हैं। (ख) समांतर: Rp = (4 × 12)/(4 + 12) = 48/16 = 3 ओम। कुल शक्ति P_p = V²/Rp = 144/3 = 48 W (4 ओम शाखा में 36 W, 12 ओम शाखा में 12 W, कुल धारा 4 A)। (ग) नियत आपूर्ति वोल्टता पर P = V²/R तथा H = I²Rt होती है, इसलिए समांतर परिपथ का छोटा समतुल्य प्रतिरोध (3 ओम बनाम 16 ओम) बहुत अधिक कुल धारा (4 A बनाम 0.75 A) लेता है और प्रति सेकंड अधिक ऊष्मा उत्पन्न करता है; अतः समांतर 48 W व्यय करता है, जो श्रेणी के 9 W से पाँच गुने से अधिक है।"
+        },
+        "hi-Latn": {
+          "prompt": "4 ohm aur 12 ohm ke do resistors available hain. (a) Inhein 12 V supply ke series mein jodne par equivalent resistance aur total power nikaliye. (b) Ussi 12 V supply ke parallel mein jodne par yahi calculation dohriye. (c) Electric power aur Joule ke law se samjhaiye ki parallel arrangement zyada power kyun kharch karta hai.",
+          "explanation": "Series: Rs = 16 ohm, I = 12/16 = 0.75 A, P = 144/16 = 9 W. Parallel: Rp = 48/16 = 3 ohm, P = 144/3 = 48 W. Fixed voltage par P = V²/R aur H = I²Rt se chhota equivalent resistance zyada current aur zyada heat deta hai.",
+          "model_answer": "(a) Series: Rs = 4 + 12 = 16 ohm. Current I = V/Rs = 12/16 = 0.75 A. Total power P_s = V²/Rs = 12²/16 = 144/16 = 9 W (ya I²Rs = 0.75² × 16 = 9 W); 12 ohm mein 6.75 W aur 4 ohm mein 2.25 W kharch hote hain. (b) Parallel: Rp = (4 × 12)/(4 + 12) = 48/16 = 3 ohm. Total power P_p = V²/Rp = 144/3 = 48 W (4 ohm branch mein 36 W, 12 ohm branch mein 12 W, total current 4 A). (c) Fixed supply voltage par P = V²/R aur H = I²Rt hoti hai, isliye parallel circuit ka chhota equivalent resistance (3 ohm banam 16 ohm) bahut zyada total current (4 A banam 0.75 A) leta hai aur per second zyada heat banata hai; isliye parallel 48 W kharch karta hai, jo series ke 9 W se paanch gune se zyada hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal-elec-short-01",
+      "concept_id": "class-10-electricity-heating-effect-and-power",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.8"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Distinguish between electric power and electrical energy. State their SI units and write the relation between them.",
+          "explanation": "Power is the rate at which electrical energy is transferred or consumed (P = W/t = VI), while energy is the total amount transferred over time (W = Pt).",
+          "model_answer": "Electric power is the rate at which electrical work is done or electrical energy is consumed in a circuit: P = W/t = VI, where V is the potential difference and I is the current. Its SI unit is the watt (W), with 1 W = 1 J/s; larger appliances are often rated in kilowatts (1 kW = 1000 W). Electrical energy is the total work done or energy transferred by an electric current in a given time: W = P × t = VIt. Its SI unit is the joule (J), while the commercial unit used for domestic bills is the kilowatt-hour (kWh), where 1 kWh = 3.6 × 10^6 J. In short, power tells how fast energy is used and energy tells how much is used in total.",
+          "misconception": "Using watt and kilowatt-hour interchangeably; watts measure rate, while kilowatt-hours measure energy consumed over time."
+        },
+        "hi": {
+          "prompt": "विद्युत शक्ति और विद्युत ऊर्जा में अंतर स्पष्ट कीजिए। इनके SI मात्रक लिखिए तथा इनके बीच संबंध भी लिखिए।",
+          "explanation": "शक्ति ऊर्जा के उपभोग की दर है (P = W/t = VI), जबकि ऊर्जा किसी समय में कुल स्थानांतरित ऊर्जा है (W = Pt)।",
+          "model_answer": "विद्युत शक्ति वह दर है जिससे विद्युत कार्य किया जाता है या विद्युत ऊर्जा का उपभोग होता है: P = W/t = VI, जहाँ V विभवांतर और I धारा है। इसका SI मात्रक वाट (W) है, और 1 W = 1 J/s; बड़े उपकरणों की रेटिंग किलोवाट (1 kW = 1000 W) में होती है। विद्युत ऊर्जा किसी निश्चित समय में धारा द्वारा किया गया कुल कार्य या स्थानांतरित ऊर्जा है: W = P × t = VIt। इसका SI मात्रक जूल (J) है और घरेलू बिलों में व्यावसायिक मात्रक किलोवाट-घंटा (kWh) होता है, जहाँ 1 kWh = 3.6 × 10^6 J। संक्षेप में, शक्ति बताती है ऊर्जा कितनी तेज़ी से खर्च हो रही है, और ऊर्जा बताती है कुल कितनी खर्च हुई।",
+          "misconception": "वाट और किलोवाट-घंटे को एक ही चीज़ मान लेना; वाट दर का मात्रक है जबकि kWh समय के साथ खर्च ऊर्जा का।"
+        },
+        "hi-Latn": {
+          "prompt": "Electric power aur electrical energy mein antar samjhaiye. Inke SI units likhiye aur inke beech sambandh bhi likhiye.",
+          "explanation": "Power energy kharch hone ki dar hai (P = W/t = VI), jabki energy kisi time mein total transfer hui energy hai (W = Pt).",
+          "model_answer": "Electric power woh dar hai jisse electric kaam hota hai ya electrical energy consume hoti hai: P = W/t = VI, jahan V potential difference aur I current hai. Iska SI unit watt (W) hai, aur 1 W = 1 J/s; bade appliances ki rating kilowatt (1 kW = 1000 W) mein hoti hai. Electrical energy kisi fixed time mein current dwara kiya gaya total kaam ya transfer hui energy hai: W = P × t = VIt. Iska SI unit joule (J) hai aur gharlu bills mein commercial unit kilowatt-hour (kWh) hota hai, jahan 1 kWh = 3.6 × 10^6 J. Sankshep mein, power batata hai energy kitni tez kharch ho rahi hai aur energy batati hai total kitni kharch hui.",
+          "misconception": "Watt aur kilowatt-hour ko ek hi cheez maan lena; watt dar ka unit hai jabki kWh time ke saath kharch hui energy ka."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal-elec-mcq-01",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.2"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "A 6 ohm resistor and a 12 ohm resistor are connected in parallel across a 12 V battery. What is the ratio of the current through the 6 ohm resistor to the current through the 12 ohm resistor?",
+          "explanation": "In a parallel combination both branches have the same potential difference, 12 V. By Ohm's law I = V/R, so the 6 ohm branch carries 12/6 = 2 A and the 12 ohm branch carries 12/12 = 1 A, giving a ratio of 2 : 1.",
+          "options": [
+            "1 : 2",
+            "1 : 1",
+            "2 : 1",
+            "4 : 1"
+          ],
+          "misconception": "Assuming the larger resistance carries more current; in parallel, current is inversely proportional to resistance."
+        },
+        "hi": {
+          "prompt": "6 ohm और 12 ohm के दो प्रतिरोधक 12 V की बैटरी के समांतर जुड़े हैं। 6 ohm प्रतिरोधक से बहने वाली धारा का 12 ohm प्रतिरोधक से बहने वाली धारा से अनुपात क्या है?",
+          "explanation": "समांतर संयोजन में दोनों शाखाओं पर विभवांतर समान, अर्थात् 12 V होता है। ओम के नियम I = V/R से 6 ohm में 12/6 = 2 A और 12 ohm में 12/12 = 1 A धारा बहती है, अतः अनुपात 2 : 1 है।",
+          "options": [
+            "1 : 2",
+            "1 : 1",
+            "2 : 1",
+            "4 : 1"
+          ],
+          "misconception": "यह मान लेना कि अधिक प्रतिरोध में अधिक धारा बहती है; समांतर में धारा प्रतिरोध के व्युत्क्रमानुपाती होती है।"
+        },
+        "hi-Latn": {
+          "prompt": "6 ohm aur 12 ohm ke do resistor 12 V battery ke parallel jude hain. 6 ohm resistor se bahne wali current ka 12 ohm resistor se bahne wali current se ratio kya hai?",
+          "explanation": "Parallel combination mein dono branches par potential difference same, yani 12 V hota hai. Ohm ke niyam I = V/R se 6 ohm mein 12/6 = 2 A aur 12 ohm mein 12/12 = 1 A current bahati hai, isliye ratio 2 : 1 hai.",
+          "options": [
+            "1 : 2",
+            "1 : 1",
+            "2 : 1",
+            "4 : 1"
+          ],
+          "misconception": "Yeh maan lena ki zyada resistance mein zyada current bahati hai; parallel mein current resistance ke inverse proportional hoti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-hard-elec-resistivity-vs-resistance",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "computation_steps": 4,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Wire P has resistivity 1.0 × 10^-7 ohm m, length 2.0 m and cross-sectional area 1.0 mm². Wire Q is made of a different material with resistivity 2.0 × 10^-7 ohm m, length 1.0 m and cross-sectional area 4.0 mm². (a) Find the resistance of each wire. (b) Find the ratio R_P : R_Q. (c) Which material is the better electrical conductor, and why does the wire made of that better conductor have the larger resistance here?",
+          "explanation": "Convert areas to m² (1 mm² = 10^-6 m²) and apply R = rho l / A. Resistivity is a property of the material at a given temperature, whereas the resistance of a particular wire also depends on its length and cross-sectional area, so dimensions can outweigh the difference in resistivity.",
+          "model_answer": "(a) For P, A = 1.0 × 10^-6 m², so R_P = (1.0 × 10^-7 × 2.0)/(1.0 × 10^-6) = 0.20 ohm. For Q, A = 4.0 × 10^-6 m², so R_Q = (2.0 × 10^-7 × 1.0)/(4.0 × 10^-6) = 0.05 ohm. (b) R_P : R_Q = 0.20 : 0.05 = 4 : 1. (c) The material of P is the better electrical conductor because its resistivity is smaller (1.0 × 10^-7 ohm m < 2.0 × 10^-7 ohm m); for equal length and area it offers less opposition to current. Wire P nevertheless has the greater resistance in this comparison because it is twice as long and has one-quarter the cross-sectional area of Q, and R = rho l / A depends on l/A as well as on the material's resistivity."
+        },
+        "hi": {
+          "prompt": "तार P की प्रतिरोधकता 1.0 × 10^-7 ओम m, लंबाई 2.0 m और अनुप्रस्थ काट का क्षेत्रफल 1.0 mm² है। दूसरे पदार्थ से बने तार Q की प्रतिरोधकता 2.0 × 10^-7 ओम m, लंबाई 1.0 m और क्षेत्रफल 4.0 mm² है। (a) प्रत्येक तार का प्रतिरोध ज्ञात कीजिए। (b) R_P : R_Q का अनुपात निकालिए। (c) कौन-सा पदार्थ बेहतर विद्युत चालक है, और इस बेहतर चालक से बने तार का प्रतिरोध इस स्थिति में अधिक क्यों है?",
+          "explanation": "क्षेत्रफल को m² में बदलिए (1 mm² = 10^-6 m²) और R = rho l / A लगाइए। प्रतिरोधकता किसी निश्चित ताप पर पदार्थ का गुण है, जबकि किसी विशेष तार का प्रतिरोध उसकी लंबाई और क्षेत्रफल पर भी निर्भर करता है; इसलिए तार के आकार का प्रभाव प्रतिरोधकता के अंतर से बड़ा हो सकता है।",
+          "model_answer": "(a) P के लिए A = 1.0 × 10^-6 m², अतः R_P = (1.0 × 10^-7 × 2.0)/(1.0 × 10^-6) = 0.20 ओम। Q के लिए A = 4.0 × 10^-6 m², अतः R_Q = (2.0 × 10^-7 × 1.0)/(4.0 × 10^-6) = 0.05 ओम। (b) R_P : R_Q = 0.20 : 0.05 = 4 : 1। (c) P का पदार्थ बेहतर विद्युत चालक है क्योंकि उसकी प्रतिरोधकता कम है (1.0 × 10^-7 ओम m < 2.0 × 10^-7 ओम m); समान लंबाई और क्षेत्रफल पर वह धारा का कम विरोध करेगा। फिर भी इस तुलना में P तार का प्रतिरोध अधिक है क्योंकि वह Q से दुगनी लंबाई का है और उसका क्षेत्रफल Q का एक-चौथाई है; R = rho l / A में लंबाई तथा क्षेत्रफल का अनुपात भी पदार्थ की प्रतिरोधकता के साथ प्रतिरोध को नियंत्रित करता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Tar P ki resistivities 1.0 × 10^-7 ohm m, lambai 2.0 m aur anuprasth kat ka kshetraphal 1.0 mm² hai. Doosre padarth se bane tar Q ki resistivity 2.0 × 10^-7 ohm m, lambai 1.0 m aur kshetraphal 4.0 mm² hai. (a) Har tar ka resistance nikaliye. (b) R_P : R_Q ka anupat nikaliye. (c) Kaunsa padarth behtar electric conductor hai, aur is behtar conductor se bane tar ka resistance is sthiti mein adhik kyun hai?",
+          "explanation": "Kshetraphal ko m² mein badliye (1 mm² = 10^-6 m²) aur R = rho l / A lagaiye. Resistivity kisi nishchit tap par padarth ka gun hai, jabki kisi vishesh tar ka resistance uski lambai aur kshetraphal par bhi nirbhar karta hai; isliye tar ke aakar ka asar resistivity ke antar se bada ho sakta hai.",
+          "model_answer": "(a) P ke liye A = 1.0 × 10^-6 m², isliye R_P = (1.0 × 10^-7 × 2.0)/(1.0 × 10^-6) = 0.20 ohm. Q ke liye A = 4.0 × 10^-6 m², isliye R_Q = (2.0 × 10^-7 × 1.0)/(4.0 × 10^-6) = 0.05 ohm. (b) R_P : R_Q = 0.20 : 0.05 = 4 : 1. (c) P ka padarth behtar electric conductor hai kyunki uski resistivity kam hai (1.0 × 10^-7 ohm m < 2.0 × 10^-7 ohm m); barabar lambai aur kshetraphal par vah current ka kam virodh karega. Phir bhi is tulna mein P tar ka resistance adhik hai kyunki vah Q se dugni lambai ka hai aur uska kshetraphal Q ka ek-chauthai hai; R = rho l / A mein l/A ka anupat bhi padarth ki resistivity ke saath resistance ko niyantrit karta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-elec-ammeter-mcq",
+      "concept_id": "class-10-electricity-electric-current-and-potential",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.2"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "A student wants to measure the current flowing through a resistor in a simple circuit. How must the ammeter be connected?",
+          "explanation": "Current is the same through every section of a single series path, so the ammeter must be placed in series with the resistor; its very low resistance would short-circuit the component if connected in parallel.",
+          "options": [
+            "In parallel with the resistor",
+            "Across the battery terminals only",
+            "Between the live wire and the earth wire",
+            "In series with the resistor"
+          ],
+          "misconception": "Connecting an ammeter in parallel like a voltmeter; an ammeter has very low resistance and belongs in series with the current path."
+        },
+        "hi": {
+          "prompt": "एक विद्यार्थी किसी सरल परिपथ में प्रतिरोधक से बहने वाली विद्युत धारा मापना चाहता है। ऐमीटर को किस प्रकार जोड़ा जाना चाहिए?",
+          "explanation": "एक ही श्रेणी पथ के प्रत्येक भाग में धारा समान होती है, इसलिए ऐमीटर को प्रतिरोधक के श्रेणीक्रम में लगाना पड़ता है; समानांतर लगाने पर इसका बहुत कम आंतरिक प्रतिरोध उस भाग को लघु परिपथ जैसा बना देगा।",
+          "options": [
+            "प्रतिरोधक के समानांतर",
+            "केवल बैटरी के सिरों पर",
+            "लाइव तार और अर्थ तार के बीच",
+            "प्रतिरोधक के श्रेणीक्रम में"
+          ],
+          "misconception": "ऐमीटर को वोल्टमीटर की तरह समानांतर लगाना; ऐमीटर का आंतरिक प्रतिरोध बहुत कम होता है और इसे श्रेणीक्रम में लगाना आवश्यक है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek vidyarthi kisi simple circuit mein resistor se bahne wali electric current maapna chahta hai. Ammeter ko kaise jodna chahiye?",
+          "explanation": "Current ek hi series path ke har section mein same hoti hai, isliye ammeter ko resistor ke series mein lagana padta hai; parallel lagne par iska bahut kam internal resistance us hisse ko short-circuit jaisa bana dega.",
+          "options": [
+            "Resistor ke parallel mein",
+            "Sirf battery ke terminal par",
+            "Live wire aur earth wire ke beech",
+            "Resistor ke series mein"
+          ],
+          "misconception": "Ammeter ko voltmeter ki tarah parallel lagana; ammeter ka internal resistance bahut kam hota hai aur ise series mein lagana zaroori hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-elec-resistance-factors-short",
+      "concept_id": "class-10-electricity-resistance-and-resistivity",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.5"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State the factors on which the resistance of a uniform metallic wire depends. Write the formula connecting resistance with these factors and explain the role of temperature.",
+          "explanation": "For a uniform conductor R = ρl/A: resistance grows with length, falls with cross-sectional area, depends on the material through resistivity ρ, and increases with temperature for metals.",
+          "model_answer": "The resistance R of a uniform metallic wire depends on (i) its length l, (ii) its area of cross-section A, (iii) the material of the wire, expressed through its resistivity ρ, and (iv) its temperature. The connecting relation is R = ρ l / A, where ρ is the resistivity of the material (SI unit Ω m). Resistance is directly proportional to length because a longer wire offers more opposition to the motion of electrons; it is inversely proportional to the area of cross-section because a thicker wire gives a wider path. The material matters since ρ is a characteristic property of the substance at a given temperature, so copper has a much lower ρ than nichrome. For metallic conductors, an increase in temperature makes the lattice vibrate more strongly and raises both the resistivity and the resistance, which is why a metal wire must be kept at constant temperature for Ohm's law to hold.",
+          "misconception": "Treating resistivity ρ as changing when a wire is stretched or shortened; ρ is set by the material and temperature, not by the wire's length or cross-sectional area."
+        },
+        "hi": {
+          "prompt": "एकसमान धातु के तार के प्रतिरोध को प्रभावित करने वाले कारक बताइए। इन कारकों से प्रतिरोध का संबंध देने वाला सूत्र लिखिए तथा तापमान की भूमिका समझाइए।",
+          "explanation": "एकसमान चालक के लिए R = ρl/A होता है: प्रतिरोध लंबाई के साथ बढ़ता है, अनुप्रस्थ काट के क्षेत्रफल के साथ घटता है, सामग्री के प्रतिरोधकता ρ पर निर्भर करता है और धातुओं में तापमान बढ़ने पर बढ़ता है।",
+          "model_answer": "एकसमान धातु के तार का प्रतिरोध R (i) तार की लंबाई l, (ii) अनुप्रस्थ काट का क्षेत्रफल A, (iii) तार की सामग्री, जो उसकी प्रतिरोधकता ρ से व्यक्त होती है, तथा (iv) तापमान पर निर्भर करता है। इन्हें जोड़ने वाला संबंध R = ρ l / A है, जहाँ ρ सामग्री की प्रतिरोधकता है (SI मात्रक Ω मीटर)। लंबाई बढ़ने पर इलेक्ट्रॉनों को अधिक बाधा मिलती है, अतः प्रतिरोध लंबाई के अनुक्रमानुपाती बढ़ता है; मोटे तार में चलने का व्यापक मार्ग मिलने से क्षेत्रफल बढ़ने पर प्रतिरोध व्युत्क्रमानुपाती घटता है। सामग्री का प्रभाव इसलिए है क्योंकि ρ दिए गए तापमान पर पदार्थ का विशेष गुण है, जैसे ताँबे की ρ निक्रोम से बहुत कम होती है। धातु चालकों में तापमान बढ़ने पर परमाणु जाल के कंपन तेज़ होते हैं, जिससे प्रतिरोधकता और प्रतिरोध दोनों बढ़ते हैं; इसीलिए ओम का नियम लागू रखने हेतु तापमान स्थिर रखना आवश्यक है।",
+          "misconception": "यह मानना कि तार को खींचने या काटने पर प्रतिरोधकता ρ बदल जाती है; ρ सामग्री और तापमान पर निर्भर करती है, लंबाई या क्षेत्रफल पर नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek samaan dhatu ke taar ke resistance ko prabhavit karne wale factors bataiye. In factors se resistance ka sambandh dene wala formula likhiye aur temperature ki bhoomika samjhaiye.",
+          "explanation": "Ek samaan chaalak ke liye R = ρl/A hota hai: resistance lambai ke saath badhta hai, cross-sectional area ke saath ghatta hai, material ki resistivity ρ par depend karta hai aur dhatuon mein temperature badhne par badhta hai.",
+          "model_answer": "Ek samaan dhatu ke taar ka resistance R (i) taar ki lambai l, (ii) anuprasth kaat ka kshetrafal A, (iii) taar ki saamagri, jo uski resistivity ρ se vyakt hoti hai, aur (iv) temperature par depend karta hai. Inhe jodne wala sambandh R = ρ l / A hai, jahan ρ saamagri ki resistivity hai (SI unit Ω metre). Lambai badhne par electrons ko zyada rok miltti hai, isliye resistance lambai ke anukramanupaat mein badhta hai; mote taar mein chalne ka vyapak marg milne se kshetrafal badhne par resistance ghatta hai. Saamagri ka asar isliye hai kyunki ρ kisi diye hue temperature par padarth ka vishesh gun hai, jaise taambe ki ρ nichrome se bahut kam hoti hai. Dhatu chaalakon mein temperature badhne par paramanu jaal ke kampan tez hote hain, jisse resistivity aur resistance dono badhte hain; isliye Ohm ka niyam lagu rakhne ke liye temperature sthir rakhna zaroori hai.",
+          "misconception": "Yeh maanna ki taar ko khainchne ya kaatne par resistivity ρ badal jati hai; ρ saamagri aur temperature par depend karti hai, lambai ya kshetrafal par nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-elec-series-current-numeric",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.1"
+      },
+      "answer": {
+        "value": 2,
+        "tolerance": 0,
+        "unit": "A"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A 3 Ω resistor and a 6 Ω resistor are connected in series across an 18 V battery. Calculate the current flowing through the circuit in amperes.",
+          "explanation": "In series the resistances add: R_s = 3 + 6 = 9 Ω. By Ohm's law I = V/R_s = 18/9 = 2 A, and this same current flows through both resistors."
+        },
+        "hi": {
+          "prompt": "3 Ω और 6 Ω के दो प्रतिरोधकों को 18 V की बैटरी के साथ श्रेणीक्रम में जोड़ा गया है। परिपथ में बहने वाली धारा ऐम्पियर में परिकलित कीजिए।",
+          "explanation": "श्रेणीक्रम में तुल्य प्रतिरोध R_s = 3 + 6 = 9 Ω है। ओम के नियम से I = V/R_s = 18/9 = 2 A; दोनों प्रतिरोधकों से यही समान धारा बहती है।"
+        },
+        "hi-Latn": {
+          "prompt": "3 Ω aur 6 Ω ke do resistors ko 18 V battery ke saath series mein joda gaya hai. Circuit mein bahne wali current ampere mein calculate kijiye.",
+          "explanation": "Series mein equivalent resistance R_s = 3 + 6 = 9 Ω hai. Ohm ke niyam se I = V/R_s = 18/9 = 2 A; dono resistors se yahi same current bahti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-elec-parallel-4-12-case",
+      "concept_id": "class-10-electricity-resistors-in-series-and-parallel",
+      "type": "case_based",
+      "difficulty": "medium",
+      "marks": 4,
+      "computation_steps": 4,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "11.6.2"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: A 4 Ω resistor and a 12 Ω resistor are connected in parallel across a 12 V battery. (a) Find the equivalent resistance of the combination. (b) Find the total current drawn from the battery. (c) Find the current through the 12 Ω resistor. (d) Explain why the total current is greater than the current through either branch alone.",
+          "explanation": "For two parallel resistors 1/R_p = 1/4 + 1/12 = 1/3, so R_p = 3 Ω. Then I = V/R_p = 12/3 = 4 A, and because each branch has the full 12 V, I_12 = 12/12 = 1 A while I_4 = 12/4 = 3 A.",
+          "model_answer": "(a) For a parallel combination, 1/R_p = 1/R_1 + 1/R_2 = 1/4 + 1/12 = (3 + 1)/12 = 4/12 = 1/3, so R_p = 3 Ω, smaller than either individual resistance. (b) By Ohm's law the total current drawn from the battery is I = V/R_p = 12 V / 3 Ω = 4 A. (c) In parallel every branch has the same potential difference of 12 V, so the current through the 12 Ω resistor is I_12 = V/R_12 = 12/12 = 1 A; the 4 Ω branch carries I_4 = 12/4 = 3 A. (d) The total current equals the sum of the branch currents, I = I_4 + I_12 = 3 + 1 = 4 A, so it exceeds the current in either branch. Adding a parallel branch offers an extra path for charge, which lowers the equivalent resistance and lets a larger total current be drawn from the same battery.",
+          "misconception": "Adding parallel resistances as R_1 + R_2, or assuming current divides equally between branches of unequal resistance."
+        },
+        "hi": {
+          "prompt": "स्थिति: 4 Ω और 12 Ω के दो प्रतिरोधकों को 12 V की बैटरी के साथ समानांतर जोड़ा गया है। (क) संयोजन का तुल्य प्रतिरोध ज्ञात कीजिए। (ख) बैटरी से ली गई कुल धारा ज्ञात कीजिए। (ग) 12 Ω प्रतिरोधक से होकर बहने वाली धारा ज्ञात कीजिए। (घ) समझाइए कि कुल धारा किसी एक शाखा की धारा से अधिक क्यों है।",
+          "explanation": "समानांतर में 1/R_p = 1/4 + 1/12 = 1/3, अतः R_p = 3 Ω। तब I = V/R_p = 12/3 = 4 A, और प्रत्येक शाखा पर पूर्ण 12 V होने से I_12 = 12/12 = 1 A तथा I_4 = 12/4 = 3 A।",
+          "model_answer": "(क) समानांतर संयोजन के लिए 1/R_p = 1/R_1 + 1/R_2 = 1/4 + 1/12 = (3 + 1)/12 = 4/12 = 1/3, अतः तुल्य प्रतिरोध R_p = 3 Ω, जो दोनों व्यक्तिगत प्रतिरोधों से छोटा है। (ख) ओम के नियम से बैटरी से ली गई कुल धारा I = V/R_p = 12 V / 3 Ω = 4 A है। (ग) समानांतर में प्रत्येक शाखा पर विभवांतर 12 V ही होता है, इसलिए 12 Ω प्रतिरोधक में धारा I_12 = V/R_12 = 12/12 = 1 A है; 4 Ω शाखा में I_4 = 12/4 = 3 A बहती है। (घ) कुल धारा शाखा धाराओं के योग के बराबर होती है, I = I_4 + I_12 = 3 + 1 = 4 A, इसलिए वह किसी एक शाखा की धारा से बड़ी है। समानांतर शाखा जोड़ने से आवेश के लिए एक अतिरिक्त मार्ग खुलता है, जिससे तुल्य प्रतिरोध घटता है और उसी बैटरी से अधिक कुल धारा ली जा सकती है।",
+          "misconception": "समानांतर प्रतिरोधों को R_1 + R_2 की तरह जोड़ना, या यह मानना कि असमान प्रतिरोध वाली शाखाओं में धारा बराबर बँटती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Sthiti: 4 Ω aur 12 Ω ke do resistors ko 12 V battery ke saath parallel joda gaya hai. (a) Sanyojan ka equivalent resistance jijiye. (b) Battery se li gayi kul current jijiye. (c) 12 Ω resistor se hokar bahne wali current jijiye. (d) Samjhaiye ki kul current kisi ek shakha ki current se zyada kyun hai.",
+          "explanation": "Parallel mein 1/R_p = 1/4 + 1/12 = 1/3, isliye R_p = 3 Ω. Tab I = V/R_p = 12/3 = 4 A, aur har shakha par poora 12 V hone se I_12 = 12/12 = 1 A aur I_4 = 12/4 = 3 A.",
+          "model_answer": "(a) Parallel sanyojan ke liye 1/R_p = 1/R_1 + 1/R_2 = 1/4 + 1/12 = (3 + 1)/12 = 4/12 = 1/3, isliye equivalent resistance R_p = 3 Ω, jo dono vyaktigit resistances se chhota hai. (b) Ohm ke niyam se battery se li gayi kul current I = V/R_p = 12 V / 3 Ω = 4 A hai. (c) Parallel mein har shakha par potential difference 12 V hi hota hai, isliye 12 Ω resistor mein current I_12 = V/R_12 = 12/12 = 1 A hai; 4 Ω shakha mein I_4 = 12/4 = 3 A bahti hai. (d) Kul current shakha currents ke yog ke barabar hoti hai, I = I_4 + I_12 = 3 + 1 = 4 A, isliye woh kisi ek shakha ki current se badi hai. Parallel shakha jodne se charge ke liye ek extra marg khulta hai, jisse equivalent resistance ghatta hai aur usi battery se zyada kul current li ja sakti hai.",
+          "misconception": "Parallel resistances ko R_1 + R_2 ki tarah jodna, ya yeh maanna ki asaman resistances wali shakhaon mein current barabar baantti hai."
+        }
+      }
     }
   ]
 }

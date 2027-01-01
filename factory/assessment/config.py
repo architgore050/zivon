@@ -20,7 +20,7 @@ from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any
 
-from . import LANGUAGES
+from . import DEFAULT_MAX_ITEMS_PER_CHAPTER, LANGUAGES
 from .validators import ItemGatePolicy
 
 GENERATORS = ("seed", "llm")
@@ -32,8 +32,8 @@ DEFAULT_ASSESSMENT_SECTION: dict[str, Any] = {
     "generator": "seed",
     "languages": list(LANGUAGES),
     "min_items_per_chapter": 15,
-    "max_items_per_chapter": 20,
-    "max_items_per_concept": 6,
+    "max_items_per_chapter": DEFAULT_MAX_ITEMS_PER_CHAPTER,
+    "max_items_per_concept": 35,
     "speaking_prompts_min": 3,
     "item_repair_rounds": 2,
     "time_prior_min_ms": 15000,

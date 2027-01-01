@@ -712,8 +712,8 @@ def load_config(path: Path | None = None, *, require_server: bool = True) -> Con
             "assessment.languages is fixed to [en, hi, hi-Latn] for practice and "
             "speaking (FEATURE-MAP #3); CBSE-style series are P3 and EN/HI only"
         )
-    if assess["min_items_per_chapter"] < 1 or assess["max_items_per_chapter"] > 40:
-        raise ConfigError("assessment item bounds must be 1..40")
+    if assess["min_items_per_chapter"] < 1 or assess["max_items_per_chapter"] > 100:
+        raise ConfigError("assessment item bounds must be 1..100")
     if assess["min_items_per_chapter"] > assess["max_items_per_chapter"]:
         raise ConfigError(
             "assessment.min_items_per_chapter must be <= max_items_per_chapter"

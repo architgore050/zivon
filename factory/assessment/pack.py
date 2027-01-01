@@ -89,6 +89,8 @@ def flatten_questions(
                 row["options"] = locale["options"]
             if locale.get("misconception"):
                 row["misconception"] = locale["misconception"]
+            if locale.get("model_answer"):
+                row["model_answer"] = locale["model_answer"]
             if item.get("distractor_index") is not None:
                 row["distractor_index"] = int(item["distractor_index"])
             rows.append(row)

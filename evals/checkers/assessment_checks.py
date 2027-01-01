@@ -217,7 +217,36 @@ def check_practice_pack_integrity(
                         f"{source['section']!r} is outside chapter {chapter['number']}",
                     )
                 )
-            if row["type"] == "numeric":
+            if row["type"] in ("short", "case_based", "long"):
+                answer = row.get("answer") or {}
+                if answer.get("kind") != "open":
+                    issues.append(
+                        IssueRecord(
+                            severity="fatal",
+                            check_id=CHECK_001,
+                            category="answer_key",
+                            message=f"{row['question_id']}: written-response answer needs kind='open'",
+                        )
+                    )
+                if row.get("options"):
+                    issues.append(
+                        IssueRecord(
+                            severity="fatal",
+                            check_id=CHECK_001,
+                            category="content",
+                            message=f"{row['question_id']}: written-response row carries options",
+                        )
+                    )
+                if not str(row.get("model_answer") or "").strip():
+                    issues.append(
+                        IssueRecord(
+                            severity="fatal",
+                            check_id=CHECK_001,
+                            category="content",
+                            message=f"{row['question_id']}: written-response row needs a model answer",
+                        )
+                    )
+            elif row["type"] == "numeric":
                 answer = row.get("answer") or {}
                 if "value" not in answer or "unit" not in answer:
                     issues.append(
@@ -529,25 +558,32 @@ def _check_bank_shape(
                     f"outside {bounds}",
                 )
             )
+    marks_band = expected.get("marks_band", {"min": 1, "max": 2})
+    mean_band = expected.get("mean_marks_band", {"min": 1.0, "max": 2.0})
     for item in items:
-        if not 1 <= int(item["marks"]) <= 2:
+        if not marks_band["min"] <= int(item["marks"]) <= marks_band["max"]:
             issues.append(
                 IssueRecord(
                     severity="major",
                     check_id=check_id,
                     category="content",
-                    message=f"{item['item_id']}: practice marks {item['marks']} outside the "
-                    "1-2 practice band",
+                    message=(
+                        f"{item['item_id']}: practice marks {item['marks']} outside the "
+                        f"{marks_band['min']}-{marks_band['max']} practice band"
+                    ),
                 )
             )
     mean_marks = sum(int(item["marks"]) for item in items) / max(1, total)
-    if not 1.0 <= mean_marks <= 2.0:
+    if not mean_band["min"] <= mean_marks <= mean_band["max"]:
         issues.append(
             IssueRecord(
                 severity="major",
                 check_id=check_id,
                 category="content",
-                message=f"{chapter['chapter_id']}: mean marks {mean_marks:.2f} outside 1-2",
+                message=(
+                    f"{chapter['chapter_id']}: mean marks {mean_marks:.2f} outside "
+                    f"{mean_band['min']}-{mean_band['max']}"
+                ),
             )
         )
     return issues
@@ -748,7 +784,11 @@ def check_language_completeness(
                 )
         for row in payloads["questions.json"]["questions"]:
             text = " ".join(
-                [row["prompt"], row.get("explanation", "")]
+                [
+                    row["prompt"],
+                    row.get("explanation", ""),
+                    row.get("model_answer", ""),
+                ]
                 + list(row.get("options") or [])
             )
             devanagari = any("\u0900" <= ch <= "\u097f" for ch in text)

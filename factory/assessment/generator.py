@@ -151,6 +151,9 @@ def _item_prompt(
         "sections alone; a concept the chapter does not teach is out of scope.\n\n"
         "Hard rules:\n"
         "- Exactly one correct answer per objective item; four options.\n"
+        "- Written-response items (short, case_based, long) have "
+        'answer {{"kind": "open"}}, no options, and a per-locale `model_answer` '
+        "that states the expected physical reasoning and result.\n"
         "- Explanation says WHY the answer is right (and, for MCQ, why the "
         "distractor is tempting).\n"
         "- Cite the NCERT section each item comes from (`source_ref.section`).\n"
@@ -180,8 +183,9 @@ def _item_prompt(
         (
             f"Write {policy.min_items}-{policy.max_items} items. Type minimums: "
             f"{type_min}. Difficulty mix: {diff_mix}. Marks: 1 for "
-            "MCQ/assertion-reason, 1-2 for numerical. `computation_steps` is the "
-            "number of arithmetic steps a student actually performs (0 for recall)."
+            "MCQ/assertion-reason, 1-2 for numerical, 2-3 for short/case_based, "
+            "3-5 for long. `computation_steps` is the number of arithmetic steps "
+            "a student actually performs (0 for recall)."
         ),
         "",
         "Item types:",
@@ -195,6 +199,21 @@ def _item_prompt(
             "'Reason: ...'; the four options are the standard (A) both true, R "
             "explains A; (B) both true, R does not explain A; (C) A true, R "
             "false; (D) A false, R true."
+        ),
+        (
+            '- short: a 2-3 mark written answer; `answer` is {"kind": "open"}, '
+            "no options, and each locale carries a `model_answer` (>= 1 char) "
+            "with the expected steps and result."
+        ),
+        (
+            "- case_based: a short NCERT-grounded case or data passage followed "
+            'by a written question; `answer` is {"kind": "open"}, no options, '
+            "and each locale carries a `model_answer`."
+        ),
+        (
+            "- long: a 3-5 mark derivation or multi-step explanation; `answer` "
+            'is {"kind": "open"}, no options, and each locale carries a '
+            "`model_answer`."
         ),
         "",
         "Return JSON with this shape:",
@@ -210,8 +229,10 @@ def _item_prompt(
             "Each item: item_id (q-<short-slug>-NNN), concept_id, type, "
             "difficulty, marks, computation_steps, source_ref {book_id, section, "
             "example}, answer, distractor_index (optional), locales {en, hi, "
-            "hi-Latn}, where a locale carries prompt, options (except numeric), "
-            "explanation, misconception (optional)."
+            "hi-Latn}, where a locale carries prompt, options (objective items "
+            "only), explanation, misconception (optional), model_answer "
+            "(written-response items only). Omit distractor_index on numeric "
+            "and written-response items."
         ),
     ]
     source_text = _source_excerpt(cfg, chapter)

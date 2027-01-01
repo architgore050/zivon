@@ -489,7 +489,7 @@ Shipped in this pass:
 
 | Class | Papers | Item banks used | Items | Question rows | Publish |
 |---|---|---|---|---|---|
-| 10 | 7 (5 main + 1 compartment + 1 sample) | 4 of 4 chapters (Light, Human Eye, Electricity, Magnetic Effects) | 71 | 213 | **blocked** — volume/coverage (15 blockers: series minimums + per-paper chapter coverage) |
+| 10 | 7 (5 main + 1 compartment + 1 sample) | 4 of 4 chapters (Light, Human Eye, Electricity, Magnetic Effects) | 211 | 617 | **ready** — all five active series meet the approved minimums and every full paper covers all four chapters; Exact PYQ dark by compliance |
 | 12 | 7 | 0 of 14 chapters | 0 | 0 | **blocked** — volume/coverage |
 
 Debt, labelled:
@@ -503,11 +503,14 @@ Debt, labelled:
 2. **No set codes.** `set_code` is `null` because no paper was ingested; the
    gate records `exam.paper.set_code` as `minor`. A verbatim item would need a
    real set code before it could publish.
-3. **No subjective item authoring.** The P2 banks carry objective items
-   (MCQ/assertion-reason/numeric), so 3-, 4- and 5-mark slots in
-   `board_practice`/`pyq_pattern` stay empty on real data. The synthetic
-   fixture proves the assembler handles those slots; authoring real ones is a
-   content task, not a pipeline gap.
+3. **Written-response bank content landed.** The P2 schema, A3 gate and E3
+   assembler support `short`, `case_based` and `long` written-response items
+   (`answer: {"kind": "open"}` with a per-locale `model_answer`) and allow
+   15–85 items per chapter; the four tracked Class 10 banks now carry 298
+   trilingual items, filling the 2–5 mark slots in `board_practice` and
+   `pyq_pattern`. `rotate_pool` rotates each `(chapter, type, marks)` bucket so
+   the five papers are distinct. Exact volume gate status is recorded in
+   `docs/deployment/customer-readiness-todo.md` (M2).
 4. **Exact PYQ is dark by design**, not by omission: the series exists in the
    catalogue with `status: disabled` and `disabled_reason:
    no_verbatim_clearance`, and the gate refuses to enable it without a

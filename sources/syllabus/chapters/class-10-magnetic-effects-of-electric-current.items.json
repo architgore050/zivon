@@ -974,6 +974,2185 @@
           "explanation": "Centre par field turns ki sankhya aur current dono ke proportional hoti hai: 0.25 mT x (6 A / 2 A) x 8 = 0.25 x 3 x 8 = 6 mT."
         }
       }
+    },
+    {
+      "item_id": "q-mag-a-001",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.1"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "A small compass needle is placed at several points around a bar magnet. What does the direction in which its north pole points at a point tell you?",
+          "explanation": "The direction of a magnetic field at a point is defined as the direction in which the north pole of a compass needle moves or points. The needle gives direction, not field strength; strength is judged from how crowded the field lines are.",
+          "options": [
+            "The strength of the magnetic field at that point",
+            "The direction of the magnetic field at that point",
+            "The mass of the magnet at that point",
+            "The electric potential at that point"
+          ],
+          "misconception": "The compass needle points along the strength of the magnetic field."
+        },
+        "hi": {
+          "prompt": "एक छोटी कंपास सुई को छड़ चुंबक के चारों ओर कई बिंदुओं पर रखा जाता है। किसी बिंदु पर उसका उत्तरी ध्रुव जिस दिशा में इंगित करता है, वह आपको क्या बताता है?",
+          "explanation": "किसी बिंदु पर चुंबकीय क्षेत्र की दिशा वह मानी जाती है जिस दिशा में कंपास सुई का उत्तरी ध्रुव इंगित करता है। सुई की दिशा केवल दिशा बताती है, तीव्रता नहीं; तीव्रता क्षेत्र रेखाओं के घनत्व से जानी जाती है।",
+          "options": [
+            "उस बिंदु पर चुंबकीय क्षेत्र की तीव्रता",
+            "उस बिंदु पर चुंबकीय क्षेत्र की दिशा",
+            "उस बिंदु पर चुंबक का द्रव्यमान",
+            "उस बिंदु पर विद्युत विभव"
+          ],
+          "misconception": "कंपास सुई चुंबकीय क्षेत्र की तीव्रता दिखाती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek chhoti compass sui ko bar magnet ke chaaron or kai points par rakha jaata hai. Kisi point par uska north pole jis disha mein point karta hai, woh aapko kya batata hai?",
+          "explanation": "Kisi point par magnetic field ki disha wahi maani jaati hai jis disha mein compass sui ka north pole point karta hai. Sui ki disha sirf direction batati hai, strength nahi; strength field lines ke density se jaani jaati hai.",
+          "options": [
+            "Us point par magnetic field ki teevrata",
+            "Us point par magnetic field ki disha",
+            "Us point par magnet ka dravyamaan",
+            "Us point par electric potential"
+          ],
+          "misconception": "Compass sui magnetic field ki teevrata dikhati hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-002",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.1"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Around a bar magnet, region P has magnetic field lines packed very close together while region Q has widely spaced field lines. Which conclusion is correct?",
+          "explanation": "Field lines are a visual measure of field magnitude: where they are closer together the field is stronger, which is why they are densest near the poles. Widely spaced lines mean a weaker field, not zero field.",
+          "options": [
+            "The field is stronger at Q because the lines have more room",
+            "The field is equally strong at P and Q",
+            "The field is stronger at P because field-line density represents field strength",
+            "No magnetic field exists at Q"
+          ],
+          "misconception": "Widely spaced field lines mean a stronger or absent field."
+        },
+        "hi": {
+          "prompt": "एक छड़ चुंबक के चारों ओर क्षेत्र P में चुंबकीय क्षेत्र रेखाएँ बहुत निकट-निकट हैं जबकि क्षेत्र Q में वे दूर-दूर हैं। कौन-सा निष्कर्ष सही है?",
+          "explanation": "क्षेत्र रेखाएँ क्षेत्र के परिमाण का दृश्य माप हैं: जहाँ वे पास-पास होती हैं वहाँ क्षेत्र प्रबल होता है, और इसीलिए ध्रुवों के निकट सबसे घनी होती हैं। दूर-दूर रेखाएँ दुर्बल क्षेत्र दर्शाती हैं, शून्य नहीं।",
+          "options": [
+            "Q में क्षेत्र प्रबल है क्योंकि रेखाओं के लिए अधिक स्थान है",
+            "P और Q में क्षेत्र समान रूप से प्रबल है",
+            "P में क्षेत्र प्रबल है क्योंकि रेखा-घनत्व क्षेत्र की तीव्रता दर्शाता है",
+            "Q में कोई चुंबकीय क्षेत्र नहीं है"
+          ],
+          "misconception": "दूर-दूर रेखाएँ प्रबल या अनुपस्थित क्षेत्र दर्शाती हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek bar magnet ke chaaron or region P mein field lines bahut paas-paas hain jabki region Q mein woh door-door hain. Kaun-sa nishkarsh sahi hai?",
+          "explanation": "Field lines field ke magnitude ka visual measure hain: jahan woh paas-paas hoti hain wahan field strong hoti hai, isliye poles ke paas sabse dense hoti hain. Door-door lines kamzor field dikhati hain, zero nahi.",
+          "options": [
+            "Q mein field strong hai kyunki lines ke liye zyada jagah hai",
+            "P aur Q mein field barabar strong hai",
+            "P mein field strong hai kyunki line-density field ki teevrata dikhata hai",
+            "Q mein koi magnetic field nahi hai"
+          ],
+          "misconception": "Door-door lines strong ya absent field dikhati hain."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-003",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.2"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "A long vertical straight wire carries conventional current upward. Viewed from above (looking down along the wire), what is the direction of the magnetic field around it?",
+          "explanation": "By the right-hand thumb rule, point the right thumb upward along the current; the curled fingers then give the field direction. Seen from above, the fingers curl anticlockwise, so the field lines are anticlockwise concentric circles, never along or radially away from the wire.",
+          "options": [
+            "Clockwise circles around the wire",
+            "Straight up, parallel to the current",
+            "Radially outward from the wire",
+            "Anticlockwise circles around the wire"
+          ],
+          "misconception": "The magnetic field of a straight wire points along the wire or clockwise regardless of current direction."
+        },
+        "hi": {
+          "prompt": "एक लंबा ऊर्ध्वाधर सीधा तार परंपरागत धारा ऊपर की ओर लेता है। ऊपर से (तार के अनुदिश नीचे देखते हुए) तार के चारों ओर चुंबकीय क्षेत्र की दिशा क्या होगी?",
+          "explanation": "दक्षिण-हस्त अंगूठे के नियम से दायें हाथ का अंगूठा धारा की दिशा में ऊपर रखने पर मुड़ी हुई उँगलियाँ क्षेत्र की दिशा बताती हैं। ऊपर से देखने पर उँगलियाँ वामावर्त घूमती हैं, अतः क्षेत्र रेखाएँ वामावर्त संकेंद्री वृत्त हैं; क्षेत्र कभी तार के अनुदिश या त्रिज्यीय नहीं होता।",
+          "options": [
+            "तार के चारों ओर दक्षिणावर्त वृत्त",
+            "धारा के समांतर ऊपर की ओर सीधी रेखा",
+            "तार से बाहर की ओर त्रिज्यीय रेखाएँ",
+            "तार के चारों ओर वामावर्त वृत्त"
+          ],
+          "misconception": "सीधे तार का चुंबकीय क्षेत्र धारा की दिशा से स्वतंत्र रूप से दक्षिणावर्त या तार के अनुदिश होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek lambe seedhe taar mein conventional current upar ki or behti hai. Upar se (taar ke along neeche dekhte hue) taar ke chaaron or magnetic field ki disha kya hogi?",
+          "explanation": "Right-hand thumb rule se right hand ka thumb current ki disha mein upar rakhen to curled ungliyan field ki disha deti hain. Upar se dekhne par ungliyan anticlockwise ghoomti hain, isliye field lines anticlockwise concentric circles hoti hain; field kabhi taar ke along ya radial nahi hoti.",
+          "options": [
+            "Taar ke chaaron or clockwise circles",
+            "Current ke parallel seedha upar",
+            "Taar se bahar ki or radial lines",
+            "Taar ke chaaron or anticlockwise circles"
+          ],
+          "misconception": "Seedhe taar ka magnetic field current ki disha se independent clockwise ya taar ke along hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-004",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.1"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "The current through a straight wire is reversed while its magnitude is kept the same. What happens to the magnetic field at a fixed point near the wire?",
+          "explanation": "The right-hand thumb rule ties the sense of the field circles directly to the direction of current. Reversing the current reverses the field direction everywhere, while the field magnitude depends on the size of the current and the distance, neither of which changed.",
+          "options": [
+            "Its direction reverses but its magnitude stays the same",
+            "Its magnitude doubles and its direction stays the same",
+            "Its magnitude becomes zero",
+            "Its direction stays the same but its magnitude halves"
+          ],
+          "misconception": "Reversing the current destroys the magnetic field."
+        },
+        "hi": {
+          "prompt": "सीधे तार की धारा की दिशा उलट दी जाती है, परंतु उसका परिमाण वही रखा जाता है। तार के पास किसी निश्चित बिंदु पर चुंबकीय क्षेत्र का क्या होगा?",
+          "explanation": "दक्षिण-हस्त अंगूठे के नियम से क्षेत्र वृत्तों की दिशा सीधे धारा की दिशा पर निर्भर करती है। धारा उलटने से हर बिंदु पर क्षेत्र की दिशा उलटती है, जबकि परिमाण धारा के आकार और दूरी पर निर्भर है जो नहीं बदले।",
+          "options": [
+            "क्षेत्र की दिशा उलट जाती है परंतु परिमाण वही रहता है",
+            "क्षेत्र का परिमाण दोगुना हो जाता है और दिशा वही रहती है",
+            "क्षेत्र शून्य हो जाता है",
+            "दिशा वही रहती है परंतु परिमाण आधा हो जाता है"
+          ],
+          "misconception": "धारा उलटने से चुंबकीय क्षेत्र समाप्त हो जाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Seedhe taar ki current ki disha ulta di jaati hai, par uska magnitude wahi rakha jaata hai. Taar ke paas kisi fixed point par magnetic field ka kya hoga?",
+          "explanation": "Right-hand thumb rule ke anusaar field circles ki disha seedha current ki disha par depend karti hai. Current ultane se har point par field ki disha ultati hai, jabki magnitude current ke size aur doori par depend hai jo nahi badle.",
+          "options": [
+            "Field ki disha ulta jaati hai par magnitude wahi rehta hai",
+            "Field ka magnitude double ho jaata hai aur disha wahi rehti hai",
+            "Field zero ho jaati hai",
+            "Disha wahi rehti hai par magnitude aadha ho jaata hai"
+          ],
+          "misconception": "Current ultane se magnetic field khatam ho jaati hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-005",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.3"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "Coil A and coil B have the same number of turns and carry the same current, but coil A has a smaller radius than coil B. Which coil produces a stronger magnetic field at its centre, and why?",
+          "explanation": "At the centre of a circular loop, every element of the wire contributes a field in the same direction. Bringing the wire closer to the centre increases each contribution, so the smaller-radius coil has the stronger field for the same current and number of turns.",
+          "options": [
+            "Coil B, because a larger loop contains more wire",
+            "Coil A, because its turns are closer to the centre and field strength decreases with distance",
+            "Both produce the same field, because only current and number of turns matter",
+            "Neither produces a field at the centre, since the currents cancel there"
+          ],
+          "misconception": "The field at the centre of a loop does not depend on the loop radius."
+        },
+        "hi": {
+          "prompt": "कुंडली A और कुंडली B में फेरों की संख्या समान है और दोनों में समान धारा बहती है, परंतु A की त्रिज्या B से छोटी है। केंद्र पर कौन-सी कुंडली प्रबल चुंबकीय क्षेत्र बनाती है और क्यों?",
+          "explanation": "वृत्तीय लूप के केंद्र पर तार का हर अंश एक ही दिशा में क्षेत्र देता है। तार केंद्र के जितना निकट होगा, प्रत्येक अंश का योगदान उतना अधिक होगा; इसलिए समान धारा और फेरों के लिए छोटी त्रिज्या वाली कुंडली प्रबल क्षेत्र देती है।",
+          "options": [
+            "B, क्योंकि बड़े लूप में अधिक तार होता है",
+            "A, क्योंकि उसके फेरे केंद्र के निकट होते हैं और दूरी बढ़ने पर क्षेत्र घटता है",
+            "दोनों समान क्षेत्र बनाती हैं, क्योंकि केवल धारा और फेरों की संख्या मायने रखती है",
+            "दोनों में से कोई केंद्र पर क्षेत्र नहीं बनाती, क्योंकि धाराएँ काट जाती हैं"
+          ],
+          "misconception": "लूप के केंद्र पर क्षेत्र लूप की त्रिज्या पर निर्भर नहीं करता।"
+        },
+        "hi-Latn": {
+          "prompt": "Coil A aur coil B mein turns ki sankhya same hai aur dono mein same current behti hai, par A ki radius B se chhoti hai. Centre par kaun-si coil strong magnetic field banati hai aur kyun?",
+          "explanation": "Circular loop ke centre par taar ka har hissa ek hi disha mein field deta hai. Taar centre ke jitna paas hoga, har hisse ka contribution utna zyada hoga; isliye same current aur turns ke liye chhoti radius wali coil strong field deti hai.",
+          "options": [
+            "B, kyunki bade loop mein zyada taar hota hai",
+            "A, kyunki uske turns centre ke paas hote hain aur doori badhne par field ghatti hai",
+            "Dono same field banati hain, kyunki sirf current aur turns ki sankhya matter karti hai",
+            "Dono mein se koi centre par field nahi banati, kyunki currents cancel ho jaati hain"
+          ],
+          "misconception": "Loop ke centre par field loop ki radius par depend nahi karti."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-006",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.3"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "A straight conductor carries current perpendicular to a uniform magnetic field. Which statement about the magnetic force on the conductor is always true?",
+          "explanation": "Fleming's left-hand rule puts the forefinger along the field, the middle finger along the current, and the thumb along the force; these three directions are mutually perpendicular. A uniform field still exerts a force on a current-carrying conductor.",
+          "options": [
+            "The force acts along the direction of the current",
+            "The force acts along the direction of the magnetic field",
+            "The force is perpendicular to both the current and the magnetic field",
+            "The force is zero because the field is uniform"
+          ],
+          "misconception": "The force on a current-carrying conductor is along the field or zero in a uniform field."
+        },
+        "hi": {
+          "prompt": "एक सीधा चालक एकसमान चुंबकीय क्षेत्र के लंबवत धारा लेता है। चालक पर चुंबकीय बल के बारे में कौन-सा कथन सदैव सत्य है?",
+          "explanation": "फ्लेमिंग के बाएँ हाथ के नियम में तर्जनी क्षेत्र, मध्यमा धारा और अंगूठा बल दिखाता है; ये तीनों दिशाएँ परस्पर लंबवत होती हैं। एकसमान क्षेत्र भी धारावाही चालक पर बल लगाता है।",
+          "options": [
+            "बल धारा की दिशा में कार्य करता है",
+            "बल चुंबकीय क्षेत्र की दिशा में कार्य करता है",
+            "बल धारा तथा चुंबकीय क्षेत्र दोनों के लंबवत होता है",
+            "एकसमान क्षेत्र में बल शून्य होता है"
+          ],
+          "misconception": "धारावाही चालक पर बल क्षेत्र के अनुदिश या एकसमान क्षेत्र में शून्य होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek seedha conductor ek uniform magnetic field ke perpendicular current leta hai. Conductor par magnetic force ke baare mein kaun-sa kathan hamesha sach hai?",
+          "explanation": "Fleming ke left-hand rule mein tarjani field, madhyama current aur angutha force dikhata hai; yeh teeno dishaein paraspar perpendicular hoti hain. Uniform field bhi current-carrying conductor par force lagata hai.",
+          "options": [
+            "Force current ki disha mein kaam karta hai",
+            "Force magnetic field ki disha mein kaam karta hai",
+            "Force current aur magnetic field dono ke perpendicular hota hai",
+            "Uniform field mein force zero hota hai"
+          ],
+          "misconception": "Current-carrying conductor par force field ke along ya uniform field mein zero hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-007",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-12",
+        "example": null,
+        "section": "12.4"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "In a simple DC electric motor, the split-ring commutator is replaced by two continuous slip rings while everything else stays the same. What is the most likely outcome?",
+          "explanation": "The commutator reverses the current in the coil every half turn so the forces on the two arms keep producing torque in the same rotational sense. Continuous slip rings never reverse the connections, so after half a turn the torque reverses and the coil cannot sustain one-way rotation.",
+          "options": [
+            "The coil's torque reverses every half turn, so it rocks back and forth instead of rotating continuously",
+            "The coil rotates faster in one direction because slip rings carry more current",
+            "The magnetic field of the permanent magnets disappears",
+            "The coil experiences no magnetic force at all"
+          ],
+          "misconception": "Slip rings and split-ring commutators do the same job in a motor."
+        },
+        "hi": {
+          "prompt": "एक सरल DC विद्युत मोटर में विभाजित-वलय कम्युटेटर के स्थान पर दो सतत स्लिप रिंग लगा दी जाती हैं, बाकि सब कुछ वही रहता है। सबसे संभावित परिणाम क्या होगा?",
+          "explanation": "कम्युटेटर हर आधे घूर्णन पर कुंडली की धारा उलटता है, जिससे दोनों भुजाओं के बल एक ही घूर्णन दिशा में बलाघूर्ण देते रहते हैं। सतत स्लिप रिंग संयोजन नहीं उलटतीं, इसलिए आधे घूर्णन के बाद बलाघूर्ण उलट जाता है और कुंडली एक दिशा में निरंतर नहीं घूम सकती।",
+          "options": [
+            "कुंडली का बलाघूर्ण हर आधे घूर्णन में उलट जाएगा, इसलिए वह लगातार घूमने के बजाय आगे-पीछे डोलती रहेगी",
+            "स्लिप रिंग अधिक धारा ले जाने के कारण कुंडली एक ही दिशा में तेज़ घूमेगी",
+            "स्थायी चुंबकों का चुंबकीय क्षेत्र समाप्त हो जाएगा",
+            "कुंडली पर कोई चुंबकीय बल ही नहीं लगेगा"
+          ],
+          "misconception": "स्लिप रिंग और विभाजित-वलय कम्युटेटर मोटर में एक ही कार्य करते हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek simple DC motor mein split-ring commutator ki jagah do continuous slip rings laga di jaati hain, baaki sab kuch wahi rehta hai. Sabse sambhavit parinaam kya hoga?",
+          "explanation": "Commutator har aadhe rotation par coil ki current ultata hai, jisse dono arms ke force ek hi rotation disha mein torque dete rehte hain. Continuous slip rings connections nahi ultati, isliye aadhe rotation ke baad torque ulta jaata hai aur coil ek disha mein continuously nahi ghoom sakti.",
+          "options": [
+            "Coil ka torque har aadhe rotation mein ulta jaayega, isliye woh continuously ghoomne ke bajay aage-peeche dolti rahegi",
+            "Slip rings zyada current le jaane ki wajah se coil ek hi disha mein tez ghoomegi",
+            "Permanent magneton ka magnetic field khatam ho jaayega",
+            "Coil par koi magnetic force hi nahi lagega"
+          ],
+          "misconception": "Slip rings aur split-ring commutator motor mein ek hi kaam karte hain."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-008",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.4"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "Which change makes the electromagnet built from a long solenoid stronger?",
+          "explanation": "The field inside a solenoid grows with the current and the number of turns per unit length, and a soft iron core becomes magnetised and greatly strengthens the field; wood is non-magnetic and does not help.",
+          "options": [
+            "Replacing the soft iron core with a wooden core",
+            "Reducing the current through the solenoid",
+            "Using fewer turns per unit length",
+            "Increasing the current and fitting a soft iron core"
+          ],
+          "misconception": "Any core material, including wood, strengthens a solenoid equally."
+        },
+        "hi": {
+          "prompt": "लंबी परिनालिका से बने विद्युतचुंबक को प्रबल बनाने के लिए कौन-सा परिवर्तन करना चाहिए?",
+          "explanation": "परिनालिका का क्षेत्र धारा तथा प्रति इकाई लंबाई के फेरों के साथ बढ़ता है, और मृदु लोहे का क्रोड चुंबकित होकर क्षेत्र को बहुत प्रबल करता है; लकड़ी अनुचुंबकीय है, वह सहायता नहीं करती।",
+          "options": [
+            "मृदु लोहे के क्रोड को लकड़ी के क्रोड से बदलना",
+            "परिनालिका की धारा घटाना",
+            "प्रति इकाई लंबाई में फेरों की संख्या घटाना",
+            "धारा बढ़ाना और मृदु लोहे का क्रोड लगाना"
+          ],
+          "misconception": "लकड़ी सहित कोई भी क्रोड परिनालिका को समान रूप से प्रबल करता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Lambi solenoid se bane electromagnet ko strong banane ke liye kaun-sa badlaav karna chahiye?",
+          "explanation": "Solenoid ka field current aur prati unit length ke turns ke saath badhta hai, aur soft iron core magnetise hokar field ko bahut strong karta hai; lakdi non-magnetic hai, woh madad nahi karti.",
+          "options": [
+            "Soft iron core ki jagah lakdi ka core lagaana",
+            "Solenoid ki current ghatana",
+            "Prati unit length mein turns ki sankhya ghatana",
+            "Current badhana aur soft iron core lagaana"
+          ],
+          "misconception": "Lakdi samit koi bhi core solenoid ko barabar strong karta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-009",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.1"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: Iron filings sprinkled on paper around a bar magnet settle in curved lines.\nReason: The magnetic field is strongest near the poles of the bar magnet.",
+          "explanation": "Both statements are true, but the reason does not explain the curved pattern: filings form lines because each tiny filing aligns itself along the local magnetic field direction. Greater strength near the poles explains why filings crowd most densely there, not why the lines are curved.",
+          "options": [
+            "(A) Both A and R are true and R is the correct explanation of A.",
+            "(B) Both A and R are true but R is not the correct explanation of A.",
+            "(C) A is true but R is false.",
+            "(D) A is false but R is true."
+          ]
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): छड़ चुंबक के चारों ओर कागज़ पर बिखरे लोहे के बुरादे वक्र रेखाओं में व्यवस्थित हो जाते हैं।\nकारण (R): छड़ चुंबक के ध्रुवों के निकट चुंबकीय क्षेत्र सबसे प्रबल होता है।",
+          "explanation": "दोनों कथन सत्य हैं, परंतु कारण वक्र आकार की व्याख्या नहीं करता: बुरादे इसलिए रेखाएँ बनाते हैं क्योंकि हर छोटा कण स्थानीय चुंबकीय क्षेत्र की दिशा में संरेखित हो जाता है। ध्रुवों पर अधिक तीव्रता यह बताती है कि वहाँ बुरादे सबसे घने क्यों जमते हैं, वक्रता नहीं।",
+          "options": [
+            "(A) A और R दोनों सत्य हैं और R, A की सही व्याख्या है।",
+            "(B) A और R दोनों सत्य हैं परंतु R, A की सही व्याख्या नहीं है।",
+            "(C) A सत्य है परंतु R असत्य है।",
+            "(D) A असत्य है परंतु R सत्य है।"
+          ]
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Bar magnet ke chaaron or kagaz par bikhre iron filings curved lines mein arrange ho jaate hain.\nReason (R): Bar magnet ke poles ke paas magnetic field sabse strong hota hai.",
+          "explanation": "Dono statements sach hain, lekin reason curved pattern ki vyakhya nahi karta: filings isliye lines banati hain kyunki har chhota filing local magnetic field ki disha mein align ho jaata hai. Poles par zyada strength batati hai ki wahan filings sabse dense kyun jamt hain, curvature nahi.",
+          "options": [
+            "(A) A aur R dono sach hain aur R, A ki sahi vyakhya hai.",
+            "(B) A aur R dono sach hain lekin R, A ki sahi vyakhya nahi hai.",
+            "(C) A sach hai lekin R galat hai.",
+            "(D) A galat hai lekin R sach hai."
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-010",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "assertion_reason",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.3"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: The magnetic field at the centre of a circular current-carrying loop is stronger than the field at a point far away on its axis.\nReason: At the centre of the loop the current completes a circle, so its magnetic field cancels to zero.",
+          "explanation": "A is true: all parts of the loop contribute fields in the same direction at the centre, giving the largest field along the axis. R is false: the circular current does not cancel its own field at the centre; the contributions add up instead.",
+          "options": [
+            "(A) Both A and R are true and R is the correct explanation of A.",
+            "(B) Both A and R are true but R is not the correct explanation of A.",
+            "(C) A is true but R is false.",
+            "(D) A is false but R is true."
+          ]
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): धारावाही वृत्तीय लूप के केंद्र पर चुंबकीय क्षेत्र उसकी अक्ष पर दूर स्थित बिंदु की तुलना में प्रबल होता है।\nकारण (R): लूप के केंद्र पर धारा पूरा वृत्त पूरा करती है, इसलिए उसका चुंबकीय क्षेत्र शून्य हो जाता है।",
+          "explanation": "A सत्य है: लूप के सभी भाग केंद्र पर एक ही दिशा में क्षेत्र देते हैं, इसलिए अक्ष पर केंद्र सबसे प्रबल बिंदु होता है। R असत्य है: वृत्तीय धारा केंद्र पर अपने क्षेत्र को काटती नहीं, बल्कि सभी योगदान जुड़ जाते हैं।",
+          "options": [
+            "(A) A और R दोनों सत्य हैं और R, A की सही व्याख्या है।",
+            "(B) A और R दोनों सत्य हैं परंतु R, A की सही व्याख्या नहीं है।",
+            "(C) A सत्य है परंतु R असत्य है।",
+            "(D) A असत्य है परंतु R सत्य है।"
+          ]
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Current-carrying circular loop ke centre par magnetic field uski axis par door wale point se strong hota hai.\nReason (R): Loop ke centre par current poora circle poora karti hai, isliye uska magnetic field zero ho jaata hai.",
+          "explanation": "A sach hai: loop ke saare hissa centre par ek hi disha mein field dete hain, isliye axis par centre sabse strong point hota hai. R galat hai: circular current centre par apni field cancel nahi karti, balki saare contributions jud jaate hain.",
+          "options": [
+            "(A) A aur R dono sach hain aur R, A ki sahi vyakhya hai.",
+            "(B) A aur R dono sach hain lekin R, A ki sahi vyakhya nahi hai.",
+            "(C) A sach hai lekin R galat hai.",
+            "(D) A galat hai lekin R sach hai."
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-011",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.3"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion: The magnetic force on a current-carrying conductor placed in a magnetic field acts along the direction of the magnetic field.\nReason: Fleming's left-hand rule gives the force perpendicular to both the field and the current.",
+          "explanation": "A is false: the force is perpendicular to the magnetic field, not along it. R is true: Fleming's left-hand rule sets the forefinger along the field, the middle finger along the current, and the thumb along the mutually perpendicular force.",
+          "options": [
+            "(A) Both A and R are true and R is the correct explanation of A.",
+            "(B) Both A and R are true but R is not the correct explanation of A.",
+            "(C) A is true but R is false.",
+            "(D) A is false but R is true."
+          ]
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): चुंबकीय क्षेत्र में रखे धारावाही चालक पर लगने वाला चुंबकीय बल चुंबकीय क्षेत्र की दिशा में कार्य करता है।\nकारण (R): फ्लेमिंग का बाएँ हाथ का नियम बल को क्षेत्र और धारा दोनों के लंबवत बताता है।",
+          "explanation": "A असत्य है: बल चुंबकीय क्षेत्र के अनुदिश नहीं, बल्कि उसके लंबवत होता है। R सत्य है: फ्लेमिंग के नियम में तर्जनी क्षेत्र, मध्यमा धारा और अंगूठा परस्पर लंबवत बल दिखाता है।",
+          "options": [
+            "(A) A और R दोनों सत्य हैं और R, A की सही व्याख्या है।",
+            "(B) A और R दोनों सत्य हैं परंतु R, A की सही व्याख्या नहीं है।",
+            "(C) A सत्य है परंतु R असत्य है।",
+            "(D) A असत्य है परंतु R सत्य है।"
+          ]
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Magnetic field mein rakhe current-carrying conductor par lagne wala magnetic force field ki disha mein kaam karta hai.\nReason (R): Fleming ka left-hand rule force ko field aur current dono ke perpendicular batata hai.",
+          "explanation": "A galat hai: force field ke along nahi, balki uske perpendicular hota hai. R sach hai: Fleming ke rule mein tarjani field, madhyama current aur angutha paraspar perpendicular force dikhata hai.",
+          "options": [
+            "(A) A aur R dono sach hain aur R, A ki sahi vyakhya hai.",
+            "(B) A aur R dono sach hain lekin R, A ki sahi vyakhya nahi hai.",
+            "(C) A sach hai lekin R galat hai.",
+            "(D) A galat hai lekin R sach hai."
+          ]
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-012",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "numeric",
+      "difficulty": "easy",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.1"
+      },
+      "answer": {
+        "value": 30,
+        "tolerance": 0.5,
+        "unit": "uT"
+      },
+      "locales": {
+        "en": {
+          "prompt": "At a fixed point near a long straight wire, the magnetic field is 20 uT when the current is 4 A. If the current is increased to 6 A without moving the point, what is the new field in microtesla (uT)?",
+          "explanation": "At a fixed point the field of a straight wire is directly proportional to the current: B2 = B1 x (I2/I1) = 20 uT x (6/4) = 30 uT."
+        },
+        "hi": {
+          "prompt": "एक लंबे सीधे तार के पास किसी निश्चित बिंदु पर 4 A धारा के लिए चुंबकीय क्षेत्र 20 uT है। बिंदु को न बदलते हुए धारा बढ़ाकर 6 A कर दी जाए तो नया क्षेत्र माइक्रोटेस्ला (uT) में कितना होगा?",
+          "explanation": "निश्चित बिंदु पर सीधे तार का क्षेत्र धारा के सीधे अनुपात में होता है: B2 = B1 x (I2/I1) = 20 uT x (6/4) = 30 uT।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek lambe seedhe taar ke paas kisi fixed point par 4 A current ke liye magnetic field 20 uT hai. Point ko na badalte hue current badha kar 6 A kar di jaaye to naya field microtesla (uT) mein kitna hoga?",
+          "explanation": "Fixed point par seedhe taar ka field current ke seedhe proportion mein hota hai: B2 = B1 x (I2/I1) = 20 uT x (6/4) = 30 uT."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-013",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.3"
+      },
+      "answer": {
+        "value": 4.8,
+        "tolerance": 0.05,
+        "unit": "mT"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A circular coil of 12 turns carrying 3 A produces a magnetic field of 4.8 mT at its centre. If the same coil is rewound to have 8 turns of the same radius and carries 4.5 A, what is the field at its centre in mT?",
+          "explanation": "The centre field is proportional to the number of turns times the current: B2 = 4.8 mT x (8/12) x (4.5/3) = 4.8 x (2/3) x 1.5 = 4.8 mT."
+        },
+        "hi": {
+          "prompt": "12 फेरों वाली वृत्तीय कुंडली में 3 A धारा बहने पर उसके केंद्र पर 4.8 mT चुंबकीय क्षेत्र बनता है। उसी त्रिज्या की कुंडली को 8 फेरों में फिर से लपेटकर उसमें 4.5 A धारा बहाई जाए तो केंद्र पर क्षेत्र mT में कितना होगा?",
+          "explanation": "केंद्र पर क्षेत्र फेरों की संख्या और धारा के गुणनफल के समानुपाती होता है: B2 = 4.8 mT x (8/12) x (4.5/3) = 4.8 x (2/3) x 1.5 = 4.8 mT।"
+        },
+        "hi-Latn": {
+          "prompt": "12 turns wali circular coil mein 3 A current behte hue centre par 4.8 mT magnetic field banti hai. Usi radius ki coil ko 8 turns mein phir se lapet kar usmein 4.5 A current behai jaaye to centre par field mT mein kitni hogi?",
+          "explanation": "Centre par field turns ki sankhya aur current ke product ke proportional hoti hai: B2 = 4.8 mT x (8/12) x (4.5/3) = 4.8 x (2/3) x 1.5 = 4.8 mT."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-014",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "numeric",
+      "difficulty": "hard",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.3"
+      },
+      "answer": {
+        "value": 8,
+        "tolerance": 0,
+        "unit": "turns"
+      },
+      "locales": {
+        "en": {
+          "prompt": "One turn of a circular coil carrying 2.5 A produces 0.40 mT at the centre. How many turns of the same radius and the same current are needed to produce a field of 3.2 mT at the centre?",
+          "explanation": "Each turn adds 0.40 mT in the same direction at the centre, so the required number of turns is n = total field / field per turn = 3.2 mT / 0.40 mT = 8 turns."
+        },
+        "hi": {
+          "prompt": "2.5 A धारा लेने वाली वृत्तीय कुंडली के एक फेरे से केंद्र पर 0.40 mT क्षेत्र बनता है। उसी त्रिज्या और उसी धारा के कितने फेरे चाहिए ताकि केंद्र पर 3.2 mT का क्षेत्र बने?",
+          "explanation": "प्रत्येक फेरा केंद्र पर एक ही दिशा में 0.40 mT जोड़ता है, अतः आवश्यक फेरों की संख्या n = कुल क्षेत्र / एक फेरे का क्षेत्र = 3.2 mT / 0.40 mT = 8 फेरे।"
+        },
+        "hi-Latn": {
+          "prompt": "2.5 A current lene wali circular coil ke ek turn se centre par 0.40 mT field banti hai. Usi radius aur usi current ke kitne turns chahiye taaki centre par 3.2 mT ka field bane?",
+          "explanation": "Har turn centre par ek hi disha mein 0.40 mT jodta hai, isliye zaroori turns ki sankhya n = total field / ek turn ka field = 3.2 mT / 0.40 mT = 8 turns."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-015",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.4"
+      },
+      "answer": {
+        "value": 2,
+        "tolerance": 0.05,
+        "unit": "A"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Solenoid P has 24 turns per centimetre and carries 3 A. Solenoid Q has the same length and 36 turns per centimetre. What current in Q gives the same magnetic field inside as in P? Give the answer in amperes (A).",
+          "explanation": "For a long solenoid the field is proportional to (turns per unit length) x current, so n_P I_P = n_Q I_Q gives I_Q = 24 x 3 / 36 = 2 A."
+        },
+        "hi": {
+          "prompt": "परिनालिका P में प्रति सेंटीमीटर 24 फेरे हैं और उसमें 3 A धारा बहती है। परिनालिका Q की लंबाई समान है और उसमें प्रति सेंटीमीटर 36 फेरे हैं। Q में कितनी धारा बहाई जाए कि उसका अंदरूनी चुंबकीय क्षेत्र P जितना ही हो? उत्तर ऐम्पियर (A) में दीजिए।",
+          "explanation": "लंबी परिनालिका का क्षेत्र (प्रति इकाई लंबाई फेरे x धारा) के समानुपाती होता है, इसलिए n_P I_P = n_Q I_Q से I_Q = 24 x 3 / 36 = 2 A।"
+        },
+        "hi-Latn": {
+          "prompt": "Solenoid P mein prati centimetre 24 turns hain aur usmein 3 A current behti hai. Solenoid Q ki lambai same hai aur usmein prati centimetre 36 turns hain. Q mein kitni current behai jaaye taaki uska andarooni magnetic field P jitna hi ho? Answer ampere (A) mein dijiye.",
+          "explanation": "Lambi solenoid ka field (prati unit length turns x current) ke proportional hota hai, isliye n_P I_P = n_Q I_Q se I_Q = 24 x 3 / 36 = 2 A."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-016",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-and-field-lines",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State any two properties of magnetic field lines and explain why they are drawn as closed curves around a bar magnet.",
+          "explanation": "The properties follow from the fact that the field has one direction at each point and that field lines represent both direction and strength; continuing the line inside the magnet makes it closed.",
+          "model_answer": "Magnetic field lines never intersect, because at an intersection a compass would need to point in two directions at once. They are closer together where the field is stronger, especially near the poles. Outside a bar magnet they run from the north pole to the south pole, and inside the magnet they continue from the south pole back to the north pole, so every line forms a closed curve without a beginning or an end."
+        },
+        "hi": {
+          "prompt": "चुंबकीय क्षेत्र रेखाओं की कोई दो विशेषताएँ लिखिए और समझाइए कि छड़ चुंबक के चारों ओर इन्हें बंद वक्र क्यों खींचा जाता है।",
+          "explanation": "ये गुण इस तथ्य से निकलते हैं कि हर बिंदु पर क्षेत्र की एक ही दिशा होती है और रेखाएँ दिशा व तीव्रता दोनों दर्शाती हैं; चुंबक के अंदर रेखा जारी रखने से वह बंद हो जाती है।",
+          "model_answer": "चुंबकीय क्षेत्र रेखाएँ कभी नहीं काटतीं, क्योंकि कटान बिंदु पर कंपास को एक साथ दो दिशाएँ दिखानी पड़ेंगी। ये जहाँ क्षेत्र प्रबल होता है वहाँ पास-पास होती हैं, विशेषकर ध्रुवों के निकट। चुंबक के बाहर ये उत्तरी ध्रुव से दक्षिणी ध्रुव की ओर जाती हैं और चुंबक के अंदर दक्षिणी से उत्तरी ध्रुव की ओर लौटती हैं, इसलिए प्रत्येक रेखा एक बंद वक्र बनाती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Magnetic field lines ki kooni do visheshtaayein likhiye aur samjhaaiye ki bar magnet ke chaaron or inhein closed curve kyun khincha jaata hai.",
+          "explanation": "Yeh gun is tathya se nikalte hain ki har point par field ki ek hi disha hoti hai aur lines disha aur teevrata dono dikhati hain; magnet ke andar line jaari rakhne se woh band ho jaati hai.",
+          "model_answer": "Magnetic field lines kabhi cross nahi karti, kyunki intersection par compass ko ek saath do dishaein dikhani padengein. Jahan field strong hoti hai wahan yah paas-paas hoti hain, khaaskar poles ke paas. Magnet ke bahar yah north pole se south pole ki or jaati hain aur magnet ke andar south se north pole ki or lautti hain, isliye har line ek closed curve banati hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-017",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.2"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State the right-hand thumb rule and use it to explain what changes when the direction of current in a straight wire is reversed.",
+          "explanation": "The rule links the current direction to the circular sense of the field, so flipping one flips the other without changing the field magnitude.",
+          "model_answer": "Hold the straight wire in the right hand with the thumb pointing along the direction of conventional current; the curled fingers then give the direction of the magnetic field lines encircling the wire. If the current is reversed, the thumb must be turned around, so the fingers curl the opposite way and the field direction reverses at every point while the field strength for the same current magnitude is unchanged."
+        },
+        "hi": {
+          "prompt": "दक्षिण-हस्त अंगूठे का नियम लिखिए और इससे समझाइए कि सीधे तार की धारा उलटने पर क्या परिवर्तन होता है।",
+          "explanation": "यह नियम धारा की दिशा को क्षेत्र के वृत्तीय घूर्णन से जोड़ता है, इसलिए एक उलटने पर दूसरा उलटता है पर परिमाण नहीं बदलता।",
+          "model_answer": "सीधे तार को दायें हाथ में इस प्रकार पकड़ें कि अंगूठा परंपरागत धारा की दिशा में हो; तब मुड़ी हुई उँगलियाँ तार के चारों ओर चुंबकीय क्षेत्र रेखाओं की दिशा बताती हैं। धारा उलटने पर अंगूठा भी उलटना पड़ता है, इसलिए उँगलियाँ विपरीत दिशा में मुड़ती हैं और हर बिंदु पर क्षेत्र की दिशा उलट जाती है, जबकि समान धारा-परिमाण के लिए क्षेत्र की तीव्रता नहीं बदलती।"
+        },
+        "hi-Latn": {
+          "prompt": "Right-hand thumb rule likhiye aur isse samjhaaiye ki seedhe taar ki current ultane par kya badlaav hota hai.",
+          "explanation": "Yeh rule current ki disha ko field ke circular ghoomne se jodta hai, isliye ek ultane par doosra ultata hai par magnitude nahi badalta.",
+          "model_answer": "Seedhe taar ko right hand mein aise pakdein ki thumb conventional current ki disha mein ho; tab curled ungliyan taar ke chaaron or magnetic field lines ki disha batati hain. Current ultane par thumb bhi ultana padta hai, isliye ungliyan ulti disha mein ghoomti hain aur har point par field ki disha ulta jaati hai, jabki same current magnitude ke liye field ki teevrata nahi badalti."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-018",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Explain why a current-carrying solenoid behaves like a bar magnet and how a compass can be used to identify its north pole.",
+          "explanation": "The turns act like a stack of small loops whose axial fields reinforce, so the solenoid has two poles just like a bar magnet; outside, the compass north pole follows the field direction.",
+          "model_answer": "A solenoid is a long coil of many closely wound turns. The magnetic field produced by each turn adds up along the axis, giving a uniform field inside and a pattern outside like that of a bar magnet, with field lines emerging from one end and entering the other. To identify the north pole, bring a compass near one end: the end from which field lines emerge repels the north pole of the compass needle and attracts its south pole, so that end is the solenoid's north pole."
+        },
+        "hi": {
+          "prompt": "समझाइए कि धारावाही परिनालिका छड़ चुंबक जैसा व्यवहार क्यों करती है और कंपास से उसका उत्तरी ध्रुव कैसे पहचाना जाएगा।",
+          "explanation": "सभी फेरों के अक्षीय क्षेत्र एक-दूसरे को सुदृढ़ करते हैं, इसलिए परिनालिका के दो ध्रुव होते हैं; बाहर कंपास का उत्तरी ध्रुव क्षेत्र की दिशा में इंगित करता है।",
+          "model_answer": "परिनालिका बहुत से निकट-निकट लिपटे फेरों की लंबी कुंडली होती है। प्रत्येक फेरा अक्ष के अनुदिश क्षेत्र देता है और सभी क्षेत्र जुड़ जाते हैं, जिससे अंदर एकसमान क्षेत्र तथा बाहर छड़ चुंबक जैसा क्षेत्र पैटर्न बनता है। किसी एक सिरे के पास कंपास लाने पर जिस सिरे से क्षेत्र रेखाएँ बाहर निकलती हैं, वह कंपास सुई के उत्तरी ध्रुव को दूर धक्का देता है और दक्षिणी ध्रुव को आकर्षित करता है, अतः वह सिरा परिनालिका का उत्तरी ध्रुव है।"
+        },
+        "hi-Latn": {
+          "prompt": "Samjhaaiye ki current-carrying solenoid bar magnet jaisa vyavhaar kyun karti hai aur compass se uska north pole kaise pehchaana jaayega.",
+          "explanation": "Saare turns ke axial fields ek dusre ko strong karte hain, isliye solenoid ke do poles hote hain; bahar compass ka north pole field ki disha mein point karta hai.",
+          "model_answer": "Solenoid bahut se paas-paas lipte turns ki lambi coil hoti hai. Har turn axis ke along field deta hai aur saare fields jud jaate hain, jisse andar uniform field aur bahar bar magnet jaisa field pattern banta hai. Kisi ek sire ke paas compass laane par jis sire se field lines bahar nikaltti hain, woh compass sui ke north pole ko door dhakka deta hai aur south pole ko aakarshit karta hai, isliye woh sira solenoid ka north pole hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-019",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.3"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State Fleming's left-hand rule and give two ways to increase the force on a current-carrying conductor in a magnetic field.",
+          "explanation": "The rule assigns the three mutually perpendicular directions, and the force grows with both current and field strength, peaking when they are at right angles.",
+          "model_answer": "Stretch the forefinger, middle finger and thumb of the left hand mutually perpendicular: the forefinger points along the magnetic field, the middle finger along the conventional current, and the thumb gives the direction of the force on the conductor. The force can be increased by increasing the current through the conductor or by using a stronger magnetic field; keeping the conductor perpendicular to the field also gives the maximum force for given current and field."
+        },
+        "hi": {
+          "prompt": "फ्लेमिंग का बाएँ हाथ का नियम लिखिए तथा चुंबकीय क्षेत्र में धारावाही चालक पर बल बढ़ाने के दो तरीके दीजिए।",
+          "explanation": "यह नियम तीनों परस्पर लंबवत दिशाएँ बताता है, और बल धारा तथा क्षेत्र-प्रबलता दोनों के साथ बढ़ता है तथा लंबवत स्थिति में अधिकतम होता है।",
+          "model_answer": "बाएँ हाथ की तर्जनी, मध्यमा और अंगूठा परस्पर लंबवत फैलाएँ: तर्जनी चुंबकीय क्षेत्र की दिशा, मध्यमा परंपरागत धारा की दिशा दिखाए और अंगूठा चालक पर लगने वाले बल की दिशा बताए। बल बढ़ाने के लिए चालक की धारा बढ़ाएँ या अधिक प्रबल चुंबकीय क्षेत्र प्रयुक्त करें; चालक को क्षेत्र के लंबवत रखने पर दी गई धारा और क्षेत्र के लिए अधिकतम बल मिलता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Fleming ka left-hand rule likhiye aur magnetic field mein current-carrying conductor par force badhane ke do tareeke dijiye.",
+          "explanation": "Yeh rule teeno paraspar perpendicular dishaein batata hai, aur force current aur field strength dono ke saath badhta hai tatha perpendicular position mein maximum hota hai.",
+          "model_answer": "Left hand ki tarjani, madhyama aur angutha paraspar perpendicular failayein: tarjani magnetic field ki disha, madhyama conventional current ki disha dikhaye aur angutha conductor par lagne wale force ki disha bataye. Force badhane ke liye conductor ki current badhayein ya zyada strong magnetic field use karein; conductor ko field ke perpendicular rakhne par di gayi current aur field ke liye maximum force milti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-020",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-12",
+        "example": null,
+        "section": "12.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Explain the role of the split-ring commutator in a simple DC electric motor and state what happens if the current in the coil is never reversed.",
+          "explanation": "The commutator times the current reversal to the coil's half-turn so the torque never opposes the existing rotation; continuous slip rings would not do this.",
+          "model_answer": "In a DC motor the coil lies in a magnetic field and its two arms experience equal and opposite forces that form a turning couple. Once the coil passes the position where its plane is perpendicular to the field, the same current would produce a torque opposing the motion. The split-ring commutator, together with the brushes, reverses the current in the coil every half turn so that the forces keep driving rotation in the same sense. Without this reversal the coil would turn only up to that position, then rock back and forth and fail to rotate continuously."
+        },
+        "hi": {
+          "prompt": "एक सरल DC विद्युत मोटर में विभाजित-वलय कम्युटेटर की भूमिका समझाइए और बताइए कि यदि कुंडली की धारा कभी उलटी न जाए तो क्या होगा।",
+          "explanation": "कम्युटेटर धारा का उलटाव आधे घूर्णन के साथ समन्वित करता है ताकि बलाघूर्ण गति का विरोध न करे; सतत स्लिप रिंग यह कार्य नहीं करतीं।",
+          "model_answer": "DC मोटर में कुंडली चुंबकीय क्षेत्र में होती है और उसकी दोनों भुजाओं पर समान तथा विपरीत बल लगकर घूर्णन-युग्म बनाते हैं। जब कुंडली अपना तल क्षेत्र के लंबवत पार कर जाती है, तो उसी धारा से बलाघूर्ण गति का विरोध करने लगता है। ब्रशों के साथ विभाजित-वलय कम्युटेटर हर आधे घूर्णन पर कुंडली की धारा उलट देता है, जिससे बल एवं बलाघूर्ण एक ही घूर्णन दिशा में काम करते रहते हैं। बिना इस उलटाव के कुंडली एक दिशा में नहीं घूम पाएगी और आगे-पीछे डोलती रहेगी।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek simple DC motor mein split-ring commutator ki bhumika samjhaaiye aur batayein ki agar coil ki current kabhi ulti na jaaye to kya hoga.",
+          "explanation": "Commutator current ka ultaav aadhe rotation ke saath sync karta hai taaki torque gati ka virodh na kare; continuous slip rings yeh kaam nahi karti.",
+          "model_answer": "DC motor mein coil magnetic field mein hoti hai aur uski dono arms par barabar tatha ult force lagkar rotation-couple banate hain. Jab coil apna tal field ke perpendicular paar kar jaati hai, to usi current se torque gati ka virodh karne lagta hai. Brushes ke saath split-ring commutator har aadhe rotation par coil ki current ulta deta hai, jisse force aur torque ek hi rotation disha mein kaam karte rehte hain. Bina is ultaav ke coil ek disha mein nahi ghoom payegi aur aage-peeche dolti rahegi."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-021",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "case_based",
+      "difficulty": "easy",
+      "marks": 4,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: A student fixes a compass at a point 5 cm from a long straight wire connected to a battery, key and rheostat. With the key closed she records the compass deflection for currents 1 A, 2 A and 3 A. Then she keeps the current at 3 A and moves the compass to 10 cm from the wire. (a) How does the deflection change as the current rises from 1 A to 3 A? (b) What happens when the compass is moved to 10 cm? (c) What would happen if the battery terminals were swapped at 3 A?",
+          "explanation": "This tests all three dependencies shown by the straight-wire activity: field grows with current, falls with distance, and reverses when current reverses; the compass needle turns according to the field acting on it.",
+          "model_answer": "(a) The deflection increases with current because the magnetic field of a straight wire at a fixed point is directly proportional to the current. (b) At 10 cm the field is weaker than at 5 cm for the same current, so the deflection decreases. (c) Swapping the battery terminals reverses the current, so the field direction reverses and the compass deflects to the opposite side, with the same magnitude of deflection if the current magnitude is unchanged."
+        },
+        "hi": {
+          "prompt": "स्थिति: एक छात्रा लंबे सीधे तार से 5 सेमी दूर किसी बिंदु पर कंपास रखती है; तार बैटरी, कुंजी और परिवर्तनीय प्रतिरोधक से जुड़ा है। कुंजी बंद कर वह 1 A, 2 A और 3 A धाराओं पर कंपास का विक्षेप नोंद करती है। फिर धारा 3 A रखकर कंपास को तार से 10 सेमी दूर ले जाती है। (क) 1 A से 3 A तक विक्षेप कैसे बदलता है? (ख) 10 सेमी पर क्या होता है? (ग) 3 A पर बैटरी के ध्रुव बदल दिए जाएँ तो क्या होगा?",
+          "explanation": "यह सीधे तार वाले क्रियाकलाप की तीनों निर्भरताएँ जाँचता है: क्षेत्र धारा के साथ बढ़ता है, दूरी के साथ घटता है और धारा उलटने पर दिशा बदलता है।",
+          "model_answer": "(क) धारा बढ़ने पर विक्षेप बढ़ता है, क्योंकि निश्चित बिंदु पर सीधे तार का चुंबकीय क्षेत्र धारा के सीधे अनुपात में होता है। (ख) समान धारा पर 10 सेमी की दूरी पर क्षेत्र 5 सेमी से दुर्बल होता है, इसलिए विक्षेप घटता है। (ग) बैटरी के ध्रुव बदलने से धारा उलटती है, अतः क्षेत्र की दिशा उलट जाती है और कंपास विपरीत ओर विक्षेपित होता है; धारा का परिमाण वही रहने पर विक्षेप का परिमाण भी वही रहता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Situation: Ek student lambe seedhe taar se 5 cm door kisi point par compass rakhti hai; taar battery, key aur rheostat se juda hai. Key band kar woh 1 A, 2 A aur 3 A currents par compass ka deflection note karti hai. Phir current 3 A rakhte hue compass ko taar se 10 cm door le jaati hai. (a) 1 A se 3 A tak deflection kaise badalta hai? (b) 10 cm par kya hota hai? (c) 3 A par battery ke terminals swap kar diye jaayein to kya hoga?",
+          "explanation": "Yeh seedhe taar wali activity ki teeno dependancies check karta hai: field current ke saath badhti hai, doori ke saath ghatti hai aur current ultane par disha badalti hai.",
+          "model_answer": "(a) Current badhne par deflection badhta hai, kyunki fixed point par seedhe taar ka magnetic field current ke seedhe proportion mein hota hai. (b) Same current par 10 cm doori par field 5 cm se kamzor hoti hai, isliye deflection ghatta hai. (c) Battery terminals swap karne se current ultati hai, isliye field ki disha ulta jaati hai aur compass ulti taraf deflect hota hai; current magnitude wahi rehne par deflection ka magnitude bhi wahi rehta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-022",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "case_based",
+      "difficulty": "medium",
+      "marks": 4,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: Two identical iron nails are wound into electromagnets: nail A has 50 turns and nail B has 100 turns of the same wire. They are connected in series to a 6 V battery so that the same current flows through both. (a) Which electromagnet picks up more iron pins and why? (b) If the current is switched off, what happens to the pins held by nail A, and why is a soft iron nail preferred over a steel nail?",
+          "explanation": "The strength of a solenoid electromagnet depends on current and turns per unit length, and the core material decides whether magnetism lasts after the current stops.",
+          "model_answer": "(a) Nail B picks up more pins because, for the same current, the magnetic field of a solenoid increases with the number of turns, so its iron core is magnetised more strongly. (b) When the current is switched off, the soft iron core loses its magnetism quickly and the pins fall off; soft iron is preferred because it is easily magnetised and demagnetised, whereas steel retains magnetism and would behave like a permanent magnet."
+        },
+        "hi": {
+          "prompt": "स्थिति: दो समान लोहे की कीलों पर विद्युतचुंबक बनाए गए हैं: कील A पर 50 फेरे और कील B पर उसी तार के 100 फेरे हैं। दोनों को 6 V बैटरी से श्रेणी में जोड़ा गया है ताकि दोनों में समान धारा बहे। (क) कौन-सा विद्युतचुंबक अधिक लोहे के पिन उठाएगा और क्यों? (ख) धारा बंद करने पर कील A से लगे पिनों का क्या होगा, और स्टील की कील के बजाय मृदु लोहे की कील क्यों पसंद की जाती है?",
+          "explanation": "विद्युतचुंबक की तीव्रता धारा तथा फेरों पर निर्भर करती है, और क्रोड का पदार्थ तय करता है कि धारा रुकने पर चुंबकत्व बना रहे या नहीं।",
+          "model_answer": "(क) कील B अधिक पिन उठाएगी, क्योंकि समान धारा के लिए परिनालिका का चुंबकीय क्षेत्र फेरों की संख्या के साथ बढ़ता है, अतः उसका लोहा क्रोड अधिक प्रबल चुंबकित होता है। (ख) धारा बंद करते ही मृदु लोहा अपना चुंबकत्व शीघ्र खो देता है और पिन गिर जाते हैं; मृदु लोहा इसलिए पसंद किया जाता है क्योंकि यह आसानी से चुंबकित तथा विचुंबकित होता है, जबकि स्टील चुंबकत्व बनाए रखता है और स्थायी चुंबक जैसा हो जाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Situation: Do same iron nails par electromagnets bane hain: nail A par 50 turns aur nail B par usi taar ke 100 turns hain. Dono ko 6 V battery se series mein joda gaya hai taaki dono mein same current behe. (a) Kaun-sa electromagnet zyada iron pins uthaayega aur kyun? (b) Current band karne par nail A se lage pins ka kya hoga, aur steel nail ke bajay soft iron nail kyun pasand ki jaati hai?",
+          "explanation": "Electromagnet ki teevrata current aur turns par depend karti hai, aur core ka material tay karta hai ki current rukne par magnetism rahe ya nahi.",
+          "model_answer": "(a) Nail B zyada pins uthaayegi, kyunki same current ke liye solenoid ka magnetic field turns ki sankhya ke saath badhta hai, isliye uska iron core zyada strong magnetise hota hai. (b) Current band karte hi soft iron apna magnetism jaldi khode deta hai aur pins gir jaate hain; soft iron isliye pasand ki jaati hai kyunki yah aasani se magnetise aur demagnetise hota hai, jabki steel magnetism banaye rakhta hai aur permanent magnet jaisa ho jaata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-023",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-12",
+        "example": null,
+        "section": "12.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: In a simple DC motor, a rectangular coil ABCD is placed between the north and south poles of a magnet. Initially the plane of the coil is parallel to the magnetic field, so the arms AB and CD carry currents in opposite directions perpendicular to the field. The coil is connected to a battery through a split-ring commutator and carbon brushes. (a) Why do the forces on AB and CD turn the coil? (b) What happens when the plane of the coil becomes perpendicular to the field, and how does the commutator help? (c) State two ways to make the motor more powerful.",
+          "explanation": "The essential idea is that a current loop in a field forms a torque whose sense depends on current direction; reversing the current at the zero-torque position sustains continuous one-way rotation.",
+          "model_answer": "(a) By Fleming's left-hand rule the forces on AB and CD are equal, opposite and perpendicular to both current and field; because the currents in the two arms are opposite, the two forces act along different parallel lines and form a couple that rotates the coil. (b) When the coil's plane is perpendicular to the field, the forces are equal and opposite along the same line of action, so the turning moment becomes zero; at this instant the split-ring commutator reverses the current in the coil, reversing the forces so the coil continues rotating in the same direction. (c) The motor can be made more powerful by increasing the current in the coil and by using a stronger magnetic field or more turns of the coil."
+        },
+        "hi": {
+          "prompt": "स्थिति: एक सरल DC मोटर में आयताकार कुंडली ABCD को चुंबक के उत्तरी और दक्षिणी ध्रुवों के बीच रखा गया है। प्रारंभ में कुंडली का तल चुंबकीय क्षेत्र के समांतर है, इसलिए भुजाएँ AB और CD क्षेत्र के लंबवत विपरीत दिशाओं में धारा लेती हैं। कुंडली विभाजित-वलय कम्युटेटर और कार्बन ब्रशों के माध्यम से बैटरी से जुड़ी है। (क) AB और CD पर बल कुंडली को क्यों घुमाते हैं? (ख) जब कुंडली का तल क्षेत्र के लंबवत हो जाता है तो क्या होता है और कम्युटेटर कैसे सहायता करता है? (ग) मोटर को अधिक शक्तिशाली बनाने के दो तरीके बताइए।",
+          "explanation": "मुख्य बात यह है कि क्षेत्र में धारावाही लूप बलाघूर्ण बनाता है जिसकी दिशा धारा पर निर्भर करती है; शून्य-बलाघूर्ण स्थिति पर धारा उलटने से निरंतर एक दिशा में घूर्णन बना रहता है।",
+          "model_answer": "(क) फ्लेमिंग के बाएँ हाथ के नियम से AB और CD पर बल समान, विपरीत तथा धारा व क्षेत्र दोनों के लंबवत होते हैं; दोनों भुजाओं में धारा विपरीत होने के कारण ये बल अलग-अलग समांतर रेखाओं पर कार्य करके घूर्णन-युग्म बनाते हैं। (ख) जब कुंडली का तल क्षेत्र के लंबवत होता है, बल समान तथा विपरीत होते हुए भी एक ही क्रिया-रेखा पर होते हैं, अतः घूर्णन-आघूर्ण शून्य हो जाता है; इसी क्षण विभाजित-वलय कम्युटेटर कुंडली की धारा उलट देता है जिससे बल उलटते हैं और कुंडली उसी दिशा में घूमती रहती है। (ग) कुंडली की धारा बढ़ाना तथा प्रबल चुंबकीय क्षेत्र या अधिक फेरे प्रयुक्त करना।"
+        },
+        "hi-Latn": {
+          "prompt": "Situation: Ek simple DC motor mein rectangular coil ABCD ko magnet ke north aur south poles ke beech rakha gaya hai. Shuru mein coil ka tal magnetic field ke parallel hai, isliye arms AB aur CD field ke perpendicular ulti dishaon mein current lete hain. Coil split-ring commutator aur carbon brushes ke through battery se judi hai. (a) AB aur CD par force coil ko kyun ghoomate hain? (b) Jab coil ka tal field ke perpendicular ho jaaye to kya hota hai aur commutator kaise madad karta hai? (c) Motor ko zyada powerful banane ke do tareeke batayein.",
+          "explanation": "Asli baat yeh hai ki field mein current loop torque banata hai jiski disha current par depend karti hai; zero-torque position par current ultane se continuous ek-disha rotation banta rehta hai.",
+          "model_answer": "(a) Fleming ke left-hand rule se AB aur CD par force barabar, ulta aur current tatha field dono ke perpendicular hote hain; dono arms mein current ulti hone ki wajah se yeh force alag-alag parallel lines par kaam karke rotation-couple banate hain. (b) Jab coil ka tal field ke perpendicular hota hai, force barabar aur ulta hone ke bawajood ek hi line of action par hote hain, isliye turning moment zero ho jaata hai; isi pal split-ring commutator coil ki current ulta deta hai jisse force ultate hain aur coil usi disha mein ghoomti rehti hai. (c) Coil ki current badhana aur strong magnetic field ya zyada turns use karna."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-024",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-12",
+        "example": null,
+        "section": "12.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Describe the construction and working of a simple DC electric motor. Explain the function of each main part, how Fleming's left-hand rule determines the direction of rotation, and why the split-ring commutator is essential.",
+          "explanation": "The answer ties each component to its role, applies the left-hand rule to the two arms, and shows why commutator timing is needed for continuous rotation and energy conversion.",
+          "model_answer": "A simple DC motor has a strong field magnet with north and south poles, a rectangular coil of many turns mounted on an axle between the poles, a split-ring commutator fixed to the axle, two stationary carbon brushes pressing on the commutator, and a DC battery. The brushes connect the battery to the coil. Current flows in opposite directions in the two arms of the coil, so by Fleming's left-hand rule the forces on the arms are equal and opposite but act along different lines, forming a couple that rotates the coil. After every half turn the split ring reverses the coil's connections, so the current and hence the forces reverse just when the torque would otherwise oppose the motion, keeping rotation in one direction. The motor converts electrical energy into mechanical energy; its torque can be raised by increasing the current, the number of turns, or the field strength, and by using a soft iron core."
+        },
+        "hi": {
+          "prompt": "एक सरल DC विद्युत मोटर की संरचना और कार्यप्रणाली का वर्णन कीजिए। प्रत्येक मुख्य भाग का कार्य, घूर्णन की दिशा में फ्लेमिंग के बाएँ हाथ के नियम का उपयोग तथा विभाजित-वलय कम्युटेटर की आवश्यकता समझाइए।",
+          "explanation": "यह उत्तर हर भाग के कार्य को उसके भौतिक प्रभाव से जोड़ता है, दोनों भुजाओं पर बाएँ हाथ के नियम से बल दिशा बताता है और निरंतर घूर्णन तथा ऊर्जा-रूपांतरण के लिए कम्युटेटर की भूमिका स्पष्ट करता है।",
+          "model_answer": "सरल DC मोटर में उत्तरी-दक्षिणी ध्रुवों वाला प्रबल क्षेत्र-चुंबक, ध्रुवों के बीच अक्ष पर लगा बहु-फेरी आयताकार कुंडली, अक्ष से जुड़ा विभाजित-वलय कम्युटेटर, कम्युटेटर पर दबाव देने वाले दो स्थिर कार्बन ब्रश और DC बैटरी होती है। ब्रश बैटरी को कुंडली से जोड़ते हैं। कुंडली की दोनों भुजाओं में धारा विपरीत दिशा में बहती है, अतः फ्लेमिंग के बाएँ हाथ के नियम से बल समान और विपरीत परंतु अलग-अलग रेखाओं पर लगते हैं और घूर्णन-युग्म बनाते हैं। हर आधे घूर्णन पर विभाजित-वलय कुंडली के संयोजन उलटता है, जिससे ठीक उस समय धारा और बल उलटते हैं जब बलाघूर्ण गति का विरोध करता, और घूर्णन एक ही दिशा में चलता रहता है। मोटर विद्युत ऊर्जा को यांत्रिक ऊर्जा में बदलती है; धारा, फेरे या क्षेत्र-प्रबलता बढ़ाकर और मृदु लोहे का क्रोड लगाकर इसका बलाघूर्ण बढ़ाया जा सकता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek simple DC electric motor ki sanrachna aur kaaryapranaali ka varnan kijiye. Har mukhya bhaag ka kaam, ghoomne ki disha mein Fleming ke left-hand rule ka upyog aur split-ring commutator ki zaroorat samjhaaiye.",
+          "explanation": "Yeh jawab har bhaag ke kaam ko uske bhautikal effect se jodta hai, dono arms par left-hand rule se force disha batata hai aur continuous rotation tatha energy conversion ke liye commutator ki bhumika clear karta hai.",
+          "model_answer": "Simple DC motor mein north-south poles wala strong field magnet, poles ke beech axle par laga bahu-turn rectangular coil, axle se juda split-ring commutator, commutator par dabav dene wale do stationary carbon brushes aur DC battery hoti hai. Brushes battery ko coil se jodte hain. Coil ki dono arms mein current ulti disha mein behti hai, isliye Fleming ke left-hand rule se force barabar aur ulta par alag-alag lines par lagte hain aur rotation-couple banate hain. Har aadhe rotation par split ring coil ke connections ultata hai, jisse theek usi waqt current aur force ultate hain jab torque gati ka virodh karta, aur ghoomna ek hi disha mein chalta rehta hai. Motor electric energy ko mechanical energy mein badalti hai; current, turns ya field strength badha kar aur soft iron core laga kar iska torque badhaya ja sakta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-a-025",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A student says, 'A current-carrying straight wire has no magnetic field because iron filings do not stick to it.' Design an experiment to test this claim, state the observations you would expect when the current is varied, its direction reversed, and the compass moved farther from the wire, and state the rule that predicts the field direction.",
+          "explanation": "The compass is a sensitive detector of weak magnetic fields; the controlled variations isolate the dependence on current, distance and direction, and the right-hand thumb rule gives the field sense.",
+          "model_answer": "Place a long straight copper wire north-south over a sheet of cardboard, pass a steady current through it from a battery and key, and place a small compass needle directly under or above the wire. Before closing the key the needle points north-south; on closing the key it deflects, which proves that a magnetic field exists around the wire even though iron filings are not strongly attracted to it. Increasing the current increases the deflection at the same point, because the field strength grows with current; moving the compass farther away reduces the deflection because the field weakens with distance; reversing the current reverses the deflection direction because the field direction reverses. The right-hand thumb rule predicts the direction: hold the wire in the right hand with the thumb along the conventional current, and the curled fingers give the sense of the circular magnetic field lines. Iron filings only show the pattern clearly when the field is strong enough, so their not sticking is not evidence of absence of field."
+        },
+        "hi": {
+          "prompt": "एक छात्र कहता है, 'धारावाही सीधे तार के चारों ओर कोई चुंबकीय क्षेत्र नहीं होता, क्योंकि लोहे के बुरादे उससे नहीं चिपकते।' इस दावे की जाँच के लिए एक प्रयोग डिज़ाइन कीजिए; धारा बदलने, दिशा उलटने और कंपास को तार से दूर ले जाने पर अपेक्षित प्रेक्षण तथा क्षेत्र की दिशा बताने वाला नियम लिखिए।",
+          "explanation": "कंपास दुर्बल चुंबकीय क्षेत्र का संवेदनशील संसूचक है; नियंत्रित परिवर्तन धारा, दूरी और दिशा पर निर्भरता अलग-अलग दिखाते हैं और दक्षिण-हस्त नियम दिशा बताता है।",
+          "model_answer": "कार्डबोर्ड पर उत्तर-दक्षिण दिशा में एक लंबा सीधा ताँबा तार रखें और उसे बैटरी व कुंजी से जोड़ें; तार के ठीक नीचे या ऊपर छोटी कंपास सुई रखें। कुंजी बंद करने से पहले सुई उत्तर-दक्षिण में रहती है; कुंजी बंद करते ही वह विक्षेपित होती है, जिससे सिद्ध होता है कि तार के चारों ओर चुंबकीय क्षेत्र है, भले ही बुरादे उससे प्रबल रूप से न चिपकें। उसी बिंदु पर धारा बढ़ाने से विक्षेप बढ़ता है क्योंकि क्षेत्र की तीव्रता धारा के साथ बढ़ती है; कंपास को दूर ले जाने पर विक्षेप घटता है क्योंकि दूरी के साथ क्षेत्र दुर्बल होता है; धारा उलटने पर विक्षेप की दिशा उलट जाती है। दिशा दक्षिण-हस्त अंगूठे के नियम से मिलती है: तार को दायें हाथ में अंगूठा धारा की दिशा में रखकर पकड़ें, मुड़ी उँगलियाँ वृत्तीय क्षेत्र रेखाओं की दिशा बताती हैं। बुरादे तभी स्पष्ट पैटर्न दिखाते हैं जब क्षेत्र पर्याप्त प्रबल हो, इसलिए न चिपकना क्षेत्र-अनुपस्थिति का प्रमाण नहीं है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek student kehta hai, 'Current-carrying seedhe taar ke chaaron or koi magnetic field nahi hota, kyunki iron filings usse nahi chipakti.' Is daave ki jaanch ke liye ek experiment design kijiye; current badalne, disha ultane aur compass ko taar se door le jaane par expected observations aur field ki disha batane wala rule likhiye.",
+          "explanation": "Compass kamzor magnetic field ka sensitive detector hai; controlled badlaav current, doori aur disha par dependence alag-alag dikhate hain aur right-hand rule disha batata hai.",
+          "model_answer": "Cardboard par north-south disha mein ek lambe seedhe copper taar ko rakhein aur use battery aur key se jodein; taar ke theek neeche ya upar chhoti compass sui rakhein. Key band karne se pehle sui north-south mein rehti hai; key band karte hi woh deflect hoti hai, jisse proof hota hai ki taar ke chaaron or magnetic field hai, chahe filings usse strong tarah se na chipkein. Usi point par current badhane se deflection badhta hai kyunki field ki teevrata current ke saath badhti hai; compass ko door le jaane par deflection ghatta hai kyunki doori ke saath field kamzor hoti hai; current ultane par deflection ki disha ulta jaati hai. Disha right-hand thumb rule se milti hai: taar ko right hand mein thumb conventional current ki disha mein rakhkar pakdein, curled ungliyan circular field lines ki disha batati hain. Filings tabhi saaf pattern dikhate hain jab field kaafi strong ho, isliye na chipakna field ki anupsithiti ka proof nahi hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-ind-001",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "A strong bar magnet is dropped through a vertical copper tube and through an identical plastic tube. The magnet falls much more slowly through the copper tube. Which explanation is correct?",
+          "explanation": "As the magnet falls, the magnetic field through each ring of the copper tube changes, so induced (eddy) currents circulate in the conducting wall. By Lenz's law these currents produce a field opposing the change that created them, giving an upward braking force; the lost gravitational potential energy becomes heat in the copper. Option 1 is tempting, but copper is not ferromagnetic and does not simply attract a bar magnet.",
+          "options": [
+            "Copper attracts the magnet more strongly than plastic does, so the upward magnetic pull is larger.",
+            "The changing magnetic field induces circulating currents in the copper tube whose magnetic effect opposes the magnet's motion, converting gravitational energy into heat.",
+            "Copper has a higher density than plastic, so the air resistance inside the copper tube is greater.",
+            "The magnet loses its magnetism as soon as it enters the copper tube."
+          ],
+          "misconception": "Copper is magnetic, so it pulls the falling magnet upward."
+        },
+        "hi": {
+          "prompt": "एक शक्तिशाली छड़ चुंबक को लंबवत ताँबे की नली और उसी आकार की प्लास्टिक की नली में छोड़ा जाता है। ताँबे की नली में चुंबक बहुत धीरे गिरता है। सही व्याख्या कौन-सी है?",
+          "explanation": "चुंबक गिरने पर ताँबे की नली के हर वलय से गुजरने वाला चुंबकीय क्षेत्र बदलता है, इसलिए चालक दीवार में भँवर (प्रेरित) धाराएँ चलती हैं। लेंज़ के नियम से ये धाराएँ उसी परिवर्तन का विरोध करती हैं जिसने उन्हें बनाया, अतः चुंबक पर ऊपर की ओर ब्रेकिंग बल लगता है और गुरुत्वीय विभव ऊर्जा ताँबे में ऊष्मा बन जाती है। विकल्प 1 आकर्षक है, पर ताँबा लोहा जैसा चुंबकीय पदार्थ नहीं है।",
+          "options": [
+            "ताँबा प्लास्टिक की तुलना में चुंबक को अधिक आकर्षित करता है, इसलिए ऊपर की ओर चुंबकीय खिंचाव अधिक है।",
+            "गिरते चुंबक से नली में बदलता चुंबकीय क्षेत्र परिसंचारी प्रेरित धाराएँ बनाता है, जिनका चुंबकीय प्रभाव चुंबक की गति का विरोध करता है और गुरुत्वीय ऊर्जा ऊष्मा में बदलती है।",
+            "ताँबा प्लास्टिक से अधिक घना है, इसलिए ताँबे की नली में वायु प्रतिरोध अधिक होता है।",
+            "चुंबक ताँबे की नली में प्रवेश करते ही अपना चुंबकत्व खो देता है।"
+          ],
+          "misconception": "ताँबा चुंबकीय है, इसलिए वह गिरते चुंबक को ऊपर खींचता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek mazboot bar magnet ko seedhi taambe ki nali aur usi size ki plastic ki nali mein chhoda jaata hai. Taambe ki nali mein magnet bahut dheere girta hai. Sahi vyakhya kaun-si hai?",
+          "explanation": "Magnet girne par taambe ki nali ke har ring se guzarta chumbakiya field badalta hai, isliye conducting wall mein bhawar (prerit) dharaain chalti hain. Lenz ke niyam se ye dharaain usi badlaav ka virodh karti hain jisne unhe banaya, isliye magnet par upar ki taraf braking force lagta hai aur gravitational potential energy taambe mein heat ban jaati hai. Option 1 tempting hai, par taamba iron jaisa ferromagnetic material nahi hai.",
+          "options": [
+            "Taamba plastic se magnet ko zyada kheenchta hai, isliye upar ki taraf chumbakiya kheench zyada hoti hai.",
+            "Girte magnet se nali mein badalta chumbakiya field circular prerit dharaain banata hai, jin ka chumbakiya asar magnet ki gati ka virodh karta hai aur gravitational energy heat mein badalti hai.",
+            "Taamba plastic se zyada dense hai, isliye taambe ki nali mein hawa ka resistance zyada hota hai.",
+            "Magnet taambe ki nali mein jaate hi apna chumbakatva kho deta hai."
+          ],
+          "misconception": "Taamba chumbakiya hai, isliye woh girte magnet ko upar kheenchta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-gen-002",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electric-generator",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.6"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "A rectangular coil rotates at a steady speed in a uniform magnetic field between the poles of a magnet. At which orientation of the coil is the induced current maximum?",
+          "explanation": "When the coil's plane is parallel to the field, the magnetic flux through it is zero but changing fastest, so the rate of change of flux and hence the induced emf and current are maximum. When the plane is perpendicular to the field the flux is maximum but momentarily constant, so the induced current is zero at that instant. Option 2 is tempting because the flux is largest there, but induction depends on how fast the flux changes, not on how large it is.",
+          "options": [
+            "When the plane of the coil is parallel to the magnetic field.",
+            "When the plane of the coil is perpendicular to the magnetic field.",
+            "When the plane of the coil makes an angle of 45 degrees with the field and stays there.",
+            "The induced current is the same at every angle of rotation."
+          ],
+          "misconception": "The induced current is maximum when the magnetic flux through the coil is maximum."
+        },
+        "hi": {
+          "prompt": "एक आयताकार कुंडली चुंबक के ध्रुवों के बीच एकसमान चुंबकीय क्षेत्र में नियत गति से घूमती है। कुंडली की किस स्थिति में प्रेरित धारा अधिकतम होती है?",
+          "explanation": "जब कुंडली का तल क्षेत्र के समांतर होता है, फ्लक्स शून्य होता है परंतु वह सबसे तेज़ी से बदल रहा होता है, इसलिए फ्लक्स के परिवर्तन की दर और इस प्रकार प्रेरित वि.वा.ब. तथा धारा अधिकतम होती है। तल के लंबवत होने पर फ्लक्स अधिकतम होता है पर क्षणिक रूप से स्थिर, अतः धारा शून्य होती है। विकल्प 2 आकर्षक है क्योंकि वहाँ फ्लक्स सबसे बड़ा है, पर प्रेरण फ्लक्स के परिमाण पर नहीं, उसके बदलने की दर पर निर्भर करता है।",
+          "options": [
+            "जब कुंडली का तल चुंबकीय क्षेत्र के समांतर हो।",
+            "जब कुंडली का तल चुंबकीय क्षेत्र के लंबवत हो।",
+            "जब कुंडली का तल क्षेत्र से 45° का कोण बनाए और वहीं रुके।",
+            "घूर्णन के हर कोण पर प्रेरित धारा समान होती है।"
+          ],
+          "misconception": "जब कुंडली से होकर फ्लक्स अधिकतम हो, तभी प्रेरित धारा अधिकतम होती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek aayataakar coil magnet ke dhruvon ke beech uniform magnetic field mein niyat gati se ghumti hai. Coil ki kis position mein prerit current maximum hoti hai?",
+          "explanation": "Jab coil ka tal field ke parallel hota hai, flux zero hota hai par sabse tez badalta hai, isliye flux ki change rate aur isi tarah prerit emf aur current maximum hoti hai. Tal perpendicular hone par flux maximum hota hai par ek pal ke liye constant, isliye current zero hoti hai. Option 2 tempting hai kyunki wahan flux sabse bada hai, par induction flux ke size par nahi, uski badalne ki speed par depend karta hai.",
+          "options": [
+            "Jab coil ka tal magnetic field ke parallel ho.",
+            "Jab coil ka tal magnetic field ke perpendicular ho.",
+            "Jab coil ka tal field se 45 degree ka koon banaye aur wahin ruke.",
+            "Rotation ke har angle par prerit current barabar hoti hai."
+          ],
+          "misconception": "Jab coil se flux maximum ho, tabhi prerit current maximum hoti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-gen-003",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electric-generator",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.6"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "A student builds an AC generator with two slip rings, then replaces them with a split-ring commutator while keeping everything else unchanged. What does the external circuit now receive?",
+          "explanation": "The coil still has alternating emf induced in it, but a split-ring commutator reverses the coil-to-external-circuit connections every half rotation, so the reversals cancel out in the external circuit and the current remains unidirectional (pulsating DC). Option 3 is tempting because a commutator gives DC, but the magnitude is not steady; it rises from zero to a maximum and back to zero in each half cycle.",
+          "options": [
+            "Alternating current with a higher frequency than before.",
+            "No current at all, because a commutator cannot carry generated current.",
+            "A current that always flows in the same direction through the external circuit, though its magnitude pulsates.",
+            "A steady direct current of constant magnitude."
+          ],
+          "misconception": "A split-ring commutator makes the generated direct current perfectly steady."
+        },
+        "hi": {
+          "prompt": "एक विद्यार्थी ने दो स्लिप रिंगों वाला AC जनित्र बनाया, फिर बाकी सब वैसा ही रखकर स्लिप रिंगों के स्थान पर विभाजित वलय कम्युटेटर लगा दिया। अब बाहरी परिपथ को क्या मिलेगा?",
+          "explanation": "कुंडली में प्रेरित वि.वा.ब. अभी भी प्रत्यावर्ती है, परंतु विभाजित वलय कम्युटेटर हर आधे घूर्णन पर कुंडली और बाहरी परिपथ के संयोजन उलट देता है, जिससे बाहरी परिपथ में दिशा उलटना रुक जाता है और धारा एकदिशीय (स्पंदित दिष्ट) रहती है। विकल्प 3 आकर्षक है क्योंकि कम्युटेटर से दिष्ट धारा मिलती है, पर इसका परिमाण स्थिर नहीं होता; प्रत्येक आधे चक्र में यह शून्य से अधिकतम और फिर शून्य तक जाती है।",
+          "options": [
+            "पहले से अधिक आवृत्ति की प्रत्यावर्ती धारा।",
+            "बिल्कुल कोई धारा नहीं, क्योंकि कम्युटेटर उत्पन्न धारा नहीं ले जा सकता।",
+            "ऐसी धारा जो बाहरी परिपथ में सदैव एक ही दिशा में बहती है, यद्यपि इसका परिमाण स्पंदित होता है।",
+            "नियत परिमाण की स्थिर दिष्ट धारा।"
+          ],
+          "misconception": "विभाजित वलय कम्युटेटर से बिल्कुल स्थिर परिमाण की दिष्ट धारा मिलती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek student ne do slip rings wala AC generator banaya, phir baaki sab waisa hi rakh kar slip rings ki jagah split-ring commutator laga diya. Ab external circuit ko kya milega?",
+          "explanation": "Coil mein prerit emf abhi bhi alternating hai, par split-ring commutator har aadhe rotation par coil aur external circuit ke connections ulat deta hai, jisse external circuit mein disha ultni band ho jaati hai aur current unidirectional (pulsating DC) rehti hai. Option 3 tempting hai kyunki commutator se DC milti hai, par magnitude steady nahi hota; har aadhe cycle mein yeh zero se maximum aur phir zero tak jaati hai.",
+          "options": [
+            "Pehle se zyada frequency ki alternating current.",
+            "Bilkul koi current nahi, kyunki commutator generated current nahi le ja sakta.",
+            "Aisi current jo external circuit mein hamesha ek hi disha mein behti hai, halaanki iska magnitude pulsate hota hai.",
+            "Constant magnitude ki steady direct current."
+          ],
+          "misconception": "Split-ring commutator se bilkul steady magnitude ki direct current milti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-dom-004",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "In a domestic electrical circuit, where should the fuse be placed for effective protection?",
+          "explanation": "A fuse must be in series with the live wire so that all current drawn by the protected circuit passes through it; when the current exceeds its rating the fuse wire melts and disconnects the appliances from the 220 V live supply. A fuse in the neutral wire alone would leave the appliances live even after it blows, and a parallel fuse would short the supply.",
+          "options": [
+            "In parallel with the earth wire near the meter.",
+            "In the neutral wire only, close to the appliance.",
+            "In parallel across the live and neutral wires.",
+            "In series with the live wire before the appliances it protects."
+          ],
+          "misconception": "A fuse can be placed anywhere in the circuit, including the neutral wire, because it only stops excess current."
+        },
+        "hi": {
+          "prompt": "घरेलू विद्युत परिपथ में प्रभावी सुरक्षा के लिए फ्यूज कहाँ लगाया जाना चाहिए?",
+          "explanation": "फ्यूज को लाइव तार में श्रेणीक्रम में लगाना चाहिए ताकि परिपथ की कुल धारा उससे होकर गुजरे; निर्धारित सीमा से अधिक धारा पर फ्यूज तार पिघलकर उपकरणों को 220 V लाइव आपूर्ति से अलग कर देता है। केवल न्यूट्रल में लगे फ्यूज के उड़ने पर भी उपकरण लाइव रहते हैं, और समांतर लगाया गया फ्यूज आपूर्ति को लघु परिपथित कर देगा।",
+          "options": [
+            "मीटर के पास भू-तार के समांतर।",
+            "केवल न्यूट्रल तार में, उपकरण के निकट।",
+            "लाइव और न्यूट्रल तारों के बीच समांतर।",
+            "संरक्षित उपकरणों से पहले लाइव तार में श्रेणीक्रम (series) में।"
+          ],
+          "misconception": "फ्यूज परिपथ में कहीं भी लग सकता है क्योंकि वह केवल अधिक धारा रोकता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Gharelu electrical circuit mein effective safety ke liye fuse kahan lagana chahiye?",
+          "explanation": "Fuse ko live wire mein series mein lagana chahiye taaki circuit ki total current usse guzare; rating se zyada current par fuse taar pighal kar appliances ko 220 V live supply se alag kar deta hai. Sirf neutral mein lage fuse ke udne par bhi appliances live rehte hain, aur parallel laga fuse supply ko short-circuit kar dega.",
+          "options": [
+            "Meter ke paas earth wire ke parallel.",
+            "Sirf neutral wire mein, appliance ke paas.",
+            "Live aur neutral taaron ke beech parallel.",
+            "Appliance se pehle live wire mein series mein."
+          ],
+          "misconception": "Fuse circuit mein kahin bhi lag sakta hai kyunki woh sirf zyada current rokta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-dom-005",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Why are the different appliances in a house wired in parallel across the live and neutral wires?",
+          "explanation": "In a parallel circuit every branch has the same potential difference of 220 V across it, so each appliance works at its rated voltage and has its own independent switch; if one branch fails or is switched off, the others keep working. Option 3 is tempting because parallel wiring is safe, but earthing is still required separately to protect against leakage to a metallic body.",
+          "options": [
+            "Each appliance receives the full 220 V supply and can be switched on or off independently without affecting the others.",
+            "Parallel wiring reduces the current in every appliance to half.",
+            "Parallel wiring ensures that the same current flows through every appliance.",
+            "It makes the earth wire unnecessary for metal-bodied appliances."
+          ],
+          "misconception": "In a parallel household circuit, the same current flows through every appliance."
+        },
+        "hi": {
+          "prompt": "घर के विभिन्न उपकरणों को लाइव और न्यूट्रल तारों के बीच समांतर क्यों जोड़ा जाता है?",
+          "explanation": "समांतर परिपथ में हर शाखा के सिरों पर 220 V का ही विभवांतर होता है, इसलिए हर उपकरण अपने निर्धारित वोल्टेज पर चलता है और उसका अपना स्वतंत्र स्विच होता है; एक शाखा बंद या खराब होने पर भी बाकी काम करती रहती हैं। विकल्प 3 आकर्षक है क्योंकि समांतर जुड़ाव सुरक्षित है, पर धातु के शरीर में रिसाव से बचाने के लिए भू-तार अलग से आवश्यक ही रहता है।",
+          "options": [
+            "प्रत्येक उपकरण को पूर्ण 220 V विभवांतर मिलता है और उसे दूसरों को प्रभावित किए बिना अलग-अलग चालू या बंद किया जा सकता है।",
+            "समांतर जुड़ाव से प्रत्येक उपकरण की धारा आधी हो जाती है।",
+            "समांतर जुड़ाव से हर उपकरण में समान धारा बहती है।",
+            "इससे धातु के शरीर वाले उपकरणों के लिए भू-तार की आवश्यकता समाप्त हो जाती है।"
+          ],
+          "misconception": "घरेलू समांतर परिपथ में हर उपकरण से समान धारा बहती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ghar ke alag-alag appliances ko live aur neutral taaron ke beech parallel kyun joda jaata hai?",
+          "explanation": "Parallel circuit mein har branch ke dono siron par 220 V hi potential difference hota hai, isliye har appliance apne rated voltage par chalata hai aur uska apna independent switch hota hai; ek branch band ya kharaab hone par baaki kaam karti rehti hain. Option 3 tempting hai kyunki parallel wiring safe hai, par metal body mein leakage se bachane ke liye earth taar alag se zaroori rehta hai.",
+          "options": [
+            "Har appliance ko poora 220 V milta hai aur use doosron ko affect kiye bina alag se on/off kiya ja sakta hai.",
+            "Parallel wiring se har appliance ki current aadhi ho jaati hai.",
+            "Parallel wiring se har appliance mein barabar current behti hai.",
+            "Isse metal body wale appliances ke liye earth taar ki zaroorat khatam ho jaati hai."
+          ],
+          "misconception": "Gharelu parallel circuit mein har appliance se barabar current behti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-ind-006",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "While applying Fleming's right-hand rule to find the direction of induced current in a straight conductor moving in a magnetic field, what does the thumb represent?",
+          "explanation": "In Fleming's right-hand rule (generator rule), the thumb points along the motion of the conductor relative to the field, the forefinger along the magnetic field, and the middle finger along the induced current; all three are mutually perpendicular. Option 3 belongs to Fleming's left-hand rule, which gives the force on a current-carrying conductor in a motor.",
+          "options": [
+            "The direction of the induced current.",
+            "The direction of the magnetic field.",
+            "The direction of motion of the conductor relative to the field.",
+            "The direction of the force acting on the conductor."
+          ],
+          "misconception": "The thumb in Fleming's right-hand rule shows the force on the conductor."
+        },
+        "hi": {
+          "prompt": "चुंबकीय क्षेत्र में गतिमान सीधे चालक में प्रेरित धारा की दिशा जानने के लिए फ्लेमिंग के दाहिना हाथ के नियम का प्रयोग करते समय अंगूठा किस दिशा में इंगित करता है?",
+          "explanation": "फ्लेमिंग के दाहिना हाथ (जनित्र) नियम में अंगूठा चालक की क्षेत्र के सापेक्ष गति की ओर, तर्जनी चुंबकीय क्षेत्र की ओर और मध्यमा प्रेरित धारा की ओर इंगित करती है; तीनों परस्पर लंबवत होते हैं। विकल्प 3 फ्लेमिंग के बाएँ हाथ के नियम से संबंधित है, जो मोटर में धारावाही चालक पर बल की दिशा बताता है।",
+          "options": [
+            "प्रेरित धारा की दिशा में।",
+            "चुंबकीय क्षेत्र की दिशा में।",
+            "चालक की क्षेत्र के सापेक्ष गति की दिशा में।",
+            "चालक पर लगने वाले बल की दिशा में।"
+          ],
+          "misconception": "फ्लेमिंग के दाहिना हाथ के नियम में अंगूठा चालक पर बल की दिशा दर्शाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Magnetic field mein gatimaan seedhe conductor mein prerit current ki disha jaanne ke liye Fleming ke right-hand rule ka use karte waqt angutha kis disha mein point karta hai?",
+          "explanation": "Fleming ke right-hand (generator) rule mein angutha conductor ki field ke saapeksh gati ki or, tarjani magnetic field ki or aur madhyama prerit current ki or point karti hai; teeno paraspar perpendicular hote hain. Option 3 Fleming ke left-hand rule se juda hai, jo motor mein current-carrying conductor par force ki disha batata hai.",
+          "options": [
+            "Prerit current ki disha mein.",
+            "Magnetic field ki disha mein.",
+            "Conductor ki field ke saapeksh gati ki disha mein.",
+            "Conductor par lagne wale force ki disha mein."
+          ],
+          "misconception": "Fleming ke right-hand rule mein angutha conductor par force ki disha dikhata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-ind-007",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "In an induction activity, the same bar magnet is pushed into a 50-turn coil and then into a 100-turn coil at the same speed. Compared with the 50-turn coil, what happens to the galvanometer deflection for the 100-turn coil?",
+          "explanation": "Each turn of the coil experiences the same change in magnetic flux, so the induced emf is proportional to the number of turns; doubling the turns from 50 to 100 roughly doubles the induced current and hence the deflection, while the direction depends on the direction of the change and stays the same. Option 2 is tempting if one focuses only on the magnet, but the coil's turn count controls the total induced emf.",
+          "options": [
+            "It becomes half as large and reverses direction.",
+            "It becomes about twice as large in the same direction.",
+            "It stays the same because the magnet is the same.",
+            "It becomes zero because the two coils oppose each other."
+          ],
+          "misconception": "The induced deflection depends only on the magnet and not on the number of turns in the coil."
+        },
+        "hi": {
+          "prompt": "एक प्रेरण प्रयोग में उसी छड़ चुंबक को समान गति से पहले 50 फेरों वाली कुंडली में और फिर 100 फेरों वाली कुंडली में धकेला जाता है। 50 फेरों की तुलना में 100 फेरों वाली कुंडली में गैल्वेनोमीटर का विक्षेप क्या होगा?",
+          "explanation": "कुंडली के प्रत्येक फेरे से होकर चुंबकीय फ्लक्स में समान परिवर्तन होता है, इसलिए कुल प्रेरित वि.वा.ब. फेरों की संख्या के अनुपात में होता है; 50 से 100 फेरे करने पर प्रेरित धारा और विक्षेप लगभग दुगुने हो जाते हैं, पर दिशा फ्लक्स परिवर्तन की दिशा पर निर्भर करती है और वही रहती है। विकल्प 2 आकर्षक है यदि केवल चुंबक पर ध्यान दिया जाए, पर फेरों की संख्या भी प्रेरण को नियंत्रित करती है।",
+          "options": [
+            "आधा हो जाएगा और दिशा उलट जाएगी।",
+            "उसी दिशा में लगभग दुगुना हो जाएगा।",
+            "समान रहेगा क्योंकि चुंबक वही है।",
+            "शून्य हो जाएगा क्योंकि दोनों कुंडलियाँ एक-दूसरे का विरोध करती हैं।"
+          ],
+          "misconception": "प्रेरित विक्षेप केवल चुंबक पर निर्भर करता है, कुंडली के फेरों की संख्या पर नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek preran prayog mein usi bar magnet ko same speed se pehle 50 turns wali coil mein aur phir 100 turns wali coil mein dhakela jaata hai. 50 turns ke mukable 100 turns wali coil mein galvanometer ka deflection kya hoga?",
+          "explanation": "Coil ke har turn se guzarta magnetic flux same badalta hai, isliye total prerit emf turns ki sankhya ke proportion mein hota hai; 50 se 100 turns karne par prerit current aur deflection lagbhag dugune ho jaate hain, par disha flux badalne ki disha par depend karti hai aur wahi rehti hai. Option 2 tempting hai agar sirf magnet par dhyaan dein, par turns ki sankhya bhi preran ko control karti hai.",
+          "options": [
+            "Aadha ho jaayega aur disha ulat jaayegi.",
+            "Usi disha mein lagbhag duguna ho jaayega.",
+            "Barabar rahega kyunki magnet wahi hai.",
+            "Zero ho jaayega kyunki dono coils ek dusre ka virodh karti hain."
+          ],
+          "misconception": "Prerit deflection sirf magnet par depend karta hai, coil ke turns par nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-dom-008",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "A fuse wire of a certain material is replaced by a thicker fuse wire of the same material. What happens to the current needed to melt it?",
+          "explanation": "For the same current, a thicker wire has lower resistance (R = rho x L / A), so the heat produced per second (I squared x R) is smaller and a larger current is required to raise it to its melting point. That is why replacing a fuse wire with a thicker wire or a copper wire defeats the safety purpose. Option 1 is tempting because more metal might seem to heat less, but the lower resistance is the deciding factor.",
+          "options": [
+            "It becomes smaller, because a thicker wire has more metal to heat.",
+            "It stays the same, because the material is unchanged.",
+            "It becomes zero, because a thicker wire cannot carry current.",
+            "It becomes larger, because the thicker wire has lower resistance and produces less heat for the same current, so a bigger current is needed to melt it."
+          ],
+          "misconception": "A thicker fuse wire melts at a smaller current because it has more metal."
+        },
+        "hi": {
+          "prompt": "किसी पदार्थ के फ्यूज तार को उसी पदार्थ के मोटे फ्यूज तार से बदल दिया जाता है। उसे पिघलाने के लिए आवश्यक धारा पर क्या प्रभाव पड़ेगा?",
+          "explanation": "समान धारा के लिए मोटे तार का अनुप्रस्थ काट बड़ा होने से प्रतिरोध कम होता है (R = ρL/A), इसलिए प्रति सेकंड उत्पन्न ऊष्मा (I²R) कम होती है और गलनांक तक पहुँचने के लिए अधिक धारा आवश्यक होती है। इसी कारण फ्यूज को मोटे तार या ताँबे के तार से बदलना असुरक्षित है। विकल्प 1 आकर्षक है, पर निर्णायक कारक प्रतिरोध में कमी है।",
+          "options": [
+            "कम हो जाएगी, क्योंकि मोटे तार में गर्म करने के लिए अधिक धातु है।",
+            "यह वही रहेगी, क्योंकि पदार्थ नहीं बदला है।",
+            "शून्य हो जाएगी, क्योंकि मोटा तार धारा नहीं ले जा सकता।",
+            "अधिक हो जाएगी, क्योंकि मोटे तार का प्रतिरोध कम होता है और समान धारा पर ऊष्मा कम बनती है, अतः पिघलने के लिए बड़ी धारा चाहिए।"
+          ],
+          "misconception": "मोटा फ्यूज तार कम धारा पर ही पिघल जाता है क्योंकि उसमें अधिक धातु होती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Kisi material ke fuse taar ko usi material ke mota fuse taar se badal diya jaata hai. Use pighalane ke liye zaroori current par kya asar padega?",
+          "explanation": "Same current ke liye mota taar ka cross-section bada hone se resistance kam hota hai (R = rho L/A), isliye har second banti heat (I square R) kam hoti hai aur melting point tak pahunchne mein zyada current lagti hai. Isi liye fuse ko mota ya copper taar se badalna unsafe hai. Option 1 tempting hai, par faisla karne wala kaarak resistance ki kami hai.",
+          "options": [
+            "Kam ho jaayegi, kyunki mota taar mein garam karne ke liye zyada dhaatu hai.",
+            "Wahi rahegi, kyunki material nahi badla.",
+            "Zero ho jaayegi, kyunki mota taar current nahi le ja sakta.",
+            "Zyada ho jaayegi, kyunki mota taar ka resistance kam hota hai aur same current par heat kam banti hai, isliye pighalne ke liye badi current chahiye."
+          ],
+          "misconception": "Mota fuse taar kam current par hi pighal jaata hai kyunki usme zyada dhaatu hoti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-ind-009",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion (A): When the north pole of a bar magnet is pushed towards a coil, the face of the coil facing the magnet behaves like a north pole.\nReason (R): The induced current flows in a direction that opposes the approach of the magnet, as required by Lenz's law.",
+          "explanation": "Both are true and R explains A: to oppose an approaching north pole, the coil must present a north pole on the near face so that like poles repel and extra work is needed to push the magnet in. That work is converted into electrical energy, which is the energy-conservation basis of Lenz's law. Option (C) is tempting if one forgets that repulsion, not attraction, opposes the approach.",
+          "options": [
+            "(A) Both A and R are true and R is the correct explanation of A.",
+            "(B) Both A and R are true but R is not the correct explanation of A.",
+            "(C) A is true but R is false.",
+            "(D) A is false but R is true."
+          ],
+          "misconception": "The coil's near face becomes a south pole to attract the approaching north pole."
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): जब छड़ चुंबक का उत्तरी ध्रुव कुंडली की ओर धकेला जाता है, तो कुंडली का चुंबक की ओर वाला फलक उत्तरी ध्रुव जैसा व्यवहार करता है।\nकारण (R): प्रेरित धारा ऐसी दिशा में बहती है जो चुंबक के आने का विरोध करती है, जैसा लेंज़ के नियम से आवश्यक है।",
+          "explanation": "दोनों सत्य हैं और R, A की सही व्याख्या करता है: आते उत्तरी ध्रुव का विरोध करने के लिए कुंडली का निकट फलक उत्तरी ध्रुव बनता है ताकि समान ध्रुवों में विकर्षण हो और चुंबक को धकेलने में अतिरिक्त कार्य करना पड़े। यह कार्य विद्युत ऊर्जा में बदलता है, यही ऊर्जा संरक्षण का आधार है जिस पर लेंज़ का नियम टिका है। विकल्प (C) आकर्षक है यदि यह भूल जाए कि आने का विरोध आकर्षण से नहीं, विकर्षण से होता है।",
+          "options": [
+            "(A) A और R दोनों सत्य हैं और R, A की सही व्याख्या है।",
+            "(B) A और R दोनों सत्य हैं परंतु R, A की सही व्याख्या नहीं है।",
+            "(C) A सत्य है परंतु R असत्य है।",
+            "(D) A असत्य है परंतु R सत्य है।"
+          ],
+          "misconception": "कुंडली का निकट फलक दक्षिणी ध्रुव बनकर आते उत्तरी ध्रुव को आकर्षित करता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Jab bar magnet ka north pole coil ki taraf dhakela jaata hai, to coil ka magnet ki taraf wala face north pole jaisa vyavahaar karta hai.\nReason (R): Prerit current aisi disha mein behti hai jo magnet ke aane ka virodh karti hai, jaise Lenz ke niyam se zaroori hai.",
+          "explanation": "Dono sach hain aur R, A ki sahi vyakhya karta hai: aate north pole ka virodh karne ke liye coil ka najdeeki face north pole banta hai taaki same poles mein repulsion ho aur magnet ko dhakelne mein extra kaam karna pade. Yeh kaam electrical energy mein badalta hai, yahi energy conservation ka aadhaar hai jis par Lenz ka niyam tika hai. Option (C) tempting hai agar bhool jaayein ki aane ka virodh attraction se nahi, repulsion se hota hai.",
+          "options": [
+            "(A) A aur R dono sach hain aur R, A ki sahi vyakhya hai.",
+            "(B) A aur R dono sach hain lekin R, A ki sahi vyakhya nahi hai.",
+            "(C) A sach hai lekin R galat hai.",
+            "(D) A galat hai lekin R sach hai."
+          ],
+          "misconception": "Coil ka najdeeki face south pole ban kar aate north pole ko kheenchta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-gen-010",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electric-generator",
+      "type": "assertion_reason",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.6"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion (A): An AC generator supplies current whose direction reverses every half rotation of the coil.\nReason (R): The ends of the rotating coil are connected to a split-ring commutator that reverses the connections every half rotation.",
+          "explanation": "A is true: in an AC generator the induced emf reverses every half turn and the slip rings keep each coil end connected to the same external terminal, so the supply current alternates. R is false: a split-ring commutator belongs to a DC generator, where it reverses the connections so that the external current stays unidirectional. Option (C) is therefore correct.",
+          "options": [
+            "(A) Both A and R are true and R is the correct explanation of A.",
+            "(B) Both A and R are true but R is not the correct explanation of A.",
+            "(C) A is true but R is false.",
+            "(D) A is false but R is true."
+          ],
+          "misconception": "An AC generator uses a split-ring commutator to reverse the current."
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): AC जनित्र ऐसी धारा देता है जिसकी दिशा कुंडली के हर आधे घूर्णन पर उलट जाती है।\nकारण (R): घूमती कुंडली के सिरे विभाजित वलय कम्युटेटर से जुड़े होते हैं जो हर आधे घूर्णन पर संयोजन उलट देता है।",
+          "explanation": "A सत्य है: AC जनित्र में प्रेरित वि.वा.ब. हर आधे घूर्णन पर उलटता है और स्लिप रिंग कुंडली के प्रत्येक सिरे को उसी बाहरी टर्मिनल से जुड़ा रखती हैं, इसलिए बाहरी धारा प्रत्यावर्ती होती है। R असत्य है: विभाजित वलय कम्युटेटर DC जनित्र में प्रयुक्त होता है, जहाँ यह संयोजन उलटकर बाहरी धारा को एकदिशीय रखता है। अतः विकल्प (C) सही है।",
+          "options": [
+            "(A) A और R दोनों सत्य हैं और R, A की सही व्याख्या है।",
+            "(B) A और R दोनों सत्य हैं परंतु R, A की सही व्याख्या नहीं है।",
+            "(C) A सत्य है परंतु R असत्य है।",
+            "(D) A असत्य है परंतु R सत्य है।"
+          ],
+          "misconception": "AC जनित्र धारा को उलटने के लिए विभाजित वलय कम्युटेटर का प्रयोग करता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): AC generator aisi current deta hai jiski disha coil ke har aadhe rotation par ult jaati hai.\nReason (R): Ghumti coil ke sire split-ring commutator se jude hote hain jo har aadhe rotation par connections ult deta hai.",
+          "explanation": "A sach hai: AC generator mein prerit emf har aadhe rotation par ultta hai aur slip rings coil ke har sire ko usi external terminal se juda rakhti hain, isliye external current alternating hoti hai. R galat hai: split-ring commutator DC generator mein use hota hai, jahan yeh connections ult kar external current ko unidirectional rakhta hai. Isliye option (C) sahi hai.",
+          "options": [
+            "(A) A aur R dono sach hain aur R, A ki sahi vyakhya hai.",
+            "(B) A aur R dono sach hain lekin R, A ki sahi vyakhya nahi hai.",
+            "(C) A sach hai lekin R galat hai.",
+            "(D) A galat hai lekin R sach hai."
+          ],
+          "misconception": "AC generator current ultane ke liye split-ring commutator use karta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-dom-011",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion (A): A domestic fuse must not be installed in the neutral wire alone.\nReason (R): If the fuse melts in the neutral wire, the appliance still remains connected to the 220 V live wire and touching it can cause a shock.",
+          "explanation": "Both are true and R is the exact safety reason: the live wire carries 220 V relative to earth, so cutting only the return (neutral) path leaves the internal wiring and metal parts at live potential even though no current flows. The fuse is therefore placed in series with the live wire so that melting it removes the 220 V supply from the appliance.",
+          "options": [
+            "(A) Both A and R are true and R is the correct explanation of A.",
+            "(B) Both A and R are true but R is not the correct explanation of A.",
+            "(C) A is true but R is false.",
+            "(D) A is false but R is true."
+          ],
+          "misconception": "A blown fuse disconnects the appliance from the supply no matter which wire it is in."
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): घरेलू फ्यूज को केवल न्यूट्रल तार में नहीं लगाना चाहिए।\nकारण (R): यदि फ्यूज न्यूट्रल तार में पिघल जाए, तो उपकरण फिर भी 220 V लाइव तार से जुड़ा रहता है और उसे छूने पर बिजली का झटका लग सकता है।",
+          "explanation": "दोनों सत्य हैं और R ही सुरक्षा का सटीक कारण है: लाइव तार भूमि के सापेक्ष 220 V पर होता है, इसलिए केवल वापसी मार्ग (न्यूट्रल) काटने पर भी उपकरण की आंतरिक तारें लाइव विभव पर रहती हैं, भले ही धारा बंद हो जाए। इसलिए फ्यूज को लाइव तार में श्रेणीक्रम में लगाते हैं ताकि पिघलने पर उपकरण से 220 V आपूर्ति ही हट जाए।",
+          "options": [
+            "(A) A और R दोनों सत्य हैं और R, A की सही व्याख्या है।",
+            "(B) A और R दोनों सत्य हैं परंतु R, A की सही व्याख्या नहीं है।",
+            "(C) A सत्य है परंतु R असत्य है।",
+            "(D) A असत्य है परंतु R सत्य है।"
+          ],
+          "misconception": "फ्यूज किसी भी तार में उड़े, उपकरण आपूर्ति से अलग हो जाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Gharelu fuse ko sirf neutral wire mein nahi lagana chahiye.\nReason (R): Agar fuse neutral wire mein pighal jaaye, to appliance phir bhi 220 V live wire se juda rehta hai aur use chhoone par jhatka lag sakta hai.",
+          "explanation": "Dono sach hain aur R hi safety ka sahi kaaran hai: live wire zameen ke saapeksh 220 V par hota hai, isliye sirf return path (neutral) kaatne par bhi appliance ki andaruni wiring live potential par rehti hai, bhale hi current band ho jaaye. Isliye fuse live wire mein series mein lagate hain taaki pighalne par appliance se 220 V supply hi hat jaaye.",
+          "options": [
+            "(A) A aur R dono sach hain aur R, A ki sahi vyakhya hai.",
+            "(B) A aur R dono sach hain lekin R, A ki sahi vyakhya nahi hai.",
+            "(C) A sach hai lekin R galat hai.",
+            "(D) A galat hai lekin R sach hai."
+          ],
+          "misconception": "Fuse kisi bhi taar mein ude, appliance supply se alag ho jaata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-dom-012",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "numeric",
+      "difficulty": "easy",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "value": 4.0,
+        "tolerance": 0.05,
+        "unit": "A"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An electric appliance is rated 880 W at 220 V. Calculate the current it draws from the domestic supply when operating normally. Give your answer in amperes (A).",
+          "explanation": "Using P = V x I, the current is I = P / V = 880 W / 220 V = 4 A. This current must be below the rating of the branch fuse so that the appliance runs without blowing the fuse."
+        },
+        "hi": {
+          "prompt": "एक विद्युत उपकरण पर 220 V पर 880 W का रेटिंग अंकित है। सामान्य संचालन में यह घरेलू आपूर्ति से कितनी धारा लेता है? उत्तर ऐम्पियर (A) में दीजिए।",
+          "explanation": "P = V x I से, धारा I = P / V = 880 W / 220 V = 4 A। यह धारा शाखा के फ्यूज की रेटिंग से कम होनी चाहिए ताकि उपकरण चलते समय फ्यूज न उड़े।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek electrical appliance par 220 V par 880 W rating likhi hai. Normal chalne par yeh gharelu supply se kitni current leta hai? Answer ampere (A) mein dijiye.",
+          "explanation": "P = V x I se, current I = P / V = 880 W / 220 V = 4 A. Yeh current branch fuse ki rating se kam honi chahiye taaki appliance chalte waqt fuse na ude."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-dom-013",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "value": 9.0,
+        "tolerance": 0.05,
+        "unit": "A"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A domestic circuit is protected by a 5 A fuse and supplied at 220 V. A 440 W fan, a 660 W refrigerator and an 880 W heater are all switched on in parallel. Calculate the total current drawn from the mains in amperes (A).",
+          "explanation": "In parallel, the total power is the sum of the individual powers: 440 + 660 + 880 = 1980 W. Hence the mains current is I = P_total / V = 1980 / 220 = 9 A. Since 9 A exceeds the 5 A fuse rating, the fuse will melt and disconnect the circuit."
+        },
+        "hi": {
+          "prompt": "एक घरेलू परिपथ 5 A फ्यूज से सुरक्षित है और उसकी आपूर्ति 220 V है। 440 W का पंखा, 660 W का रेफ्रिजरेटर और 880 W का हीटर तीनों समांतर में चालू किए जाते हैं। मुख्य आपूर्ति से ली जाने वाली कुल धारा ऐम्पियर (A) में परिकलित कीजिए।",
+          "explanation": "समांतर में कुल शक्ति व्यक्तिगत शक्तियों का योग होती है: 440 + 660 + 880 = 1980 W। अतः मुख्य धारा I = P_kul / V = 1980 / 220 = 9 A। चूँकि 9 A, 5 A फ्यूज रेटिंग से अधिक है, फ्यूज पिघलकर परिपथ को अलग कर देगा।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek gharelu circuit 5 A fuse se protected hai aur supply 220 V hai. 440 W fan, 660 W refrigerator aur 880 W heater teeno parallel mein on kiye jaate hain. Main supply se li jaane wali total current ampere (A) mein nikaaliye.",
+          "explanation": "Parallel mein total power alag-alag powers ka jog hota hai: 440 + 660 + 880 = 1980 W. Isliye main current I = P_total / V = 1980 / 220 = 9 A. Kyunki 9 A, 5 A fuse rating se zyada hai, fuse pighal kar circuit ko alag kar dega."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-gen-014",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electric-generator",
+      "type": "numeric",
+      "difficulty": "easy",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.6"
+      },
+      "answer": {
+        "value": 100,
+        "tolerance": 0.5,
+        "unit": "times per second"
+      },
+      "locales": {
+        "en": {
+          "prompt": "The coil of an AC generator rotates at 50 revolutions per second (50 Hz). The direction of the induced current reverses once every half rotation. How many times per second does the direction of the current in the external circuit reverse? Give a plain number.",
+          "explanation": "One full rotation has two half-rotations, and the current reverses once in each half-rotation. At 50 rotations per second this gives 2 x 50 = 100 reversals per second, matching the 50 Hz AC supply in India (two direction reversals per cycle)."
+        },
+        "hi": {
+          "prompt": "एक AC जनित्र की कुंडली प्रति सेकंड 50 चक्कर (50 Hz) घूमती है। प्रेरित धारा की दिशा हर आधे घूर्णन पर एक बार उलटती है। बाहरी परिपथ में धारा की दिशा प्रति सेकंड कितनी बार उलटती है? साधारण संख्या में उत्तर दीजिए।",
+          "explanation": "एक पूरे घूर्णन में दो आधे घूर्णन होते हैं और प्रत्येक आधे घूर्णन में धारा एक बार उलटती है। प्रति सेकंड 50 घूर्णन पर यह 2 x 50 = 100 उलटाव प्रति सेकंड होते हैं, जो भारत की 50 Hz AC आपूर्ति के एक चक्र में दो उलटावों से मेल खाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek AC generator ki coil har second 50 chakkar (50 Hz) ghumti hai. Prerit current ki disha har aadhe rotation par ek baar ultti hai. External circuit mein current ki disha har second kitni baar ultti hai? Simple number mein jawab dijiye.",
+          "explanation": "Ek poore rotation mein do aadhe rotation hote hain aur har aadhe rotation mein current ek baar ultti hai. Har second 50 rotation par 2 x 50 = 100 ultaav har second hote hain, jo India ki 50 Hz AC supply ke ek cycle mein do ultaavon se mel khaate hain."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-ind-015",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "numeric",
+      "difficulty": "hard",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "value": 8.0,
+        "tolerance": 0.1,
+        "unit": "mA"
+      },
+      "locales": {
+        "en": {
+          "prompt": "The same bar magnet is pushed into a coil in 0.50 s, producing an average galvanometer current of 4.0 mA. If the same change in magnetic flux is produced in 0.25 s instead, what average induced current in mA results?",
+          "explanation": "The average induced emf equals the change in magnetic flux divided by the time taken, so halving the time doubles the rate of change of flux and therefore doubles the emf and current (with the coil resistance unchanged): 4.0 mA x (0.50 / 0.25) = 8.0 mA. Faster relative motion gives a larger deflection."
+        },
+        "hi": {
+          "prompt": "उसी छड़ चुंबक को 0.50 s में कुंडली में धकेलने पर गैल्वेनोमीटर में औसत धारा 4.0 mA मिलती है। यदि चुंबकीय फ्लक्स में वही परिवर्तन 0.25 s में कराया जाए, तो औसत प्रेरित धारा mA में कितनी होगी?",
+          "explanation": "औसत प्रेरित वि.वा.ब. = फ्लक्स परिवर्तन / लिया गया समय, अतः समय आधा करने पर फ्लक्स परिवर्तन की दर दुगुनी हो जाती है और कुंडली के प्रतिरोध को स्थिर मानने पर वि.वा.ब. तथा धारा भी दुगुनी होती है: 4.0 mA x (0.50 / 0.25) = 8.0 mA। तेज़ सापेक्ष गति अधिक विक्षेप देती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Usi bar magnet ko 0.50 s mein coil mein dhakelne par galvanometer mein average current 4.0 mA milti hai. Agar magnetic flux mein wahi badlaav 0.25 s mein karaya jaaye, to average prerit current mA mein kitni hogi?",
+          "explanation": "Average prerit emf = flux badlaav / laga hua samay, isliye samay aadha karne par flux badalne ki speed duguni ho jaati hai aur coil ka resistance constant rakhne par emf aur current bhi duguni hoti hai: 4.0 mA x (0.50 / 0.25) = 8.0 mA. Tez relative motion zyada deflection deta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-ind-016",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A bar magnet is pushed quickly into a coil connected to a galvanometer, held still inside it for a few seconds, and then pulled out. Describe the galvanometer readings at each stage and explain them.",
+          "explanation": "Electromagnetic induction occurs only while the magnetic field through the coil is changing. Motion into the coil and motion out of it change the flux in opposite senses, giving opposite deflections; a stationary magnet gives zero deflection.",
+          "model_answer": "When the magnet is pushed in, the magnetic flux through the coil changes, so an induced current flows and the galvanometer deflects in one direction. While the magnet is held stationary, the flux is constant, so no emf is induced and the pointer returns to zero. When the magnet is pulled out, the flux changes in the opposite sense, so the induced current reverses and the galvanometer deflects to the opposite side. The deflection is larger when the motion is faster because the rate of change of flux is greater.",
+          "misconception": "A magnet sitting inside a coil keeps producing a steady induced current."
+        },
+        "hi": {
+          "prompt": "एक छड़ चुंबक को गैल्वेनोमीटर से जुड़ी कुंडली में तेज़ी से धकेला जाता है, कुछ सेकंड के लिए अंदर स्थिर रखा जाता है, और फिर बाहर निकाला जाता है। प्रत्येक अवस्था में गैल्वेनोमीटर का विक्षेप बताइए और उसकी व्याख्या कीजिए।",
+          "explanation": "विद्युत चुंबकीय प्रेरण तभी होता है जब कुंडली से होकर चुंबकीय क्षेत्र बदल रहा हो। अंदर ले जाने और बाहर निकालने पर फ्लक्स विपरीत दिशाओं में बदलता है, इसलिए विक्षेप उलटते हैं; स्थिर चुंबक पर विक्षेप शून्य होता है।",
+          "model_answer": "चुंबक को अंदर धकेलने पर कुंडली से होकर गुजरने वाला चुंबकीय फ्लक्स बदलता है, इसलिए प्रेरित धारा चलती है और गैल्वेनोमीटर एक दिशा में विक्षेपित होता है। चुंबक को स्थिर रखने पर फ्लक्स नियत रहता है, कोई प्रेरित वि.वा.ब. नहीं बनता और सुई शून्य पर लौट आती है। चुंबक को बाहर निकालने पर फ्लक्स विपरीत दिशा में बदलता है, अतः प्रेरित धारा उलट जाती है और विक्षेप विपरीत ओर होता है। गति तेज़ होने पर फ्लक्स परिवर्तन की दर अधिक होती है, इसलिए विक्षेप भी बड़ा होता है।",
+          "misconception": "कुंडली में स्थिर रखा चुंबक लगातार स्थिर प्रेरित धारा बनाता रहता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek bar magnet ko galvanometer se judi coil mein tezee se dhakela jaata hai, kuch seconds ke liye andar static rakha jaata hai, aur phir bahar nikaala jaata hai. Har stage par galvanometer ka deflection bataaiye aur uski vyakhya kijiye.",
+          "explanation": "Vidyut chumbakiya preran tabhi hota hai jab coil se guzarta magnetic field badal raha ho. Andar le jaane aur bahar nikaalne par flux ulti dishaon mein badalta hai, isliye deflection ultte hain; static magnet par deflection zero hota hai.",
+          "model_answer": "Magnet ko andar dhakelne par coil se guzarta magnetic flux badalta hai, isliye prerit current chalti hai aur galvanometer ek disha mein deflect hota hai. Magnet ko static rakhne par flux constant rehta hai, koi prerit emf nahi banta aur sui zero par laut aati hai. Magnet bahar nikaalne par flux ulti disha mein badalta hai, isliye prerit current ult jaati hai aur deflection doosri taraf hota hai. Gati tez hone par flux badalne ki speed zyada hoti hai, isliye deflection bhi bada hota hai.",
+          "misconception": "Coil mein static rakha magnet lagaataar steady prerit current banata rehta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-ind-017",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State Fleming's right-hand rule for determining the direction of induced current in a conductor moving in a magnetic field. How is it different from Fleming's left-hand rule?",
+          "explanation": "The two rules use the same three mutually perpendicular directions but swap the meanings of thumb and middle finger: the right-hand rule starts with motion to find induced current, while the left-hand rule starts with current to find the force.",
+          "model_answer": "Stretch the thumb, forefinger and middle finger of the right hand so that they are mutually perpendicular. Point the forefinger in the direction of the magnetic field and the thumb in the direction of motion of the conductor relative to the field; then the middle finger gives the direction of the induced current. Fleming's left-hand rule is used for motors: there the thumb gives the direction of the force (motion) on a current-carrying conductor, the forefinger the field, and the middle finger the current. Thus the right-hand rule is the generator rule and the left-hand rule is the motor rule.",
+          "misconception": "Fleming's right-hand rule and left-hand rule give the same quantity for the thumb."
+        },
+        "hi": {
+          "prompt": "चुंबकीय क्षेत्र में गतिमान चालक में प्रेरित धारा की दिशा जानने के लिए फ्लेमिंग का दाहिना हाथ का नियम लिखिए। यह फ्लेमिंग के बाएँ हाथ के नियम से कैसे भिन्न है?",
+          "explanation": "दोनों नियमों में तीन परस्पर लंबवत दिशाएँ एक ही होती हैं, पर अंगूठे और मध्यमा के अर्थ बदल जाते हैं: दाहिना हाथ का नियम गति से प्रेरित धारा निकालता है, जबकि बाएँ हाथ का नियम धारा से बल निकालता है।",
+          "model_answer": "दाहिने हाथ के अंगूठे, तर्जनी और मध्यमा को परस्पर लंबवत फैलाइए। तर्जनी को चुंबकीय क्षेत्र की दिशा में और अंगूठे को चालक की क्षेत्र के सापेक्ष गति की दिशा में रखिए; तब मध्यमा प्रेरित धारा की दिशा बताती है। फ्लेमिंग का बाएँ हाथ का नियम मोटर के लिए है: उसमें अंगूठा धारावाही चालक पर बल (गति) की दिशा, तर्जनी क्षेत्र की दिशा और मध्यमा धारा की दिशा देती है। इस प्रकार दाहिना हाथ का नियम जनित्र का और बाएँ हाथ का नियम मोटर का नियम है।",
+          "misconception": "फ्लेमिंग के दाहिना और बाएँ हाथ दोनों नियमों में अंगूठा एक ही राशि दर्शाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Magnetic field mein gatimaan conductor mein prerit current ki disha jaanne ke liye Fleming ka right-hand rule likhiye. Yeh Fleming ke left-hand rule se kaise alag hai?",
+          "explanation": "Dono niyam mein teeno perpendicular dishaayein wahi hoti hain, par angutha aur madhyama ke matlab badal jaate hain: right-hand rule gati se prerit current nikaalta hai, jabki left-hand rule current se force nikaalta hai.",
+          "model_answer": "Daayein haath ke angutha, tarjani aur madhyama ko paraspar perpendicular phailaaiye. Tarjani ko magnetic field ki disha mein aur anguthe ko conductor ki field ke saapeksh gati ki disha mein rakhiye; tab madhyama prerit current ki disha batati hai. Fleming ka left-hand rule motor ke liye hai: usme angutha current-carrying conductor par force (gati) ki disha, tarjani field ki disha aur madhyama current ki disha deti hai. Is tarah right-hand rule generator ka aur left-hand rule motor ka niyam hai.",
+          "misconception": "Fleming ke right-hand aur left-hand dono niyam mein angutha ek hi cheez dikhata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-gen-018",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electric-generator",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.6"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Explain how a rectangular coil rotating between the poles of a magnet produces alternating current in an AC generator. Include the role of slip rings and brushes.",
+          "explanation": "Rotation changes the flux through the coil continuously; the direction of the flux change reverses every half turn, so the induced current alternates. Continuous slip rings with stationary brushes preserve that alternation in the external circuit instead of rectifying it.",
+          "model_answer": "A rectangular coil is rotated mechanically between the north and south poles of a magnet, so the magnetic flux linked with the coil changes continuously and an emf is induced by electromagnetic induction. In the first half rotation the induced current flows one way; in the next half rotation the flux change reverses, so the induced current reverses as well, giving alternating current. The two ends of the coil are joined to two separate continuous slip rings that rotate with the coil, and stationary carbon brushes press against these rings to lead the current to the external circuit. Because each coil end stays connected to the same brush and terminal, the reversals are passed directly to the external circuit as AC. Mechanical energy supplied to turn the coil is converted into electrical energy.",
+          "misconception": "Slip rings reverse the coil connections every half turn to produce alternating current."
+        },
+        "hi": {
+          "prompt": "चुंबक के ध्रुवों के बीच घूमती आयताकार कुंडली AC जनित्र में प्रत्यावर्ती धारा कैसे उत्पन्न करती है? स्लिप रिंगों और ब्रशों की भूमिका सहित व्याख्या कीजिए।",
+          "explanation": "घूर्णन से कुंडली का फ्लक्स निरंतर बदलता रहता है और हर आधे चक्र में उस परिवर्तन की दिशा उलटती है, जिससे प्रेरित धारा प्रत्यावर्ती होती है। सतत स्लिप रिंग व स्थिर ब्रश इस उलटाव को बाहरी परिपथ तक पहुँचाते हैं, न कि उसे सुधारते हैं।",
+          "model_answer": "एक आयताकार कुंडली को चुंबक के उत्तरी और दक्षिणी ध्रुवों के बीच यांत्रिक रूप से घुमाया जाता है, जिससे कुंडली से जुड़ा चुंबकीय फ्लक्स लगातार बदलता है और विद्युत चुंबकीय प्रेरण से वि.वा.ब. उत्पन्न होता है। घूर्णन के पहले आधे भाग में प्रेरित धारा एक दिशा में बहती है; अगले आधे भाग में फ्लक्स परिवर्तन उलट जाता है, इसलिए धारा भी उलट जाती है और प्रत्यावर्ती धारा मिलती है। कुंडली के दोनों सिरे दो स्वतंत्र सतत स्लिप रिंगों से जुड़े होते हैं जो कुंडली के साथ घूमती हैं, और स्थिर कार्बन ब्रश इन रिंगों पर दबाव डालकर धारा को बाहरी परिपथ तक पहुँचाते हैं। प्रत्येक सिरा उसी ब्रश व टर्मिनल से जुड़ा रहने के कारण दिशा के सभी उलटाव बाहरी परिपथ तक AC के रूप में पहुँचते हैं। कुंडली घुमाने के लिए दी गई यांत्रिक ऊर्जा विद्युत ऊर्जा में रूपांतरित होती है।",
+          "misconception": "स्लिप रिंग हर आधे घूर्णन पर कुंडली के संयोजन उलटकर AC बनाती हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "Magnet ke dhruvon ke beech ghumti rectangular coil AC generator mein alternating current kaise paida karti hai? Slip rings aur brushes ki bhumika sahit vyakhya kijiye.",
+          "explanation": "Rotation se coil ka flux lagaataar badalta hai aur har aadhe cycle mein us badlaav ki disha ultti hai, jisse prerit current alternating hoti hai. Continuous slip rings aur static brushes is ultaav ko external circuit tak pahunchaate hain, use rectify nahi karte.",
+          "model_answer": "Ek rectangular coil ko magnet ke north aur south poles ke beech mechanical taur par ghumaya jaata hai, jisse coil ka magnetic flux lagaataar badalta hai aur vidyut chumbakiya preran se emf banta hai. Rotation ke pehle aadhe hisse mein prerit current ek disha mein behti hai; agle aadhe hisse mein flux ka badlaav ult jaata hai, isliye current bhi ult jaati hai aur alternating current milti hai. Coil ke dono sire do alag continuous slip rings se jude hote hain jo coil ke saath ghumti hain, aur static carbon brushes in rings par dabaa kar current ko external circuit tak pahunchaate hain. Har sira usi brush aur terminal se juda rehne ki wajah se sabhi disha-ultaav external circuit tak AC ke roop mein pahunchte hain. Coil ghumane ke liye di gayi mechanical energy electrical energy mein badalti hai.",
+          "misconception": "Slip rings har aadhe rotation par coil ke connections ult kar AC banati hain."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-dom-019",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Distinguish between a short circuit and overloading in a domestic circuit. Explain how a fuse protects the wiring in both situations.",
+          "explanation": "Both faults produce excessive current, but for different reasons: accidental low-resistance contact in a short circuit versus too much total demand in overloading. The fuse responds to the common symptom, excess current, by melting and opening the live wire.",
+          "model_answer": "A short circuit occurs when the live and neutral wires come into direct contact with very low resistance, for example through damaged insulation or a faulty appliance, so the current suddenly becomes extremely large. Overloading occurs when too many high-power appliances are switched on at the same time in a parallel circuit: the total current drawn is the sum of the branch currents and exceeds the safe current rating of the wiring, even though each branch by itself is normal. In both cases the current through the fuse exceeds its rated value; the fuse wire heats up through I squared x R heating, melts and breaks the circuit, disconnecting the appliances and preventing damage to the wiring or fire.",
+          "misconception": "Overloading and short circuit are the same thing: both happen only when wires touch."
+        },
+        "hi": {
+          "prompt": "घरेलू परिपथ में लघु परिपथ (short circuit) और अतिभार (overloading) में अंतर बताइए। दोनों स्थितियों में फ्यूज तारों की सुरक्षा कैसे करता है?",
+          "explanation": "दोनों दोषों से अधिक धारा बहती है, पर कारण भिन्न हैं: लघु परिपथ में आकस्मिक कम-प्रतिरोधी संपर्क और अतिभार में कुल माँग अधिक होना। फ्यूज दोनों में इसी साझा लक्षण, अत्यधिक धारा, पर प्रतिक्रिया करके लाइव तार को तोड़ देता है।",
+          "model_answer": "लघु परिपथ तब होता है जब लाइव और न्यूट्रल तार बहुत कम प्रतिरोध से सीधे संपर्क में आ जाते हैं, जैसे क्षतिग्रस्त विद्युतरोधन या खराब उपकरण के कारण, जिससे धारा अचानक अत्यंत बड़ी हो जाती है। अतिभार तब होता है जब समांतर परिपथ में एक साथ बहुत अधिक शक्ति वाले उपकरण चालू किए जाते हैं: कुल धारा सभी शाखाओं की धाराओं का योग होकर तारों की सुरक्षित रेटिंग से अधिक हो जाती है, यद्यपि प्रत्येक शाखा अकेले सामान्य होती है। दोनों स्थितियों में फ्यूज से होकर बहने वाली धारा उसकी निर्धारित सीमा से अधिक हो जाती है; फ्यूज तार (I²R ऊष्मा से) गर्म होकर पिघलता है और परिपथ तोड़ देता है, जिससे तारों को नुकसान व आग से बचाया जाता है।",
+          "misconception": "अतिभार और लघु परिपथ एक ही बात हैं; दोनों केवल तारों के छूने से होते हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "Gharelu circuit mein short circuit aur overloading mein farq bataaiye. Dono situations mein fuse taaron ki suraksha kaise karta hai?",
+          "explanation": "Dono faults mein zyada current behti hai, par kaaran alag hain: short circuit mein achanak kam-resistance sampark aur overloading mein total maang zyada hona. Fuse dono mein isi common lakshan, excess current, par live taar tod kar reaction karta hai.",
+          "model_answer": "Short circuit tab hota hai jab live aur neutral taar bahut kam resistance se seedhe sampark mein aa jaate hain, jaise kharaab insulation ya faulty appliance ki wajah se, jisse current achanak bahut badi ho jaati hai. Overloading tab hota hai jab parallel circuit mein ek saath zyada power wale appliances on kiye jaate hain: total current sab branches ke currents ka jog hokar wiring ki safe rating se zyada ho jaati hai, halaanki har branch akela normal hota hai. Dono cases mein fuse se guzarta current uski rating se zyada ho jaata hai; fuse taar (I square R heat se) garam hokar pighalta hai aur circuit todd deta hai, jisse wiring ko nuksaan aur aag se bachaya jaata hai.",
+          "misconception": "Overloading aur short circuit ek hi baat hain; dono sirf taaron ke chhoone se hote hain."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-dom-020",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Why is an electric geyser with a metal body fitted with both a fuse and an earth wire? Explain the role of each.",
+          "explanation": "The fuse protects the wiring from excess current; the earth wire protects the person from leakage to a metallic casing. They complement each other: leakage to earth can also raise the current enough to blow the fuse.",
+          "model_answer": "A fuse and an earth wire protect against two different hazards. The fuse, connected in series with the live wire, guards the circuit against excessive current caused by short circuit or overloading; when the current exceeds its rating it melts and cuts off the supply, preventing wiring damage and fire. The earth wire, connected to the metal body of the geyser, guards against leakage of current to the body due to faulty insulation: it provides a low-resistance path to the earth, keeps the body near earth potential so a user does not receive a severe shock, and allows a large leakage current to flow that blows the fuse. Both are needed because a fuse alone does not prevent a small leakage shock, and earthing alone does not stop overloading.",
+          "misconception": "The earth wire carries the normal operating current of the geyser, so a separate fuse is unnecessary."
+        },
+        "hi": {
+          "prompt": "धातु के शरीर वाले विद्युत गीज़र में फ्यूज और भू-तार दोनों क्यों लगाए जाते हैं? प्रत्येक की भूमिका समझाइए।",
+          "explanation": "फ्यूज तारों को अधिक धारा से बचाता है जबकि भू-तार धातु के आवरण में रिसाव से व्यक्ति को बचाता है; दोनों पूरक हैं क्योंकि भूमि की ओर बहती रिसाव धारा फ्यूज को भी उड़ा सकती है।",
+          "model_answer": "फ्यूज और भू-तार दो अलग-अलग खतरों से बचाते हैं। लाइव तार में श्रेणीक्रम में लगा फ्यूज लघु परिपथ या अतिभार से उत्पन्न अत्यधिक धारा से परिपथ की रक्षा करता है: रेटिंग से अधिक धारा पर यह पिघलकर आपूर्ति काट देता है और तारों को नुकसान व आग से बचाता है। भू-तार गीज़र के धातु शरीर से जुड़ा होकर दोषपूर्ण विद्युतरोधन के कारण शरीर में धारा रिसने पर उस रिसाव धारा के लिए भूमि तक कम प्रतिरोध का मार्ग देता है, जिससे शरीर भू-संभाव के निकट रहता है और उपयोगकर्ता को तेज झटका नहीं लगता; साथ ही बड़ी रिसाव धारा बहकर फ्यूज को उड़ा देती है। दोनों आवश्यक हैं क्योंकि अकेला फ्यूज छोटे रिसाव झटके को नहीं रोकता और अकेली अर्थिंग अतिभार को नहीं रोकती।",
+          "misconception": "भू-तार गीज़र की सामान्य कार्यकारी धारा ले जाता है, इसलिए अलग फ्यूज की आवश्यकता नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Metal body wale electric geyser mein fuse aur earth taar dono kyun lagaye jaate hain? Har ek ki bhumika samjhaaiye.",
+          "explanation": "Fuse taaron ko zyada current se bachata hai jabki earth taar metal casing mein leakage se vyakti ko bachata hai; dono poorthak hain kyunki earth ki taraf behti leakage current fuse ko bhi uda sakti hai.",
+          "model_answer": "Fuse aur earth taar do alag khatron se bachate hain. Live wire mein series mein laga fuse short circuit ya overloading se banti zyada current se circuit ki raksha karta hai: rating se zyada current par yeh pighal kar supply kaat deta hai aur taaron ko nuksaan aur aag se bachata hai. Earth taar geyser ke metal body se juda hokar kharaab insulation ki wajah se body mein current leak hone par us leakage current ke liye earth tak kam-resistance raasta deta hai, jisse body earth potential ke paas rehti hai aur user ko tez jhatka nahi lagta; saath hi badi leakage current beh kar fuse ko uda deti hai. Dono zaroori hain kyunki akela fuse chhote leakage jhatke ko nahi rokta aur akeli earthing overloading ko nahi rokti.",
+          "misconception": "Earth taar geyser ki normal working current le jaata hai, isliye alag fuse ki zaroorat nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-ind-021",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: A student winds two separate coils A and B on the same soft-iron ring. Coil A is connected to a battery and a key, while coil B is connected to a galvanometer. When the key is closed, the galvanometer gives a brief deflection and then returns to zero; when the key is opened, it deflects briefly in the opposite direction. (a) Why does coil B show a deflection only at the moment of closing or opening the key? (b) Why is the second deflection in the opposite direction? (c) What happens if the key is kept closed for a long time and coil A carries a steady current? (d) Name the phenomenon and the law that determines the direction of the induced current.",
+          "explanation": "This is the mutual-induction activity: only a change in the magnetic field linked with coil B produces an induced emf. Increase and decrease of flux give opposite induced currents by Lenz's law, while a steady current in coil A gives no induced current in coil B.",
+          "model_answer": "(a) Closing the key starts current in coil A, so the magnetic field through coil B changes from zero to a finite value; this change in flux induces a momentary current in coil B. Opening the key makes the field collapse, again changing the flux, so there is another momentary deflection. (b) On closing, the flux through B increases; on opening, it decreases. Since the induced current opposes the change in flux (Lenz's law), the two induced currents flow in opposite directions, giving opposite deflections. (c) With the key long closed, coil A carries a steady current and produces a constant magnetic field, so the flux through coil B is constant and no emf is induced; the galvanometer stays at zero. (d) The phenomenon is electromagnetic induction (mutual induction between the two coils), and the direction of the induced current is given by Lenz's law.",
+          "misconception": "A steady current in coil A keeps inducing a steady current in coil B."
+        },
+        "hi": {
+          "prompt": "स्थिति: एक विद्यार्थी एक ही नरम-लोहे के वलय पर दो अलग कुंडलियाँ A और B लपेटता है। कुंडली A बैटरी व कुंजी से तथा कुंडली B गैल्वेनोमीटर से जुड़ी है। कुंजी बंद करते ही गैल्वेनोमीटर में क्षणिक विक्षेप होकर सुई शून्य पर लौट आती है; कुंजी खोलने पर विपरीत दिशा में क्षणिक विक्षेप होता है। (क) कुंडली B में विक्षेप केवल कुंजी बंद या खोलने के क्षण पर ही क्यों होता है? (ख) दूसरा विक्षेप विपरीत दिशा में क्यों है? (ग) कुंजी लंबे समय तक बंद रखने और कुंडली A में स्थिर धारा बहने पर क्या होगा? (घ) यह कौन-सी घटना है और प्रेरित धारा की दिशा किस नियम से मिलती है?",
+          "explanation": "यह अन्योन्य प्रेरण की गतिविधि है: कुंडली B से जुड़े चुंबकीय क्षेत्र में परिवर्तन ही प्रेरित वि.वा.ब. पैदा करता है। फ्लक्स की वृद्धि और कमी से लेंज़ के नियमानुसार विपरीत प्रेरित धाराएँ बनती हैं, जबकि A में स्थिर धारा पर B में कोई प्रेरण नहीं होता।",
+          "model_answer": "(क) कुंजी बंद करने पर कुंडली A में धारा शुरू होती है, जिससे कुंडली B से होकर फ्लक्स शून्य से किसी निश्चित मान तक बदलता है; इसी परिवर्तन से B में क्षणिक प्रेरित धारा चलती है। कुंजी खोलने पर क्षेत्र समाप्त होता है, अतः फ्लक्स फिर बदलता है और एक बार फिर क्षणिक विक्षेप मिलता है। (ख) बंद करने पर फ्लक्स बढ़ता है और खोलने पर घटता है; लेंज़ के नियम से प्रेरित धारा फ्लक्स के परिवर्तन का विरोध करती है, इसलिए दोनों अवसरों पर धाराएँ परस्पर विपरीत दिशा में बहती हैं। (ग) कुंजी लंबे समय तक बंद रहने पर कुंडली A में स्थिर धारा से नियत चुंबकीय क्षेत्र बनता है, B का फ्लक्स अपरिवर्तित रहता है और कोई प्रेरित वि.वा.ब. नहीं बनता; गैल्वेनोमीटर शून्य पर रहता है। (घ) यह विद्युत चुंबकीय प्रेरण (दो कुंडलियों के बीच अन्योन्य प्रेरण) है और प्रेरित धारा की दिशा लेंज़ का नियम बताता है।",
+          "misconception": "कुंडली A में स्थिर धारा बहती रहने पर भी कुंडली B में निरंतर प्रेरित धारा चलती रहती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Sthiti: Ek student ek hi soft-iron ring par do alag coils A aur B lapetta hai. Coil A battery aur key se, aur coil B galvanometer se judi hai. Key band karte hi galvanometer mein chhanik deflection hokar sui zero par laut aati hai; key kholne par ulti disha mein chhanik deflection hota hai. (a) Coil B mein deflection sirf key band ya kholne ke pal par kyun hota hai? (b) Doosra deflection ulti disha mein kyun hai? (c) Key lambi der tak band rakhne aur coil A mein steady current behne par kya hoga? (d) Yeh kaun-si ghatna hai aur prerit current ki disha kis niyam se milti hai?",
+          "explanation": "Yah mutual induction ki activity hai: coil B se juda magnetic field badalta hai tabhi prerit emf paida hota hai. Flux ka badhna aur ghatna Lenz ke niyam se ulti prerit currents dete hain, jabki A mein steady current par B mein koi preran nahi hota.",
+          "model_answer": "(a) Key band karne par coil A mein current shuru hoti hai, jisse coil B se guzarta flux zero se kisi value tak badalta hai; isi badlaav se B mein chhanik prerit current chalti hai. Key kholne par field khatam hota hai, isliye flux phir badalta hai aur ek baar phir chhanik deflection milti hai. (b) Band karne par flux badhta hai aur kholne par ghatta hai; Lenz ke niyam se prerit current flux ke badlaav ka virodh karti hai, isliye dono mauqon par currents paraspar ulti disha mein behti hain. (c) Key lamba samay tak band rahne par coil A mein steady current se constant magnetic field banta hai, B ka flux unchanged rehta hai aur koi prerit emf nahi banta; galvanometer zero par rehta hai. (d) Yeh vidyut chumbakiya preran (do coils ke beech mutual induction) hai aur prerit current ki disha Lenz ka niyam batata hai.",
+          "misconception": "Coil A mein steady current behti rahne par bhi coil B mein lagaataar prerit current chalti rehti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-gen-022",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electric-generator",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.6"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: A student pedals a bicycle with a small dynamo whose coil rotates between permanent magnets and powers a lamp. When the student pedals faster, the lamp glows brighter. The student then replaces the dynamo's slip rings with a split-ring commutator. (a) What energy conversion takes place in the dynamo? (b) Why does the lamp glow brighter when pedalling faster? (c) What kind of current reaches the lamp with slip rings, and how is it related to the rotation rate? (d) What change does the split-ring commutator bring about in the current supplied to the lamp?",
+          "explanation": "A dynamo is an AC generator: induced emf is proportional to the rate of change of flux, so faster rotation gives larger emf and higher frequency. Slip rings pass alternating current out; a split-ring commutator rectifies it into unidirectional pulsating current.",
+          "model_answer": "(a) The dynamo converts mechanical energy of the rotating coil (supplied by pedalling) into electrical energy through electromagnetic induction. (b) Pedalling faster rotates the coil faster, so the magnetic flux through the coil changes at a greater rate; the induced emf and hence the current through the lamp increase, making it brighter. (c) With slip rings the lamp receives alternating current: the induced emf reverses every half rotation, so the frequency of the AC equals the number of rotations per second, and faster pedalling raises both the voltage and the frequency. (d) A split-ring commutator reverses the coil-to-circuit connections every half rotation, so the current through the lamp no longer reverses direction; it becomes unidirectional but pulsating, which is DC generator behaviour rather than alternating current.",
+          "misconception": "Pedalling faster increases only the frequency of the current, not its magnitude."
+        },
+        "hi": {
+          "prompt": "स्थिति: एक विद्यार्थी साइकिल चलाता है जिसमें एक छोटा डायनेमो है जिसकी कुंडली स्थायी चुंबकों के बीच घूमकर एक लैंप को शक्ति देती है। तेज़ पैडल चलाने पर लैंप अधिक चमकता है। फिर विद्यार्थी डायनेमो की स्लिप रिंगों के स्थान पर विभाजित वलय कम्युटेटर लगा देता है। (क) डायनेमो में कौन-सा ऊर्जा रूपांतरण होता है? (ख) तेज़ पैडल चलाने पर लैंप अधिक क्यों चमकता है? (ग) स्लिप रिंगों के साथ लैंप तक किस प्रकार की धारा पहुँचती है और उसका घूर्णन दर से क्या संबंध है? (घ) विभाजित वलय कम्युटेटर लगाने से लैंप की धारा में क्या परिवर्तन आता है?",
+          "explanation": "डायनेमो एक AC जनित्र है: प्रेरित वि.वा.ब. फ्लक्स परिवर्तन दर के अनुपात में होता है, इसलिए तेज़ घूर्णन से वोल्टेज व आवृत्ति दोनों बढ़ती हैं। स्लिप रिंग AC देती हैं जबकि विभाजित वलय कम्युटेटर धारा को एकदिशीय स्पंदित रूप में बदल देता है।",
+          "model_answer": "(क) डायनेमो पैडल से मिली कुंडली की यांत्रिक ऊर्जा को विद्युत चुंबकीय प्रेरण द्वारा विद्युत ऊर्जा में बदलता है। (ख) तेज़ पैडल से कुंडली तेज़ घूमती है, जिससे फ्लक्स परिवर्तन की दर बढ़ती है; परिणामस्वरूप प्रेरित वि.वा.ब. और लैंप की धारा बढ़ती है, अतः लैंप अधिक चमकता है। (ग) स्लिप रिंगों के कारण लैंप को प्रत्यावर्ती धारा मिलती है: हर आधे घूर्णन पर धारा उलटती है, इसलिए AC की आवृत्ति प्रति सेकंड घूर्णन संख्या के बराबर होती है और तेज़ घूमने पर वोल्टेज व आवृत्ति दोनों बढ़ते हैं। (घ) विभाजित वलय कम्युटेटर हर आधे घूर्णन पर कुंडली के संयोजन उलट देता है, जिससे लैंप की धारा की दिशा अब उलटती नहीं; यह एकदिशीय परंतु स्पंदित (दिष्ट) धारा हो जाती है।",
+          "misconception": "तेज़ पैडल चलाने से केवल धारा की आवृत्ति बढ़ती है, उसका परिमाण नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Sthiti: Ek student cycle chalata hai jisme chhota dynamo hai jiski coil permanent magnets ke beech ghum kar ek lamp ko power deti hai. Tez pedal chalane par lamp zyada chamakta hai. Phir student dynamo ki slip rings ki jagah split-ring commutator laga deta hai. (a) Dynamo mein kaun-sa energy conversion hota hai? (b) Tez pedal chalane par lamp zyada kyun chamakta hai? (c) Slip rings ke saath lamp tak kis tarah ki current pahunchti hai aur uska rotation rate se kya rishta hai? (d) Split-ring commutator lagane se lamp ki current mein kya badlaav aata hai?",
+          "explanation": "Dynamo ek AC generator hai: prerit emf flux badalne ki speed ke proportion mein hota hai, isliye tez rotation se voltage aur frequency dono badhte hain. Slip rings AC deti hain jabki split-ring commutator current ko unidirectional pulsating bana deta hai.",
+          "model_answer": "(a) Dynamo pedal se mili coil ki mechanical energy ko vidyut chumbakiya preran se electrical energy mein badalta hai. (b) Tez pedal se coil tez ghumti hai, jisse flux badalne ki speed badhti hai; nateejan prerit emf aur lamp ki current badhti hai, isliye lamp zyada chamakta hai. (c) Slip rings ki wajah se lamp ko alternating current milti hai: har aadhe rotation par current ultti hai, isliye AC ki frequency har second ke rotations ke barabar hai aur tez ghumne par voltage aur frequency dono badhte hain. (d) Split-ring commutator har aadhe rotation par coil ke connections ult deta hai, jisse lamp ki current ki disha ab ultti nahi; yeh unidirectional par pulsating (DC) ho jaati hai.",
+          "misconception": "Tez pedal chalane se sirf current ki frequency badhti hai, magnitude nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-dom-023",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "case_based",
+      "difficulty": "medium",
+      "marks": 4,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: A house has a 5 A mains fuse with a 220 V supply. On a winter evening the family switches on a 60 W fan, two 100 W bulbs, a 1000 W room heater and a 1500 W geyser, all in parallel. The fuse melts. The electrician advises putting the heater and geyser on separate circuits and connecting the geyser body to earth. (a) Calculate the total current drawn when all appliances are on. (b) Why did the fuse melt? (c) Why is the fuse placed in the live wire rather than the neutral wire? (d) Why did the electrician insist on earthing the geyser body?",
+          "explanation": "Adding parallel loads adds currents, so total current is P_total / V; when it exceeds the fuse rating the fuse opens the live wire. Earthing separately protects against leakage to a metal casing.",
+          "model_answer": "(a) Total power = 60 + 2 x 100 + 1000 + 1500 = 2760 W, so total current I = P / V = 2760 / 220 = 12.55 A (about 12.5 A). (b) The total demand of 12.55 A far exceeds the 5 A fuse rating; this is overloading in the parallel circuit, so the fuse wire heats and melts, cutting off the supply to protect the wiring. (c) Placing the fuse in the live wire ensures that when it melts, the appliances are disconnected from the 220 V live supply; a fuse in the neutral wire alone would leave them at live potential and unsafe to touch. (d) The geyser has a metal body; if insulation fails and current leaks to the body, the earth wire provides a low-resistance path to earth, holds the body near earth potential to prevent a severe shock, and allows enough leakage current to blow the fuse.",
+          "misconception": "Appliances connected in parallel share the supply current, so adding more of them does not increase the current through the mains fuse."
+        },
+        "hi": {
+          "prompt": "स्थिति: एक घर में 220 V आपूर्ति के साथ 5 A का मुख्य फ्यूज लगा है। सर्दी की शाम परिवार 60 W का पंखा, दो 100 W के बल्ब, 1000 W का रूम हीटर और 1500 W का गीज़र सभी समांतर में चालू करता है। फ्यूज पिघल जाता है। इलेक्ट्रीशियन हीटर और गीज़र को अलग परिपथों में रखने तथा गीज़र के शरीर को भूमि से जोड़ने की सलाह देता है। (क) सभी उपकरण चालू होने पर कुल धारा परिकलित कीजिए। (ख) फ्यूज क्यों पिघला? (ग) फ्यूज न्यूट्रल के बजाय लाइव तार में क्यों लगाया जाता है? (घ) इलेक्ट्रीशियन ने गीज़र के शरीर की अर्थिंग पर ज़ोर क्यों दिया?",
+          "explanation": "समांतर भार जुड़ने से धाराएँ जुड़ती हैं, अतः कुल धारा P_kul/V होती है; रेटिंग से अधिक होने पर फ्यूज लाइव तार तोड़ देता है। अर्थिंग अलग से धातु आवरण में रिसाव से व्यक्ति की रक्षा करती है।",
+          "model_answer": "(क) कुल शक्ति = 60 + 2 x 100 + 1000 + 1500 = 2760 W, अतः कुल धारा I = P/V = 2760/220 = 12.55 A (लगभग 12.5 A)। (ख) 12.55 A की माँग 5 A फ्यूज रेटिंग से कहीं अधिक है; समांतर परिपथ में यह अतिभार है, इसलिए फ्यूज तार गर्म होकर पिघलता है और तारों को बचाने के लिए आपूर्ति काट देता है। (ग) फ्यूज लाइव तार में लगाने से पिघलने पर उपकरण 220 V लाइव आपूर्ति से अलग हो जाते हैं; केवल न्यूट्रल में लगे फ्यूज से उपकरण लाइव विभव पर रहकर असुरक्षित रहते। (घ) गीज़र का धातु शरीर होता है; यदि विद्युतरोधन खराब होकर धारा शरीर में रिसे, तो भू-तार कम प्रतिरोध का मार्ग देकर शरीर को भू-संभाव के पास रखता है और गंभीर झटके से बचाता है तथा पर्याप्त रिसाव धारा बहाकर फ्यूज उड़ा देता है।",
+          "misconception": "समांतर जुड़े उपकरण आपूर्ति धारा को बाँट लेते हैं, इसलिए अधिक उपकरण लगाने से मुख्य फ्यूज की धारा नहीं बढ़ती।"
+        },
+        "hi-Latn": {
+          "prompt": "Sthiti: Ek ghar mein 220 V supply ke saath 5 A ka main fuse laga hai. Sardi ki shaam par parivaar 60 W fan, do 100 W bulbs, 1000 W room heater aur 1500 W geyser sab parallel mein on karta hai. Fuse pighal jaata hai. Electrician heater aur geyser ko alag circuits mein rakhne aur geyser body ko earth se jodne ki salah deta hai. (a) Sab appliances on hone par total current nikaaliye. (b) Fuse kyun pighala? (c) Fuse neutral ke bajaye live wire mein kyun lagaya jaata hai? (d) Electrician ne geyser body ki earthing par zor kyun diya?",
+          "explanation": "Parallel loads judne se currents judte hain, isliye total current P_total/V hoti hai; rating se zyada hone par fuse live wire tod deta hai. Earthing alag se metal casing mein leakage se vyakti ki raksha karti hai.",
+          "model_answer": "(a) Total power = 60 + 2 x 100 + 1000 + 1500 = 2760 W, isliye total current I = P/V = 2760/220 = 12.55 A (lagbhag 12.5 A). (b) 12.55 A ki maang 5 A fuse rating se bahut zyada hai; parallel circuit mein yah overloading hai, isliye fuse taar garam hokar pighalta hai aur taaron ko bachane ke liye supply kaat deta hai. (c) Fuse live wire mein lagane se pighalne par appliances 220 V live supply se alag ho jaate hain; sirf neutral mein lage fuse se appliances live potential par rehkar unsafe rehte. (d) Geyser ka metal body hota hai; agar insulation kharaab hokar current body mein leak ho, to earth taar kam-resistance raasta dekar body ko earth potential ke paas rakhta hai aur tez jhatke se bachata hai, saath hi leakage current beh kar fuse uda deta hai.",
+          "misconception": "Parallel jude appliances supply current baant lete hain, isliye zyada appliances lagane se main fuse ki current nahi badhti."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-ind-024",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "siyavula-physical-sciences-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Describe the phenomenon of electromagnetic induction with two activities that show how a current can be induced in a coil. State the qualitative rule for the magnitude of the induced emf and the law that gives its direction, and explain how energy conservation supports that law.",
+          "explanation": "A full answer covers the definition, two induction activities (moving magnet and changing current in a neighbouring coil), the dependence on rate of change of flux and number of turns, Lenz's law for direction, and its energy-conservation justification.",
+          "model_answer": "Electromagnetic induction is the production of an emf (and hence a current in a closed circuit) whenever the magnetic field linked with a conductor or coil changes. Activity 1: Connect a coil to a galvanometer and push a bar magnet into it; the pointer deflects while the magnet moves, returns to zero when it stops, and deflects the other way when the magnet is withdrawn. Activity 2: Place two coils on a soft-iron core, connect one to a battery and key and the other to a galvanometer; closing or opening the key produces a momentary deflection in the second coil, showing that a changing magnetic field produced by one coil can induce current in the other (mutual induction). Qualitatively, the induced emf is larger when the magnetic flux changes faster, when the coil has more turns, and when a stronger magnet or faster relative motion is used. The direction of the induced current is given by Lenz's law: it always opposes the change in magnetic flux that produces it (Fleming's right-hand rule gives the direction for a moving straight conductor). This opposition is required by conservation of energy: work must be done against the opposing magnetic force to move the magnet or rotate the generator coil, and that work becomes the electrical energy of the induced current; if the induced current instead aided the change, energy would be created from nothing.",
+          "misconception": "A steady magnetic field through a coil produces a steady induced current."
+        },
+        "hi": {
+          "prompt": "विद्युत चुंबकीय प्रेरण की घटना का वर्णन दो गतिविधियों सहित कीजिए जो दर्शाएँ कि कुंडली में धारा कैसे प्रेरित हो सकती है। प्रेरित वि.वा.ब. के परिमाण का गुणात्मक नियम और दिशा देने वाला नियम लिखिए, तथा ऊर्जा संरक्षण इस नियम का समर्थन कैसे करता है, समझाइए।",
+          "explanation": "पूर्ण उत्तर में परिभाषा, दो प्रेरण गतिविधियाँ (गतिमान चुंबक और पड़ोसी कुंडली में बदलती धारा), फ्लक्स परिवर्तन दर व फेरों की संख्या पर निर्भरता, लेंज़ का नियम और उसका ऊर्जा संरक्षण से संबंध शामिल हैं।",
+          "model_answer": "विद्युत चुंबकीय प्रेरण वह घटना है जब किसी चालक या कुंडली से जुड़ा चुंबकीय क्षेत्र बदलता है तो उसमें वि.वा.ब. और बंद परिपथ में धारा उत्पन्न होती है। गतिविधि 1: कुंडली को गैल्वेनोमीटर से जोड़कर छड़ चुंबक को उसमें धकेलें; चुंबक के चलते ही सुई विक्षेपित होती है, रुकने पर शून्य पर आती है और चुंबक निकालने पर विपरीत ओर जाती है। गतिविधि 2: नरम-लोहे के क्रोड पर दो कुंडलियाँ रखें, एक को बैटरी व कुंजी से और दूसरी को गैल्वेनोमीटर से जोड़ें; कुंजी बंद या खोलने पर दूसरी कुंडली में क्षणिक विक्षेप मिलता है, जो दर्शाता है कि एक कुंडली का बदलता क्षेत्र दूसरी में धारा प्रेरित करता है (अन्योन्य प्रेरण)। गुणात्मक रूप से फ्लक्स जितनी तेज़ी से बदले, फेर जितने अधिक हों तथा सापेक्ष गति या चुंबक उतना शक्तिशाली हो, प्रेरित वि.वा.ब. उतना बड़ा होता है। दिशा लेंज़ के नियम से मिलती है: प्रेरित धारा सदैव उस फ्लक्स परिवर्तन का विरोध करती है जिसने उसे बनाया (गतिमान सीधे चालक के लिए फ्लेमिंग का दाहिना हाथ का नियम)। यह विरोध ऊर्जा संरक्षण के लिए आवश्यक है: चुंबक को धकेलने या जनित्र की कुंडली घुमाने में विरोधी बल के विरुद्ध कार्य करना पड़ता है और वह कार्य प्रेरित धारा की विद्युत ऊर्जा बन जाता है; यदि प्रेरित धारा परिवर्तन की सहायता करती, तो बिना कार्य किए ऊर्जा उत्पन्न हो जाती, जो असंभव है।",
+          "misconception": "कुंडली से होकर नियत चुंबकीय क्षेत्र बहने पर भी निरंतर प्रेरित धारा बनती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Vidyut chumbakiya preran ki ghatna ka varnan do activities sahit kijiye jo dikhaayein ki coil mein current kaise prerit ho sakti hai. Prerit emf ke magnitude ka gunaatmak niyam aur disha dene wala niyam likhiye, aur energy conservation is niyam ka samarthan kaise karta hai, samjhaaiye.",
+          "explanation": "Poora jawab mein paribhasha, do preran activities (gatimaan magnet aur padosi coil mein badalti current), flux badalne ki speed aur turns par nirbharata, Lenz ka niyam aur uska energy conservation se sambandh shamil hain.",
+          "model_answer": "Vidyut chumbakiya preran wah ghatna hai jab kisi conductor ya coil se juda magnetic field badalta hai to usmein emf aur band circuit mein current paida hoti hai. Activity 1: Coil ko galvanometer se jod kar bar magnet ko usmein dhakeliye; magnet chalta hai tabhi sui deflect hoti hai, rukne par zero par aati hai aur magnet nikaalne par ulti taraf jaati hai. Activity 2: Soft-iron core par do coils rakhiye, ek battery aur key se aur doosri galvanometer se jodiye; key band ya kholne par doosri coil mein chhanik deflection milti hai, jo dikhaati hai ki ek coil ka badalta field doosri mein current prerit karta hai (mutual induction). Gunaatmak roop se flux jitni tez badalta hai, turns jitne zyada hain aur relative motion ya magnet jitna mazboot ho, prerit emf utna bada hota hai. Disha Lenz ke niyam se milti hai: prerit current hamesha us flux badlaav ka virodh karti hai jisne use banaya (gatimaan seedhe conductor ke liye Fleming ka right-hand rule). Yeh virodh energy conservation ke liye zaroori hai: magnet dhakelne ya generator coil ghumane mein virodhi bal ke khilaaf kaam karna padta hai aur woh kaam prerit current ki electrical energy ban jaata hai; agar prerit current badlaav ki madad karti, to bina kaam kiye energy paida hoti, jo possible nahi.",
+          "misconception": "Coil se constant magnetic field guzarte par bhi lagaataar prerit current banti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-mag-b-dom-025",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-domestic-electric-circuits",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 5,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.7"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Describe the wiring of a typical Indian domestic electric circuit from the mains to the appliances. Explain the roles of the live, neutral and earth wires, the fuse, parallel connection of appliances and the safety measures needed for metal-bodied appliances.",
+          "explanation": "A complete answer traces live, neutral and earth wires from the mains through the fuse and meter into parallel branches, explains independent 220 V operation, the fuse's material and placement, and earthing of metal bodies.",
+          "model_answer": "Electricity reaches a house from the distribution transformer through two main wires, live (red insulation, at 220 V relative to earth) and neutral (black insulation, near earth potential), and a third earth wire (green insulation) connected to the ground. The mains first pass through a fuse and an electricity meter, then branch into separate parallel circuits for lighting and power appliances. Each appliance is connected between the live and neutral wires through its own switch on the live wire, so every branch gets the full 220 V, can be operated independently, and a fault in one branch does not stop the others. The fuse, made of a lead-tin alloy with low melting point and suitable resistance, is placed in series in the live wire: a short circuit or overloading makes the current exceed its rating, so it melts and disconnects the live supply, protecting the wiring from damage and fire. The metallic body of appliances such as an iron, refrigerator or geyser is connected to the earth wire; if insulation fails and current leaks to the body, the low-resistance earth path holds the body close to earth potential so the user is not shocked and allows a large leakage current to blow the fuse. Never replace a fuse with a thicker wire or copper wire, and do not place a fuse only in the neutral wire.",
+          "misconception": "Domestic appliances are wired in series so that one switch controls the whole house safely."
+        },
+        "hi": {
+          "prompt": "भारतीय घरेलू विद्युत परिपथ की व्यवस्था का वर्णन मुख्य आपूर्ति से उपकरणों तक कीजिए। लाइव, न्यूट्रल व भू-तारों, फ्यूज, उपकरणों के समांतर जुड़ाव तथा धातु-शरीर वाले उपकरणों के लिए आवश्यक सुरक्षा उपायों की भूमिका समझाइए।",
+          "explanation": "उत्तर में मुख्य आपूर्ति से मीटर/फ्यूज होकर समांतर शाखाओं तक का मार्ग, तीनों तारों के रंग व कार्य, 220 V का समान विभवांतर, लाइव तार में फ्यूज का प्रयोग और धातु आवरण की अर्थिंग शामिल है।",
+          "model_answer": "वितरण ट्रांसफॉर्मर से घर में दो मुख्य तार आते हैं—लाइव (लाल विद्युतरोधन, भूमि के सापेक्ष 220 V) और न्यूट्रल (काला विद्युतरोधन, भू-संभाव के निकट)—तथा तीसरा भू-तार (हरा विद्युतरोधन) जो भूमि से जुड़ा होता है। आपूर्ति पहले फ्यूज और विद्युत मीटर से होकर गुजरती है और फिर प्रकाश व शक्ति उपकरणों के लिए अलग-अलग समांतर शाखाओं में बँटती है। प्रत्येक उपकरण लाइव तार में अपने स्विच के माध्यम से लाइव और न्यूट्रल के बीच जुड़ा होता है, जिससे हर शाखा को पूरा 220 V मिलता है, हर उपकरण स्वतंत्र रूप से चलता है और एक शाखा का दोष बाकी को नहीं रोकता। फ्यूज कम गलनांक व उपयुक्त प्रतिरोध वाले सीसे-टिन के मिश्रधातु का तार होता है और लाइव तार में श्रेणीक्रम में लगाया जाता है; लघु परिपथ या अतिभार में धारा रेटिंग से अधिक होने पर यह पिघलकर लाइव आपूर्ति तोड़ देता है और तारों को नुकसान व आग से बचाता है। प्रेस, रेफ्रिजरेटर या गीज़र जैसे उपकरणों का धातु शरीर भू-तार से जोड़ा जाता है; विद्युतरोधन खराब होकर धारा शरीर में रिसने पर कम प्रतिरोधी भू-मार्ग शरीर को भू-संभाव के निकट रखता है और बड़ी रिसाव धारा फ्यूज उड़ा देती है। फ्यूज को मोटे तार या ताँबे के तार से कभी नहीं बदलना चाहिए तथा उसे केवल न्यूट्रल में नहीं लगाना चाहिए।",
+          "misconception": "घरेलू उपकरण श्रेणीक्रम में जुड़े होते हैं ताकि एक ही स्विच पूरे घर को सुरक्षित रूप से नियंत्रित करे।"
+        },
+        "hi-Latn": {
+          "prompt": "Bharatiya gharelu electrical circuit ki vyavastha ka varnan main supply se appliances tak kijiye. Live, neutral aur earth taaron, fuse, appliances ke parallel judaav aur metal-body appliances ke liye zaroori safety measures ki bhumika samjhaaiye.",
+          "explanation": "Jawab mein main supply se meter/fuse hokar parallel branches tak ka raasta, teeno taaron ke rang aur kaam, 220 V ka samaan potential difference, live wire mein fuse ka istemaal aur metal casing ki earthing shamil hai.",
+          "model_answer": "Distribution transformer se ghar mein do main taar aate hain—live (laal insulation, zameen ke saapeksh 220 V) aur neutral (kaala insulation, earth potential ke paas)—aur teesra earth taar (hara insulation) jo zameen se juda hota hai. Supply pehle fuse aur electricity meter se guzarti hai aur phir lighting aur power appliances ke liye alag-alag parallel branches mein batti hai. Har appliance live wire mein apne switch ke through live aur neutral ke beech juda hota hai, jisse har branch ko poora 220 V milta hai, har appliance azaad se chalta hai aur ek branch ka fault baaki ko nahi rokta. Fuse kam melting point aur upyukt resistance wale lead-tin alloy ka taar hota hai aur live wire mein series mein lagta hai; short circuit ya overloading mein current rating se zyada hone par yeh pighal kar live supply tod deta hai aur taaron ko nuksaan aur aag se bachata hai. Press, refrigerator ya geyser jaise appliances ka metal body earth taar se juda hota hai; insulation kharaab hokar current body mein leak hone par kam-resistance earth raasta body ko earth potential ke paas rakhta hai aur badi leakage current fuse uda deti hai. Fuse ko mota ya copper taar se kabhi nahi badalna chahiye aur use sirf neutral mein nahi lagana chahiye.",
+          "misconception": "Gharelu appliances series mein jude hote hain taaki ek switch poore ghar ko safe taur par control kare."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal-mag-short-01",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-magnetic-field-due-to-current",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.2.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Explain why an electromagnet with a soft-iron core is preferred over a permanent magnet for lifting scrap iron in a crane, and state two ways to make such an electromagnet stronger.",
+          "explanation": "An electromagnet's magnetism exists only while current flows in its coil and its strength and polarity can be controlled; soft iron magnetises strongly and loses most of its magnetism when the current is switched off, so the scrap is released.",
+          "model_answer": "An electromagnet is made by winding a coil around a soft-iron core and passing current through it. Unlike a permanent magnet, it can be switched on to attract scrap iron and switched off to release it, and its strength can be varied by changing the current while its polarity can be reversed by reversing the current. A soft-iron core is used because it becomes strongly magnetised in the coil's field and loses its magnetism quickly when the current stops, so the load does not remain stuck. The electromagnet can be made stronger by increasing the current through the coil, increasing the number of turns of the coil, or using a suitable soft-iron core of larger cross-section.",
+          "misconception": "Saying the soft-iron core keeps the magnet permanently strong; soft iron has low retentivity so that the scrap can be released when the current is switched off."
+        },
+        "hi": {
+          "prompt": "कच्चे लोहे के टुकड़े उठाने वाली क्रेन में स्थायी चुंबक के बजाय नरम-लोहे की क्रोड वाला विद्युत-चुंबक क्यों पसंद किया जाता है? इसे और मज़बूत बनाने के दो तरीके लिखिए।",
+          "explanation": "विद्युत-चुंबक का चुंबकत्व धारा बहने पर ही रहता है और इसे चालू/बंद तथा नियंत्रित किया जा सकता है; नरम लोहा तेज़ी से चुंबित होता है और धारा रुकते ही लगभग अपना चुंबकत्व खो देता है, जिससे भार छुट जाता है।",
+          "model_answer": "नरम-लोहे की क्रोड के चारों ओर कुंडली लपेटकर और उसमें धारा भेजकर विद्युत-चुंबक बनाया जाता है। स्थायी चुंबक के विपरीत इसे चालू करके लोहे का स्क्रैप आकर्षित किया जा सकता है और बंद करके भार छोड़ा जा सकता है; धारा बदलकर इसकी ताकत बदली जा सकती है और धारा की दिशा उल्टकर ध्रुवता भी बदली जा सकती है। नरम लोहा चुंबकीय क्षेत्र में प्रबल चुंबित होता है और धारा रुकने पर शीघ्र अपना चुंबकत्व खो देता है, इसलिए भार चिपका नहीं रहता। विद्युत-चुंबक को मज़बूत बनाने के उपाय हैं: कुंडली में धारा बढ़ाना, कुंडली के फेरों की संख्या बढ़ाना, या बड़ी अनुप्रस्थ काट वाली उपयुक्त नरम-लोहे की क्रोड प्रयोग करना।",
+          "misconception": "यह कहना कि नरम-लोहे की क्रोड स्थायी रूप से मज़बूत चुंबक बनी रहती है; नरम लोहे की प्रतिधारण क्षमता कम होती है ताकि धारा बंद करते ही स्क्रैप छूट जाए।"
+        },
+        "hi-Latn": {
+          "prompt": "Scrap iron uthane wali crane mein permanent magnet ke bajaye soft-iron core wala electromagnet kyun pasand kiya jata hai? Ise aur strong banane ke do tarike likhiye.",
+          "explanation": "Electromagnet ka magnetism tabhi rehta hai jab coil mein current behti hai aur ise on/off tatha control kiya ja sakta hai; soft iron tez magnetise hota hai aur current rukte hi apna magnetism kho deta hai, jisse load chhut jata hai.",
+          "model_answer": "Soft-iron core ke charon ore coil lapetkar aur usmein current bhejkar electromagnet banaya jata hai. Permanent magnet ke ulta isse on karke scrap iron attract kiya ja sakta hai aur off karke load chhoda ja sakta hai; current badalkar iski strength badali ja sakti hai aur current ki direction ultakar polarity bhi badli ja sakti hai. Soft iron coil ke field mein majbooti se magnetise hota hai aur current rukne par jaldi apna magnetism kho deta hai, isliye load chipka nahi rehta. Electromagnet ko strong banane ke upaay hain: coil mein current badhana, coil ke turns ki sankhya badhana, ya bade cross-section ki suitable soft-iron core use karna.",
+          "misconception": "Yeh kehna ki soft-iron core hamesha ke liye mazboot magnet bani rehti hai; soft iron ki retentivity kam hoti hai taki current band karte hi scrap chhut jaye."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal-mag-mcq-01",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-electromagnetic-induction",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.5"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "Which condition is necessary for an induced current to flow in a closed coil?",
+          "explanation": "Electromagnetic induction produces an emf only while the magnetic field (flux) linked with the coil changes. A steady field, however strong, induces no current; changing the field by moving a magnet or changing the current in a nearby coil creates an induced current.",
+          "options": [
+            "The coil must be connected to a battery",
+            "The coil must be wound on a magnetic material",
+            "The magnetic field through the coil must stay constant",
+            "The magnetic field through the coil must change with time"
+          ],
+          "misconception": "Thinking a strong stationary magnet inside a coil keeps producing current; induction needs a change in magnetic flux, not just the presence of a field."
+        },
+        "hi": {
+          "prompt": "किसी बंद कुंडली में प्रेरित धारा बहने के लिए कौन-सी शर्त आवश्यक है?",
+          "explanation": "विद्युत-चुंबकीय प्रेरण में emf केवल तब उत्पन्न होता है जब कुंडली से जुड़ा चुंबकीय क्षेत्र (फ्लक्स) बदलता है। नियत क्षेत्र, चाहे कितना ही प्रबल हो, धारा नहीं उत्पन्न करता; चुंबक को गति देकर या पास की कुंडली की धारा बदलकर प्रेरित धारा बनाई जा सकती है।",
+          "options": [
+            "कुंडली को बैटरी से जोड़ा जाना चाहिए",
+            "कुंडली को चुंबकीय पदार्थ पर लपेटा जाना चाहिए",
+            "कुंडली से जुड़ा चुंबकीय क्षेत्र नियत रहना चाहिए",
+            "कुंडली से जुड़ा चुंबकीय क्षेत्र समय के साथ बदलना चाहिए"
+          ],
+          "misconception": "यह सोचना कि कुंडली के अंदर रखा मज़बूत स्थिर चुंबक लगातार धारा देता है; प्रेरण के लिए क्षेत्र की उपस्थिति नहीं, फ्लक्स में परिवर्तन आवश्यक है।"
+        },
+        "hi-Latn": {
+          "prompt": "Kisi band coil mein induced current bahne ke liye kaun-si sharat zaroori hai?",
+          "explanation": "Electromagnetic induction mein emf sirf tab banta hai jab coil se juda magnetic field (flux) badalta hai. Constant field, chahe kitna hi mazboot ho, current nahi deta; magnet ko move karke ya paas ki coil ki current badalkar induced current banayi ja sakti hai.",
+          "options": [
+            "Coil ko battery se jodna chahiye",
+            "Coil ko magnetic material par lapedna chahiye",
+            "Coil se juda magnetic field constant rehna chahiye",
+            "Coil se juda magnetic field time ke saath badalna chahiye"
+          ],
+          "misconception": "Yeh sochna ki coil ke andar rakha mazboot static magnet lagataar current deta hai; induction ke liye field ki maujoodgi nahi, flux mein change zaroori hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-hard-mag-rod-on-rails",
+      "concept_id": "class-10-magnetic-effects-of-electric-current-force-on-a-conductor-and-motor",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "12.3"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: A straight aluminium rod rests across two parallel metal rails placed between the north and south poles of a horseshoe magnet, so that the rod lies perpendicular to the magnetic field. When a battery is connected across the rails, the rod begins to roll along them. (a) Name the rule that predicts the direction of the force on the rod and explain why the rod moves. (b) State what happens to the direction of rolling if (i) only the battery terminals are interchanged, (ii) only the magnet poles are reversed, and (iii) both the battery and the magnet are reversed together. (c) State two ways to make the rod start moving faster.",
+          "explanation": "A current-carrying conductor in a magnetic field experiences a force perpendicular to both the current and the field, with its direction given by Fleming's left-hand rule: forefinger along the field (north to south), middle finger along the current, thumb along the force or motion. Reversing either the current or the field reverses the force, whereas reversing both reverses it twice and leaves the motion unchanged. The force increases with current and with field strength.",
+          "model_answer": "(a) Fleming's left-hand rule: hold the forefinger, middle finger and thumb of the left hand mutually perpendicular; point the forefinger along the magnetic field from north to south and the middle finger along the conventional current through the rod, then the thumb gives the direction of the force on the rod. The rod rolls because this magnetic force acts on the current-carrying rod along the rails, perpendicular to both current and field. (b) (i) Interchanging only the battery terminals reverses the current in the rod, so the force and the direction of rolling reverse. (ii) Reversing only the magnet poles reverses the magnetic field, so the force and the direction of rolling reverse as well. (iii) Reversing both the current and the field reverses the force twice, so the rod rolls in its original direction. (c) Increase the current through the rod (for instance with a higher-voltage battery or lower circuit resistance) and use a stronger magnet: the magnetic force grows with both current and field strength, giving the rod a larger acceleration so it starts moving faster. Keeping the rod perpendicular to the field also keeps the force at its maximum."
+        },
+        "hi": {
+          "prompt": "स्थिति: घोड़े की नाल जैसे चुंबक के उत्तर और दक्षिण ध्रुवों के बीच रखी दो समानांतर धातु पटरियों पर एक सीधी ऐलुमिनियम छड़ इस प्रकार टिकी है कि वह चुंबकीय क्षेत्र के लंबवत है। पटरियों के सिरों पर बैटरी जोड़ने पर छड़ पटरियों के अनुदिश लुढ़कने लगती है। (a) छड़ पर बल की दिशा बताने वाला नियम नामित कीजिए तथा छड़ के गति करने का कारण समझाइए। (b) बताइए कि लुढ़कने की दिशा क्या होगी यदि (i) केवल बैटरी के सिरों को बदला जाए, (ii) केवल चुंबक के ध्रुवों को उल्टा किया जाए, और (iii) बैटरी तथा चुंबक दोनों को एक साथ उल्टा किया जाए। (c) छड़ को अधिक तेज़ी से गति शुरू करने के दो उपाय बताइए।",
+          "explanation": "चुंबकीय क्षेत्र में रखी धारा-वाहक चालक पर धारा तथा क्षेत्र दोनों के लंबवत बल लगता है, जिसकी दिशा फ्लेमिंग के बाएँ हाथ के नियम से मिलती है: तर्जनी क्षेत्र (उत्तर से दक्षिण) की ओर, मध्यमा धारा की ओर और अँगूठा बल अथवा गति की ओर। धारा या क्षेत्र में से किसी एक को उल्टा करने पर बल उल्टा जाता है, पर दोनों को उल्टा करने पर बल दो बार उल्टता है और गति की दिशा अपरिवर्तित रहती है। बल धारा तथा क्षेत्र प्रबलता के साथ बढ़ता है।",
+          "model_answer": "(a) फ्लेमिंग का बाएँ हाथ का नियम: बाएँ हाथ की तर्जनी, मध्यमा और अँगूठा परस्पर लंबवत रखें; तर्जनी को उत्तर से दक्षिण की ओर चुंबकीय क्षेत्र में और मध्यमा को छड़ में बहने वाली परंपरागत धारा की दिशा में रखें, तब अँगूठा छड़ पर लगने वाले बल की दिशा बताता है। छड़ इसलिए लुढ़कती है क्योंकि धारा-वाहक छड़ पर पटरियों के अनुदिश चुंबकीय बल लगता है, जो धारा और क्षेत्र दोनों के लंबवत होता है। (b) (i) केवल बैटरी के सिरे बदलने से छड़ में धारा उल्टी होती है, अतः बल और लुढ़कने की दिशा भी उल्टी हो जाती है। (ii) केवल चुंबक के ध्रुव उल्टा करने से चुंबकीय क्षेत्र उल्टा होता है, अतः बल और गति की दिशा भी उल्टी हो जाती है। (iii) धारा और क्षेत्र दोनों एक साथ उल्टा करने पर बल दो बार उल्टता है, इसलिए छड़ अपनी मूल दिशा में ही लुढ़कती है। (c) छड़ से होकर बहने वाली धारा बढ़ाइए (जैसे अधिक वोल्टता की बैटरी या कम परिपथ प्रतिरोध से) और अधिक शक्तिशाली चुंबक प्रयोग कीजिए: चूँकि चुंबकीय बल धारा तथा क्षेत्र प्रबलता दोनों के साथ बढ़ता है, छड़ को बड़ा त्वरण मिलता है और वह तेज़ी से गति आरंभ करती है। छड़ को क्षेत्र के लंबवत रखने से बल अधिकतम बना रहता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Sthiti: Horse-shoe magnet ke north aur south dhruvon ke beech rakhi do samanantar dhatu patariyon par ek seedhi aluminium rod is tarah tikki hai ki vah magnetic field ke lambavat hai. Patariyon ke siron par battery jodne par rod patariyon ke anudish luddakne lagti hai. (a) Rod par bal ki disha batane wala niyam naamit kijiye aur rod ke gati karne ka kaaran samjhaiye. (b) Bataiye ki luddakne ki disha kya hogi yadi (i) sirf battery ke siron ko badla jaye, (ii) sirf magnet ke dhruvon ko ulta kiya jaye, aur (iii) battery aur magnet dono ko ek saath ulta kiya jaye. (c) Rod ko adhik tez gati shuru karane ke do upay bataiye.",
+          "explanation": "Magnetic field mein rakhi current-wahak conductor par current aur field dono ke lambavat bal lagta hai, jiski disha Fleming ke left-hand niyam se milti hai: tarjani field (north se south) ki taraf, madhyama current ki taraf aur angutha bal ya gati ki taraf. Current ya field mein se kisi ek ko ulta karne par bal ulta jata hai, jabki dono ko ulta karne par bal do baar ultata hai aur gati ki disha aparivartit rehti hai. Bal current aur field prabalta ke saath badhta hai.",
+          "model_answer": "(a) Fleming ka left-hand niyam: left hand ki tarjani, madhyama aur angutha paraspar lambavat rakhen; tarjani ko north se south ki taraf magnetic field mein aur madhyama ko rod mein behne wali conventional current ki disha mein rakhen, tab angutha rod par lagne wale bal ki disha batata hai. Rod isliye luddakti hai kyunki current-wahak rod par patariyon ke anudish magnetic bal lagta hai, jo current aur field dono ke lambavat hota hai. (b) (i) Sirf battery ke sire badalne se rod mein current ulti hoti hai, isliye bal aur luddakne ki disha bhi ulti ho jati hai. (ii) Sirf magnet ke dhruv ulta karne se magnetic field ulta hota hai, isliye bal aur gati ki disha bhi ulti ho jati hai. (iii) Current aur field dono ek saath ulta karne par bal do baar ultata hai, isliye rod apni mool disha mein hi luddakti hai. (c) Rod se behne wali current badhaiye (jaise adhik voltage ki battery ya kam circuit resistance se) aur adhik shaktishali magnet prayog kijiye: kyunki magnetic bal current aur field prabalta dono ke saath badhta hai, rod ko bada tvaran milta hai aur vah tez gati shuru karti hai. Rod ko field ke lambavat rakhne se bal adhiktam bana rehta hai."
+        }
+      }
     }
   ]
 }
