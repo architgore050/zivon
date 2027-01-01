@@ -34,7 +34,7 @@ This is the lock-in list for ready-to-prototype with customers + basic deploymen
 | # | Left work | Owner | Blocker / verification | Ready when |
 |---|---|---|---|---|
 | P1 | PL5 live judge + real teach-check-adapt session | founder-local | Key-free checks green (`bash scripts/pl-smoke.sh --fast`, mock full suite); backend image now ships `llm_manager` + design assets (PR #170). Real session blocked: `ZIVON_PERSONALIZED_*` unset and RAG index not built; judge route reachable, quota unverified | one real session recorded with timings/defects |
-| M2 | Class 10 exam/series pack | founder-local/QA | 2026-12-31: with Magnetic `.items.json`, 71 items / 213 rows, 15 volume blockers left. Needs subjective-item schema support, a higher A3 per-chapter cap, and more content — see the plain-English note below | `python -m factory.exam --class 10 --require-publishable` green or explicitly blocked |
+| M2 | Class 10 exam/series pack | founder-local/QA | 2026-12-31: with Magnetic `.items.json`, 71 items / 213 rows, 15 volume blockers left. Pipeline/schema/cap support for written-response items landed on branch `fix/class-10-series-volume`; still blocked on **authoring and integrating** those items (25–30 per chapter) so the series minimums and per-paper chapter coverage can pass — see the plain-English note below | `python -m factory.exam --class 10 --require-publishable` green |
 
 ### M2 volume blockers, in plain English
 
@@ -42,17 +42,21 @@ The exam/series volume gate checks two things before a Class 10 pack can publish
 **minimum question counts** for each series (notably 100 hard questions for Challenge and
 100 frequent-pattern questions for Loop, plus full-paper and per-chapter minimums) and
 **per-paper chapter coverage** (every chapter must appear in every full-paper series).
-Two content-pipeline limits make those counts unreachable today:
+The two content-pipeline limits that made those counts unreachable have been fixed in
+`fix/class-10-series-volume`:
 
-- The P2 item schema (`factory/assessment/__init__.py`, `ITEM_TYPES`) only expresses
-  `mcq`, `numeric`, and `assertion_reason`. It cannot express the `short`, `case_based`,
-  and `long` items that the exam blueprint assigns to papers.
-- The A3 bank gate caps items at 20 per chapter
-  (`factory/assessment/config.py`, `max_items_per_chapter`), so the 100-question
-  Challenge and Loop minimums cannot be reached from the bank.
+- The P2 item schema and A3 gate now express `short`, `case_based`, and `long`
+  written-response items (`answer: {"kind": "open"}` plus a per-locale `model_answer`),
+  which the exam blueprint assigns to papers.
+- The A3 bank gate now allows 15–30 items per chapter (`max_items_per_chapter: 30`,
+  `max_items_per_concept: 10`), so the 100-question Challenge and Loop minimums
+  are reachable from four expanded banks.
 
-With Magnetic Effects banked (71 items / 213 rows), **15 blockers remain: 5 series
-minimums + 10 chapter-coverage**. Exact PYQ stays dark until `DEC-COMP-001` clearance.
+**Remaining blocker is content:** the tracked Class 10 `.items.json` banks still
+carry only the objective items (71 items / 213 rows), leaving **15 volume blockers:
+5 series minimums + 10 chapter-coverage**. The content subagents' written-response
+items must be integrated before M2 can be called ready. Exact PYQ stays dark until
+`DEC-COMP-001` clearance.
 
 ## Deployment — final phase before user testing
 

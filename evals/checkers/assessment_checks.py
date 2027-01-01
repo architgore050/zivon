@@ -217,7 +217,36 @@ def check_practice_pack_integrity(
                         f"{source['section']!r} is outside chapter {chapter['number']}",
                     )
                 )
-            if row["type"] == "numeric":
+            if row["type"] in ("short", "case_based", "long"):
+                answer = row.get("answer") or {}
+                if answer.get("kind") != "open":
+                    issues.append(
+                        IssueRecord(
+                            severity="fatal",
+                            check_id=CHECK_001,
+                            category="answer_key",
+                            message=f"{row['question_id']}: written-response answer needs kind='open'",
+                        )
+                    )
+                if row.get("options"):
+                    issues.append(
+                        IssueRecord(
+                            severity="fatal",
+                            check_id=CHECK_001,
+                            category="content",
+                            message=f"{row['question_id']}: written-response row carries options",
+                        )
+                    )
+                if not str(row.get("model_answer") or "").strip():
+                    issues.append(
+                        IssueRecord(
+                            severity="fatal",
+                            check_id=CHECK_001,
+                            category="content",
+                            message=f"{row['question_id']}: written-response row needs a model answer",
+                        )
+                    )
+            elif row["type"] == "numeric":
                 answer = row.get("answer") or {}
                 if "value" not in answer or "unit" not in answer:
                     issues.append(
@@ -748,7 +777,11 @@ def check_language_completeness(
                 )
         for row in payloads["questions.json"]["questions"]:
             text = " ".join(
-                [row["prompt"], row.get("explanation", "")]
+                [
+                    row["prompt"],
+                    row.get("explanation", ""),
+                    row.get("model_answer", ""),
+                ]
                 + list(row.get("options") or [])
             )
             devanagari = any("\u0900" <= ch <= "\u097f" for ch in text)

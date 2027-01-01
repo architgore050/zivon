@@ -7,7 +7,7 @@ import json
 import unittest
 from pathlib import Path
 
-from factory.assessment import timepriors
+from factory.assessment import ITEM_TYPES, timepriors
 from factory.assessment.config import AssessmentConfig
 from factory.assessment.validators import ItemGatePolicy, validate_time_priors
 
@@ -104,10 +104,21 @@ class TestFormula(unittest.TestCase):
     def test_formula_constants_are_documented(self) -> None:
         constants = timepriors.formula_constants()
         self.assertEqual(constants["formula_version"], timepriors.FORMULA_VERSION)
-        self.assertEqual(
-            set(constants["base_ms"]), {"mcq", "numeric", "assertion_reason"}
-        )
+        self.assertEqual(set(constants["base_ms"]), set(ITEM_TYPES))
+        self.assertEqual(set(constants["type_values"]), set(ITEM_TYPES))
         self.assertEqual(set(constants["language_factor"]), {"en", "hi", "hi-Latn"})
+
+    def test_written_response_types_get_increasing_base_time(self) -> None:
+        base = timepriors.formula_constants()["base_ms"]
+        self.assertLess(base["numeric"], base["short"])
+        self.assertLess(base["short"], base["case_based"])
+        self.assertLess(base["case_based"], base["long"])
+        for item_type in ("short", "case_based", "long"):
+            prior = timepriors.expected_time_ms(
+                _item(type=item_type), "en", self.policy
+            )
+            self.assertGreaterEqual(prior, self.policy.time_prior_min_ms)
+            self.assertLessEqual(prior, self.policy.time_prior_max_ms)
 
 
 class TestPriorsPayload(unittest.TestCase):

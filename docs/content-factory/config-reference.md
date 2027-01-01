@@ -223,8 +223,8 @@ Full contract: [`assessment.md`](assessment.md).
 | `export_dir` | str | Optional mirror root for the versioned pack; each chapter lands in `<export_dir>/<chapter_id>/`. Empty = run directory only. `--export-dir` overrides it. |
 | `generator` | `seed` \| `llm` | `seed` (default) reads tracked curated banks and needs no model endpoint; `llm` generates through `llm_manager` and requires `ZIVON_BASE_URL` + `ZIVON_MODEL`. `--generator` overrides it. |
 | `languages` | list[str] | Fixed `["en", "hi", "hi-Latn"]` for practice and speaking (FEATURE-MAP #3); any other set is a config error. |
-| `min_items_per_chapter` / `max_items_per_chapter` | int | Practice-bank bounds (default `15`/`20`). |
-| `max_items_per_concept` | int | Density warning threshold (default `6`). |
+| `min_items_per_chapter` / `max_items_per_chapter` | int | Practice-bank bounds (default `15`/`30`). |
+| `max_items_per_concept` | int | Density warning threshold (default `10`). |
 | `speaking_prompts_min` | int | Minimum speak-back prompts per chapter (default `3`). |
 | `item_repair_rounds` | int (0..5) | Bounded live-generation repair rounds when the A3 gate fails (default `2`). |
 | `time_prior_min_ms` / `time_prior_max_ms` | int | Prior bounds (default `15000`/`300000`). |

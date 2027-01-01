@@ -503,11 +503,14 @@ Debt, labelled:
 2. **No set codes.** `set_code` is `null` because no paper was ingested; the
    gate records `exam.paper.set_code` as `minor`. A verbatim item would need a
    real set code before it could publish.
-3. **No subjective item authoring.** The P2 banks carry objective items
-   (MCQ/assertion-reason/numeric), so 3-, 4- and 5-mark slots in
-   `board_practice`/`pyq_pattern` stay empty on real data. The synthetic
-   fixture proves the assembler handles those slots; authoring real ones is a
-   content task, not a pipeline gap.
+3. **Subjective bank content still being authored.** The P2 schema, A3 gate
+   and E3 assembler now support `short`, `case_based` and `long` written-response
+   items (`answer: {"kind": "open"}` with a per-locale `model_answer`) and allow
+   15–30 items per chapter, so 2–5 mark slots in `board_practice`/`pyq_pattern`
+   can be filled. The tracked Class 10 banks have not been expanded with those
+   items yet; until the content integration lands, the real-data volume/coverage
+   blockers remain. Exact volume gate status is recorded in
+   `docs/deployment/customer-readiness-todo.md` (M2).
 4. **Exact PYQ is dark by design**, not by omission: the series exists in the
    catalogue with `status: disabled` and `disabled_reason:
    no_verbatim_clearance`, and the gate refuses to enable it without a

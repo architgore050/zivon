@@ -35,7 +35,14 @@ ASSESSMENT_STAGE_ORDER = [
 # CBSE-style series are P3 and EN/HI only).
 LANGUAGES = ("en", "hi", "hi-Latn")
 
-ITEM_TYPES = ("mcq", "numeric", "assertion_reason")
+ITEM_TYPES = (
+    "mcq",
+    "numeric",
+    "assertion_reason",
+    "short",
+    "case_based",
+    "long",
+)
 DIFFICULTIES = ("easy", "medium", "hard")
 
 __all__ = [

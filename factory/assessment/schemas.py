@@ -42,7 +42,9 @@ SOURCE_REF = {
 }
 
 # A locale's authored text. `options` is present for MCQ and assertion-reason
-# items (validators enforce the four-option rule), absent for numeric items.
+# items (validators enforce the four-option rule), absent for numeric and
+# written-response items; `model_answer` is required by the validators on
+# written-response items (short, case_based, long).
 _AUTHORED_LOCALE = {
     "type": "object",
     "required": ["prompt", "explanation"],
@@ -57,6 +59,7 @@ _AUTHORED_LOCALE = {
         },
         "explanation": {"type": "string", "minLength": 1},
         "misconception": {"type": "string", "minLength": 5},
+        "model_answer": {"type": "string", "minLength": 1},
     },
 }
 
@@ -73,7 +76,15 @@ _AUTHORED_LOCALES = {
 }
 
 # One correct answer. MCQ/assertion-reason use an option index; numeric uses a
-# value with a declared tolerance and unit (REQUIREMENTS §7.3).
+# value with a declared tolerance and unit (REQUIREMENTS §7.3); written-response
+# items (short, case_based, long) carry an open answer graded against the
+# locale's `model_answer`.
+_OPEN_ANSWER = {
+    "required": ["kind"],
+    "additionalProperties": False,
+    "properties": {"kind": {"const": "open"}},
+}
+
 ANSWER = {
     "type": "object",
     "oneOf": [
@@ -91,6 +102,7 @@ ANSWER = {
                 "unit": {"type": "string", "minLength": 1},
             },
         },
+        _OPEN_ANSWER,
     ],
 }
 
@@ -365,6 +377,7 @@ _QUESTION_ANSWER = {
                 "unit": {"type": "string", "minLength": 1},
             },
         },
+        _OPEN_ANSWER,
     ],
 }
 
@@ -417,6 +430,7 @@ QUESTION_ROW = {
         "answer": _QUESTION_ANSWER,
         "explanation": {"type": "string", "minLength": 1},
         "misconception": {"type": "string", "minLength": 5},
+        "model_answer": {"type": "string", "minLength": 1},
         "distractor_index": {"type": "integer", "minimum": 0, "maximum": 3},
         "expected_time_ms": {"type": "integer", "minimum": 1000},
         "status": {"enum": ["draft", "reviewed", "published"]},
