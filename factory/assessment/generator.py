@@ -152,7 +152,7 @@ def _item_prompt(
         "Hard rules:\n"
         "- Exactly one correct answer per objective item; four options.\n"
         "- Written-response items (short, case_based, long) have "
-        "answer {{\"kind\": \"open\"}}, no options, and a per-locale `model_answer` "
+        'answer {{"kind": "open"}}, no options, and a per-locale `model_answer` '
         "that states the expected physical reasoning and result.\n"
         "- Explanation says WHY the answer is right (and, for MCQ, why the "
         "distractor is tempting).\n"
@@ -201,18 +201,18 @@ def _item_prompt(
             "false; (D) A false, R true."
         ),
         (
-            "- short: a 2-3 mark written answer; `answer` is {\"kind\": \"open\"}, "
+            '- short: a 2-3 mark written answer; `answer` is {"kind": "open"}, '
             "no options, and each locale carries a `model_answer` (>= 1 char) "
             "with the expected steps and result."
         ),
         (
             "- case_based: a short NCERT-grounded case or data passage followed "
-            "by a written question; `answer` is {\"kind\": \"open\"}, no options, "
+            'by a written question; `answer` is {"kind": "open"}, no options, '
             "and each locale carries a `model_answer`."
         ),
         (
             "- long: a 3-5 mark derivation or multi-step explanation; `answer` "
-            "is {\"kind\": \"open\"}, no options, and each locale carries a "
+            'is {"kind": "open"}, no options, and each locale carries a '
             "`model_answer`."
         ),
         "",

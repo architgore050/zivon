@@ -220,10 +220,14 @@ class TestWrittenResponseItems(unittest.TestCase):
         # removing it makes the whole variant Latin-only and fails.
         item = copy.deepcopy(self.written_item)
         item["locales"]["hi"]["prompt"] = "Prashna: Darpan ke niyam samjhaiye."
-        item["locales"]["hi"]["explanation"] = "Yah uttar NCERT section par aadharit hai."
+        item["locales"]["hi"]["explanation"] = (
+            "Yah uttar NCERT section par aadharit hai."
+        )
         item["locales"]["hi"]["model_answer"] = "दर्पण के नियम से कोण बराबर है।"
         self.assertNotIn("item.language_script", self.item_rules(item))
-        item["locales"]["hi"]["model_answer"] = "The angle of reflection equals incidence."
+        item["locales"]["hi"]["model_answer"] = (
+            "The angle of reflection equals incidence."
+        )
         self.assertIn("item.language_script", self.item_rules(item))
 
     def test_bank_cap_allows_25_to_configured_max_and_rejects_one_more(self) -> None:
@@ -287,7 +291,11 @@ class TestWrittenResponseItems(unittest.TestCase):
         priors = build_priors(self.cfg, self.chapter, {"items": bank["items"]})
         rows = flatten_questions(
             self.chapter,
-            {"items": bank["items"], "generator": "seed-asm-1", "source": bank["source"]},
+            {
+                "items": bank["items"],
+                "generator": "seed-asm-1",
+                "source": bank["source"],
+            },
             priors,
             run_id="test-written",
         )
