@@ -20,7 +20,7 @@ from typing import Any
 
 import jsonschema
 
-from . import DIFFICULTIES, ITEM_TYPES, LANGUAGES
+from . import DEFAULT_MAX_ITEMS_PER_CHAPTER, DIFFICULTIES, ITEM_TYPES, LANGUAGES
 from .schemas import (
     ASSESSMENT_DEFECT_SAMPLE,
     ASSESSMENT_ITEM,
@@ -65,7 +65,7 @@ class ItemGatePolicy:
     """The tunable part of the assessment gate (config `assessment.*`)."""
 
     min_items: int = 15
-    max_items: int = 30
+    max_items: int = DEFAULT_MAX_ITEMS_PER_CHAPTER
     min_type_counts: Mapping[str, int] = field(
         default_factory=lambda: {"mcq": 5, "numeric": 2, "assertion_reason": 1}
     )

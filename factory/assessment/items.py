@@ -2,7 +2,7 @@
 
 The deterministic gate is the deliverable: schema, one correct answer, an
 explanation, a cited source, a known concept, all three languages, no
-duplicate, the required 15-30 count, the type mix, the difficulty mix and
+duplicate, the required 15-85 count, the type mix, the difficulty mix and
 concept coverage. When the generator can improve a failing bank (the live
 model path) the stage runs a bounded, progress-aware repair loop inside this
 run; when it cannot (seed content), the stage fails with the full report

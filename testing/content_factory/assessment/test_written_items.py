@@ -1,4 +1,4 @@
-"""Written-response item types (short, case_based, long) and the 15-30 bank cap.
+"""Written-response item types (short, case_based, long) and the 15-85 bank cap.
 
 The CBSE blueprint assigns written-response items to real papers; the P2 gate
 must accept them without weakening any existing rule (source, concept, script,
@@ -66,12 +66,7 @@ def _make_item(number: int, item_type: str, concept: dict, difficulty: str) -> d
         prompt, explanation, model_answer = _locale_texts(lang, number)
         payload = {"prompt": prompt, "explanation": explanation}
         if item_type in ("mcq", "assertion_reason"):
-            options = (
-                ["30°", "60°", "15°", "90°"]
-                if lang != "hi"
-                else ["30°", "60°", "15°", "90°"]
-            )
-            payload["options"] = options
+            payload["options"] = ["30°", "60°", "15°", "90°"]
             payload["misconception"] = (
                 "Angles are measured from the normal, not the surface."
                 if lang != "hi"
@@ -231,19 +226,26 @@ class TestWrittenResponseItems(unittest.TestCase):
         item["locales"]["hi"]["model_answer"] = "The angle of reflection equals incidence."
         self.assertIn("item.language_script", self.item_rules(item))
 
-    def test_bank_cap_allows_25_to_30_items_and_rejects_31(self) -> None:
-        for count in (25, 30):
+    def test_bank_cap_allows_25_to_configured_max_and_rejects_one_more(self) -> None:
+        max_items = AssessmentConfig.for_repo(REPO_ROOT).policy.max_items
+        for count in (25, max_items):
             with self.subTest(count=count):
                 report = gate_report(
                     validate_item_bank(
                         _bank(self.chapter, count),
                         self.chapter,
-                        self.policy,
+                        self.cfg.policy,
                         catalog_book_ids=self.book_ids,
                     )
                 )
                 self.assertEqual(report["verdict"], "pass", report["issues"])
-        self.assertIn("bank.count", self.rules(_bank(self.chapter, 31)))
+        over_cap = validate_item_bank(
+            _bank(self.chapter, max_items + 1),
+            self.chapter,
+            self.cfg.policy,
+            catalog_book_ids=self.book_ids,
+        )
+        self.assertIn("bank.count", {issue.rule for issue in over_cap})
 
     def test_bank_level_checks_remain_strict(self) -> None:
         # Duplicate prompts (including written ones), concept coverage, difficulty

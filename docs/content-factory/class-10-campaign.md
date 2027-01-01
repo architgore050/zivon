@@ -280,10 +280,17 @@ catalogue with `missing_locales: []`.
 
 | Gate → | Lesson (00–10) | Translation (10a–10d) | Narration (12) | Assessment bank | Series pack contribution | Published in snapshot |
 |---|---|---|---|---|---|---|
-| Light – Reflection and Refraction | generated (founder-local) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ blocked (§5.3: tranche spent, single-locale v1) | ✅ seed bank | ✅ contributes (pack blocked by volume) | ✅ |
-| The Human Eye and the Colourful World | generated (founder-local, 2026-11-20) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack blocked by volume) | ✅ |
-| Electricity | generated (founder-local, 2026-11-21) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack blocked by volume) | ✅ |
-| Magnetic Effects of Electric Current | generated (founder-local, 2026-12-16 regeneration) `[STRONG]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (60 question rows + 9 speaking + 7 time-prior topics, live llm run 2026-12-16) | ✅ contributes (pack blocked by volume) | ✅ |
+| Light – Reflection and Refraction | generated (founder-local) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ blocked (§5.3: tranche spent, single-locale v1) | ✅ seed bank | ✅ contributes (pack ready) | ✅ |
+| The Human Eye and the Colourful World | generated (founder-local, 2026-11-20) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack ready) | ✅ |
+| Electricity | generated (founder-local, 2026-11-21) `[ASSUMPTION]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (generated 2026-11-21, 18 items + 3 speaking, live llm run; seed file reconstructed 2026-11-23) | ✅ contributes (pack ready) | ✅ |
+| Magnetic Effects of Electric Current | generated (founder-local, 2026-12-16 regeneration) `[STRONG]` | ✅ (EN/HI/Hinglish) | ⛔ deferred (narration is English-only and over budget §5.3) | ✅ seed bank tracked (60 question rows + 9 speaking + 7 time-prior topics, live llm run 2026-12-16) | ✅ contributes (pack ready) | ✅ |
+
+**Update 2027-01-01:** the "pack blocked by volume" state above is resolved — all
+four chapters contribute to the Class 10 series pack, now `publish: ready` (7 papers,
+211 series items from 298 tracked bank items, 6 series, 617 question rows;
+`python -m factory.exam --class 10 --require-publishable` exit 0, 0 volume blockers).
+See §3 and `docs/deployment/customer-readiness-todo.md` M2; Exact PYQ stays dark
+pending `DEC-COMP-001`.
 
 ## 8. Records
 

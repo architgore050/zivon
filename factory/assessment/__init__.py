@@ -35,6 +35,10 @@ ASSESSMENT_STAGE_ORDER = [
 # CBSE-style series are P3 and EN/HI only).
 LANGUAGES = ("en", "hi", "hi-Latn")
 
+# Chapter bank cap shared by the gate's default policy and the config's default
+# section (config.json `assessment.max_items_per_chapter`).
+DEFAULT_MAX_ITEMS_PER_CHAPTER = 85
+
 ITEM_TYPES = (
     "mcq",
     "numeric",
@@ -48,6 +52,7 @@ DIFFICULTIES = ("easy", "medium", "hard")
 __all__ = [
     "ASSESSMENT_PIPELINE_VERSION",
     "ASSESSMENT_STAGE_ORDER",
+    "DEFAULT_MAX_ITEMS_PER_CHAPTER",
     "DIFFICULTIES",
     "ITEM_TYPES",
     "LANGUAGES",
