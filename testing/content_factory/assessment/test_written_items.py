@@ -64,7 +64,7 @@ def _make_item(number: int, item_type: str, concept: dict, difficulty: str) -> d
     locales: dict[str, dict] = {}
     for lang in LANGUAGES:
         prompt, explanation, model_answer = _locale_texts(lang, number)
-        payload = {"prompt": prompt, "explanation": explanation}
+        payload: dict[str, object] = {"prompt": prompt, "explanation": explanation}
         if item_type in ("mcq", "assertion_reason"):
             payload["options"] = ["30°", "60°", "15°", "90°"]
             payload["misconception"] = (
@@ -125,6 +125,13 @@ def _bank(chapter: dict, count: int = 30) -> dict:
 
 
 class TestWrittenResponseItems(unittest.TestCase):
+    cfg: AssessmentConfig
+    syllabus: dict
+    chapter: dict
+    book_ids: set[str]
+    policy: ItemGatePolicy
+    written_item: dict
+
     @classmethod
     def setUpClass(cls) -> None:
         cls.cfg = AssessmentConfig.for_repo(REPO_ROOT)
