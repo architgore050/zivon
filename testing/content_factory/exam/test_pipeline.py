@@ -68,12 +68,12 @@ class FullRunTests(PipelineTestBase):
         ):
             self.assertTrue((pack / name).is_file(), name)
         self.assertTrue(result["ok"])
-        self.assertFalse(result["runs"][0]["publishable"])
+        self.assertTrue(result["runs"][0]["publishable"])
         names = [event["event"] for event in events]
         self.assertIn("factory.exam.run.started", names)
         self.assertIn("factory.exam.run.completed", names)
         self.assertIn("factory.exam.pack.written", names)
-        self.assertIn("exam.series.blocked", names)
+        self.assertNotIn("exam.series.blocked", names)
 
     def test_ingest_events_carry_metadata_only(self) -> None:
         cfg = self.cfg()
@@ -101,7 +101,7 @@ class FullRunTests(PipelineTestBase):
         completed = [
             event for event in events if event["event"] == "factory.exam.run.completed"
         ][-1]
-        self.assertFalse(completed["fields"]["publishable"])
+        self.assertTrue(completed["fields"]["publishable"])
         self.assertEqual(completed["fields"]["series_count"], 6)
         self.assertGreater(completed["fields"]["question_rows"], 0)
 
@@ -164,8 +164,12 @@ class ResumeTests(PipelineTestBase):
     def test_a_targeted_stage_reloads_upstream_from_disk(self) -> None:
         cfg = self.cfg()
         run_exam(cfg, [10])
+        full = run_exam(cfg, [10])
         result = run_exam(cfg, [10], only_stages=["E4-publish"])
-        self.assertEqual(result["runs"][0]["question_rows"], 213)
+        self.assertGreater(result["runs"][0]["question_rows"], 0)
+        self.assertEqual(
+            result["runs"][0]["question_rows"], full["runs"][0]["question_rows"]
+        )
 
     def test_an_unknown_stage_is_refused(self) -> None:
         with self.assertRaises(ExamStageError):
@@ -211,7 +215,7 @@ class GateFailureTests(PipelineTestBase):
     def test_a_structural_volume_block_does_not_crash_the_run(self) -> None:
         cfg = self.cfg()
         with capture_events() as events:
-            result = run_exam(cfg, [10])
+            result = run_exam(cfg, [12])
         self.assertFalse(result["runs"][0]["publishable"])
         blocked = [event for event in events if event["event"] == "exam.series.blocked"]
         self.assertTrue(blocked)
@@ -234,7 +238,7 @@ class CliTests(PipelineTestBase):
         after = set(self.root.rglob("*"))
         self.assertEqual(before, after)
 
-    def test_the_default_run_exits_zero_even_when_blocked(self) -> None:
+    def test_the_default_run_exits_zero_and_mirrors_a_publishable_pack(self) -> None:
         code = main(
             [
                 "--class",
@@ -246,17 +250,19 @@ class CliTests(PipelineTestBase):
             ]
         )
         self.assertEqual(code, 0)
-        self.assertTrue(
+        manifest = json.loads(
             (
                 self.runs / "exam-class-10" / "E4-publish" / "pack" / "manifest.json"
-            ).is_file()
+            ).read_text(encoding="utf-8")
         )
+        self.assertEqual(manifest["publish"]["status"], "ready")
+        self.assertTrue((self.exports / "class-10" / "manifest.json").is_file())
 
     def test_require_publishable_exits_non_zero_when_blocked(self) -> None:
         code = main(
             [
                 "--class",
-                "10",
+                "12",
                 "--runs-dir",
                 str(self.runs),
                 "--require-publishable",
@@ -264,7 +270,7 @@ class CliTests(PipelineTestBase):
         )
         self.assertEqual(code, 1)
         report = json.loads(
-            (self.runs / "exam-class-10" / "run_report.json").read_text(
+            (self.runs / "exam-class-12" / "run_report.json").read_text(
                 encoding="utf-8"
             )
         )

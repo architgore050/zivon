@@ -28,35 +28,34 @@ This is the lock-in list for ready-to-prototype with customers + basic deploymen
 | # | Item | Status / verification |
 |---|---|---|
 | M1 | Magnetic Effects lesson regen + assessment bank | **ready** — PR #150 merged; `python scripts/verify_magnetic_manifest.py` exit 0, importer dry-run with Magnetic (60 rows), Magnetic `.items.json` A3-pass (2 minor warnings), 63 docs tests OK |
+| M2 | Class 10 exam/series pack | **ready** — 298 tracked items across 4 chapters (78/75/72/73), 211 series items / 617 question rows, `python -m factory.exam --class 10 --require-publishable` exit 0, 0 volume blockers; 154 exam + 145 assessment tests, 66 docs tests, smoke evals green. Exact PYQ stays dark until `DEC-COMP-001` clearance |
 
 ## Active build-out (current phase)
 
 | # | Left work | Owner | Blocker / verification | Ready when |
 |---|---|---|---|---|
 | P1 | PL5 live judge + real teach-check-adapt session | founder-local | Key-free checks green (`bash scripts/pl-smoke.sh --fast`, mock full suite); backend image now ships `llm_manager` + design assets (PR #170). Real session blocked: `ZIVON_PERSONALIZED_*` unset and RAG index not built; judge route reachable, quota unverified | one real session recorded with timings/defects |
-| M2 | Class 10 exam/series pack | founder-local/QA | 2026-12-31: with Magnetic `.items.json`, 71 items / 213 rows, 15 volume blockers left. Pipeline/schema/cap support for written-response items landed on branch `fix/class-10-series-volume`; still blocked on **authoring and integrating** those items (25–30 per chapter) so the series minimums and per-paper chapter coverage can pass — see the plain-English note below | `python -m factory.exam --class 10 --require-publishable` green |
+### M2 volume blockers — resolved (record)
 
-### M2 volume blockers, in plain English
+The exam/series volume gate checks **minimum question counts** for each series
+(100 hard questions for Challenge, 100 frequent-pattern questions for Loop,
+full-paper and per-chapter minimums) and **per-paper chapter coverage** (every
+chapter in every full-paper series). With the original 71-item bank it returned
+**15 blockers: 5 series minimums + 10 chapter-coverage**, for two structural
+reasons:
 
-The exam/series volume gate checks two things before a Class 10 pack can publish:
-**minimum question counts** for each series (notably 100 hard questions for Challenge and
-100 frequent-pattern questions for Loop, plus full-paper and per-chapter minimums) and
-**per-paper chapter coverage** (every chapter must appear in every full-paper series).
-The two content-pipeline limits that made those counts unreachable have been fixed in
-`fix/class-10-series-volume`:
+- The P2 item schema only expressed `mcq`, `numeric` and `assertion_reason`, so
+  the blueprint's `short`, `case_based` and `long` slots could not be filled.
+- The A3 bank gate capped items at 20 per chapter, below the 100-question
+  Challenge/Loop minimums.
 
-- The P2 item schema and A3 gate now express `short`, `case_based`, and `long`
-  written-response items (`answer: {"kind": "open"}` plus a per-locale `model_answer`),
-  which the exam blueprint assigns to papers.
-- The A3 bank gate now allows 15–30 items per chapter (`max_items_per_chapter: 30`,
-  `max_items_per_concept: 10`), so the 100-question Challenge and Loop minimums
-  are reachable from four expanded banks.
-
-**Remaining blocker is content:** the tracked Class 10 `.items.json` banks still
-carry only the objective items (71 items / 213 rows), leaving **15 volume blockers:
-5 series minimums + 10 chapter-coverage**. The content subagents' written-response
-items must be integrated before M2 can be called ready. Exact PYQ stays dark until
-`DEC-COMP-001` clearance.
+Both limits were fixed (written-response items with `answer.kind="open"` and a
+per-locale `model_answer`; cap raised to 85/chapter and 35/concept), the four
+Class 10 banks were expanded with NCERT-grounded trilingual items, and
+`rotate_pool` now rotates each `(chapter, type, marks)` bucket so the five full
+papers are genuinely distinct. The strict volume gate is unchanged: seeded
+defects still block shortfalls and the synthetic full-syllabus fixture still
+passes. Exact PYQ stays dark until `DEC-COMP-001` clearance.
 
 ## Deployment — final phase before user testing
 

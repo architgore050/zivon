@@ -76,7 +76,7 @@ class ItemGatePolicy:
             "hard": (0.10, 0.35),
         }
     )
-    max_items_per_concept: int = 10
+    max_items_per_concept: int = 35
     speaking_prompts_min: int = 3
     time_prior_min_ms: int = 15_000
     time_prior_max_ms: int = 300_000

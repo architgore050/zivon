@@ -20,10 +20,11 @@ deterministic_checks:
   severity_on_fail: fatal
   reuses_factory_rule: factory.series.volume:check_volume
   description: Asserts the six series exist in the approved order, that the
-    pipeline's minimums equal FEATURE-MAP 12.2, and that the shipped prototype is
-    blocked with exactly the expected chapter-floor gaps named (two banks for four
-    Class 10 chapters; none for Class 14 chapters). A synthetic full-syllabus bank
-    must make the same gate pass, so the bar is real rather than impossible, and
+    pipeline's minimums equal FEATURE-MAP 12.2, and that the shipped prototype
+    matches its declared gaps exactly (publishable for full banks, blocked with
+    exactly the named minimum/chapter-floor gaps when content is short). A
+    synthetic full-syllabus bank must make the same gate pass, so the bar is real
+    rather than impossible, and
     its five full papers must be five distinct item sets - one complete paper
     repeated is one paper counted twice, not volume. Two
     seeded defects (dropped Challenge items, a paper missing a section) must block

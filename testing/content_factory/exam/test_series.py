@@ -102,10 +102,10 @@ class ManifestTests(SeriesTestBase):
             items=self.result["items"],
             chapter_floor=self.cfg.series.chapter_question_floor,
         )
-        rules = {issue.rule for issue in volume["issues"]}
-        self.assertIn("series.minimum.challenge", rules)
-        self.assertIn("series.chapter_coverage", rules)
-        self.assertIn("series.minimum.board_practice", rules)
+        self.assertEqual(volume["issues"], [])
+        self.assertEqual(
+            {m["status"] for m in self.result["series"] if m["enabled"]}, {"active"}
+        )
 
     def test_series_manifests_carry_no_structurally_invalid_item(self) -> None:
         compliance = self.cfg.compliance.to_dict()
@@ -279,12 +279,18 @@ class SlotPlanTests(SeriesTestBase):
                 ids = [slot["item_id"] for slot in paper["sections"] if slot["item_id"]]
                 self.assertEqual(len(ids), len(set(ids)), paper["paper_id"])
 
-    def test_the_prototype_gap_is_named_not_smoothed(self) -> None:
+    def test_the_full_papers_are_complete_and_distinct(self) -> None:
         board = self.series["board_practice"]
         self.assertEqual(board["papers"][0]["total_slots"], 14)
-        self.assertLess(board["papers"][0]["filled_slots"], 14)
-        self.assertGreater(board["gap"]["filled_slots"], 0)
-        self.assertEqual(board["gap"]["full_papers"], 5)
+        for paper in board["papers"]:
+            self.assertEqual(paper["filled_slots"], 14, paper["paper_id"])
+        self.assertEqual(board["gap"]["filled_slots"], 0)
+        self.assertEqual(board["gap"]["full_papers"], 0)
+        sets = [
+            tuple(sorted(str(slot["item_id"]) for slot in paper["sections"]))
+            for paper in board["papers"]
+        ]
+        self.assertEqual(len(set(sets)), len(sets))
 
     def test_no_class_10_chapter_is_reported_as_a_bank_gap(self) -> None:
         gaps = self.result["bank_gaps"]
@@ -347,6 +353,30 @@ class CopyGateTests(SeriesTestBase):
             compliance=self.cfg.compliance.to_dict(),
         )
         self.assertIn("series.copy.notice", {i.rule for i in issues})
+
+
+class RotatePoolTests(unittest.TestCase):
+    """A narrow type bucket must still yield distinct picks across five papers."""
+
+    def test_distinct_picks_for_a_narrow_bucket(self) -> None:
+        from factory.series.assembly import rotate_pool
+
+        pool = [
+            {
+                "item_id": f"q-{chapter}-{bucket}-{index}",
+                "chapter_id": chapter,
+                "type": bucket,
+                "marks": 1,
+            }
+            for chapter in ("ch-a", "ch-b")
+            for bucket in ("mcq", "short", "long")
+            for index in range(5)
+        ]
+        picked = set()
+        for paper_index in range(5):
+            rotated = rotate_pool(pool, paper_index=paper_index, paper_count=5)
+            picked.add(rotated[0]["item_id"])
+        self.assertEqual(len(picked), 5)
 
 
 if __name__ == "__main__":

@@ -137,14 +137,10 @@ class PackTests(PublishTestBase):
             compliance["exact_pyq_status"], "disabled:no_verbatim_clearance"
         )
 
-    def test_a_blocked_pack_names_its_blockers_and_reasons(self) -> None:
+    def test_the_class_10_pack_is_ready_with_no_blockers(self) -> None:
         publish = self.pack["manifest"]["publish"]
-        self.assertEqual(publish["status"], "blocked")
-        self.assertTrue(publish["blockers"])
-        self.assertIn("volume", publish["reason_codes"])
-        for blocker in publish["blockers"]:
-            self.assertIn(blocker["severity"], ("fatal", "major"))
-            self.assertTrue(blocker["message"])
+        self.assertEqual(publish["status"], "ready")
+        self.assertEqual(publish["blockers"], [])
 
     def test_the_content_hash_is_stable_for_the_same_inputs(self) -> None:
         again = assemble_pack(
@@ -182,11 +178,15 @@ class PackTests(PublishTestBase):
         import dataclasses
 
         cfg = dataclasses.replace(self.cfg, export_dir=export_dir)
+        starved = copy.deepcopy(self.series)
+        for manifest in starved["series"]:
+            if manifest["series_id"] == "challenge":
+                manifest["delivered"]["questions"] = 10
         output = run_stage(
             cfg=cfg,
             blueprint=self.blueprint,
             ingest=self.ingest,
-            class_series=self.series,
+            class_series=starved,
             chapters=self.chapters,
             run_id="exam-class-10",
             generated_at=GENERATED_AT,

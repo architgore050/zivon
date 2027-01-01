@@ -169,7 +169,7 @@ ASSESSMENT_ITEM_BANK: dict[str, Any] = {
         "items": {
             "type": "array",
             "minItems": 1,
-            "maxItems": 60,
+            "maxItems": 100,
             "items": ASSESSMENT_ITEM,
         },
     },
@@ -758,6 +758,24 @@ ASSESSMENT_GOLDEN_EXPECTED: dict[str, Any] = {
             },
         },
         "speaking_prompts_min": {"type": "integer", "minimum": 1},
+        "marks_band": {
+            "type": "object",
+            "required": ["min", "max"],
+            "additionalProperties": False,
+            "properties": {
+                "min": {"type": "integer", "minimum": 1},
+                "max": {"type": "integer", "minimum": 1},
+            },
+        },
+        "mean_marks_band": {
+            "type": "object",
+            "required": ["min", "max"],
+            "additionalProperties": False,
+            "properties": {
+                "min": {"type": "number", "minimum": 0},
+                "max": {"type": "number", "minimum": 0},
+            },
+        },
     },
 }
 

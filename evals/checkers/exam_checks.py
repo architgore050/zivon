@@ -613,16 +613,9 @@ def check_series_coverage_volume(
                         f"approved {minimum}",
                     )
                 )
-        # The shipped prototype must be blocked, with the expected gaps named.
-        if manifest["publish"]["status"] != "blocked":
-            issues.append(
-                _record(
-                    CHECK_003,
-                    "series.minimum",
-                    f"class {class_num}: the shipped prototype claims to be "
-                    "publishable; the volume gate is not doing its job",
-                )
-            )
+        # The shipped prototype must match its declared gaps exactly: ready when
+        # the banks meet the approved minimums, blocked with the named gaps when
+        # they do not. Seeded defects below prove the gate still blocks shortfalls.
         blockers = manifest["publish"]["blockers"]
         floors = {
             blocker.get("chapter_id")
@@ -632,6 +625,25 @@ def check_series_coverage_volume(
         expected_floors = set(
             series_expected.get("expected_gaps", {}).get("chapter_floor", [])
         )
+        minimum_rules = {
+            b["rule"] for b in blockers if b["rule"].startswith("series.minimum.")
+        }
+        expected_minimum_rules = {
+            f"series.minimum.{series_id}"
+            for series_id in series_expected["expected_gaps"].get("below_minimum", [])
+        }
+        expected_status = (
+            "blocked" if (expected_floors or expected_minimum_rules) else "ready"
+        )
+        if manifest["publish"]["status"] != expected_status:
+            issues.append(
+                _record(
+                    CHECK_003,
+                    "series.minimum",
+                    f"class {class_num}: shipped status {manifest['publish']['status']!r} "
+                    f"!= golden {expected_status!r}",
+                )
+            )
         if floors != expected_floors:
             issues.append(
                 _record(
@@ -641,20 +653,13 @@ def check_series_coverage_volume(
                     f"{sorted(expected_floors)}",
                 )
             )
-        minimum_rules = {
-            b["rule"] for b in blockers if b["rule"].startswith("series.minimum.")
-        }
-        expected_minimum_rules = {
-            f"series.minimum.{series_id}"
-            for series_id in series_expected["expected_gaps"].get("below_minimum", [])
-        }
-        if not expected_minimum_rules <= minimum_rules:
+        if minimum_rules != expected_minimum_rules:
             issues.append(
                 _record(
                     CHECK_003,
                     "series.minimum",
-                    f"class {class_num}: missing minimum findings "
-                    f"{sorted(expected_minimum_rules - minimum_rules)}",
+                    f"class {class_num}: minimum findings {sorted(minimum_rules)} != "
+                    f"golden {sorted(expected_minimum_rules)}",
                 )
             )
         for series_id in series_expected.get("dark", []):

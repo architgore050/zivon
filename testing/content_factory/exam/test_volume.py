@@ -2,14 +2,16 @@
 
 Two directions matter and both are tested:
 
-- the shipped prototype (four chapters with item banks) **fails** the gate, and
-  the failure names the missing chapters and series instead of hiding them;
-- a full-syllabus synthetic pool **passes** the same gate, so the gate is not
-  an impossible bar - it is a real one that the content backlog has to meet.
+- the shipped Class 10 prototype (four chapters with real item banks) **passes**
+  the gate, with Exact PYQ still dark for compliance reasons;
+- a starved pack and Class 12 (no banks) **fail** the gate with exact named
+  gaps, and a full-syllabus synthetic pool passes, so the gate is real in both
+  directions rather than calibrated to one dataset.
 """
 
 from __future__ import annotations
 
+import copy
 import dataclasses
 import tempfile
 import unittest
@@ -77,23 +79,19 @@ class RealDataTestBase(unittest.TestCase):
 
 
 class RealClass10Tests(RealDataTestBase):
-    def test_the_prototype_is_blocked_and_the_blockers_are_named(self) -> None:
-        _blueprint, _series, pack = self.assembled(10)
+    def test_the_class_10_pack_is_publishable_with_exact_pyq_dark(self) -> None:
+        _blueprint, series, pack = self.assembled(10)
         manifest = pack["manifest"]
-        self.assertEqual(manifest["publish"]["status"], "blocked")
-        self.assertIn("volume", manifest["publish"]["reason_codes"])
-        rules = {blocker["rule"] for blocker in manifest["publish"]["blockers"]}
-        self.assertIn("series.minimum.ai_lesson", rules)
-        self.assertIn("series.minimum.pyq_pattern", rules)
-        self.assertIn("series.minimum.board_practice", rules)
-        self.assertIn("series.minimum.challenge", rules)
-        self.assertIn("series.minimum.loop", rules)
-        self.assertIn("series.chapter_coverage", rules)
+        self.assertEqual(manifest["publish"]["status"], "ready")
+        self.assertEqual(manifest["publish"]["blockers"], [])
         self.assertNotIn(
             "series.minimum.exact_pyq",
-            rules,
+            {blocker["rule"] for blocker in manifest["publish"]["blockers"]},
             "the dark series is excluded from the minimum check, not failed",
         )
+        exact = next(s for s in series["series"] if s["series_id"] == "exact_pyq")
+        self.assertEqual(exact["status"], "disabled")
+        self.assertEqual(exact["item_ids"], [])
 
     def test_every_class_10_chapter_clears_the_question_floor(self) -> None:
         _blueprint, _series, pack = self.assembled(10)
@@ -126,10 +124,30 @@ class RealClass10Tests(RealDataTestBase):
         )
 
     def test_a_blocked_pack_refuses_to_mirror(self) -> None:
-        _, _, pack = self.assembled(10)
-        self.assertEqual(pack["manifest"]["publish"]["status"], "blocked")
+        chapters = chapters_for_class(self.syllabus, 10)
+        blueprint = build_blueprint(
+            self.ingest,
+            class_num=10,
+            chapters=chapters,
+            policy=self.cfg.blueprint,
+        )
+        _, series, _ = self.assembled(10)
+        starved = copy.deepcopy(series)
+        for manifest in starved["series"]:
+            if manifest["series_id"] == "challenge":
+                manifest["delivered"]["questions"] = 10
+        blocked = assemble_pack(
+            cfg=self.cfg,
+            blueprint=blueprint,
+            ingest=self.ingest,
+            class_series=starved,
+            chapters=chapters,
+            run_id="exam-class-10-starved",
+            generated_at=GENERATED_AT,
+        )
+        self.assertEqual(blocked["manifest"]["publish"]["status"], "blocked")
         # `run_stage` mirrors only a ready pack; assembly itself never writes.
-        self.assertFalse(pack["manifest"]["compliance"]["exact_pyq_visible"])
+        self.assertFalse(blocked["manifest"]["compliance"]["exact_pyq_visible"])
 
 
 class RealClass12Tests(RealDataTestBase):

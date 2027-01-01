@@ -104,12 +104,13 @@ State summary: **all four chapters generated.**
   `GoUsageLimitError` (weekly quota) on 2026-11-22, so `scripts/magnetic_founder_local.sh`
   (committed) performs fetch → ingest → regen → offline manifest verification → bank →
   pack mirror → importer dry-run in one command on the founder's machine.
-- **Series:** the Class 10 pack rebuilt on 2026-12-16 is still `publish: blocked` by the
-  volume/coverage gate (15 blockers) — correct behaviour, not a defect. It has 7 papers,
-  71 base items, 6 series and 213 question rows, and all four chapters now contribute
-  (Magnetic Effects' seed bank is tracked, §5.4). The blockers are the five active series'
-  approved minimums plus per-paper chapter coverage, not a missing chapter bank; the pack
-  publishes only when the volume is real (§5.5).
+- **Series:** the Class 10 pack is now `publish: ready`: 7 papers, 211 series items
+  from 298 tracked bank items, 6 series and 617 question rows, with every chapter in
+  every full-paper series and all five active series meeting their approved minimums
+  (`python -m factory.exam --class 10 --require-publishable` exit 0). The original
+  15 volume blockers were resolved by adding written-response item types, raising the
+  A3 bank cap, expanding the four trilingual banks and rotating per-slot buckets so
+  the five full papers are distinct. Exact PYQ remains dark pending `DEC-COMP-001`.
 - Magnetic Effects' section→concept map is complete (A2 passes) but carries one
   tagging debt: the rationalised NCERT edition removed the electric generator and
   electromagnetic induction as titled sections, so the supplement blocks that teach

@@ -29,8 +29,8 @@ class TestAssessmentConfig(unittest.TestCase):
             cfg.chapters_dir, REPO_ROOT / "sources" / "syllabus" / "chapters"
         )
         self.assertEqual(cfg.policy.min_items, 15)
-        self.assertEqual(cfg.policy.max_items, 30)
-        self.assertEqual(cfg.policy.max_items_per_concept, 10)
+        self.assertEqual(cfg.policy.max_items, 85)
+        self.assertEqual(cfg.policy.max_items_per_concept, 35)
         self.assertEqual(cfg.generator, "seed")
         self.assertEqual(cfg.languages, ("en", "hi", "hi-Latn"))
 

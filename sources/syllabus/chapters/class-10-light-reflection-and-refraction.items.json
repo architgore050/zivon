@@ -662,6 +662,2561 @@
           "explanation": "Real image inverted hota hai, isliye m = -3. m = -v/u aur u = -10 cm se, -3 = -v/(-10), isliye v = -30 cm: image mirror ke saamne 30 cm par hai."
         }
       }
+    },
+    {
+      "item_id": "q-light-a-001",
+      "concept_id": "class-10-light-reflection-and-refraction-reflection-of-light",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.1"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "A ray of light makes an angle of 25° with the surface of a plane mirror. What is its angle of incidence?",
+          "explanation": "The angle of incidence is always measured between the incident ray and the normal, not the mirror surface. Since the normal is perpendicular to the surface, i = 90° - 25° = 65°.",
+          "options": [
+            "25°",
+            "65°",
+            "50°",
+            "90°"
+          ],
+          "misconception": "Reading the angle with the mirror surface directly as the angle of incidence gives the wrong value of 25°."
+        },
+        "hi": {
+          "prompt": "प्रकाश की एक किरण समतल दर्पण की सतह से 25° का कोण बनाती है। उसका आपतन कोण क्या है?",
+          "explanation": "आपतन कोण हमेशा आपतित किरण और अभिलंब के बीच मापा जाता है, दर्पण की सतह से नहीं। अभिलंब सतह के लंबवत होता है, इसलिए i = 90° - 25° = 65°।",
+          "options": [
+            "25° (सतह से)",
+            "65° (अभिलंब से)",
+            "50° (अभिलंब से)",
+            "90° (अभिलंब से)"
+          ],
+          "misconception": "दर्पण की सतह से बने कोण को ही आपतन कोण मान लेने पर 25° की भूल होती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Light ki ek kiran plane mirror ki surface se 25° ka angle banati hai. Uska angle of incidence kya hai?",
+          "explanation": "Angle of incidence hamesha incident ray aur normal ke beech maapa jaata hai, mirror surface se nahi. Normal surface ke perpendicular hota hai, isliye i = 90° - 25° = 65°.",
+          "options": [
+            "25° (surface se)",
+            "65° (normal se)",
+            "50° (normal se)",
+            "90° (normal se)"
+          ],
+          "misconception": "Mirror surface se bane angle ko hi angle of incidence maan lene par 25° ki galti hoti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-002",
+      "concept_id": "class-10-light-reflection-and-refraction-reflection-of-light",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.1"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "A ray of light falls normally on a plane mirror. What is the angle of reflection and what happens to the ray?",
+          "explanation": "Normal incidence means the incident ray coincides with the normal, so i = 0°. By the second law of reflection r = i = 0°, so the ray goes straight back along the same path.",
+          "options": [
+            "0°, and the ray retraces its path",
+            "45°, and the ray bends sideways",
+            "90°, and the ray travels along the mirror",
+            "180°, and the ray is absorbed"
+          ],
+          "misconception": "Students often say 90° because the ray is at 90° to the mirror surface, forgetting that angles are measured from the normal."
+        },
+        "hi": {
+          "prompt": "प्रकाश की एक किरण समतल दर्पण पर अभिलंबवत गिरती है। परावर्तन कोण क्या होगा और किरण का क्या होगा?",
+          "explanation": "अभिलंबवत आपतन का अर्थ है कि आपतित किरण अभिलंब पर ही है, अतः i = 0°। परावर्तन के दूसरे नियम से r = i = 0°, इसलिए किरण उसी पथ पर वापस लौट जाती है।",
+          "options": [
+            "0°, और किरण उसी पथ पर लौट जाती है",
+            "45°, और किरण बगल को मुड़ती है",
+            "90°, और किरण दर्पण की सतह पर चलती है",
+            "180°, और किरण अवशोषित हो जाती है"
+          ],
+          "misconception": "किरण दर्पण की सतह से 90° पर होने के कारण उत्तर 90° मान लेना गलत है; कोण अभिलंब से मापते हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "Light ki ek kiran plane mirror par normal se girti hai. Angle of reflection kya hoga aur kiran ka kya hoga?",
+          "explanation": "Normal incidence ka matlab incident ray normal par hi hai, isliye i = 0°. Reflection ke doosre niyam se r = i = 0°, isliye kiran usi path par wapas laut jaati hai.",
+          "options": [
+            "0°, aur kiran usi path par laut jaati hai",
+            "45°, aur kiran side ko mudti hai",
+            "90°, aur kiran mirror surface par chalti hai",
+            "180°, aur kiran absorb ho jaati hai"
+          ],
+          "misconception": "Kiran mirror surface se 90° par hai isliye jawab 90° maan lena galat hai; angles normal se maapte hain."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-003",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.2"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Where should a real object be placed in front of a concave mirror to get a real, inverted image of the same size as the object?",
+          "explanation": "When the object is at the centre of curvature C, the image also forms at C; it is real, inverted and equal in size because object and image distances from the pole are equal (u = v = -R).",
+          "options": [
+            "Between the pole and the focus",
+            "At the principal focus F",
+            "At the centre of curvature C",
+            "At infinity"
+          ],
+          "misconception": "Placing the object at F gives an image at infinity, not a same-size image."
+        },
+        "hi": {
+          "prompt": "अवतल दर्पण के सामने वास्तविक वस्तु को कहाँ रखना चाहिए ताकि वस्तु के समान आकार का वास्तविक, उल्टा प्रतिबिंब मिले?",
+          "explanation": "जब वस्तु वक्रता केंद्र C पर होती है तो प्रतिबिंब भी C पर ही बनता है; यह वास्तविक, उल्टा और समान आकार का होता है क्योंकि ध्रुव से वस्तु व प्रतिबिंब की दूरियाँ बराबर होती हैं (u = v = -R)।",
+          "options": [
+            "ध्रुव और फोकस के बीच",
+            "मुख्य फोकस F पर",
+            "वक्रता केंद्र C पर",
+            "अनंत पर"
+          ],
+          "misconception": "वस्तु को F पर रखने पर प्रतिबिंब अनंत पर बनता है, समान आकार का नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Concave mirror ke saamne real object ko kahan rakhna chahiye taaki object ke same size ka real, inverted image mile?",
+          "explanation": "Jab object centre of curvature C par hota hai to image bhi C par hi banta hai; yeh real, inverted aur same size ka hota hai kyunki pole se object aur image ki dooriyan barabar hoti hain (u = v = -R).",
+          "options": [
+            "Pole aur focus ke beech",
+            "Principal focus F par",
+            "Centre of curvature C par",
+            "Infinity par"
+          ],
+          "misconception": "Object ko F par rakhne par image infinity par banti hai, same size ki nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-004",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.1"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "For a spherical mirror of small aperture, where does the principal focus F lie relative to the pole P and the centre of curvature C?",
+          "explanation": "A ray parallel to the principal axis reflects through F, and a ray directed towards C strikes the mirror normally and retraces its path; geometry for a small aperture gives F midway between P and C, so f = R/2.",
+          "options": [
+            "At C",
+            "Beyond C on the principal axis",
+            "Midway between P and C",
+            "At twice the distance PC from P"
+          ],
+          "misconception": "Confusing the centre of curvature with the focus; the focus is not at C but halfway to it."
+        },
+        "hi": {
+          "prompt": "अल्प विवर वाले गोलीय दर्पण में मुख्य फोकस F, ध्रुव P और वक्रता केंद्र C के सापेक्ष कहाँ स्थित होता है?",
+          "explanation": "मुख्य अक्ष के समांतर किरण परावर्तन के बाद F से होकर जाती है और C की ओर जाने वाली किरण अभिलंबवत गिरकर लौटती है; अल्प विवर की ज्यामिति से F, P और C के ठीक मध्य में होता है, अतः f = R/2।",
+          "options": [
+            "C पर",
+            "मुख्य अक्ष पर C से आगे",
+            "P और C के ठीक मध्य में",
+            "P से PC की दुगुनी दूरी पर"
+          ],
+          "misconception": "वक्रता केंद्र को ही फोकस मान लेना; फोकस C पर नहीं बल्कि P और C के बीच में होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Small aperture wale spherical mirror mein principal focus F, pole P aur centre of curvature C ke saapeksh kahan hota hai?",
+          "explanation": "Principal axis ke parallel ray reflection ke baad F se hokar jaati hai aur C ki taraf jaane wali ray normal se girkar lautti hai; small aperture ki geometry se F, P aur C ke beech mein hota hai, isliye f = R/2.",
+          "options": [
+            "C par",
+            "Principal axis par C se aage",
+            "P aur C ke beech mein",
+            "P se PC ki dooni doori par"
+          ],
+          "misconception": "Centre of curvature ko hi focus maan lena; focus C par nahi balki P aur C ke beech mein hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-005",
+      "concept_id": "class-10-light-reflection-and-refraction-mirror-formula-and-magnification",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.4"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "A concave mirror has a focal length of 20 cm. An object is placed 10 cm in front of it. What is the magnification and the nature of the image?",
+          "explanation": "Using the New Cartesian sign convention, f = -20 cm and u = -10 cm. From 1/v + 1/u = 1/f, 1/v = -1/20 + 1/10 = +1/20, so v = +20 cm (behind the mirror). Then m = -v/u = -(20)/(-10) = +2, so the image is virtual, erect and twice the object's height.",
+          "options": [
+            "+2, virtual and erect",
+            "-2, real and inverted",
+            "+0.5, virtual and diminished",
+            "-0.5, real and diminished"
+          ],
+          "misconception": "Forgetting the negative sign of f for a concave mirror turns the answer into a real inverted image."
+        },
+        "hi": {
+          "prompt": "एक अवतल दर्पण की फोकस दूरी 20 cm है। वस्तु उसके सामने 10 cm पर रखी है। आवर्धन क्या होगा और प्रतिबिंब की प्रकृति क्या होगी?",
+          "explanation": "नवीन कार्तीय चिह्न परिपाटी से f = -20 cm और u = -10 cm। 1/v + 1/u = 1/f से 1/v = -1/20 + 1/10 = +1/20, अतः v = +20 cm (दर्पण के पीछे)। फिर m = -v/u = -(20)/(-10) = +2, इसलिए प्रतिबिंब आभासी, सीधा और वस्तु से दुगुना बड़ा है।",
+          "options": [
+            "+2, आभासी और सीधा",
+            "-2, वास्तविक और उल्टा",
+            "+0.5, आभासी और छोटा",
+            "-0.5, वास्तविक और छोटा"
+          ],
+          "misconception": "अवतल दर्पण के f का ऋण चिह्न भूलने पर उत्तर वास्तविक और उल्टा प्रतिबिंब हो जाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek concave mirror ki focal length 20 cm hai. Object uske saamne 10 cm par rakha hai. Magnification kya hoga aur image ki nature kya hogi?",
+          "explanation": "New Cartesian sign convention se f = -20 cm aur u = -10 cm. 1/v + 1/u = 1/f se 1/v = -1/20 + 1/10 = +1/20, isliye v = +20 cm (mirror ke peeche). Phir m = -v/u = -(20)/(-10) = +2, isliye image virtual, erect aur object se dooni badi hai.",
+          "options": [
+            "+2, virtual aur erect",
+            "-2, real aur inverted",
+            "+0.5, virtual aur chhota",
+            "-0.5, real aur chhota"
+          ],
+          "misconception": "Concave mirror ke f ka minus sign bhoolne par jawab real aur inverted image ho jaata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-006",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "Which mirror does a dentist use to see an enlarged, erect view of a patient's teeth?",
+          "explanation": "A concave mirror acts as a magnifying mirror when the teeth lie within its focal length: it produces a virtual, erect and enlarged image that the dentist can examine closely.",
+          "options": [
+            "Convex mirror",
+            "Plane mirror",
+            "Cylindrical mirror",
+            "Concave mirror"
+          ],
+          "misconception": "A convex mirror always diminishes the image, so it cannot help the dentist see teeth more clearly."
+        },
+        "hi": {
+          "prompt": "दंत चिकित्सक रोगी के दाँतों का बड़ा और सीधा दृश्य देखने के लिए किस दर्पण का प्रयोग करता है?",
+          "explanation": "जब दाँत अवतल दर्पण की फोकस दूरी के भीतर होते हैं तो यह आवर्धक की तरह काम करता है और आभासी, सीधा तथा बड़ा प्रतिबिंब बनाता है, जिससे दाँत स्पष्ट दिखते हैं।",
+          "options": [
+            "उत्तल दर्पण",
+            "समतल दर्पण",
+            "बेलनाकार दर्पण",
+            "अवतल दर्पण"
+          ],
+          "misconception": "उत्तल दर्पण सदैव छोटा प्रतिबिंब बनाता है, इसलिए दाँत बड़े दिखाने के काम नहीं आता।"
+        },
+        "hi-Latn": {
+          "prompt": "Dentist patient ke daanton ka bada aur seedha view dekhne ke liye kaunsa mirror use karta hai?",
+          "explanation": "Jab daant concave mirror ki focal length ke andar hote hain to woh magnifier ki tarah kaam karta hai aur virtual, erect aur bada image banata hai, jisse daant clear dikhte hain.",
+          "options": [
+            "Convex mirror",
+            "Plane mirror",
+            "Cylindrical mirror",
+            "Concave mirror"
+          ],
+          "misconception": "Convex mirror hamesha chhota image banata hai, isliye daant bade dikhane ke kaam nahi aata."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-007",
+      "concept_id": "class-10-light-reflection-and-refraction-mirror-formula-and-magnification",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.3"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "Under the New Cartesian sign convention, which set of signs is correct for a concave mirror forming a real image of a real object?",
+          "explanation": "The pole is the origin and distances measured along the direction of incident light are positive. A real object and the focus of a concave mirror lie to the left of the pole, so u and f are negative; a real image also forms to the left, so v is negative.",
+          "options": [
+            "u > 0, v > 0, f > 0",
+            "u < 0, v > 0, f < 0",
+            "u > 0, v < 0, f > 0",
+            "u < 0, v < 0, f < 0"
+          ],
+          "misconception": "Treating distances measured to the left as positive reverses all three signs."
+        },
+        "hi": {
+          "prompt": "नवीन कार्तीय चिह्न परिपाटी में वास्तविक वस्तु का वास्तविक प्रतिबिंब बनाने वाले अवतल दर्पण के लिए चिह्नों का कौन-सा समुच्चय सही है?",
+          "explanation": "ध्रुव मूल बिंदु है और आपतित प्रकाश की दिशा में मापी गई दूरियाँ धनात्मक होती हैं। वास्तविक वस्तु और अवतल दर्पण का फोकस ध्रुव के बाईं ओर होते हैं, अतः u और f ऋणात्मक हैं; वास्तविक प्रतिबिंब भी बाईं ओर बनता है, अतः v भी ऋणात्मक है।",
+          "options": [
+            "u > 0, v > 0, f > 0 (सभी धनात्मक)",
+            "u < 0, v > 0, f < 0 (u और f ऋणात्मक)",
+            "u > 0, v < 0, f > 0 (केवल v ऋणात्मक)",
+            "u < 0, v < 0, f < 0 (सभी ऋणात्मक)"
+          ],
+          "misconception": "बाईं ओर की दूरियों को धनात्मक मान लेने से तीनों चिह्न उलट जाते हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "New Cartesian sign convention mein real object ka real image banane wale concave mirror ke liye signs ka kaunsa set sahi hai?",
+          "explanation": "Pole origin hai aur incident light ki disha mein maapi gayi dooriyan positive hoti hain. Real object aur concave mirror ka focus pole ke left mein hote hain, isliye u aur f negative hain; real image bhi left mein banta hai, isliye v bhi negative hai.",
+          "options": [
+            "u > 0, v > 0, f > 0",
+            "u < 0, v > 0, f < 0",
+            "u > 0, v < 0, f > 0",
+            "u < 0, v < 0, f < 0"
+          ],
+          "misconception": "Left ki dooriyon ko positive maan lene se teeno signs ulta jaate hain."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-008",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.2"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "For a real object moving from far away towards a convex mirror, how does its image behave?",
+          "explanation": "A convex mirror always gives a virtual, erect and diminished image between its pole P and focus F behind the mirror. As the object approaches the mirror, the image moves from near F towards P and increases in size, though it always stays smaller than the object.",
+          "options": [
+            "It moves from P towards F and becomes smaller",
+            "It stays between F and P behind the mirror and grows in size",
+            "It becomes real and inverted once the object is inside F",
+            "It remains fixed at F with an unchanged size"
+          ],
+          "misconception": "Assuming a convex mirror can form a real image at short object distances; it never does for a real object."
+        },
+        "hi": {
+          "prompt": "जब कोई वास्तविक वस्तु दूर से उत्तल दर्पण के पास आती है तो उसका प्रतिबिंब कैसे व्यवहार करता है?",
+          "explanation": "उत्तल दर्पण सदैव ध्रुव P और फोकस F के बीच दर्पण के पीछे आभासी, सीधा और छोटा प्रतिबिंब बनाता है। वस्तु के पास आने पर प्रतिबिंब F के पास से P की ओर बढ़ता है और आकार में बड़ा होता है, परंतु वस्तु से हमेशा छोटा रहता है।",
+          "options": [
+            "यह P से F की ओर जाता है और छोटा होता है",
+            "यह दर्पण के पीछे F और P के बीच रहता है और बड़ा होता है",
+            "वस्तु के F के भीतर आने पर यह वास्तविक और उल्टा हो जाता है",
+            "यह F पर स्थिर रहता है और आकार नहीं बदलता"
+          ],
+          "misconception": "यह मानना कि उत्तल दर्पण निकट दूरी पर वास्तविक प्रतिबिंब बना सकता है; वास्तविक वस्तु के लिए ऐसा कभी नहीं होता।"
+        },
+        "hi-Latn": {
+          "prompt": "Jab koi real object door se convex mirror ke paas aati hai to uska image kaise behave karta hai?",
+          "explanation": "Convex mirror hamesha pole P aur focus F ke beech mirror ke peeche virtual, erect aur chhota image banata hai. Object paas aane par image F ke paas se P ki taraf badhti hai aur size mein badi hoti hai, lekin object se hamesha chhoti rehti hai.",
+          "options": [
+            "Yeh P se F ki taraf jaati hai aur chhoti hoti hai",
+            "Yeh mirror ke peeche F aur P ke beech rehti hai aur badi hoti hai",
+            "Object F ke andar aane par yeh real aur inverted ho jaati hai",
+            "Yeh F par fixed rehti hai aur size nahi badalti"
+          ],
+          "misconception": "Yeh maanna ki convex mirror kam doori par real image bana sakta hai; real object ke liye aisa kabhi nahi hota."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-009",
+      "concept_id": "class-10-light-reflection-and-refraction-reflection-of-light",
+      "type": "assertion_reason",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.1"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion (A): The image in a plane mirror is laterally inverted. Reason (R): A plane mirror forms a virtual image at the same distance behind the mirror as the object is in front.",
+          "explanation": "Both statements are true: a plane mirror gives a virtual image at equal distance and swaps left and right. But equal image distance explains image location, not lateral inversion, which arises because reflection reverses the direction perpendicular to the mirror.",
+          "options": [
+            "Both A and R are true, and R explains A.",
+            "Both A and R are true, but R does not explain A.",
+            "A is true but R is false.",
+            "A is false but R is true."
+          ],
+          "misconception": "Assuming that the equal-distance property automatically explains why left and right appear swapped."
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): समतल दर्पण में बना प्रतिबिंब पार्श्व रूप से उल्टा होता है। कारण (R): समतल दर्पण वस्तु के दर्पण से आगे की दूरी के बराबर दूरी पर दर्पण के पीछे आभासी प्रतिबिंब बनाता है।",
+          "explanation": "दोनों कथन सत्य हैं: समतल दर्पण समान दूरी पर आभासी प्रतिबिंब बनाता है और बाएँ-दाएँ को उल्टा दिखाता है। परंतु समान दूरी प्रतिबिंब की स्थिति बताती है, पार्श्व उल्टाव नहीं; पार्श्व उल्टाव दर्पण के लंबवत दिशा के उलटने से होता है।",
+          "options": [
+            "A और R दोनों सत्य हैं, और R, A की व्याख्या करता है।",
+            "A और R दोनों सत्य हैं, परंतु R, A की व्याख्या नहीं करता।",
+            "A सत्य है परंतु R असत्य है।",
+            "A असत्य है परंतु R सत्य है।"
+          ],
+          "misconception": "यह मानना कि समान दूरी का गुण ही बाएँ-दाएँ उलटने की व्याख्या करता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Plane mirror mein bana image laterally inverted hota hai. Reason (R): Plane mirror object ki mirror se aage ki doori ke barabar doori par mirror ke peeche virtual image banata hai.",
+          "explanation": "Dono kathan sach hain: plane mirror same doori par virtual image banata hai aur left-right ko ulta dikhata hai. Lekin same doori image ki position batati hai, lateral inversion nahi; lateral inversion mirror ke perpendicular disha ke ultne se hota hai.",
+          "options": [
+            "A aur R dono sach hain, aur R, A ko explain karta hai.",
+            "A aur R dono sach hain, lekin R, A ko explain nahi karta.",
+            "A sach hai lekin R galat hai.",
+            "A galat hai lekin R sach hai."
+          ],
+          "misconception": "Yeh maanna ki same doori ka gunn hi left-right ultne ki explanation karta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-010",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "assertion_reason",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.2"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion (A): A concave mirror can form a virtual and erect image. Reason (R): A concave mirror always forms a real image.",
+          "explanation": "A is true: when a real object is placed between the pole P and the focus F, the reflected rays diverge and their backward extensions meet behind the mirror to give a virtual, erect and enlarged image. R is false because concave mirrors do form virtual images in that position.",
+          "options": [
+            "Both A and R are true, and R explains A.",
+            "Both A and R are true, but R does not explain A.",
+            "A is true but R is false.",
+            "A is false but R is true."
+          ],
+          "misconception": "Believing concave mirrors always produce real images forgets the object-inside-focal-length case."
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): अवतल दर्पण आभासी और सीधा प्रतिबिंब बना सकता है। कारण (R): अवतल दर्पण सदैव वास्तविक प्रतिबिंब बनाता है।",
+          "explanation": "A सत्य है: जब वास्तविक वस्तु ध्रुव P और फोकस F के बीच रखी होती है, परावर्तित किरणें अपसरित होती हैं और उनके पीछे की ओर बढ़ाए गए भाग दर्पण के पीछे मिलकर आभासी, सीधा और बड़ा प्रतिबिंब बनाते हैं। R असत्य है क्योंकि इस स्थिति में अवतल दर्पण आभासी प्रतिबिंब देता है।",
+          "options": [
+            "A और R दोनों सत्य हैं, और R, A की व्याख्या करता है।",
+            "A और R दोनों सत्य हैं, परंतु R, A की व्याख्या नहीं करता।",
+            "A सत्य है परंतु R असत्य है।",
+            "A असत्य है परंतु R सत्य है।"
+          ],
+          "misconception": "यह मानना कि अवतल दर्पण हमेशा वास्तविक प्रतिबिंब बनाता है, फोकस दूरी के भीतर वाली स्थिति को भूल जाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Concave mirror virtual aur erect image bana sakta hai. Reason (R): Concave mirror hamesha real image banata hai.",
+          "explanation": "A sach hai: jab real object pole P aur focus F ke beech rakha ho, reflected rays diverge hoti hain aur unke peeche badhaaye gaye hissa mirror ke peeche milkar virtual, erect aur bada image banate hain. R galat hai kyunki is position mein concave mirror virtual image deta hai.",
+          "options": [
+            "A aur R dono sach hain, aur R, A ko explain karta hai.",
+            "A aur R dono sach hain, lekin R, A ko explain nahi karta.",
+            "A sach hai lekin R galat hai.",
+            "A galat hai lekin R sach hai."
+          ],
+          "misconception": "Yeh maanna ki concave mirror hamesha real image banata hai, focal length ke andar wali position ko bhool jaata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-011",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.2"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion (A): An object placed at infinity in front of a concave mirror has its image formed at the principal focus F. Reason (R): Rays parallel to the principal axis pass through the principal focus after reflecting from a concave mirror.",
+          "explanation": "Rays coming from an object at infinity are parallel to the principal axis, and a concave mirror converges them at F. Thus R directly explains why the image of an object at infinity lies at F: it is real, inverted and highly diminished.",
+          "options": [
+            "Both A and R are true, and R explains A.",
+            "Both A and R are true, but R does not explain A.",
+            "A is true but R is false.",
+            "A is false but R is true."
+          ],
+          "misconception": "Confusing the image at infinity for an object at F with the image at F for an object at infinity."
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): अवतल दर्पण के सामने अनंत पर रखी वस्तु का प्रतिबिंब मुख्य फोकस F पर बनता है। कारण (R): मुख्य अक्ष के समांतर किरणें अवतल दर्पण से परावर्तित होकर मुख्य फोकस से होकर जाती हैं।",
+          "explanation": "अनंत पर रखी वस्तु से आने वाली किरणें मुख्य अक्ष के समांतर होती हैं और अवतल दर्पण उन्हें F पर अभिसारित करता है। इसलिए R सीधे ही A की व्याख्या करता है: प्रतिबिंब F पर वास्तविक, उल्टा और अत्यंत छोटा बनता है।",
+          "options": [
+            "A और R दोनों सत्य हैं, और R, A की व्याख्या करता है।",
+            "A और R दोनों सत्य हैं, परंतु R, A की व्याख्या नहीं करता।",
+            "A सत्य है परंतु R असत्य है।",
+            "A असत्य है परंतु R सत्य है।"
+          ],
+          "misconception": "F पर रखी वस्तु का प्रतिबिंब अनंत पर होने की स्थिति को अनंत पर रखी वस्तु के प्रतिबिंब से भूल मिला देना।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Concave mirror ke saamne infinity par rakhi object ka image principal focus F par banta hai. Reason (R): Principal axis ke parallel rays concave mirror se reflect hokar principal focus se hokar jaati hain.",
+          "explanation": "Infinity par rakhi object se aane wali rays principal axis ke parallel hoti hain aur concave mirror unhein F par converge karta hai. Isliye R seedha hi A ko explain karta hai: image F par real, inverted aur bahut chhota banta hai.",
+          "options": [
+            "A aur R dono sach hain, aur R, A ko explain karta hai.",
+            "A aur R dono sach hain, lekin R, A ko explain nahi karta.",
+            "A sach hai lekin R galat hai.",
+            "A galat hai lekin R sach hai."
+          ],
+          "misconception": "F par rakhi object ka image infinity par hone ki condition ko infinity par rakhi object ke image se galat mix kar dena."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-012",
+      "concept_id": "class-10-light-reflection-and-refraction-reflection-of-light",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.1"
+      },
+      "answer": {
+        "value": 70.0,
+        "tolerance": 0.1,
+        "unit": "degrees"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A ray of light strikes a plane mirror at an angle of incidence of 35°. What is the angle between the incident ray and the reflected ray, in degrees?",
+          "explanation": "The incident and reflected rays make equal angles (35° each) with the normal on opposite sides, so the angle between them is 35° + 35° = 70°."
+        },
+        "hi": {
+          "prompt": "प्रकाश की एक किरण समतल दर्पण पर 35° के आपतन कोण से गिरती है। आपतित किरण और परावर्तित किरण के बीच का कोण डिग्री में क्या है?",
+          "explanation": "आपतित और परावर्तित किरणें अभिलंब के दोनों ओर बराबर कोण (प्रत्येक 35°) बनाती हैं, इसलिए उनके बीच का कोण 35° + 35° = 70° है।"
+        },
+        "hi-Latn": {
+          "prompt": "Light ki ek kiran plane mirror par 35° ke angle of incidence se girti hai. Incident ray aur reflected ray ke beech ka angle degrees mein kya hai?",
+          "explanation": "Incident aur reflected rays normal ke dono taraf barabar angle (har ek 35°) banati hain, isliye unke beech ka angle 35° + 35° = 70° hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-013",
+      "concept_id": "class-10-light-reflection-and-refraction-mirror-formula-and-magnification",
+      "type": "numeric",
+      "difficulty": "hard",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.4"
+      },
+      "answer": {
+        "value": -15.0,
+        "tolerance": 0.5,
+        "unit": "cm"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An object is placed 30 cm in front of a concave mirror of focal length 10 cm. Find the image distance v in cm using the New Cartesian sign convention.",
+          "explanation": "Here u = -30 cm and f = -10 cm. From 1/v = 1/f - 1/u = -1/10 + 1/30 = -2/30 = -1/15, we get v = -15 cm; the negative sign means a real image 15 cm in front of the mirror."
+        },
+        "hi": {
+          "prompt": "10 cm फोकस दूरी वाले अवतल दर्पण के सामने 30 cm पर वस्तु रखी है। नवीन कार्तीय चिह्न परिपाटी से प्रतिबिंब दूरी v (cm में) ज्ञात कीजिए।",
+          "explanation": "यहाँ u = -30 cm और f = -10 cm है। 1/v = 1/f - 1/u = -1/10 + 1/30 = -2/30 = -1/15 से v = -15 cm मिलता है; ऋण चिह्न दर्पण के सामने 15 cm पर वास्तविक प्रतिबिंब दर्शाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "10 cm focal length wale concave mirror ke saamne 30 cm par object rakha hai. New Cartesian sign convention se image distance v (cm mein) find kijiye.",
+          "explanation": "Yahaan u = -30 cm aur f = -10 cm hai. 1/v = 1/f - 1/u = -1/10 + 1/30 = -2/30 = -1/15 se v = -15 cm milta hai; minus sign mirror ke saamne 15 cm par real image dikhata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-014",
+      "concept_id": "class-10-light-reflection-and-refraction-mirror-formula-and-magnification",
+      "type": "numeric",
+      "difficulty": "hard",
+      "marks": 2,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.4"
+      },
+      "answer": {
+        "value": 10.0,
+        "tolerance": 0.2,
+        "unit": "cm"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A concave mirror forms a real image twice as tall as an object placed 15 cm in front of it. What is the magnitude of the mirror's focal length in cm?",
+          "explanation": "A real image is inverted, so m = -2. With m = -v/u and u = -15 cm, we get v = -30 cm. Then 1/f = 1/v + 1/u = -1/30 - 1/15 = -1/10, so f = -10 cm and its magnitude is 10 cm."
+        },
+        "hi": {
+          "prompt": "एक अवतल दर्पण अपने सामने 15 cm पर रखी वस्तु का वास्तविक प्रतिबिंब वस्तु से दुगुना ऊँचा बनाता है। दर्पण की फोकस दूरी का परिमाण cm में क्या है?",
+          "explanation": "वास्तविक प्रतिबिंब उल्टा होता है, अतः m = -2। m = -v/u और u = -15 cm से v = -30 cm मिलता है। तब 1/f = 1/v + 1/u = -1/30 - 1/15 = -1/10, अतः f = -10 cm और इसका परिमाण 10 cm है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek concave mirror apne saamne 15 cm par rakhi object ka real image object se doona unccha banata hai. Mirror ki focal length ka magnitude cm mein kya hai?",
+          "explanation": "Real image inverted hota hai, isliye m = -2. m = -v/u aur u = -15 cm se v = -30 cm milta hai. Tab 1/f = 1/v + 1/u = -1/30 - 1/15 = -1/10, isliye f = -10 cm aur iska magnitude 10 cm hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-015",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "numeric",
+      "difficulty": "easy",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.1"
+      },
+      "answer": {
+        "value": 15.0,
+        "tolerance": 0.1,
+        "unit": "cm"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A convex mirror has a radius of curvature of +30 cm. What is its focal length in cm under the New Cartesian sign convention?",
+          "explanation": "For a spherical mirror of small aperture, f = R/2. With R = +30 cm for a convex mirror, f = +15 cm; the positive sign shows the focus lies behind the mirror."
+        },
+        "hi": {
+          "prompt": "एक उत्तल दर्पण की वक्रता त्रिज्या +30 cm है। नवीन कार्तीय चिह्न परिपाटी में इसकी फोकस दूरी cm में क्या है?",
+          "explanation": "अल्प विवर वाले गोलीय दर्पण के लिए f = R/2। उत्तल दर्पण के R = +30 cm के लिए f = +15 cm; धनात्मक चिह्न बताता है कि फोकस दर्पण के पीछे है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek convex mirror ki radius of curvature +30 cm hai. New Cartesian sign convention mein iski focal length cm mein kya hai?",
+          "explanation": "Small aperture spherical mirror ke liye f = R/2. Convex mirror ke R = +30 cm ke liye f = +15 cm; positive sign batata hai ki focus mirror ke peeche hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-016",
+      "concept_id": "class-10-light-reflection-and-refraction-reflection-of-light",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State the two laws of reflection. What happens when a ray falls normally on a plane mirror?",
+          "explanation": "The two laws fix coplanarity and equal angles from the normal; normal incidence is the special case i = r = 0°, so the ray retraces its path.",
+          "model_answer": "First law: the incident ray, the reflected ray and the normal at the point of incidence all lie in the same plane. Second law: the angle of incidence equals the angle of reflection, both measured from the normal. When a ray falls normally on a plane mirror, i = 0°, so r = 0° and the ray is reflected straight back along the same path."
+        },
+        "hi": {
+          "prompt": "परावर्तन के दो नियम लिखिए। जब कोई किरण समतल दर्पण पर अभिलंबवत गिरती है तो क्या होता है?",
+          "explanation": "ये दो नियम समतलीयता और अभिलंब से बराबर कोण बताते हैं; अभिलंबवत आपतन i = r = 0° की विशेष स्थिति है, अतः किरण उसी पथ पर लौटती है।",
+          "model_answer": "प्रथम नियम: आपतित किरण, परावर्तित किरण और आपतन बिंदु पर अभिलंब तीनों एक ही तल में होते हैं। द्वितीय नियम: आपतन कोण, परावर्तन कोण के बराबर होता है, दोनों अभिलंब से मापे जाते हैं। अभिलंबवत आपतन में i = 0° होने से r = 0° होता है और किरण उसी पथ पर सीधी वापस लौट जाती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Reflection ke do niyam likhiye. Jab koi kiran plane mirror par normal se girti hai to kya hota hai?",
+          "explanation": "Yeh do niyam same plane aur normal se barabar angle batate hain; normal incidence i = r = 0° ki special condition hai, isliye kiran usi path par lautti hai.",
+          "model_answer": "Pehla niyam: incident ray, reflected ray aur incidence point par normal teeno ek hi plane mein hote hain. Doosra niyam: angle of incidence, angle of reflection ke barabar hota hai, dono normal se maape jaate hain. Normal incidence mein i = 0° hone se r = 0° hota hai aur kiran usi path par seedhi wapas laut jaati hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-017",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Define the principal focus and focal length of a concave mirror. How is focal length related to the radius of curvature for a mirror of small aperture?",
+          "explanation": "Parallel rays converge at the principal focus; the pole-to-focus distance is the focal length, and small-aperture geometry puts F midway between P and C.",
+          "model_answer": "The principal focus of a concave mirror is the point on its principal axis where rays parallel to the principal axis converge after reflection. The focal length (f) is the distance from the pole P to the principal focus F. For a mirror of small aperture, the focus lies midway between the pole and the centre of curvature, so the focal length is half the radius of curvature: f = R/2."
+        },
+        "hi": {
+          "prompt": "अवतल दर्पण के मुख्य फोकस और फोकस दूरी की परिभाषा दीजिए। अल्प विवर वाले दर्पण में फोकस दूरी वक्रता त्रिज्या से कैसे संबंधित है?",
+          "explanation": "समांतर किरणें मुख्य फोकस पर अभिसारित होती हैं; ध्रुव से फोकस की दूरी फोकस दूरी है और अल्प विवर में F, P व C के मध्य होता है।",
+          "model_answer": "अवतल दर्पण का मुख्य फोकस मुख्य अक्ष पर वह बिंदु है जहाँ मुख्य अक्ष के समांतर किरणें परावर्तन के बाद अभिसारित होती हैं। ध्रुव P से मुख्य फोकस F की दूरी फोकस दूरी (f) कहलाती है। अल्प विवर वाले दर्पण में फोकस, ध्रुव और वक्रता केंद्र के मध्य में होता है, अतः फोकस दूरी वक्रता त्रिज्या की आधी होती है: f = R/2।"
+        },
+        "hi-Latn": {
+          "prompt": "Concave mirror ke principal focus aur focal length ki paribhasha dijiye. Small aperture mirror mein focal length radius of curvature se kaise related hai?",
+          "explanation": "Parallel rays principal focus par converge hoti hain; pole se focus ki doori focal length hai aur small aperture mein F, P aur C ke beech hota hai.",
+          "model_answer": "Concave mirror ka principal focus principal axis par woh point hai jahan principal axis ke parallel rays reflection ke baad converge hoti hain. Pole P se principal focus F ki doori focal length (f) kehlati hai. Small aperture wale mirror mein focus, pole aur centre of curvature ke beech mein hota hai, isliye focal length radius of curvature ki aadhi hoti hai: f = R/2."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-018",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.2"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Describe the position, nature and size of the image formed by a concave mirror when the object is placed between its pole P and principal focus F.",
+          "explanation": "With the object inside the focal length the reflected rays diverge; their backward extensions meet behind the mirror, giving a virtual, erect and enlarged image.",
+          "model_answer": "When the object lies between the pole P and the focus F of a concave mirror, the image is formed behind the mirror. It is virtual, erect and enlarged (larger than the object). A ray parallel to the principal axis passes through F after reflection, and a ray striking the pole P is reflected symmetrically about the principal axis; these two reflected rays diverge, and extending them backwards behind the mirror locates the enlarged upright image. This is why a concave mirror works as a shaving or makeup mirror when held close to the face."
+        },
+        "hi": {
+          "prompt": "जब वस्तु अवतल दर्पण के ध्रुव P और मुख्य फोकस F के बीच रखी हो, तो बने प्रतिबिंब की स्थिति, प्रकृति और आकार का वर्णन कीजिए।",
+          "explanation": "फोकस दूरी के भीतर रखी वस्तु से परावर्तित किरणें अपसरित होती हैं; उनके पीछे बढ़ाए गए भाग दर्पण के पीछे मिलते हैं, जिससे आभासी, सीधा और बड़ा प्रतिबिंब बनता है।",
+          "model_answer": "जब वस्तु अवतल दर्पण के ध्रुव P और फोकस F के बीच होती है, प्रतिबिंब दर्पण के पीछे बनता है। यह आभासी, सीधा और वस्तु से बड़ा होता है। मुख्य अक्ष के समांतर किरण परावर्तन के बाद F से जाती है तथा ध्रुव P पर गिरने वाली किरण मुख्य अक्ष के सममित परावर्तित होती है; ये दोनों किरणें अपसरित होती हैं और उन्हें दर्पण के पीछे की ओर बढ़ाने पर बड़ा सीधा प्रतिबिंब मिलता है। इसी कारण नज़दीक रखने पर अवतल दर्पण शेविंग या मेकअप दर्पण का काम करता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Jab object concave mirror ke pole P aur principal focus F ke beech rakhi ho, to bane image ki position, nature aur size ka varnan kijiye.",
+          "explanation": "Focal length ke andar rakhi object se reflected rays diverge hoti hain; unhein peeche badhane par mirror ke peeche milengi, jisse virtual, erect aur bada image banta hai.",
+          "model_answer": "Jab object concave mirror ke pole P aur focus F ke beech hoti hai, image mirror ke peeche banta hai. Yeh virtual, erect aur object se bada hota hai. Principal axis ke parallel ray reflection ke baad F se jaati hai aur pole P par girne wali ray principal axis ke symmetric reflect hoti hai; yeh dono rays diverge hoti hain aur unhein mirror ke peeche badhane par bada seedha image milta hai. Isi liye paas rakhne par concave mirror shaving ya makeup mirror ka kaam karta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-019",
+      "concept_id": "class-10-light-reflection-and-refraction-mirror-formula-and-magnification",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.3"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State the New Cartesian sign convention used for spherical mirrors, and give the signs of u, f and v for a concave mirror forming a real image.",
+          "explanation": "The pole is the origin, distances along incident light are positive, and heights above the axis are positive; for a concave mirror forming a real image, the object, focus and image are all on the incident-light side (left), so all three are negative.",
+          "model_answer": "In the New Cartesian sign convention, the pole of the mirror is taken as the origin and the principal axis as the x-axis. All distances are measured from the pole; distances measured in the direction of incident light are positive and those measured opposite to it are negative. Heights above the principal axis are positive and below it are negative. For a concave mirror forming a real image of a real object: u is negative (object in front), f is negative (focus in front of a concave mirror), and v is negative (real image in front of the mirror)."
+        },
+        "hi": {
+          "prompt": "गोलीय दर्पणों के लिए प्रयोग की जाने वाली नवीन कार्तीय चिह्न परिपाटी लिखिए, तथा वास्तविक प्रतिबिंब बनाने वाले अवतल दर्पण के लिए u, f और v के चिह्न बताइए।",
+          "explanation": "ध्रुव मूल है, आपतित प्रकाश की दिशा में दूरियाँ धनात्मक और ऊपर की ऊँचाइयाँ धनात्मक होती हैं; अवतल दर्पण में वास्तविक वस्तु, फोकस और वास्तविक प्रतिबिंब सब बाईं ओर होने से तीनों ऋणात्मक हैं।",
+          "model_answer": "नवीन कार्तीय चिह्न परिपाटी में दर्पण का ध्रुव मूल बिंदु और मुख्य अक्ष x-अक्ष माना जाता है। सभी दूरियाँ ध्रुव से मापी जाती हैं; आपतित प्रकाश की दिशा में मापी गई दूरियाँ धनात्मक और उसके विपरीत दिशा में मापी गई दूरियाँ ऋणात्मक होती हैं। मुख्य अक्ष के ऊपर की ऊँचाई धनात्मक और नीचे की ऋणात्मक होती है। वास्तविक प्रतिबिंब बनाने वाले अवतल दर्पण में: u ऋणात्मक (वस्तु सामने), f ऋणात्मक (फोकस सामने) और v ऋणात्मक (वास्तविक प्रतिबिंब सामने) होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Spherical mirrors ke liye use hone wali New Cartesian sign convention likhiye, aur real image banane wale concave mirror ke liye u, f aur v ke signs bataiye.",
+          "explanation": "Pole origin hai, incident light ki disha mein dooriyan positive aur upar ki unchaiyan positive hoti hain; concave mirror mein real object, focus aur real image sab left mein hone se teeno negative hain.",
+          "model_answer": "New Cartesian sign convention mein mirror ka pole origin aur principal axis x-axis maana jaata hai. Sabhi dooriyan pole se maapi jaati hain; incident light ki disha mein maapi gayi dooriyan positive aur uske opposite disha mein negative hoti hain. Principal axis ke upar ki unchai positive aur neeche ki negative hoti hai. Real image banane wale concave mirror mein: u negative (object saamne), f negative (focus saamne) aur v negative (real image saamne) hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-020",
+      "concept_id": "class-10-light-reflection-and-refraction-mirror-formula-and-magnification",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An object is placed 30 cm in front of a concave mirror of focal length 20 cm. Find the image distance and magnification, and state the nature of the image.",
+          "explanation": "With u = -30 cm and f = -20 cm, the mirror formula gives v = -60 cm, and m = -v/u = -2, so the image is real, inverted and twice as large.",
+          "model_answer": "Using the New Cartesian sign convention, u = -30 cm and f = -20 cm. From 1/v + 1/u = 1/f: 1/v = 1/f - 1/u = -1/20 + 1/30 = -1/60, so v = -60 cm, meaning the image forms 60 cm in front of the mirror. Magnification m = -v/u = -(-60)/(-30) = -2. The negative v shows the image is real, the negative m shows it is inverted, and |m| = 2 shows it is twice the height of the object."
+        },
+        "hi": {
+          "prompt": "20 cm फोकस दूरी वाले अवतल दर्पण के सामने 30 cm पर वस्तु रखी है। प्रतिबिंब की दूरी तथा आवर्धन ज्ञात कीजिए और प्रतिबिंब की प्रकृति बताइए।",
+          "explanation": "u = -30 cm व f = -20 cm के लिए दर्पण सूत्र से v = -60 cm और m = -v/u = -2 मिलता है, अतः प्रतिबिंब वास्तविक, उल्टा और दुगुना बड़ा है।",
+          "model_answer": "नवीन कार्तीय चिह्न परिपाटी से u = -30 cm और f = -20 cm। दर्पण सूत्र 1/v + 1/u = 1/f से 1/v = 1/f - 1/u = -1/20 + 1/30 = -1/60, अतः v = -60 cm, अर्थात् प्रतिबिंब दर्पण के सामने 60 cm पर बनता है। आवर्धन m = -v/u = -(-60)/(-30) = -2। v का ऋण चिह्न वास्तविक प्रतिबिंब, m का ऋण चिह्न उल्टापन तथा |m| = 2 वस्तु से दुगुना आकार दर्शाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "20 cm focal length wale concave mirror ke saamne 30 cm par object rakha hai. Image distance aur magnification find kijiye aur image ki nature bataiye.",
+          "explanation": "u = -30 cm aur f = -20 cm ke liye mirror formula se v = -60 cm aur m = -v/u = -2 milta hai, isliye image real, inverted aur doona bada hai.",
+          "model_answer": "New Cartesian sign convention se u = -30 cm aur f = -20 cm. Mirror formula 1/v + 1/u = 1/f se 1/v = 1/f - 1/u = -1/20 + 1/30 = -1/60, isliye v = -60 cm, matlab image mirror ke saamne 60 cm par banti hai. Magnification m = -v/u = -(-60)/(-30) = -2. v ka minus sign real image, m ka minus sign ultapan aur |m| = 2 object se doona size dikhata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-021",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "case_based",
+      "difficulty": "medium",
+      "marks": 4,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: A shopkeeper fixes a convex mirror of focal length 1.0 m at a blind corner of his shop. A customer stands 4.0 m in front of the mirror. (a) Why is a convex mirror preferred here? (b) Find the image distance using the mirror formula. (c) What is the magnification and nature of the image? (d) How does the field of view compare with a plane mirror?",
+          "explanation": "A convex mirror gives a wide field of view and always a virtual, erect, diminished image behind the mirror; with f = +1.0 m and u = -4.0 m the image is at +0.8 m with m = +0.2.",
+          "model_answer": "(a) A convex mirror always forms an erect, diminished image and shows a much wider field of view than a plane mirror, so the shopkeeper can see a large area around the blind corner. (b) Under the New Cartesian sign convention, f = +1.0 m and u = -4.0 m, so 1/v = 1/f - 1/u = 1 + 0.25 = 1.25 m^-1, giving v = +0.8 m (behind the mirror). (c) Magnification m = -v/u = -(0.8)/(-4.0) = +0.2: the image is virtual, erect and one-fifth the customer's size. (d) Because it curves outward, a convex mirror collects rays from a wider angular range than a plane mirror of the same size, giving a larger field of view."
+        },
+        "hi": {
+          "prompt": "स्थिति: एक दुकानदार अपनी दुकान के अंधे कोने पर 1.0 m फोकस दूरी का उत्तल दर्पण लगाता है। एक ग्राहक दर्पण के सामने 4.0 m पर खड़ा है। (क) यहाँ उत्तल दर्पण क्यों चुना गया? (ख) दर्पण सूत्र से प्रतिबिंब की दूरी ज्ञात कीजिए। (ग) आवर्धन और प्रतिबिंब की प्रकृति क्या है? (घ) समतल दर्पण की तुलना में दृश्य क्षेत्र कैसा है?",
+          "explanation": "उत्तल दर्पण चौड़ा दृश्य क्षेत्र देता है और सदैव दर्पण के पीछे आभासी, सीधा, छोटा प्रतिबिंब बनाता है; f = +1.0 m और u = -4.0 m पर प्रतिबिंब +0.8 m पर और m = +0.2 होता है।",
+          "model_answer": "(क) उत्तल दर्पण सदैव सीधा, छोटा प्रतिबिंब बनाता है और समतल दर्पण से कहीं अधिक चौड़ा दृश्य क्षेत्र देता है, जिससे दुकानदार कोने के आसपास का बड़ा हिस्सा देख पाता है। (ख) नवीन कार्तीय चिह्न परिपाटी से f = +1.0 m और u = -4.0 m, अतः 1/v = 1/f - 1/u = 1 + 0.25 = 1.25 m^-1, जिससे v = +0.8 m (दर्पण के पीछे)। (ग) आवर्धन m = -v/u = -(0.8)/(-4.0) = +0.2, अर्थात् प्रतिबिंब आभासी, सीधा और ग्राहक के आकार का पाँचवाँ हिस्सा है। (घ) बाहर की ओर वक्र होने के कारण उत्तल दर्पण समान आकार के समतल दर्पण से अधिक कोणों से किरणें एकत्र करता है, इसलिए इसका दृश्य क्षेत्र बड़ा होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Sthiti: Ek dukaan-daar apni dukaan ke andhe kone par 1.0 m focal length ka convex mirror lagata hai. Ek customer mirror ke saamne 4.0 m par khada hai. (a) Yahan convex mirror kyun pasand kiya gaya? (b) Mirror formula se image distance find kijiye. (c) Magnification aur image ki nature kya hai? (d) Plane mirror ki tulna mein field of view kaisa hai?",
+          "explanation": "Convex mirror wide field of view deta hai aur hamesha mirror ke peeche virtual, erect, chhota image banata hai; f = +1.0 m aur u = -4.0 m par image +0.8 m par aur m = +0.2 hota hai.",
+          "model_answer": "(a) Convex mirror hamesha seedha, chhota image banata hai aur plane mirror se kahin zyada chauda field of view deta hai, jisse dukaan-daar kone ke aas-paas ka bada hissa dekh paata hai. (b) New Cartesian sign convention se f = +1.0 m aur u = -4.0 m, isliye 1/v = 1/f - 1/u = 1 + 0.25 = 1.25 m^-1, jisse v = +0.8 m (mirror ke peeche). (c) Magnification m = -v/u = -(0.8)/(-4.0) = +0.2, matlab image virtual, erect aur customer ke size ka paanchvaan hissa hai. (d) Bahar ki taraf curved hone ke kaaran convex mirror same size ke plane mirror se zyada angles se rays ikattha karta hai, isliye iska field of view bada hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-022",
+      "concept_id": "class-10-light-reflection-and-refraction-mirror-formula-and-magnification",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: A student wants to throw a sharp image of a candle on a screen using a concave mirror of focal length 15 cm. The candle is placed 20 cm in front of the mirror. (a) Write u and f with signs. (b) At what distance from the mirror should the screen be placed? (c) State the nature and size of the image. (d) Find the magnification.",
+          "explanation": "u = -20 cm and f = -15 cm give v = -60 cm and m = -3, so a real, inverted image three times the candle's size is formed 60 cm in front of the mirror.",
+          "model_answer": "(a) With the New Cartesian sign convention, u = -20 cm and f = -15 cm for the concave mirror. (b) From 1/v = 1/f - 1/u = -1/15 + 1/20 = (-4 + 3)/60 = -1/60, so v = -60 cm; the screen must be placed 60 cm in front of the mirror, on the same side as the candle. (c) Because v is negative the image is real, so it can be caught on the screen; it is inverted and enlarged. (d) Magnification m = -v/u = -(-60)/(-20) = -3, so the image is three times as tall as the candle and inverted."
+        },
+        "hi": {
+          "prompt": "स्थिति: एक छात्र 15 cm फोकस दूरी के अवतल दर्पण से मोमबत्ती का तीव्र प्रतिबिंब पर्दे पर प्राप्त करना चाहता है। मोमबत्ती दर्पण के सामने 20 cm पर रखी है। (क) चिह्नों सहित u और f लिखिए। (ख) पर्दा दर्पण से कितनी दूरी पर रखना चाहिए? (ग) प्रतिबिंब की प्रकृति और आकार बताइए। (घ) आवर्धन ज्ञात कीजिए।",
+          "explanation": "u = -20 cm व f = -15 cm से v = -60 cm और m = -3 मिलता है, अतः दर्पण के सामने 60 cm पर मोमबत्ती से तीन गुना बड़ा वास्तविक, उल्टा प्रतिबिंब बनता है।",
+          "model_answer": "(क) नवीन कार्तीय चिह्न परिपाटी से अवतल दर्पण के लिए u = -20 cm और f = -15 cm। (ख) 1/v = 1/f - 1/u = -1/15 + 1/20 = (-4 + 3)/60 = -1/60, अतः v = -60 cm; पर्दा दर्पण के सामने मोमबत्ती वाली ओर 60 cm पर रखना होगा। (ग) v ऋणात्मक होने से प्रतिबिंब वास्तविक है, इसलिए पर्दे पर मिल सकता है; यह उल्टा और बड़ा है। (घ) आवर्धन m = -v/u = -(-60)/(-20) = -3, अर्थात् प्रतिबिंब मोमबत्ती से तीन गुना ऊँचा और उल्टा है।"
+        },
+        "hi-Latn": {
+          "prompt": "Sthiti: Ek student 15 cm focal length ke concave mirror se candle ka tez image screen par chahta hai. Candle mirror ke saamne 20 cm par rakhi hai. (a) Signs ke saath u aur f likhiye. (b) Screen mirror se kitni doori par rakhna chahiye? (c) Image ki nature aur size bataiye. (d) Magnification find kijiye.",
+          "explanation": "u = -20 cm aur f = -15 cm se v = -60 cm aur m = -3 milta hai, isliye mirror ke saamne 60 cm par candle se teen guna bada real, inverted image banta hai.",
+          "model_answer": "(a) New Cartesian sign convention se concave mirror ke liye u = -20 cm aur f = -15 cm. (b) 1/v = 1/f - 1/u = -1/15 + 1/20 = (-4 + 3)/60 = -1/60, isliye v = -60 cm; screen mirror ke saamne candle wali taraf 60 cm par rakhna hoga. (c) v negative hone se image real hai, isliye screen par mil sakta hai; yeh inverted aur bada hai. (d) Magnification m = -v/u = -(-60)/(-20) = -3, matlab image candle se teen guna unccha aur ulta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-023",
+      "concept_id": "class-10-light-reflection-and-refraction-reflection-of-light",
+      "type": "case_based",
+      "difficulty": "easy",
+      "marks": 4,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Case: In a periscope, two plane mirrors are mounted parallel to each other, each inclined at 45° to the horizontal tube. A horizontal ray of light enters the top opening and strikes the upper mirror. (a) What is the angle of incidence at the upper mirror? (b) In which direction does the ray travel after the first reflection? (c) What happens at the lower mirror? (d) How is the final emergent ray related to the incoming ray?",
+          "explanation": "Each mirror turns the ray by 90° because incidence is 45°; two such reflections restore the original horizontal direction.",
+          "model_answer": "(a) The upper mirror is at 45° to the horizontal ray, so its normal is also at 45° to the ray: the angle of incidence is 45°. (b) By the law of reflection, the angle of reflection is also 45°, so the ray turns through 90° and travels vertically down the tube. (c) It strikes the lower parallel mirror, again at an angle of incidence of 45°, and is reflected through 90° so that it travels horizontally out of the lower opening. (d) The final emergent ray is parallel to, and in the same direction as, the original incoming ray, which is how a periscope lets an observer see over an obstacle."
+        },
+        "hi": {
+          "prompt": "स्थिति: एक पेरिस्कोप में दो समतल दर्पण एक-दूसरे के समांतर, प्रत्येक क्षैतिज नली से 45° पर लगे हैं। क्षैतिज प्रकाश की किरण ऊपरी छिद्र से प्रवेश कर ऊपरी दर्पण पर गिरती है। (क) ऊपरी दर्पण पर आपतन कोण क्या है? (ख) प्रथम परावर्तन के बाद किरण किस दिशा में जाती है? (ग) निचले दर्पण पर क्या होता है? (घ) अंतिम निर्गत किरण आगमी किरण से कैसे संबंधित है?",
+          "explanation": "प्रत्येक दर्पण 45° आपतन पर किरण को 90° मोड़ता है; दो ऐसे परावर्तनों से किरण पुनः मूल क्षैतिज दिशा में जाती है।",
+          "model_answer": "(क) ऊपरी दर्पण क्षैतिज किरण से 45° पर है, अतः उसका अभिलंब भी किरण से 45° बनाता है, इसलिए आपतन कोण 45° है। (ख) परावर्तन के नियम से परावर्तन कोण भी 45° होता है, अतः किरण 90° मुड़कर नली में सीधे नीचे की ओर जाती है। (ग) यह समांतर निचले दर्पण पर पुनः 45° के आपतन कोण से गिरती है और 90° मुड़कर क्षैतिज दिशा में निचले छिद्र से बाहर निकलती है। (घ) अंतिम निर्गत किरण मूल आगमी किरण के समांतर और उसी दिशा में होती है, जिससे पेरिस्कोप से बाधा के ऊपर देखा जा सकता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Sthiti: Ek periscope mein do plane mirrors ek-doosre ke parallel, har ek horizontal tube se 45° par lage hain. Horizontal light ray upper opening se enter hokar upper mirror par girti hai. (a) Upper mirror par angle of incidence kya hai? (b) Pehle reflection ke baad kiran kis disha mein jaati hai? (c) Lower mirror par kya hota hai? (d) Final emergent ray incoming ray se kaise related hai?",
+          "explanation": "Har mirror 45° incidence par ray ko 90° modta hai; do aise reflections se ray phir se mool horizontal disha mein jaati hai.",
+          "model_answer": "(a) Upper mirror horizontal ray se 45° par hai, isliye uska normal bhi ray se 45° banata hai, isliye angle of incidence 45° hai. (b) Reflection ke niyam se angle of reflection bhi 45° hota hai, isliye ray 90° mudkar tube mein seedha neeche jaati hai. (c) Yeh parallel lower mirror par phir 45° ke angle of incidence se girti hai aur 90° mudkar horizontal disha mein lower opening se bahar nikaltti hai. (d) Final emergent ray mool incoming ray ke parallel aur usi disha mein hoti hai, jisse periscope se rukawat ke upar dekha ja sakta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-024",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.2"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "For a concave mirror, describe the position, nature and size of the image for a real object at: infinity, beyond C, at C, between C and F, at F, and between F and P. Also state any two practical uses of concave mirrors.",
+          "explanation": "The image changes continuously from a point at F to an enlarged virtual image behind the mirror as the object moves from infinity to the pole; the applications follow from the real enlarged and virtual magnifying cases.",
+          "model_answer": "For a concave mirror with a real object: (1) At infinity: image at F, real, inverted, extremely diminished (point-sized). (2) Beyond C: image between F and C, real, inverted, diminished. (3) At C: image at C, real, inverted, same size. (4) Between C and F: image beyond C, real, inverted, enlarged. (5) At F: image at infinity, real, inverted, infinitely large. (6) Between F and P: image behind the mirror, virtual, erect, enlarged. Uses: (i) dentist's mirror and shaving/makeup mirrors use the virtual enlarged image when the object is within F; (ii) vehicle headlights, searchlights and torches use a bulb at F to produce a parallel beam; (iii) concave reflectors in solar furnaces concentrate sunlight at the focus."
+        },
+        "hi": {
+          "prompt": "अवतल दर्पण के लिए वास्तविक वस्तु की निम्नलिखित स्थितियों में प्रतिबिंब की स्थिति, प्रकृति और आकार का वर्णन कीजिए: अनंत, C से आगे, C पर, C और F के बीच, F पर, तथा F और P के बीच। अवतल दर्पण के कोई दो व्यावहारिक उपयोग भी लिखिए।",
+          "explanation": "वस्तु के अनंत से ध्रुव की ओर आने पर प्रतिबिंब F के बिंदु से आगे बढ़कर दर्पण के पीछे बड़े आभासी प्रतिबिंब तक बदलता है; उपयोग वास्तविक बड़े तथा आभासी आवर्धक प्रतिबिंबों पर आधारित हैं।",
+          "model_answer": "अवतल दर्पण और वास्तविक वस्तु के लिए: (1) वस्तु अनंत पर: प्रतिबिंब F पर, वास्तविक, उल्टा, अत्यंत छोटा (बिंदु जैसा)। (2) C से आगे: प्रतिबिंब F और C के बीच, वास्तविक, उल्टा, छोटा। (3) C पर: प्रतिबिंब C पर, वास्तविक, उल्टा, समान आकार। (4) C और F के बीच: प्रतिबिंब C से आगे, वास्तविक, उल्टा, बड़ा। (5) F पर: प्रतिबिंब अनंत पर, वास्तविक, उल्टा, असीमित बड़ा। (6) F और P के बीच: प्रतिबिंब दर्पण के पीछे, आभासी, सीधा, बड़ा। उपयोग: (क) दंत चिकित्सक का दर्पण तथा शेविंग/मेकअप दर्पण F के भीतर रखी वस्तु का बड़ा आभासी प्रतिबिंब देते हैं; (ख) वाहनों की हेडलाइट, सर्चलाइट और टॉर्च में बल्ब F पर रखने से समांतर किरण-पुंज बनता है; (ग) सौर भट्टियों में अवतल परावर्तक सूर्य के किरणों को फोकस पर केंद्रित करते हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "Concave mirror ke liye real object ki in positions par image ki position, nature aur size ka varnan kijiye: infinity, C se aage, C par, C aur F ke beech, F par, aur F aur P ke beech. Concave mirror ke koi do vyavahaarik upyog bhi likhiye.",
+          "explanation": "Object ke infinity se pole ki taraf aane par image F ke point se badhkar mirror ke peeche bade virtual image tak badalti hai; upyog real bade aur virtual magnifying cases par aadharit hain.",
+          "model_answer": "Concave mirror aur real object ke liye: (1) Object infinity par: image F par, real, inverted, bahut chhota (point jaisa). (2) C se aage: image F aur C ke beech, real, inverted, chhota. (3) C par: image C par, real, inverted, same size. (4) C aur F ke beech: image C se aage, real, inverted, bada. (5) F par: image infinity par, real, inverted, anant bada. (6) F aur P ke beech: image mirror ke peeche, virtual, erect, bada. Upyog: (a) Dentist ka mirror aur shaving/makeup mirror F ke andar rakhi object ka bada virtual image dete hain; (b) vehicle headlight, searchlight aur torch mein bulb F par rakhne se parallel ray bundle banta hai; (c) solar furnace mein concave reflector surya ki rays ko focus par concentrate karta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-a-025",
+      "concept_id": "class-10-light-reflection-and-refraction-mirror-formula-and-magnification",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.3"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Derive the mirror formula 1/v + 1/u = 1/f for a concave mirror using similar triangles and the New Cartesian sign convention. Also explain how the sign of magnification m = -v/u tells whether the image is real or virtual.",
+          "explanation": "Two pairs of similar triangles from the ray diagram give h'/h = -v/u and h'/h = (R - v)/(R - u); equating them yields 1/v + 1/u = 2/R = 1/f since f = R/2.",
+          "model_answer": "Consider a real object AB on the principal axis of a concave mirror and its real inverted image A'B', with pole O, centre of curvature C (radius R) and focus F. From the similar right triangles AOB and A'OB', h'/h = -v/u, which gives the magnification. From the similar triangles ABC and A'B'C about the centre of curvature, h'/h = (R - v)/(R - u), where R = 2f under the New Cartesian sign convention. Equating the two expressions: -v/u = (R - v)/(R - u), so -v(R - u) = u(R - v), which simplifies to 2uv = R(u + v). Dividing by uvR gives 1/v + 1/u = 2/R = 1/f, the mirror formula. For magnification m = -v/u: a negative m means h' and h have opposite signs, so the image is inverted and real (v negative for a real object with a concave mirror); a positive m means an erect, virtual image (v positive, behind the mirror). Its magnitude |m| > 1 means enlarged and |m| < 1 means diminished."
+        },
+        "hi": {
+          "prompt": "समान त्रिभुजों और नवीन कार्तीय चिह्न परिपाटी का उपयोग करके अवतल दर्पण के लिए दर्पण सूत्र 1/v + 1/u = 1/f की व्युत्पत्ति कीजिए। साथ ही बताइए कि आवर्धन m = -v/u का चिह्न प्रतिबिंब के वास्तविक या आभासी होने को कैसे बताता है।",
+          "explanation": "किरण-आरेख के दो समान त्रिभुज युग्मों से h'/h = -v/u तथा h'/h = (R - v)/(R - u) मिलता है; इनको बराबर करने पर 1/v + 1/u = 2/R = 1/f प्राप्त होता है क्योंकि f = R/2।",
+          "model_answer": "अवतल दर्पण के मुख्य अक्ष पर वास्तविक वस्तु AB और उसका वास्तविक, उल्टा प्रतिबिंब A'B' लीजिए, जिसमें ध्रुव O, वक्रता केंद्र C (त्रिज्या R) और फोकस F है। समकोण त्रिभुज AOB और A'OB' की समानता से h'/h = -v/u, जो आवर्धन देता है। वक्रता केंद्र C के सापेक्ष त्रिभुज ABC और A'B'C की समानता से h'/h = (R - v)/(R - u), जहाँ नवीन कार्तीय चिह्न परिपाटी में R = 2f है। इन दो व्यंजकों को बराबर करने पर: -v/u = (R - v)/(R - u), अतः -v(R - u) = u(R - v), जिससे 2uv = R(u + v) मिलता है। uvR से भाग देने पर 1/v + 1/u = 2/R = 1/f, अर्थात् दर्पण सूत्र प्राप्त होता है। आवर्धन m = -v/u के लिए: m ऋणात्मक होने पर h' और h विपरीत चिह्नों के होते हैं, अतः प्रतिबिंब उल्टा और वास्तविक होता है (वास्तविक वस्तु व अवतल दर्पण में v ऋणात्मक); m धनात्मक होने पर प्रतिबिंब सीधा और आभासी होता है (v धनात्मक, दर्पण के पीछे)। |m| > 1 पर प्रतिबिंब बड़ा और |m| < 1 पर छोटा होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Similar triangles aur New Cartesian sign convention ka upyog karke concave mirror ke liye mirror formula 1/v + 1/u = 1/f ki derivation kijiye. Saath hi bataiye ki magnification m = -v/u ka sign image ke real ya virtual hone ko kaise batata hai.",
+          "explanation": "Ray diagram ke do similar triangle pairs se h'/h = -v/u aur h'/h = (R - v)/(R - u) milta hai; inhein barabar karne par 1/v + 1/u = 2/R = 1/f milta hai kyunki f = R/2.",
+          "model_answer": "Concave mirror ke principal axis par real object AB aur uska real, inverted image A'B' lijiye, jismein pole O, centre of curvature C (radius R) aur focus F hai. Right triangles AOB aur A'OB' ki similarity se h'/h = -v/u, jo magnification deta hai. Centre of curvature C ke saapeksh triangles ABC aur A'B'C ki similarity se h'/h = (R - v)/(R - u), jahaan New Cartesian sign convention mein R = 2f hai. In dono vyanjakon ko barabar karne par: -v/u = (R - v)/(R - u), isliye -v(R - u) = u(R - v), jisse 2uv = R(u + v) milta hai. uvR se divide karne par 1/v + 1/u = 2/R = 1/f, yaani mirror formula milta hai. Magnification m = -v/u ke liye: m negative hone par h' aur h opposite signs mein hote hain, isliye image inverted aur real hoti hai (real object aur concave mirror mein v negative); m positive hone par image erect aur virtual hoti hai (v positive, mirror ke peeche). |m| > 1 par image badi aur |m| < 1 par chhoti hoti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-001",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.1"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "A ray of light passes obliquely through a rectangular glass slab. How is the emergent ray related to the incident ray?",
+          "explanation": "At the first face the ray bends towards the normal, and at the parallel second face it bends away by the same angle, so the emergent ray is parallel to the incident ray but shifted sideways.",
+          "options": [
+            "It bends further towards the normal than the refracted ray",
+            "It emerges perpendicular to the slab surface",
+            "It is parallel to the incident ray but laterally displaced",
+            "It retraces the path of the incident ray"
+          ],
+          "misconception": "Students often think the ray bends in the same direction at both faces, but the parallel second face reverses the bend."
+        },
+        "hi": {
+          "prompt": "प्रकाश की एक किरण तिर्यक दिशा में आयताकार काँच की पट्टी से होकर गुजरती है। निर्गमित किरण आपतित किरण से किस प्रकार संबंधित होती है?",
+          "explanation": "पहले पृष्ठ पर किरण अभिलंब की ओर मुड़ती है और समानांतर दूसरे पृष्ठ पर उसी कोण से अभिलंब से दूर मुड़ती है, इसलिए निर्गमित किरण आपतित किरण के समानांतर होती है परंतु पार्श्व रूप से विस्थापित रहती है।",
+          "options": [
+            "पहले से अधिक अभिलंब की ओर मुड़ती है",
+            "पट्टी के पृष्ठ पर लंबवत निकलती है",
+            "आपतित किरण के समानांतर परंतु पार्श्व विस्थापित होती है",
+            "आपतित किरण का पथ दोहराती है"
+          ],
+          "misconception": "यह मानना कि दोनों पृष्ठों पर किरण एक ही दिशा में मुड़ती है; दूसरा पृष्ठ समानांतर होने के कारण मुड़ाव उल्टा होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Light ki ek kiran tiryak disha mein rectangular glass slab se hokar guzarti hai. Emergent ray incident ray se kis tarah related hoti hai?",
+          "explanation": "Pehle face par kiran normal ki taraf mudti hai aur parallel doosre face par usi angle se normal se door mudti hai, isliye emergent ray incident ray ke parallel hoti hai lekin side mein shift ho jaati hai.",
+          "options": [
+            "Pehle se zyada normal ki taraf mudti hai",
+            "Slab ke face par perpendicular nikaltti hai",
+            "Incident ray ke parallel lekin lateral displacement ke saath",
+            "Incident ray ka path dohrati hai"
+          ],
+          "misconception": "Yeh sochna ki dono faces par kiran same direction mein mudti hai; doosra face parallel hone ki wajah se bend ulta hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-002",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.2"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Light travels from water (refractive index 1.33) into glass (refractive index 1.50) at an oblique angle. What happens to the ray?",
+          "explanation": "Glass has the larger refractive index, so it is optically denser and light slows down in it (v = c/n). A ray going obliquely from an optically rarer to a denser medium bends towards the normal.",
+          "options": [
+            "It bends towards the normal because its speed decreases",
+            "It bends away from the normal because its speed increases",
+            "It goes straight along the normal whatever the angle of incidence",
+            "It suffers total internal reflection at the water-glass boundary"
+          ],
+          "misconception": "Total internal reflection can occur only when light goes from an optically denser to an optically rarer medium, not from water into glass."
+        },
+        "hi": {
+          "prompt": "प्रकाश जल (अपवर्तनांक 1.33) से काँच (अपवर्तनांक 1.50) में तिर्यक कोण पर जाता है। किरण का क्या होता है?",
+          "explanation": "काँच का अपवर्तनांक अधिक है, अतः वह प्रकाशिक रूप से सघन है और उसमें प्रकाश की चाल घटती है (v = c/n); विरल से सघन माध्यम में तिर्यक रूप से जाने पर किरण अभिलंब की ओर मुड़ती है।",
+          "options": [
+            "चाल घटने के कारण अभिलंब की ओर मुड़ती है",
+            "चाल बढ़ने के कारण अभिलंब से दूर मुड़ती है",
+            "आपतन कोण कुछ भी हो, अभिलंब के अनुदिश सीधी जाती है",
+            "जल-काँच सीमा पर पूर्ण आंतरिक परावर्तन होता है"
+          ],
+          "misconception": "पूर्ण आंतरिक परावर्तन केवल सघन से विरल माध्यम में जाते समय संभव है, जल से काँच में नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Light water (refractive index 1.33) se glass (refractive index 1.50) mein tiryak angle par jaati hai. Kiran ka kya hota hai?",
+          "explanation": "Glass ka refractive index zyada hai, isliye woh optically denser hai aur usmein light ki speed kam hoti hai (v = c/n); rarer se denser medium mein tiryak jaane par kiran normal ki taraf mudti hai.",
+          "options": [
+            "Speed kam hone ki wajah se normal ki taraf mudti hai",
+            "Speed badhne ki wajah se normal se door mudti hai",
+            "Angle of incidence kuch bhi ho, normal ke along seedhi jaati hai",
+            "Water-glass boundary par total internal reflection hota hai"
+          ],
+          "misconception": "Total internal reflection sirf denser se rarer medium mein jaate waqt hota hai, water se glass mein nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-003",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-lenses",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.3"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "Which description correctly matches a concave lens?",
+          "explanation": "A concave lens is thinner at the centre and thicker at the edges; it diverges a parallel beam of light and therefore has a negative focal length.",
+          "options": [
+            "Thicker at the middle than at the edges and converging",
+            "Thinner at the middle than at the edges and diverging",
+            "Thicker at the middle and diverging",
+            "Thinner at the edges and converging"
+          ],
+          "misconception": "Confusing the shape of a concave lens with a convex lens; convex is thick in the middle and converging."
+        },
+        "hi": {
+          "prompt": "अवतल लेंस के लिए निम्नलिखित में से कौन-सा विवरण सही है?",
+          "explanation": "अवतल लेंस बीच में पतला और किनारों पर मोटा होता है; यह समानांतर किरणों को अपसारित करता है, अतः इसकी फोकस दूरी ऋणात्मक होती है।",
+          "options": [
+            "बीच में मोटा, किनारों पर पतला और अभिसारी",
+            "बीच में पतला, किनारों पर मोटा और अपसारी",
+            "बीच में मोटा और अपसारी",
+            "किनारों पर पतला और अभिसारी"
+          ],
+          "misconception": "अवतल और उत्तल लेंस के आकार को उलट देना; उत्तल लेंस बीच में मोटा और अभिसारी होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Concave lens ke liye neeche diye gaye mein se kaunsa vivaran sahi hai?",
+          "explanation": "Concave lens beech mein patla aur kinaron par mota hota hai; yeh parallel kiranon ko diverge karta hai, isliye iski focal length negative hoti hai.",
+          "options": [
+            "Beech mein mota, kinaron par patla aur converging",
+            "Beech mein patla, kinaron par mota aur diverging",
+            "Beech mein mota aur diverging",
+            "Kinaron par patla aur converging"
+          ],
+          "misconception": "Concave aur convex lens ka shape ulta samajhna; convex lens beech mein mota aur converging hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-004",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-lenses",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.4"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "An object is placed at 2F1 (twice the focal length) in front of a convex lens. Where is the image formed, and what is its nature?",
+          "explanation": "A ray parallel to the principal axis passes through F2, while a ray through the optical centre goes undeviated; with the object at 2F1 these rays meet at 2F2, giving a real, inverted image of the same size.",
+          "options": [
+            "At F2, real, inverted and diminished",
+            "At infinity, real, inverted and highly enlarged",
+            "Between F2 and 2F2, real, inverted and enlarged",
+            "At 2F2, real, inverted and of the same size as the object"
+          ],
+          "misconception": "Mixing up the object-at-2F1 case with the object-between-F1-and-2F1 case, which gives an enlarged image beyond 2F2."
+        },
+        "hi": {
+          "prompt": "एक वस्तु उत्तल लेंस के सामने 2F1 (फोकस दूरी की दुगुनी दूरी) पर रखी है। प्रतिबिंब कहाँ बनेगा और उसकी प्रकृति क्या होगी?",
+          "explanation": "मुख्य अक्ष के समानांतर किरण F2 से होकर तथा प्रकाशीय केंद्र से गुजरने वाली किरण बिना मुड़े 2F2 पर मिलती हैं, इसलिए प्रतिबिंब 2F2 पर वास्तविक, उल्टा और वस्तु के समान आकार का बनता है।",
+          "options": [
+            "F2 पर, वास्तविक, उल्टा और छोटा",
+            "अनंत पर, वास्तविक, उल्टा और अत्यधिक बड़ा",
+            "F2 और 2F2 के बीच, वास्तविक, उल्टा और बड़ा",
+            "2F2 पर, वास्तविक, उल्टा और वस्तु के समान आकार का"
+          ],
+          "misconception": "वस्तु का 2F1 पर होने की स्थिति को F1 और 2F1 के बीच की स्थिति से भ्रमित करना, जिसमें बड़ा प्रतिबिंब बनता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek object convex lens ke saamne 2F1 (focal length ki duguni doori) par rakha hai. Image kahan banega aur uski nature kya hogi?",
+          "explanation": "Principal axis ke parallel kiran F2 se hokar aur optical centre se guzarni wali kiran bina mude 2F2 par milti hain, isliye image 2F2 par real, inverted aur object ke same size ka banta hai.",
+          "options": [
+            "F2 par, real, inverted aur chhota",
+            "Infinity par, real, inverted aur bahut bada",
+            "F2 aur 2F2 ke beech, real, inverted aur bada",
+            "2F2 par, real, inverted aur object ke same size ka"
+          ],
+          "misconception": "Object ka 2F1 par hone ko F1 aur 2F1 ke beech wali halat se confuse karna, jisme bada image banta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-005",
+      "concept_id": "class-10-light-reflection-and-refraction-lens-formula-and-magnification",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.6"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Under the New Cartesian sign convention for spherical lenses, which set of signs is correct for a real object in front of a convex lens that forms a real image?",
+          "explanation": "Distances are measured from the optical centre and are positive in the direction of incident light. The real object lies on the incident side (u < 0), a convex lens has focus on the opposite side (f > 0), and the real image is on the opposite side (v > 0).",
+          "options": [
+            "f > 0, u < 0, v > 0",
+            "f < 0, u < 0, v > 0",
+            "f > 0, u > 0, v < 0",
+            "f < 0, u > 0, v < 0"
+          ],
+          "misconception": "Carrying over the mirror sign convention to a lens; for a lens the object distance u is negative and a convex lens has positive focal length."
+        },
+        "hi": {
+          "prompt": "गोलीय लेंसों के लिए नवीन कार्तीय चिह्न परिपाटी में, उत्तल लेंस के सामने रखी वास्तविक वस्तु जो वास्तविक प्रतिबिंब बनाती है, के चिह्नों का कौन-सा समुच्चय सही है?",
+          "explanation": "सभी दूरियाँ प्रकाशीय केंद्र से मापी जाती हैं और आपतित प्रकाश की दिशा में धनात्मक होती हैं। वस्तु आपतित ओर है (u < 0), उत्तल लेंस का फोकस दूसरी ओर है (f > 0), तथा वास्तविक प्रतिबिंब भी दूसरी ओर बनता है (v > 0)।",
+          "options": [
+            "f > 0, u < 0, v > 0",
+            "f < 0, u < 0, v > 0",
+            "f > 0, u > 0, v < 0",
+            "f < 0, u > 0, v < 0"
+          ],
+          "misconception": "दर्पण की चिह्न परिपाटी लेंस पर लागू करना; लेंस के लिए u ऋणात्मक और उत्तल लेंस की f धनात्मक होती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Spherical lenses ke liye New Cartesian sign convention mein, convex lens ke saamne rakhi real object jo real image banati hai, ke signs ka kaunsa set sahi hai?",
+          "explanation": "Saari dooriyan optical centre se maapi jaati hain aur incident light ki disha mein positive hoti hain. Object incident side par hai (u < 0), convex lens ka focus doosri taraf hai (f > 0), aur real image bhi doosri taraf banta hai (v > 0).",
+          "options": [
+            "f > 0, u < 0, v > 0",
+            "f < 0, u < 0, v > 0",
+            "f > 0, u > 0, v < 0",
+            "f < 0, u > 0, v < 0"
+          ],
+          "misconception": "Mirror ki sign convention lens par lagana; lens ke liye u negative aur convex lens ki f positive hoti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-006",
+      "concept_id": "class-10-light-reflection-and-refraction-power-of-a-lens",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.8"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "A convex lens of power +4.0 D and a concave lens of power -6.0 D are placed in contact. What is the power and nature of the combination?",
+          "explanation": "Powers of thin lenses in contact add algebraically: P = +4.0 + (-6.0) = -2.0 D. A negative net power means the combination behaves as a diverging lens with f = 1/P = -0.50 m.",
+          "options": [
+            "+10.0 D, converging",
+            "+2.0 D, converging",
+            "-2.0 D, diverging",
+            "-1.5 D, diverging"
+          ],
+          "misconception": "Adding the magnitudes 4 and 6 to get 10 D instead of adding the signed powers."
+        },
+        "hi": {
+          "prompt": "+4.0 D क्षमता वाला उत्तल लेंस और -6.0 D क्षमता वाला अवतल लेंस एक दूसरे के संपर्क में रखे हैं। संयोजन की क्षमता और प्रकृति क्या है?",
+          "explanation": "संपर्क में रखे पतले लेंसों की क्षमताएँ बीजगणितीय रूप से जुड़ती हैं: P = +4.0 + (-6.0) = -2.0 D। ऋणात्मक कुल क्षमता का अर्थ है कि संयोजन अपसारी है, जिसकी f = 1/P = -0.50 m है।",
+          "options": [
+            "+10.0 D, अभिसारी",
+            "+2.0 D, अभिसारी",
+            "-2.0 D, अपसारी",
+            "-1.5 D, अपसारी"
+          ],
+          "misconception": "चिह्नों की उपेक्षा करके परिमाण 4 और 6 जोड़कर 10 D प्राप्त करना।"
+        },
+        "hi-Latn": {
+          "prompt": "+4.0 D power wala convex lens aur -6.0 D power wala concave lens ek doosre ke contact mein rakhe hain. Combination ki power aur nature kya hai?",
+          "explanation": "Contact mein rakhe thin lenses ki powers algebraic tarah judti hain: P = +4.0 + (-6.0) = -2.0 D. Negative total power ka matlab combination diverging hai, jiski f = 1/P = -0.50 m hai.",
+          "options": [
+            "+10.0 D, converging",
+            "+2.0 D, converging",
+            "-2.0 D, diverging",
+            "-1.5 D, diverging"
+          ],
+          "misconception": "Signs ko ignore karke 4 aur 6 jodkar 10 D lena."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-007",
+      "concept_id": "class-10-light-reflection-and-refraction-power-of-a-lens",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.8"
+      },
+      "answer": {
+        "index": 3
+      },
+      "locales": {
+        "en": {
+          "prompt": "What is the power of a convex lens whose focal length is +1.0 m?",
+          "explanation": "Power is the reciprocal of focal length in metres: P = 1/f = 1/(+1.0) = +1.0 D. By definition, one dioptre is the power of a converging lens of focal length 1 m.",
+          "options": [
+            "+0.5 D",
+            "-1.0 D",
+            "+2.0 D",
+            "+1.0 D"
+          ],
+          "misconception": "Taking the focal length directly as the power, or forgetting to convert metres before inverting."
+        },
+        "hi": {
+          "prompt": "+1.0 m फोकस दूरी वाले उत्तल लेंस की क्षमता क्या है?",
+          "explanation": "मीटर में फोकस दूरी का व्युत्क्रम क्षमता होती है: P = 1/f = 1/(+1.0) = +1.0 D। परिभाषा के अनुसार एक डायोप्टर, 1 m फोकस दूरी वाले अभिसारी लेंस की क्षमता है।",
+          "options": [
+            "+0.5 D",
+            "-1.0 D",
+            "+2.0 D",
+            "+1.0 D"
+          ],
+          "misconception": "फोकस दूरी को सीधे क्षमता मान लेना या मीटर में बदले बिना व्युत्क्रम लेना।"
+        },
+        "hi-Latn": {
+          "prompt": "+1.0 m focal length wale convex lens ki power kya hai?",
+          "explanation": "Metre mein focal length ka reciprocal power hoti hai: P = 1/f = 1/(+1.0) = +1.0 D. Definition ke anusaar ek dioptre, 1 m focal length wale converging lens ki power hai.",
+          "options": [
+            "+0.5 D",
+            "-1.0 D",
+            "+2.0 D",
+            "+1.0 D"
+          ],
+          "misconception": "Focal length ko seedha power maan lena ya metre mein badle bina reciprocal lena."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-008",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "mcq",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.2"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "A ray of light from air strikes a glass surface normally, so its angle of incidence is 0°. Which statement is correct?",
+          "explanation": "At normal incidence i = r = 0°, so the ray does not change direction. Yet glass is optically denser than air, so light slows down (v = c/n); its frequency stays the same while its wavelength decreases.",
+          "options": [
+            "It bends towards the normal and speeds up",
+            "It passes straight without bending, but its speed decreases in glass",
+            "It undergoes total internal reflection at the surface",
+            "It bends away from the normal and its frequency decreases"
+          ],
+          "misconception": "Assuming refraction always means bending; at 0° incidence the direction is unchanged but the speed still changes."
+        },
+        "hi": {
+          "prompt": "वायु से आने वाली प्रकाश की एक किरण काँच की सतह पर अभिलंबवत आपतित होती है, अर्थात् आपतन कोण 0° है। कौन-सा कथन सही है?",
+          "explanation": "अभिलंबवत आपतन पर i = r = 0° होता है, अतः किरण दिशा नहीं बदलती। फिर भी काँच वायु से प्रकाशिक रूप से सघन है, इसलिए प्रकाश की चाल घटती है (v = c/n); आवृत्ति वही रहती है और तरंगदैर्ध्य घटता है।",
+          "options": [
+            "अभिलंब की ओर मुड़ती है और चाल बढ़ती है",
+            "बिना मुड़े सीधी जाती है, परंतु काँच में चाल घटती है",
+            "सतह पर पूर्ण आंतरिक परावर्तन होता है",
+            "अभिलंब से दूर मुड़ती है और आवृत्ति घटती है"
+          ],
+          "misconception": "यह मानना कि अपवर्तन में हमेशा मुड़ाव होता है; 0° आपतन पर केवल चाल बदलती है, दिशा नहीं।"
+        },
+        "hi-Latn": {
+          "prompt": "Air se aane wali light ki ek kiran glass surface par normal par aapatit hoti hai, matlab angle of incidence 0° hai. Kaunsa kathan sahi hai?",
+          "explanation": "Normal incidence par i = r = 0° hota hai, isliye kiran disha nahi badalti. Phir bhi glass air se optically denser hai, isliye light ki speed kam hoti hai (v = c/n); frequency wahi rehti hai aur wavelength kam hota hai.",
+          "options": [
+            "Normal ki taraf mudti hai aur speed badhti hai",
+            "Bina mude seedhi jaati hai, lekin glass mein speed kam hoti hai",
+            "Surface par total internal reflection hota hai",
+            "Normal se door mudti hai aur frequency kam hoti hai"
+          ],
+          "misconception": "Yeh maanna ki refraction mein hamesha bend hota hai; 0° incidence par sirf speed badalti hai, direction nahi."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-009",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "assertion_reason",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.1"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion (A): A ray emerging from a rectangular glass slab is parallel to the incident ray. Reason (R): For a parallel-sided slab, the angle of emergence equals the angle of incidence.",
+          "explanation": "Inside the slab the ray makes angle r with the normal, which is also its incidence angle at the parallel second face. Going from glass to air it bends away from the normal, so by reversibility e = i. The two equal and opposite bends make the emergent ray parallel with only a lateral shift, so R explains A.",
+          "options": [
+            "Both A and R are true, and R explains A.",
+            "Both A and R are true, but R does not explain A.",
+            "A is true but R is false.",
+            "A is false but R is true."
+          ],
+          "misconception": "Thinking the ray comes back along the original line; it is parallel but displaced sideways."
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): आयताकार काँच की पट्टी से निकलने वाली किरण आपतित किरण के समानांतर होती है। कारण (R): समानांतर पृष्ठों वाली पट्टी में निर्गमन कोण, आपतन कोण के बराबर होता है।",
+          "explanation": "पट्टी के भीतर किरण अभिलंब से r कोण बनाती है, जो समानांतर दूसरे पृष्ठ पर उसका आपतन कोण भी है। काँच से वायु में निकलते समय वह अभिलंब से दूर मुड़ती है, अतः प्रत्यावर्तनशीलता से e = i; बराबर और विपरीत मुड़ाव के कारण निर्गमित किरण समानांतर रहती है, केवल पार्श्व विस्थापित होती है। R, A की व्याख्या करता है।",
+          "options": [
+            "A और R दोनों सत्य हैं, और R, A की व्याख्या करता है।",
+            "A और R दोनों सत्य हैं, परंतु R, A की व्याख्या नहीं करता।",
+            "A सत्य है परंतु R असत्य है।",
+            "A असत्य है परंतु R सत्य है।"
+          ],
+          "misconception": "यह मानना कि किरण मूल पथ पर लौट आती है; वह समानांतर तो होती है परंतु पार्श्व रूप से विस्थापित रहती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Rectangular glass slab se nikalne wali kiran incident ray ke parallel hoti hai. Reason (R): Parallel faces wali slab mein angle of emergence, angle of incidence ke barabar hota hai.",
+          "explanation": "Slab ke andar kiran normal se r angle banati hai, jo parallel doosre face par uska angle of incidence bhi hai. Glass se air mein nikalte waqt woh normal se door mudti hai, isliye reversibility se e = i. Barabar aur ulta bend ki wajah se emergent ray parallel rehti hai, sirf side mein shift hoti hai; R, A ko explain karta hai.",
+          "options": [
+            "A aur R dono sach hain, aur R, A ko explain karta hai.",
+            "A aur R dono sach hain, lekin R, A ko explain nahi karta.",
+            "A sach hai lekin R galat hai.",
+            "A galat hai lekin R sach hai."
+          ],
+          "misconception": "Yeh sochna ki kiran original line par wapas aa jaati hai; woh parallel hoti hai lekin side mein displace rehti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-010",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-lenses",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.5"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion (A): A convex lens can form a magnified real image. Reason (R): A convex lens is thicker at its middle than at its edges.",
+          "explanation": "Both statements are true, but the shape in R explains why the lens converges light, not why a real image is magnified. A magnified real image occurs specifically when the object lies between F1 and 2F1, so R does not explain A.",
+          "options": [
+            "Both A and R are true, and R explains A.",
+            "Both A and R are true, but R does not explain A.",
+            "A is true but R is false.",
+            "A is false but R is true."
+          ],
+          "misconception": "Assuming that a converging lens always produces a magnified real image regardless of where the object is placed."
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): उत्तल लेंस बड़ा वास्तविक प्रतिबिंब बना सकता है। कारण (R): उत्तल लेंस बीच में किनारों से मोटा होता है।",
+          "explanation": "दोनों कथन सत्य हैं, परंतु R में बताया आकार लेंस के अभिसारण की व्याख्या करता है, वास्तविक प्रतिबिंब के आवर्धन की नहीं। बड़ा वास्तविक प्रतिबिंब तब बनता है जब वस्तु F1 और 2F1 के बीच हो, अतः R, A की व्याख्या नहीं करता।",
+          "options": [
+            "A और R दोनों सत्य हैं, और R, A की व्याख्या करता है।",
+            "A और R दोनों सत्य हैं, परंतु R, A की व्याख्या नहीं करता।",
+            "A सत्य है परंतु R असत्य है।",
+            "A असत्य है परंतु R सत्य है।"
+          ],
+          "misconception": "यह मानना कि अभिसारी लेंस वस्तु की स्थिति के भले ही कुछ भी हो, सदैव बड़ा वास्तविक प्रतिबिंब बनाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Convex lens bada real image bana sakta hai. Reason (R): Convex lens beech mein kinaron se mota hota hai.",
+          "explanation": "Dono kathan sach hain, lekin R mein diya gaya shape lens ke convergence ko explain karta hai, real image ke magnification ko nahi. Bada real image tab banta hai jab object F1 aur 2F1 ke beech ho, isliye R, A ko explain nahi karta.",
+          "options": [
+            "A aur R dono sach hain, aur R, A ko explain karta hai.",
+            "A aur R dono sach hain, lekin R, A ko explain nahi karta.",
+            "A sach hai lekin R galat hai.",
+            "A galat hai lekin R sach hai."
+          ],
+          "misconception": "Yeh maanna ki converging lens object ki position ke bavajood hamesha bada real image banati hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-011",
+      "concept_id": "class-10-light-reflection-and-refraction-power-of-a-lens",
+      "type": "assertion_reason",
+      "difficulty": "hard",
+      "marks": 1,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.8"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "Assertion (A): The power of a concave lens is negative. Reason (R): Under the Cartesian sign convention, a concave lens has a positive focal length.",
+          "explanation": "A is true: a concave lens is diverging, so its focal length is negative and P = 1/f is negative. R is false because it claims a positive focal length for a concave lens.",
+          "options": [
+            "Both A and R are true, and R explains A.",
+            "Both A and R are true, but R does not explain A.",
+            "A is true but R is false.",
+            "A is false but R is true."
+          ],
+          "misconception": "Assigning a positive focal length to a concave lens because its numerical value is sometimes quoted without the sign."
+        },
+        "hi": {
+          "prompt": "अभिकथन (A): अवतल लेंस की क्षमता ऋणात्मक होती है। कारण (R): कार्तीय चिह्न परिपाटी में अवतल लेंस की फोकस दूरी धनात्मक होती है।",
+          "explanation": "A सत्य है: अवतल लेंस अपसारी होता है, अतः उसकी फोकस दूरी ऋणात्मक है और P = 1/f भी ऋणात्मक है। R असत्य है क्योंकि अवतल लेंस की फोकस दूरी धनात्मक नहीं होती।",
+          "options": [
+            "A और R दोनों सत्य हैं, और R, A की व्याख्या करता है।",
+            "A और R दोनों सत्य हैं, परंतु R, A की व्याख्या नहीं करता।",
+            "A सत्य है परंतु R असत्य है।",
+            "A असत्य है परंतु R सत्य है।"
+          ],
+          "misconception": "अवतल लेंस की फोकस दूरी को धनात्मक मान लेना क्योंकि उसका परिमाण अक्सर चिह्न के बिना लिखा जाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Assertion (A): Concave lens ki power negative hoti hai. Reason (R): Cartesian sign convention mein concave lens ki focal length positive hoti hai.",
+          "explanation": "A sach hai: concave lens diverging hota hai, isliye uski focal length negative hai aur P = 1/f bhi negative hai. R galat hai kyunki concave lens ki focal length positive nahi hoti.",
+          "options": [
+            "A aur R dono sach hain, aur R, A ko explain karta hai.",
+            "A aur R dono sach hain, lekin R, A ko explain nahi karta.",
+            "A sach hai lekin R galat hai.",
+            "A galat hai lekin R sach hai."
+          ],
+          "misconception": "Concave lens ki focal length ko positive maan lena kyunki uska magnitude aksar sign ke bina likha jaata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-012",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.2"
+      },
+      "answer": {
+        "value": 1.33,
+        "tolerance": 0.02,
+        "unit": "ratio"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Light travels through a transparent liquid at 2.25 x 10^8 m/s. Taking the speed of light in vacuum as 3.0 x 10^8 m/s, find the refractive index of the liquid.",
+          "explanation": "The refractive index is n = c/v = (3.0 x 10^8)/(2.25 x 10^8) = 3.0/2.25 = 1.33. It is a pure ratio with no unit, and being greater than 1 shows the liquid is optically denser than vacuum."
+        },
+        "hi": {
+          "prompt": "एक पारदर्शी द्रव में प्रकाश 2.25 x 10^8 m/s की चाल से चलता है। निर्वात में प्रकाश की चाल 3.0 x 10^8 m/s मानकर द्रव का अपवर्तनांक ज्ञात कीजिए।",
+          "explanation": "अपवर्तनांक n = c/v = (3.0 x 10^8)/(2.25 x 10^8) = 3.0/2.25 = 1.33। यह एक विहीन अनुपात है और 1 से अधिक होना दर्शाता है कि द्रव निर्वात से प्रकाशिक रूप से सघन है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek transparent liquid mein light 2.25 x 10^8 m/s ki speed se chalti hai. Vacuum mein light ki speed 3.0 x 10^8 m/s maankar liquid ka refractive index nikaliye.",
+          "explanation": "Refractive index n = c/v = (3.0 x 10^8)/(2.25 x 10^8) = 3.0/2.25 = 1.33. Yeh ek bina unit ka ratio hai aur 1 se zyada hone ka matlab liquid vacuum se optically denser hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-013",
+      "concept_id": "class-10-light-reflection-and-refraction-lens-formula-and-magnification",
+      "type": "numeric",
+      "difficulty": "hard",
+      "marks": 2,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.7"
+      },
+      "answer": {
+        "value": 30.0,
+        "tolerance": 0.5,
+        "unit": "cm"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A convex lens of focal length 20 cm forms a real image 60 cm from the lens. How far in front of the lens is the object placed? (Give the positive distance in cm.)",
+          "explanation": "For the real image v = +60 cm and for a convex lens f = +20 cm. From 1/v - 1/u = 1/f, we get -1/u = 1/20 - 1/60 = 1/30, so u = -30 cm. Hence the object is 30 cm in front of the lens."
+        },
+        "hi": {
+          "prompt": "20 cm फोकस दूरी वाला उत्तल लेंस लेंस से 60 cm दूर वास्तविक प्रतिबिंब बनाता है। वस्तु लेंस के सामने कितनी दूरी पर रखी है? (cm में धनात्मक दूरी दें।)",
+          "explanation": "वास्तविक प्रतिबिंब के लिए v = +60 cm और उत्तल लेंस के लिए f = +20 cm है। 1/v - 1/u = 1/f से, -1/u = 1/20 - 1/60 = 1/30, अतः u = -30 cm। इसलिए वस्तु लेंस के सामने 30 cm पर है।"
+        },
+        "hi-Latn": {
+          "prompt": "20 cm focal length wala convex lens lens se 60 cm door real image banata hai. Object lens ke saamne kitni doori par rakha hai? (cm mein positive doori do.)",
+          "explanation": "Real image ke liye v = +60 cm aur convex lens ke liye f = +20 cm hai. 1/v - 1/u = 1/f se, -1/u = 1/20 - 1/60 = 1/30, isliye u = -30 cm. Matlab object lens ke saamne 30 cm par hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-014",
+      "concept_id": "class-10-light-reflection-and-refraction-lens-formula-and-magnification",
+      "type": "numeric",
+      "difficulty": "hard",
+      "marks": 2,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.7"
+      },
+      "answer": {
+        "value": 36.0,
+        "tolerance": 0.5,
+        "unit": "cm"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An object is placed 18 cm in front of a convex lens of focal length 12 cm. At what distance from the lens is the image formed? (Answer in cm with the sign convention.)",
+          "explanation": "Here u = -18 cm and f = +12 cm. Using 1/v - 1/u = 1/f gives 1/v = 1/12 - 1/18 = 1/36, so v = +36 cm. The positive sign means a real image 36 cm on the far side of the lens."
+        },
+        "hi": {
+          "prompt": "12 cm फोकस दूरी वाले उत्तल लेंस के सामने एक वस्तु 18 cm पर रखी है। प्रतिबिंब लेंस से कितनी दूरी पर बनेगा? (चिह्न परिपाटी के साथ cm में उत्तर दें।)",
+          "explanation": "यहाँ u = -18 cm और f = +12 cm है। 1/v - 1/u = 1/f से 1/v = 1/12 - 1/18 = 1/36, अतः v = +36 cm। धनात्मक चिह्न का अर्थ है वास्तविक प्रतिबिंब लेंस के दूसरी ओर 36 cm पर बना है।"
+        },
+        "hi-Latn": {
+          "prompt": "12 cm focal length wale convex lens ke saamne ek object 18 cm par rakha hai. Image lens se kitni doori par banega? (Sign convention ke saath cm mein answer do.)",
+          "explanation": "Yahan u = -18 cm aur f = +12 cm hai. 1/v - 1/u = 1/f se 1/v = 1/12 - 1/18 = 1/36, isliye v = +36 cm. Positive sign ka matlab real image lens ke doosri taraf 36 cm par bana hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-015",
+      "concept_id": "class-10-light-reflection-and-refraction-power-of-a-lens",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.8"
+      },
+      "answer": {
+        "value": -1.5,
+        "tolerance": 0.05,
+        "unit": "D"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A converging lens of power +2.5 D and a diverging lens of power -4.0 D are placed in contact. What is the total power of the combination in dioptres?",
+          "explanation": "Powers in contact add with their signs: P = +2.5 + (-4.0) = -1.5 D. The negative total shows the pair acts as a diverging combination of focal length 1/(-1.5) = -0.67 m."
+        },
+        "hi": {
+          "prompt": "+2.5 D क्षमता वाला अभिसारी लेंस और -4.0 D क्षमता वाला अपसारी लेंस संपर्क में रखे हैं। संयोजन की कुल क्षमता डायोप्टर में क्या है?",
+          "explanation": "संपर्क में रखी क्षमताएँ चिह्न सहित जुड़ती हैं: P = +2.5 + (-4.0) = -1.5 D। ऋणात्मक योग दर्शाता है कि यह युग्म अपसारी है, जिसकी फोकस दूरी 1/(-1.5) = -0.67 m है।"
+        },
+        "hi-Latn": {
+          "prompt": "+2.5 D power wala converging lens aur -4.0 D power wala diverging lens contact mein rakhe hain. Combination ki total power dioptre mein kya hai?",
+          "explanation": "Contact mein rakhi powers signs ke saath judti hain: P = +2.5 + (-4.0) = -1.5 D. Negative total batata hai ki yeh pair diverging hai, jiski focal length 1/(-1.5) = -0.67 m hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-016",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Explain what lateral displacement of a ray through a rectangular glass slab means and why the emergent ray is parallel to the incident ray.",
+          "explanation": "Two parallel refracting surfaces produce equal and opposite bends, so the direction is restored but the path is shifted sideways. The shift depends on the slab thickness, the angle of incidence and the refractive index.",
+          "model_answer": "When a ray enters a rectangular glass slab obliquely it bends towards the normal at the first air-glass face and away from the normal at the second parallel glass-air face. Because the faces are parallel, the angle of incidence inside at the second face equals the angle of refraction at the first, so the angle of emergence equals the original angle of incidence. The emergent ray is therefore parallel to the incident ray but shifted sideways; this sideways shift is called lateral displacement. It increases with the thickness of the slab, the angle of incidence and the refractive index of the glass."
+        },
+        "hi": {
+          "prompt": "आयताकार काँच की पट्टी से गुजरने वाली किरण के पार्श्व विस्थापन को समझाइए तथा बताइए कि निर्गमित किरण आपतित किरण के समानांतर क्यों होती है।",
+          "explanation": "दो समानांतर अपवर्तन पृष्ठों पर बराबर और विपरीत मुड़ाव होने से दिशा पुनः वैसी ही हो जाती है, परंतु पथ पार्श्व रूप से विस्थापित हो जाता है। विस्थापन पट्टी की मोटाई, आपतन कोण और अपवर्तनांक पर निर्भर करता है।",
+          "model_answer": "तिर्यक किरण वायु से काँच में प्रवेश करते समय पहले पृष्ठ पर अभिलंब की ओर मुड़ती है और समानांतर दूसरे पृष्ठ पर काँच से वायु में निकलते समय अभिलंब से दूर मुड़ती है। पृष्ठ समानांतर होने के कारण दूसरे पृष्ठ पर भीतरी आपतन कोण, पहले पृष्ठ के अपवर्तन कोण के बराबर होता है, अतः निर्गमन कोण मूल आपतन कोण के बराबर होता है। इसलिए निर्गमित किरण आपतित किरण के समानांतर होती है परंतु पार्श्व रूप से विस्थापित रहती है; इसी विस्थापन को पार्श्व विस्थापन कहते हैं। यह पट्टी की मोटाई, आपतन कोण तथा काँच के अपवर्तनांक के बढ़ने पर बढ़ता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Rectangular glass slab se guzarni wali kiran ke lateral displacement ko samjhaiye aur bataiye ki emergent ray incident ray ke parallel kyun hoti hai.",
+          "explanation": "Do parallel refraction faces par barabar aur ulta bend hone se direction wapas waisi hi ho jaati hai, lekin path side mein shift ho jaata hai. Shift slab ki motaai, angle of incidence aur refractive index par depend karta hai.",
+          "model_answer": "Tiryak kiran air se glass mein jaate waqt pehle face par normal ki taraf mudti hai aur parallel doosre face par glass se air mein nikalte waqt normal se door mudti hai. Faces parallel hone ki wajah se doosre face par andar ka angle of incidence, pehle face ke angle of refraction ke barabar hota hai, isliye angle of emergence mool angle of incidence ke barabar hota hai. Isliye emergent ray incident ray ke parallel hoti hai lekin side mein shift ho jaati hai; isi shift ko lateral displacement kehte hain. Yeh slab ki motaai, angle of incidence aur glass ke refractive index ke badhne par badhta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-017",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.2"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Distinguish between optically denser and optically rarer media in terms of refractive index and speed of light, with one example of each.",
+          "explanation": "Optical density compares how much light slows in a medium (v = c/n), not how heavy the material is, so it must be judged relative to a second medium.",
+          "model_answer": "A medium with the larger refractive index is said to be optically denser relative to another medium, and light travels more slowly in it because v = c/n. A medium with the smaller refractive index is optically rarer and light travels faster in it. For example, glass with n = 1.50 and speed 2.0 x 10^8 m/s is optically denser than water with n = 1.33 and speed about 2.26 x 10^8 m/s; air is optically rarer than both. Optical density is about the speed of light and is not the same as mass density: kerosene is less dense than water but optically denser."
+        },
+        "hi": {
+          "prompt": "अपवर्तनांक और प्रकाश की चाल के आधार पर प्रकाशिक रूप से सघन तथा प्रकाशिक रूप से विरल माध्यमों में अंतर स्पष्ट कीजिए, प्रत्येक का एक उदाहरण भी दीजिए।",
+          "explanation": "प्रकाशिक सघनता किसी माध्यम में प्रकाश की चाल घटने की मात्रा (v = c/n) को दर्शाती है, न कि पदार्थ के द्रव्यमान घनत्व को; यह सापेक्षिक होती है।",
+          "model_answer": "जिस माध्यम का अपवर्तनांक अधिक होता है, वह दूसरे माध्यम की तुलना में प्रकाशिक रूप से सघन कहलाता है और उसमें प्रकाश की चाल कम होती है (v = c/n)। जिसका अपवर्तनांक कम होता है, वह प्रकाशिक रूप से विरल है और उसमें प्रकाश अधिक तेज़ चलता है। उदाहरण के लिए काँच (n = 1.50, चाल 2.0 x 10^8 m/s) जल (n = 1.33, चाल लगभग 2.26 x 10^8 m/s) से प्रकाशिक रूप से सघन है, और वायु दोनों से विरल है। प्रकाशिक सघनता प्रकाश की चाल से संबंधित है, द्रव्यमान घनत्व से नहीं: मिट्टी का तेल जल से हल्का होने पर भी प्रकाशिक रूप से सघन है।"
+        },
+        "hi-Latn": {
+          "prompt": "Refractive index aur light ki speed ke aadhaar par optically denser aur optically rarer media mein antar samjhaiye, har ek ka ek udaharan bhi dijiye.",
+          "explanation": "Optical density kisi medium mein light ki speed kitni kam hoti hai (v = c/n) ko batati hai, mass density ko nahi; yeh relative hoti hai.",
+          "model_answer": "Jis medium ka refractive index zyada hota hai, woh doosre medium ki tulna mein optically denser kehlata hai aur usmein light ki speed kam hoti hai (v = c/n). Jiska refractive index kam hota hai, woh optically rarer hai aur usmein light zyada tez chalti hai. Udaharan ke liye glass (n = 1.50, speed 2.0 x 10^8 m/s) water (n = 1.33, speed lagbhag 2.26 x 10^8 m/s) se optically denser hai, aur air dono se rarer hai. Optical density light ki speed se judi hai, mass density se nahi: kerosene water se halka hone ke bawajood optically denser hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-018",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-lenses",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A convex lens forms a real, inverted image of the same size as the object. State where the object and the image lie, and justify using the standard ray-diagram rules.",
+          "explanation": "Unit magnification with a real image occurs only when object and image are symmetrically placed at 2F1 and 2F2, where the two principal rays intersect.",
+          "model_answer": "The object must be at 2F1, that is at twice the focal length on the object side, and the image is formed at 2F2 on the opposite side. To justify this, draw a ray from the top of the object parallel to the principal axis; after refraction through a convex lens it passes through F2. Draw a second ray from the same point through the optical centre; it travels undeviated. These two rays meet at 2F2 at the same distance below the axis as the object point is above it, so the image is real, inverted and of the same size, giving magnification m = -1."
+        },
+        "hi": {
+          "prompt": "एक उत्तल लेंस वस्तु के समान आकार का वास्तविक, उल्टा प्रतिबिंब बनाता है। वस्तु तथा प्रतिबिंब की स्थिति बताइए और मानक किरण-आरेख नियमों से औचित्य सिद्ध कीजिए।",
+          "explanation": "वास्तविक प्रतिबिंब के लिए इकाई आवर्धन तभी संभव है जब वस्तु 2F1 पर और प्रतिबिंब 2F2 पर सममित रूप से स्थित हों।",
+          "model_answer": "वस्तु 2F1 पर अर्थात् वस्तु की ओर फोकस दूरी की दुगुनी दूरी पर होनी चाहिए, और प्रतिबिंब दूसरी ओर 2F2 पर बनता है। औचित्य: वस्तु के शीर्ष से मुख्य अक्ष के समानांतर किरण खींचने पर वह उत्तल लेंस से होकर F2 से गुजरती है; उसी बिंदु से प्रकाशीय केंद्र से होकर जाने वाली दूसरी किरण बिना मुड़े चलती है। ये दोनों किरणें 2F2 पर अक्ष के नीचे उसी दूरी पर मिलती हैं जितनी वस्तु का शीर्ष अक्ष के ऊपर है, इसलिए प्रतिबिंब वास्तविक, उल्टा और समान आकार का है तथा आवर्धन m = -1 होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek convex lens object ke same size ka real, inverted image banata hai. Object aur image ki position bataiye aur standard ray-diagram niyamon se justification dijiye.",
+          "explanation": "Real image ke liye unit magnification tabhi hota hai jab object 2F1 par aur image 2F2 par symmetric roop se hon.",
+          "model_answer": "Object 2F1 par, matlab object side par focal length ki duguni doori par hona chahiye, aur image doosri taraf 2F2 par banta hai. Justification: object ke top se principal axis ke parallel kiran khinchne par woh convex lens se hokar F2 se guzarti hai; usi point se optical centre se jaane wali doosri kiran bina mude chalti hai. Yeh dono kiranen 2F2 par axis ke neeche usi doori par milti hain jitna object ka top axis ke upar hai, isliye image real, inverted aur same size ka hai aur magnification m = -1 hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-019",
+      "concept_id": "class-10-light-reflection-and-refraction-power-of-a-lens",
+      "type": "short",
+      "difficulty": "medium",
+      "marks": 3,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.8"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Define the power of a lens, state its SI unit, and explain why the power of a concave lens is taken as negative.",
+          "explanation": "Power measures converging or diverging strength as 1/f in metres; the sign of the focal length under the Cartesian convention carries over to the power.",
+          "model_answer": "The power of a lens is defined as the reciprocal of its focal length expressed in metres, P = 1/f. Its SI unit is the dioptre (D), where 1 D = 1 m^-1; thus a lens of focal length +0.25 m has power +4 D. A concave lens is a diverging lens and its focal length is negative under the New Cartesian sign convention, so P = 1/f is also negative, for example f = -0.25 m gives P = -4 D. The sign of the power therefore distinguishes a converging (positive) lens from a diverging (negative) lens without needing to inspect its shape."
+        },
+        "hi": {
+          "prompt": "लेंस की क्षमता को परिभाषित कीजिए, इसका SI मात्रक बताइए तथा अवतल लेंस की क्षमता ऋणात्मक क्यों ली जाती है, समझाइए।",
+          "explanation": "क्षमता मीटर में फोकस दूरी का व्युत्क्रम है; कार्तीय चिह्न परिपाटी में अवतल लेंस की ऋणात्मक f के कारण उसकी क्षमता भी ऋणात्मक होती है।",
+          "model_answer": "लेंस की क्षमता मीटर में व्यक्त फोकस दूरी के व्युत्क्रम के बराबर होती है, P = 1/f। इसका SI मात्रक डायोप्टर (D) है, जहाँ 1 D = 1 m^-1; इसलिए +0.25 m फोकस दूरी वाले लेंस की क्षमता +4 D है। अवतल लेंस अपसारी होता है और नवीन कार्तीय चिह्न परिपाटी में इसकी फोकस दूरी ऋणात्मक होती है, अतः P = 1/f भी ऋणात्मक है, जैसे f = -0.25 m पर P = -4 D। इस प्रकार क्षमता का चिह्न लेंस के आकार को देखे बिना उसे अभिसारी (धनात्मक) या अपसारी (ऋणात्मक) बताता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Lens ki power ko define kijiye, uska SI unit bataiye aur concave lens ki power negative kyun li jaati hai, samjhaiye.",
+          "explanation": "Power metre mein focal length ka reciprocal hai; Cartesian sign convention mein concave lens ki negative f ki wajah se uski power bhi negative hoti hai.",
+          "model_answer": "Lens ki power metre mein vyakt focal length ke reciprocal ke barabar hoti hai, P = 1/f. Iska SI unit dioptre (D) hai, jahan 1 D = 1 m^-1; isliye +0.25 m focal length wale lens ki power +4 D hai. Concave lens diverging hota hai aur New Cartesian sign convention mein iski focal length negative hoti hai, isliye P = 1/f bhi negative hai, jaise f = -0.25 m par P = -4 D. Is tarah power ka sign lens ka shape dekhe bina batata hai ki woh converging (positive) hai ya diverging (negative)."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-020",
+      "concept_id": "class-10-light-reflection-and-refraction-lens-formula-and-magnification",
+      "type": "short",
+      "difficulty": "hard",
+      "marks": 3,
+      "computation_steps": 4,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.7"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An object 4.0 cm tall is placed 20 cm in front of a convex lens of focal length 15 cm. Find the image distance and the image height, and state the nature of the image.",
+          "explanation": "Apply the Cartesian signs u = -20 cm, f = +15 cm in 1/v - 1/u = 1/f, then use m = v/u and h' = m h to obtain the size and orientation.",
+          "model_answer": "Given h = +4.0 cm, u = -20 cm and f = +15 cm. From 1/v - 1/u = 1/f we get 1/v = 1/15 - 1/20 = (4 - 3)/60 = 1/60, so v = +60 cm; the image is 60 cm on the far side of the lens. Magnification m = v/u = 60/(-20) = -3, so the image height h' = m h = (-3)(4.0) = -12 cm. The negative signs of v/u and h' show the image is real and inverted, and it is three times magnified (12 cm tall)."
+        },
+        "hi": {
+          "prompt": "4.0 cm ऊँची वस्तु 15 cm फोकस दूरी वाले उत्तल लेंस के सामने 20 cm पर रखी है। प्रतिबिंब की दूरी तथा ऊँचाई ज्ञात कीजिए और प्रतिबिंब की प्रकृति बताइए।",
+          "explanation": "चिह्न परिपाटी से u = -20 cm, f = +15 cm लेंस सूत्र में रखकर v निकालें, फिर m = v/u और h' = m h से आकार व अभिविन्यास ज्ञात करें।",
+          "model_answer": "दिया है h = +4.0 cm, u = -20 cm तथा f = +15 cm। लेंस सूत्र 1/v - 1/u = 1/f से, 1/v = 1/15 - 1/20 = (4 - 3)/60 = 1/60, अतः v = +60 cm; प्रतिबिंब लेंस के दूसरी ओर 60 cm पर बनेगा। आवर्धन m = v/u = 60/(-20) = -3, इसलिए प्रतिबिंब की ऊँचाई h' = m h = (-3)(4.0) = -12 cm। ऋणात्मक चिह्न बताते हैं कि प्रतिबिंब वास्तविक और उल्टा है, तथा यह वस्तु से तीन गुना बड़ा (12 cm ऊँचा) है।"
+        },
+        "hi-Latn": {
+          "prompt": "4.0 cm unchi object 15 cm focal length wale convex lens ke saamne 20 cm par rakhi hai. Image ki doori aur unchai nikaliye aur image ki nature bataiye.",
+          "explanation": "Sign convention se u = -20 cm, f = +15 cm lens formula mein rakhkar v nikalen, phir m = v/u aur h' = m h se size aur orientation paayen.",
+          "model_answer": "Diya hai h = +4.0 cm, u = -20 cm aur f = +15 cm. Lens formula 1/v - 1/u = 1/f se, 1/v = 1/15 - 1/20 = (4 - 3)/60 = 1/60, isliye v = +60 cm; image lens ke doosri taraf 60 cm par banti hai. Magnification m = v/u = 60/(-20) = -3, isliye image ki unchai h' = m h = (-3)(4.0) = -12 cm. Negative signs batate hain ki image real aur inverted hai, aur woh object se teen guna badi (12 cm unchi) hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-021",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "case_based",
+      "difficulty": "easy",
+      "marks": 4,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A student passes a narrow ray of light obliquely through a rectangular glass slab on a sheet of paper. At the first face the angle of incidence is 45° and the angle of refraction inside the glass is 28°. (a) What is the angle of emergence at the second face? (b) Name the sideways shift seen in the emergent ray. (c) Why is the emergent ray parallel to the incident ray?",
+          "explanation": "The two faces are parallel, so the ray meets the second face at 28° and leaves at 45° by reversibility; the direction is restored but the ray is laterally displaced.",
+          "model_answer": "(a) The angle of emergence is 45°, equal to the angle of incidence. (b) The sideways shift is called lateral displacement. (c) The two faces of a rectangular slab are parallel, so the angle of incidence at the second (glass-air) face equals the angle of refraction at the first face, 28°. Going from glass to air the ray bends away from the normal, so by the principle of reversibility of light the emergence angle becomes 45° again. The bend towards the normal at entry and the equal bend away from the normal at exit cancel in direction, making the emergent ray parallel to the incident ray, though shifted sideways. The 28° value is not needed to find the emergence angle, only to describe the bend at entry."
+        },
+        "hi": {
+          "prompt": "एक विद्यार्थी कागज़ पर रखी आयताकार काँच की पट्टी से तिर्यक रूप से संकीर्ण प्रकाश किरण गुजारता है। पहले पृष्ठ पर आपतन कोण 45° तथा काँच के भीतर अपवर्तन कोण 28° है। (a) दूसरे पृष्ठ पर निर्गमन कोण क्या होगा? (b) निर्गमित किरण में दिखने वाले पार्श्व विस्थापन का नाम बताइए। (c) निर्गमित किरण आपतित किरण के समानांतर क्यों है?",
+          "explanation": "पृष्ठ समानांतर हैं, अतः किरण दूसरे पृष्ठ पर 28° से आपतित होती है और प्रत्यावर्तनशीलता से 45° पर निकलती है; दिशा पुनः समान होती है परंतु पार्श्व विस्थापन रहता है।",
+          "model_answer": "(a) निर्गमन कोण 45° होगा, जो मूल आपतन कोण के बराबर है। (b) इस पार्श्व विस्थापन को पार्श्व विस्थापन (lateral displacement) कहते हैं। (c) आयताकार पट्टी के दोनों पृष्ठ समानांतर होते हैं, इसलिए दूसरे (काँच-वायु) पृष्ठ पर किरण का भीतरी आपतन कोण पहले पृष्ठ के अपवर्तन कोण 28° के बराबर होता है। काँच से वायु में निकलते समय किरण अभिलंब से दूर मुड़ती है, अतः प्रकाश की प्रत्यावर्तनशीलता से निर्गमन कोण पुनः 45° हो जाता है। प्रवेश पर अभिलंब की ओर और निकास पर उसी मात्रा में अभिलंब से दूर मुड़ाव दिशा में एक दूसरे को संतुलित करते हैं, इसलिए निर्गमित किरण आपतित किरण के समानांतर होती है, यद्यपि पार्श्व रूप से विस्थापित रहती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek student kagaz par rakhi rectangular glass slab se tiryak roop se sankirn light kiran guzaarta hai. Pehle face par angle of incidence 45° aur glass ke andar angle of refraction 28° hai. (a) Doosre face par angle of emergence kya hoga? (b) Emergent ray mein dikhte wale side shift ka naam bataiye. (c) Emergent ray incident ray ke parallel kyun hai?",
+          "explanation": "Faces parallel hain, isliye kiran doosre face par 28° se aapatit hoti hai aur reversibility se 45° par nikaltti hai; direction wapas same hoti hai lekin lateral displacement rehta hai.",
+          "model_answer": "(a) Angle of emergence 45° hoga, jo mool angle of incidence ke barabar hai. (b) Is side shift ko lateral displacement kehte hain. (c) Rectangular slab ke dono faces parallel hote hain, isliye doosre (glass-air) face par andar ka angle of incidence, pehle face ke angle of refraction 28° ke barabar hota hai. Glass se air mein nikalte waqt kiran normal se door mudti hai, isliye light ki reversibility se emergence angle phir 45° ho jaata hai. Entry par normal ki taraf aur exit par utni hi maatra mein normal se door bend direction mein ek doosre ko balance karte hain, isliye emergent ray incident ray ke parallel hoti hai, halaanki side mein shift ho jaati hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-022",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-lenses",
+      "type": "case_based",
+      "difficulty": "medium",
+      "marks": 4,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A student has a convex lens and a concave lens, each of focal length magnitude 10 cm. She places a candle 30 cm in front of each lens in turn and tries to catch the image on a white screen. (a) Which lens forms an image on the screen, and at what distance? (b) What is the nature and position of the image formed by the other lens? (c) Which lens can serve as a magnifying glass, and under what condition?",
+          "explanation": "Only a real image can be caught on a screen. With u = -30 cm, the convex lens (f = +10 cm) gives v = +15 cm, while the concave lens (f = -10 cm) gives v = -7.5 cm and can only form a virtual, erect, diminished image.",
+          "model_answer": "(a) Only the convex lens can form an image on the screen because with u = -30 cm > f = 10 cm it forms a real image. Using 1/v = 1/f + 1/u = 1/10 - 1/30 = 2/30 = 1/15 gives v = +15 cm, so the screen must be placed 15 cm behind the lens; the image is real, inverted and diminished (m = 15/(-30) = -0.5). (b) The concave lens has f = -10 cm, so 1/v = -1/10 - 1/30 = -4/30 gives v = -7.5 cm. Its image is virtual, erect and diminished, on the same side as the candle between the lens and its focus, and no screen can catch it. (c) The convex lens acts as a magnifying glass when the object is placed between the lens and its focus (u < 10 cm), giving a virtual, erect and enlarged image; a concave lens always diminishes a real object and cannot magnify."
+        },
+        "hi": {
+          "prompt": "एक विद्यार्थी के पास 10 cm फोकस दूरी परिमाण का एक उत्तल लेंस और एक अवतल लेंस है। वह मोमबत्ती को बारी-बारी से प्रत्येक लेंस के सामने 30 cm पर रखकर सफेद पर्दे पर प्रतिबिंब पकड़ने का प्रयत्न करती है। (a) कौन-सा लेंस पर्दे पर प्रतिबिंब बनाएगा और कितनी दूरी पर? (b) दूसरे लेंस द्वारा बने प्रतिबिंब की प्रकृति और स्थिति क्या होगी? (c) कौन-सा लेंस आवर्धक लेंस बन सकता है और किस शर्त पर?",
+          "explanation": "पर्दे पर केवल वास्तविक प्रतिबिंब मिलता है। u = -30 cm पर उत्तल लेंस v = +15 cm देता है जबकि अवतल लेंस v = -7.5 cm देकर केवल आभासी, सीधा, छोटा प्रतिबिंब बनाता है।",
+          "model_answer": "(a) केवल उत्तल लेंस पर्दे पर प्रतिबिंब बना सकेगा क्योंकि u = -30 cm > f = 10 cm होने पर यह वास्तविक प्रतिबिंब बनाता है। 1/v = 1/f + 1/u = 1/10 - 1/30 = 2/30 = 1/15 से v = +15 cm, अतः पर्दा लेंस के पीछे 15 cm पर रखना होगा; प्रतिबिंब वास्तविक, उल्टा और छोटा है (m = 15/(-30) = -0.5)। (b) अवतल लेंस के लिए f = -10 cm, इसलिए 1/v = -1/10 - 1/30 = -4/30 से v = -7.5 cm। प्रतिबिंब आभासी, सीधा और छोटा है तथा मोमबत्ती की ओर लेंस और उसके फोकस के बीच बनता है; पर्दे पर नहीं मिलता। (c) उत्तल लेंस आवर्धक लेंस तब बनता है जब वस्तु लेंस और उसके फोकस के बीच (u < 10 cm) रखी हो, जिससे आभासी, सीधा तथा बड़ा प्रतिबिंब दिखता है; अवतल लेंस सदैव वास्तविक वस्तु को छोटा दिखाता है, आवर्धन नहीं कर सकता।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek student ke paas 10 cm focal length magnitude ka ek convex lens aur ek concave lens hai. Woh candle ko bari-bari se har lens ke saamne 30 cm par rakkar safed parade par image pakadne ki koshish karti hai. (a) Kaunsa lens parade par image banayega aur kitni doori par? (b) Doosre lens ke bane image ki nature aur position kya hogi? (c) Kaunsa lens magnifying glass ban sakta hai aur kis shart par?",
+          "explanation": "Parade par sirf real image milti hai. u = -30 cm par convex lens v = +15 cm deta hai jabki concave lens v = -7.5 cm dekar sirf virtual, erect, chhota image banata hai.",
+          "model_answer": "(a) Sirf convex lens parade par image bana sakega kyunki u = -30 cm > f = 10 cm hone par woh real image banata hai. 1/v = 1/f + 1/u = 1/10 - 1/30 = 2/30 = 1/15 se v = +15 cm, isliye parada lens ke peeche 15 cm par rakhna hoga; image real, inverted aur chhota hai (m = 15/(-30) = -0.5). (b) Concave lens ke liye f = -10 cm, isliye 1/v = -1/10 - 1/30 = -4/30 se v = -7.5 cm. Image virtual, erect aur chhota hai aur candle ki taraf lens aur uske focus ke beech banta hai; parade par nahi milta. (c) Convex lens magnifying glass tab banta hai jab object lens aur uske focus ke beech (u < 10 cm) rakha ho, jisse virtual, erect aur bada image dikhta hai; concave lens hamesha real object ko chhota dikhata hai, magnify nahi kar sakta."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-023",
+      "concept_id": "class-10-light-reflection-and-refraction-power-of-a-lens",
+      "type": "case_based",
+      "difficulty": "hard",
+      "marks": 4,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.8"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An optics kit contains three thin lenses: L1 = +5.0 D, L2 = -2.5 D and L3 = +1.0 D. (a) Which two lenses placed in contact give a net power of +2.5 D? (b) What is the focal length of that pair in metres? (c) Is the pair converging or diverging, and what is the net power if all three lenses are placed in contact?",
+          "explanation": "Powers in contact add with signs: +5.0 + (-2.5) = +2.5 D, whose focal length is 1/2.5 = 0.40 m; adding L3 as well gives +3.5 D.",
+          "model_answer": "(a) L1 and L2 give the required net power: P = +5.0 + (-2.5) = +2.5 D. No other pair gives +2.5 D (L1 + L3 = +6.0 D, L2 + L3 = -1.5 D). (b) The focal length of the pair is f = 1/P = 1/(+2.5) = +0.40 m, or 40 cm. (c) Since the net power and focal length are positive, the pair is converging (a combination of a stronger convex lens with a weaker concave lens still converges). If all three lenses are in contact, P = +5.0 - 2.5 + 1.0 = +3.5 D, corresponding to f = 1/3.5 = 0.29 m, which is even more converging."
+        },
+        "hi": {
+          "prompt": "एक प्रकाशिकी किट में तीन पतले लेंस हैं: L1 = +5.0 D, L2 = -2.5 D तथा L3 = +1.0 D। (a) संपर्क में रखने पर कौन-से दो लेंस +2.5 D की कुल क्षमता देते हैं? (b) उस युग्म की फोकस दूरी मीटर में क्या है? (c) क्या यह युग्म अभिसारी है या अपसारी, तथा तीनों लेंस संपर्क में रखने पर कुल क्षमता क्या होगी?",
+          "explanation": "संपर्क की क्षमताएँ चिह्न सहित जुड़ती हैं: +5.0 + (-2.5) = +2.5 D, जिसकी f = 1/2.5 = 0.40 m है; तीनों जोड़ने पर +3.5 D मिलता है।",
+          "model_answer": "(a) L1 और L2 आवश्यक कुल क्षमता देते हैं: P = +5.0 + (-2.5) = +2.5 D। कोई अन्य युग्म +2.5 D नहीं देता (L1 + L3 = +6.0 D, L2 + L3 = -1.5 D)। (b) युग्म की फोकस दूरी f = 1/P = 1/(+2.5) = +0.40 m अर्थात् 40 cm है। (c) कुल क्षमता और फोकस दूरी धनात्मक होने के कारण युग्म अभिसारी है; प्रबल उत्तल लेंस के साथ दुर्बल अवतल लेंस लगाने पर भी संयोजन अभिसारी रहता है। तीनों लेंस संपर्क में रखने पर P = +5.0 - 2.5 + 1.0 = +3.5 D होगा, जिसकी f = 1/3.5 = 0.29 m है और यह और अधिक अभिसारी है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek optics kit mein teen thin lenses hain: L1 = +5.0 D, L2 = -2.5 D aur L3 = +1.0 D. (a) Contact mein rakhne par kaunse do lenses +2.5 D ki total power dete hain? (b) Us pair ki focal length metre mein kya hai? (c) Kya yeh pair converging hai ya diverging, aur teenon lenses contact mein rakhne par total power kya hogi?",
+          "explanation": "Contact ki powers signs ke saath judti hain: +5.0 + (-2.5) = +2.5 D, jiski f = 1/2.5 = 0.40 m hai; teenon jodne par +3.5 D milta hai.",
+          "model_answer": "(a) L1 aur L2 required total power dete hain: P = +5.0 + (-2.5) = +2.5 D. Koi doosra pair +2.5 D nahi deta (L1 + L3 = +6.0 D, L2 + L3 = -1.5 D). (b) Pair ki focal length f = 1/P = 1/(+2.5) = +0.40 m, matlab 40 cm hai. (c) Total power aur focal length positive hone ki wajah se pair converging hai; ek strong convex lens ke saath weak concave lens lagane par bhi combination converge karta hai. Teeron lenses contact mein rakhne par P = +5.0 - 2.5 + 1.0 = +3.5 D hoga, jiski f = 1/3.5 = 0.29 m hai aur yeh aur zyada converging hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-024",
+      "concept_id": "class-10-light-reflection-and-refraction-lens-formula-and-magnification",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 5,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.7"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An object 3.0 cm tall is placed 25 cm in front of a concave lens of focal length 10 cm. Using the lens formula and the New Cartesian sign convention, find (a) the image distance, (b) the magnification, (c) the height of the image, and (d) the nature of the image.",
+          "explanation": "With u = -25 cm and f = -10 cm, 1/v = 1/f + 1/u = -7/50, giving v = -50/7 cm; then m = v/u = 2/7 and h' = m h = 6/7 cm.",
+          "model_answer": "Under the New Cartesian sign convention, u = -25 cm and for a concave (diverging) lens f = -10 cm, while h = +3.0 cm. (a) From 1/v - 1/u = 1/f we get 1/v = 1/f + 1/u = -1/10 - 1/25 = -(5 + 2)/50 = -7/50, so v = -50/7 cm = -7.14 cm (approximately). The negative sign puts the image 7.14 cm on the same side as the object. (b) Magnification m = v/u = (-50/7)/(-25) = +2/7 = +0.286 (approximately 0.29). (c) Image height h' = m h = (2/7)(3.0) = 6/7 cm = 0.86 cm (approximately). (d) Because v is negative and m is positive and less than 1, the image is virtual, erect and diminished, located between the optical centre and the focus on the object side. This is always the case for a concave lens with a real object."
+        },
+        "hi": {
+          "prompt": "3.0 cm ऊँची वस्तु 10 cm फोकस दूरी वाले अवतल लेंस के सामने 25 cm पर रखी है। लेंस सूत्र तथा नवीन कार्तीय चिह्न परिपाटी का प्रयोग करके ज्ञात कीजिए: (a) प्रतिबिंब की दूरी, (b) आवर्धन, (c) प्रतिबिंब की ऊँचाई, तथा (d) प्रतिबिंब की प्रकृति।",
+          "explanation": "u = -25 cm, f = -10 cm लेने पर 1/v = -7/50 से v = -50/7 cm मिलता है; फिर m = 2/7 और h' = 6/7 cm है।",
+          "model_answer": "नवीन कार्तीय चिह्न परिपाटी के अनुसार u = -25 cm, अवतल (अपसारी) लेंस के लिए f = -10 cm तथा h = +3.0 cm है। (a) लेंस सूत्र 1/v - 1/u = 1/f से 1/v = 1/f + 1/u = -1/10 - 1/25 = -(5 + 2)/50 = -7/50, अतः v = -50/7 cm = -7.14 cm (लगभग)। ऋण चिह्न का अर्थ है प्रतिबिंब वस्तु की ओर 7.14 cm पर बना है। (b) आवर्धन m = v/u = (-50/7)/(-25) = +2/7 = +0.286 (लगभग 0.29)। (c) प्रतिबिंब की ऊँचाई h' = m h = (2/7)(3.0) = 6/7 cm = 0.86 cm (लगभग)। (d) चूँकि v ऋणात्मक है तथा m धनात्मक और 1 से छोटा है, प्रतिबिंब आभासी, सीधा और छोटा है तथा वस्तु की ओर प्रकाशीय केंद्र और फोकस के बीच स्थित है। वास्तविक वस्तु के लिए अवतल लेंस सदैव ऐसा ही प्रतिबिंब बनाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "3.0 cm unchi object 10 cm focal length wale concave lens ke saamne 25 cm par rakhi hai. Lens formula aur New Cartesian sign convention ka use karke nikaliye: (a) image ki doori, (b) magnification, (c) image ki unchai, aur (d) image ki nature.",
+          "explanation": "u = -25 cm, f = -10 cm lene par 1/v = -7/50 se v = -50/7 cm milta hai; phir m = 2/7 aur h' = 6/7 cm hai.",
+          "model_answer": "New Cartesian sign convention ke anusaar u = -25 cm, concave (diverging) lens ke liye f = -10 cm aur h = +3.0 cm hai. (a) Lens formula 1/v - 1/u = 1/f se 1/v = 1/f + 1/u = -1/10 - 1/25 = -(5 + 2)/50 = -7/50, isliye v = -50/7 cm = -7.14 cm (lagbhag). Negative sign ka matlab image object ki taraf 7.14 cm par bani hai. (b) Magnification m = v/u = (-50/7)/(-25) = +2/7 = +0.286 (lagbhag 0.29). (c) Image ki unchai h' = m h = (2/7)(3.0) = 6/7 cm = 0.86 cm (lagbhag). (d) Kyunki v negative hai aur m positive tatha 1 se chhota hai, image virtual, erect aur diminished hai aur object side par optical centre aur focus ke beech sthit hai. Real object ke liye concave lens hamesha aisa hi image banata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-b-025",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-lenses",
+      "type": "long",
+      "difficulty": "easy",
+      "marks": 5,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Describe the position, size and nature of the image formed by a convex lens for an object placed (i) beyond 2F1, (ii) at 2F1, (iii) between F1 and 2F1, (iv) at F1, and (v) between F1 and the optical centre. State one practical use for any two of these cases.",
+          "explanation": "The image position and size follow from the two principal rays: a ray parallel to the axis through F2 and a ray through the optical centre undeviated.",
+          "model_answer": "(i) Object beyond 2F1: image lies between F2 and 2F2, real, inverted and diminished; used in a camera. (ii) Object at 2F1: image lies at 2F2, real, inverted and of the same size; used where a one-to-one image is needed. (iii) Object between F1 and 2F1: image lies beyond 2F2, real, inverted and enlarged; used in a projector or projector lens. (iv) Object at F1: refracted rays emerge parallel and meet at infinity, so the image is real, inverted and infinitely large; used in a searchlight or collimator to produce a parallel beam. (v) Object between F1 and the optical centre O: image lies on the same side as the object, virtual, erect and enlarged; this is how a convex lens works as a magnifying glass or simple microscope. All five cases follow from drawing a ray parallel to the principal axis (which passes through F2 after refraction) and a ray through the optical centre (which goes undeviated)."
+        },
+        "hi": {
+          "prompt": "उत्तल लेंस के सामने वस्तु को (i) 2F1 से परे, (ii) 2F1 पर, (iii) F1 और 2F1 के बीच, (iv) F1 पर, तथा (v) F1 और प्रकाशीय केंद्र के बीच रखने पर बने प्रतिबिंब की स्थिति, आकार और प्रकृति का वर्णन कीजिए। इनमें से किन्हीं दो स्थितियों का एक-एक व्यावहारिक उपयोग भी बताइए।",
+          "explanation": "मुख्य अक्ष के समानांतर किरण (F2 से होकर) तथा प्रकाशीय केंद्र से बिना मुड़े जाने वाली किरण से सभी पाँच स्थितियाँ प्राप्त होती हैं।",
+          "model_answer": "(i) वस्तु 2F1 से परे: प्रतिबिंब F2 और 2F2 के बीच, वास्तविक, उल्टा और छोटा होता है; कैमरे में उपयोग होता है। (ii) वस्तु 2F1 पर: प्रतिबिंब 2F2 पर, वास्तविक, उल्टा और वस्तु के समान आकार का होता है। (iii) वस्तु F1 और 2F1 के बीच: प्रतिबिंब 2F2 से परे, वास्तविक, उल्टा और बड़ा होता है; प्रोजेक्टर में उपयोग होता है। (iv) वस्तु F1 पर: अपवर्तित किरणें समानांतर निकलती हैं और अनंत पर मिलती हैं, अतः प्रतिबिंब वास्तविक, उल्टा और अत्यधिक बड़ा (अनंत पर) होता है; समानांतर किरण-पुंज बनाने हेतु सर्चलाइट या कोलिमेटर में प्रयोग होता है। (v) वस्तु F1 और प्रकाशीय केंद्र O के बीच: प्रतिबिंब वस्तु की ओर, आभासी, सीधा और बड़ा होता है; यही उत्तल लेंस के आवर्धक लेंस या सरल सूक्ष्मदर्शी के रूप में कार्य करने की स्थिति है। ये सभी स्थितियाँ मुख्य अक्ष के समानांतर किरण (अपवर्तन के पश्चात् F2 से गुजरती है) और प्रकाशीय केंद्र से बिना मुड़े गुजरने वाली किरण से प्राप्त होती हैं।"
+        },
+        "hi-Latn": {
+          "prompt": "Convex lens ke saamne object ko (i) 2F1 se pare, (ii) 2F1 par, (iii) F1 aur 2F1 ke beech, (iv) F1 par, aur (v) F1 aur optical centre ke beech rakhne par bane image ki position, size aur nature ka varnan kijiye. Inmein se kisi do halaton ka ek-ek vyavahaarik use bhi bataiye.",
+          "explanation": "Principal axis ke parallel kiran (F2 se hokar) aur optical centre se bina mude jaane wali kiran se saari paanch halatein milati hain.",
+          "model_answer": "(i) Object 2F1 se pare: image F2 aur 2F2 ke beech, real, inverted aur chhota hota hai; camera mein use hota hai. (ii) Object 2F1 par: image 2F2 par, real, inverted aur object ke same size ka hota hai. (iii) Object F1 aur 2F1 ke beech: image 2F2 se pare, real, inverted aur bada hota hai; projector mein use hota hai. (iv) Object F1 par: refracted kiranen parallel nikalakar infinity par milti hain, isliye image real, inverted aur bahut bada (infinity par) hota hai; parallel beam banane ke liye searchlight ya collimator mein prayog hota hai. (v) Object F1 aur optical centre O ke beech: image object ki taraf, virtual, erect aur bada hota hai; yahi convex lens ke magnifying glass ya simple microscope ke roop mein kaam karne ki halat hai. Yeh saari halatein principal axis ke parallel kiran (refraction ke baad F2 se guzarti hai) aur optical centre se bina mude guzarne wali kiran se milati hain."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-long-01",
+      "concept_id": "class-10-light-reflection-and-refraction-mirror-formula-and-magnification",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 5,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.4"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A concave mirror of focal length 20 cm forms a real image whose height is twice the height of the object. Using the New Cartesian sign convention, find (a) the distance of the object from the mirror, (b) the distance of the image from the mirror, and (c) the nature of the image. Show the steps using the mirror formula and the magnification relation.",
+          "explanation": "A real image formed by a mirror is inverted, so its magnification is negative. Combining m = -v/u with the mirror formula 1/v + 1/u = 1/f determines both distances, and the signs tell you which side of the mirror the image lies on.",
+          "model_answer": "For a concave mirror, f = -20 cm. Since the real image is inverted, m = h'/h = -2. From the magnification relation m = -v/u, we get -2 = -v/u, so v = 2u. Substituting into the mirror formula 1/v + 1/u = 1/f gives 1/(2u) + 1/u = -1/20, that is, 3/(2u) = -1/20, so u = -30 cm. Hence v = 2u = -60 cm. The negative sign of v means the image is formed 60 cm in front of the mirror: it is real, inverted and twice as tall as the object. As a check, the object lies between F (20 cm) and C (40 cm), so the image must form beyond C, which matches v = -60 cm.",
+          "misconception": "Taking m = +2 for a real image drops the inversion sign and leads to a virtual-image answer; forgetting that f is negative for a concave mirror is the other common error."
+        },
+        "hi": {
+          "prompt": "20 cm फोकस दूरी वाला एक अवतल दर्पण वस्तु से दो गुना ऊँचा वास्तविक प्रतिबिंब बनाता है। न्यू कार्टीज़ियन चिह्न परिपाटी का प्रयोग करते हुए (क) दर्पण से वस्तु की दूरी, (ख) दर्पण से प्रतिबिंब की दूरी और (ग) प्रतिबिंब की प्रकृति ज्ञात कीजिए। दर्पण सूत्र और आवर्धन सूत्र के चरण दिखाइए।",
+          "explanation": "दर्पण द्वारा बना वास्तविक प्रतिबिंब उल्टा होता है, इसलिए उसका आवर्धन ऋणात्मक होता है। m = -v/u को दर्पण सूत्र 1/v + 1/u = 1/f के साथ जोड़ने पर दोनों दूरियाँ ज्ञात होती हैं, और चिह्न बताते हैं कि प्रतिबिंब दर्पण के किस ओर है।",
+          "model_answer": "अवतल दर्पण के लिए f = -20 cm। वास्तविक प्रतिबिंब उल्टा होने के कारण m = h'/h = -2। आवर्धन सूत्र m = -v/u से, -2 = -v/u, अतः v = 2u। अब दर्पण सूत्र 1/v + 1/u = 1/f में रखने पर 1/(2u) + 1/u = -1/20, अर्थात 3/(2u) = -1/20, जिससे u = -30 cm मिलता है। इसलिए v = 2u = -60 cm। v का ऋण चिह्न बताता है कि प्रतिबिंब दर्पण के सामने 60 cm पर बना है; यह वास्तविक, उल्टा और वस्तु से दो गुना बड़ा है। जाँच के लिए, वस्तु F (20 cm) और C (40 cm) के बीच है, अतः प्रतिबिंब C से आगे बनता है, जो v = -60 cm से मेल खाता है।",
+          "misconception": "वास्तविक प्रतिबिंब के लिए m = +2 लेने से उल्टापन छूट जाता है और गलत उत्तर मिलता है; साथ ही अवतल दर्पण की f का चिह्न ऋणात्मक रखना आवश्यक है।"
+        },
+        "hi-Latn": {
+          "prompt": "20 cm focal length wale ek concave mirror ne object se do guna uncha real image banaya hai. New Cartesian sign convention use karte hue (a) mirror se object ki doori, (b) mirror se image ki doori aur (c) image ki nature nikalo. Mirror formula aur magnification ke steps dikhao.",
+          "explanation": "Mirror ka bana real image ulta hota hai, isliye uska magnification negative hota hai. m = -v/u ko mirror formula 1/v + 1/u = 1/f ke saath jodne par dono dooriyan mil jaati hain, aur sign batata hai ki image mirror ke kis taraf hai.",
+          "model_answer": "Concave mirror ke liye f = -20 cm. Real image ulta hone ki wajah se m = h'/h = -2. Magnification formula m = -v/u se, -2 = -v/u, isliye v = 2u. Ab mirror formula 1/v + 1/u = 1/f mein rakhne par 1/(2u) + 1/u = -1/20, yaani 3/(2u) = -1/20, jisse u = -30 cm milta hai. Isliye v = 2u = -60 cm. v ka minus sign batata hai ki image mirror ke saamne 60 cm par bani hai; yeh real, inverted aur object se do guna badi hai. Check ke liye, object F (20 cm) aur C (40 cm) ke beech hai, isliye image C se aage banti hai, jo v = -60 cm se match karti hai.",
+          "misconception": "Real image ke liye m = +2 lene se ultapan chhoot jaata hai aur galat answer aata hai; saath hi concave mirror ki f ka sign negative rakhna zaroori hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-long-02",
+      "concept_id": "class-10-light-reflection-and-refraction-power-of-a-lens",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 6,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.8"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A convex lens of focal length +15 cm and a concave lens of focal length -30 cm are placed in contact with each other. (a) Find the power of each lens and the total power of the combination in dioptres. (b) Find the equivalent focal length of the combination. (c) If an object is placed 20 cm in front of the combination, find the image distance and the magnification, and state the nature of the image.",
+          "explanation": "The powers of lenses in contact add because both lenses deviate the ray at the same place: P = P1 + P2 = 1/f1 + 1/f2, with focal lengths in metres. Convert to metres before taking reciprocals, then apply the lens formula 1/v - 1/u = 1/f with the Cartesian signs.",
+          "model_answer": "Power of the convex lens: P1 = 1/f1 = 1/(+0.15 m) = +6.67 D. Power of the concave lens: P2 = 1/f2 = 1/(-0.30 m) = -3.33 D. For lenses in contact, P = P1 + P2 = +6.67 - 3.33 = +3.33 D (that is, +10/3 D). Hence the equivalent focal length is f = 1/P = 0.30 m = +30 cm, so the combination is converging. With u = -20 cm and f = +30 cm, the lens formula 1/v - 1/u = 1/f gives 1/v = 1/f + 1/u = 1/30 - 1/20 = -1/60, so v = -60 cm. The magnification is m = v/u = (-60)/(-20) = +3. Negative v with positive m means the image is 60 cm on the same side as the object: virtual, erect and three times the height of the object.",
+          "misconception": "Adding the focal lengths instead of the powers, or using centimetres directly in P = 1/f without converting to metres, gives a wrong equivalent focal length."
+        },
+        "hi": {
+          "prompt": "+15 cm फोकस दूरी वाला उत्तल लेंस और -30 cm फोकस दूरी वाला अवतल लेंस एक दूसरे के संपर्क में रखे गए हैं। (क) प्रत्येक लेंस की तथा संयोजन की कुल क्षमता डायोप्टर में ज्ञात कीजिए। (ख) संयोजन की तुल्य फोकस दूरी ज्ञात कीजिए। (ग) यदि वस्तु संयोजन के सामने 20 cm पर रखी हो, तो प्रतिबिंब की दूरी तथा आवर्धन ज्ञात करके प्रतिबिंब की प्रकृति बताइए।",
+          "explanation": "संपर्क में रखे लेंसों की क्षमताएँ जुड़ती हैं क्योंकि दोनों लेंस किरणों को एक ही स्थान पर विचलित करते हैं: P = P1 + P2 = 1/f1 + 1/f2, जहाँ फोकस दूरी मीटर में होती है। मीटर में बदलकर व्युत्क्रम लेना चाहिए, फिर चिह्न परिपाटी के साथ लेंस सूत्र लगाना चाहिए।",
+          "model_answer": "उत्तल लेंस की क्षमता P1 = 1/f1 = 1/(+0.15 m) = +6.67 D और अवतल लेंस की क्षमता P2 = 1/f2 = 1/(-0.30 m) = -3.33 D। संपर्क में रखने पर कुल क्षमता P = P1 + P2 = +6.67 - 3.33 = +3.33 D (अर्थात +10/3 D)। अतः तुल्य फोकस दूरी f = 1/P = 0.30 m = +30 cm, यानी संयोजन अभिसारी है। अब u = -20 cm और f = +30 cm के लिए लेंस सूत्र 1/v - 1/u = 1/f से 1/v = 1/f + 1/u = 1/30 - 1/20 = -1/60, इसलिए v = -60 cm। आवर्धन m = v/u = (-60)/(-20) = +3। ऋणात्मक v और धनात्मक m का अर्थ है कि प्रतिबिंब लेंस के उसी ओर 60 cm पर आभासी, सीधा और वस्तु से तीन गुना बड़ा बनेगा।",
+          "misconception": "फोकस दूरियों को सीधे जोड़ देना या P = 1/f में cm को मीटर बिना बदले रखना गलत तुल्य क्षमता देता है।"
+        },
+        "hi-Latn": {
+          "prompt": "+15 cm focal length wala convex lens aur -30 cm focal length wala concave lens ek-doosre ke contact mein rakhe hain. (a) Har lens ki aur combination ki total power dioptre mein nikalo. (b) Combination ki equivalent focal length nikalo. (c) Agar object combination ke saamne 20 cm par hai, toh image distance aur magnification nikal kar image ki nature batao.",
+          "explanation": "Contact mein rakhe lenses ki powers add hoti hain kyunki dono lenses kiran ko ek hi jagah deviate karte hain: P = P1 + P2 = 1/f1 + 1/f2, jahan focal length metre mein hoti hai. Metre mein badal kar reciprocal lena chahiye, phir sign convention ke saath lens formula lagana chahiye.",
+          "model_answer": "Convex lens ki power P1 = 1/f1 = 1/(+0.15 m) = +6.67 D aur concave lens ki power P2 = 1/f2 = 1/(-0.30 m) = -3.33 D. Contact mein rakhne par total power P = P1 + P2 = +6.67 - 3.33 = +3.33 D (yaani +10/3 D). Isliye equivalent focal length f = 1/P = 0.30 m = +30 cm, yaani combination converging hai. Ab u = -20 cm aur f = +30 cm ke liye lens formula 1/v - 1/u = 1/f se 1/v = 1/f + 1/u = 1/30 - 1/20 = -1/60, isliye v = -60 cm. Magnification m = v/u = (-60)/(-20) = +3. Negative v aur positive m ka matlab hai ki image lens ke usi taraf 60 cm par virtual, erect aur object se teen guna badi banegi.",
+          "misconception": "Focal lengths ko seedha add kar dena ya P = 1/f mein cm ko metre mein badle bina rakhna galat equivalent power deta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-light-long-03",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 5,
+      "computation_steps": 2,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.2"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A ray of light travelling from air enters a parallel-sided glass slab of refractive index 1.60. Given that the speed of light in air is 3.0 × 10^8 m/s, (a) calculate the speed of light in the glass, (b) explain why the emergent ray is parallel to the incident ray, and (c) state any two factors on which the lateral displacement of the emergent ray depends.",
+          "explanation": "Refraction changes the speed of light at each boundary: the ray bends towards the normal when it slows down and away from the normal when it speeds up. Two parallel faces give equal and opposite bends, restoring the original direction while shifting the ray sideways.",
+          "model_answer": "(a) The absolute refractive index is n = c/v, so the speed in glass is v = c/n = (3.0 × 10^8)/1.60 = 1.875 × 10^8 m/s; light slows down on entering the glass. (b) At the first (air–glass) face the ray goes from an optically rarer to a denser medium and bends towards the normal. At the second (glass–air) face it goes from a denser to a rarer medium and bends away from the normal by the same amount. Because the two faces are parallel, their normals are also parallel, so the angle of emergence equals the angle of incidence and the emergent ray is parallel to the incident ray. (c) The perpendicular lateral displacement increases with the thickness of the glass slab and with the angle of incidence; it also grows with the refractive index of the slab material.",
+          "misconception": "Thinking the ray bends towards the normal while leaving the glass, or that the emergent ray lies along the same line as the incident ray rather than being merely parallel to it."
+        },
+        "hi": {
+          "prompt": "वायु से चलती हुई प्रकाश की एक किरण 1.60 अपवर्तनांक वाली समानांतर फलकों वाली काँच की पट्टी में प्रवेश करती है। वायु में प्रकाश की चाल 3.0 × 10^8 m/s दी गई है। (क) काँच में प्रकाश की चाल ज्ञात कीजिए। (ख) समझाइए कि निर्गत किरण आपतित किरण के समानांतर क्यों होती है। (ग) निर्गत किरण के पार्श्व विस्थापन को प्रभावित करने वाले कोई दो कारक बताइए।",
+          "explanation": "प्रत्येक सीमा पर अपवर्तन से चाल बदलती है: धीमी होने पर किरण अभिलंब की ओर और तेज़ होने पर अभिलंब से दूर मुड़ती है। समानांतर फलकों पर बराबर और विपरीत मुड़ाव होने से दिशा पुनः समान हो जाती है, परंतु किरण पार्श्व रूप से विस्थापित हो जाती है।",
+          "model_answer": "(क) पूर्ण अपवर्तनांक n = c/v है, अतः काँच में चाल v = c/n = (3.0 × 10^8)/1.60 = 1.875 × 10^8 m/s; काँच में प्रकाश धीमा हो जाता है। (ख) पहले (वायु–काँच) फलक पर किरण विरल से सघन माध्यम में जाकर अभिलंब की ओर मुड़ती है। दूसरे (काँच–वायु) फलक पर वह सघन से विरल माध्यम में जाकर उसी मात्रा में अभिलंब से दूर मुड़ती है; चूँकि दोनों फलक समानांतर हैं, दोनों अभिलंब भी समानांतर हैं, इसलिए निर्गम कोण, आपतन कोण के बराबर होता है और निर्गत किरण आपतित किरण के समानांतर निकलती है। (ग) पार्श्व विस्थापन पट्टी की मोटाई तथा आपतन कोण पर निर्भर करता है (साथ ही पट्टी के पदार्थ के अपवर्तनांक के साथ भी बढ़ता है)।",
+          "misconception": "यह मानना कि काँच से बाहर निकलते समय किरण अभिलंब की ओर मुड़ती है, या निर्गत किरण आपतित किरण की ही रेखा पर होती है; वह केवल समानांतर होती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Air mein chalti hui light ki ek kiran 1.60 refractive index wali parallel-sided glass slab mein enter karti hai. Air mein light ki speed 3.0 × 10^8 m/s di gayi hai. (a) Glass mein light ki speed nikalo. (b) Samjhao ki emergent ray incident ray ke parallel kyun hoti hai. (c) Emergent ray ke lateral displacement ko affect karne wale koi do factors batao.",
+          "explanation": "Har boundary par refraction se speed badalti hai: dheemi hone par kiran normal ki taraf aur tez hone par normal se door mudti hai. Do parallel faces par barabar aur ulta bend hone se direction wapas same ho jaati hai, lekin kiran side mein shift ho jaati hai.",
+          "model_answer": "(a) Absolute refractive index n = c/v hai, isliye glass mein speed v = c/n = (3.0 × 10^8)/1.60 = 1.875 × 10^8 m/s; glass mein light dheemi ho jaati hai. (b) Pehle (air–glass) face par kiran rarer se denser medium mein jaakar normal ki taraf mudti hai. Doosre (glass–air) face par woh denser se rarer medium mein jaakar utni hi maatra mein normal se door mudti hai; kyunki dono faces parallel hain, unke normals bhi parallel hain, isliye angle of emergence, angle of incidence ke barabar hota hai aur emergent ray incident ray ke parallel nikalta hai. (c) Lateral displacement slab ki motaai aur angle of incidence par depend karta hai (aur slab material ke refractive index ke saath bhi badhta hai).",
+          "misconception": "Yeh maanna ki glass se bahar nikalte waqt kiran normal ki taraf mudti hai, ya emergent ray incident ray ki same line par hoti hai; woh sirf parallel hoti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal-light-short-01",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.1"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "State the two laws of refraction of light. Define the absolute refractive index of a medium and write its relation to the speed of light.",
+          "explanation": "The first law fixes the plane of the incident and refracted rays, and the second law (Snell's law) fixes the ratio sin i / sin r. Absolute refractive index compares the speed of light in vacuum with its speed in the medium: n = c/v.",
+          "model_answer": "First law of refraction: the incident ray, the refracted ray and the normal at the point of incidence all lie in the same plane. Second law (Snell's law): for a given pair of media and a given colour of light, the ratio of the sine of the angle of incidence to the sine of the angle of refraction is constant, that is, sin i / sin r = constant. The absolute refractive index of a medium is defined as n = c/v, where c is the speed of light in vacuum (3.0 × 10^8 m/s) and v is the speed of light in that medium. It is a dimensionless number greater than 1 because light travels slower in any medium than in vacuum; a larger n means the medium is optically denser.",
+          "misconception": "Treating Snell's law as sin i / sin r = n without specifying that n is the relative refractive index of the second medium with respect to the first."
+        },
+        "hi": {
+          "prompt": "प्रकाश के अपवर्तन के दो नियम लिखिए। किसी माध्यम का निरपेक्ष अपवर्तनांक परिभाषित कीजिए तथा प्रकाश की चाल से उसका संबंध लिखिए।",
+          "explanation": "पहला नियम आपतित व अपवर्तित किरणों के तल को बताता है और दूसरा नियम (स्नेल का नियम) sin i / sin r का अनुपात बताता है। निरपेक्ष अपवर्तनांक n = c/v है, जहाँ c निर्वात में प्रकाश की चाल और v माध्यम में चाल है।",
+          "model_answer": "अपवर्तन का प्रथम नियम: आपतित किरण, अपवर्तित किरण तथा आपतन बिंदु पर अभिलंब तीनों एक ही तल में स्थित होते हैं। द्वितीय नियम (स्नेल का नियम): किसी दो माध्यमों के युग्म और प्रकाश के एक निश्चित रंग के लिए आपतन कोण की ज्या तथा अपवर्तन कोण की ज्या का अनुपात नियत रहता है, अर्थात् sin i / sin r = नियतांक। किसी माध्यम का निरपेक्ष अपवर्तनांक n = c/v है, जहाँ c निर्वात में प्रकाश की चाल (3.0 × 10^8 m/s) और v उस माध्यम में प्रकाश की चाल है। चूँकि किसी माध्यम में प्रकाश निर्वात से धीमा चलता है, n हमेशा 1 से बड़ा होता है; n एक विमाहीन राशि है और बड़ा n माध्यम को प्रकाशीय दृष्टि से सघन बताता है।",
+          "misconception": "स्नेल के नियम में sin i / sin r को सीधे दूसरे माध्यम का निरपेक्ष अपवर्तनांक मान लेना; यह अनुपात सापेक्ष अपवर्तनांक n21 है।"
+        },
+        "hi-Latn": {
+          "prompt": "Prakash ke refraction ke do niyam likhiye. Kisi medium ka absolute refractive index define kijiye aur prakash ki speed se uska sambandh likhiye.",
+          "explanation": "Pehla niyam incident aur refracted ray ke plane ko batata hai, aur doosra (Snell ka niyam) sin i / sin r ka ratio batata hai. Absolute refractive index n = c/v hai, jahan c vacuum mein prakash ki speed aur v medium mein speed hai.",
+          "model_answer": "Refraction ka pehla niyam: incident ray, refracted ray aur point of incidence par normal teenon ek hi plane mein hote hain. Doosra niyam (Snell ka niyam): kisi do media ke pair aur prakash ke ek fixed colour ke liye angle of incidence ki sine aur angle of refraction ki sine ka ratio constant rehta hai, yani sin i / sin r = constant. Kisi medium ka absolute refractive index n = c/v hota hai, jahan c vacuum mein prakash ki speed (3.0 × 10^8 m/s) hai aur v us medium mein prakash ki speed. Kyunki kisi bhi medium mein prakash vacuum se slow chalta hai, n hamesha 1 se bada hota hai; yeh dimensionless number hai aur bada n medium ko optically denser batata hai.",
+          "misconception": "Snell ke niyam mein sin i / sin r ko seedha doosre medium ka absolute refractive index maan lena; yeh ratio relative refractive index n21 hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal-light-mcq-01",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-lenses",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.4"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "A ray of light travels towards a thin convex lens along a path passing through its principal focus F1 on the object side. What happens to the ray after refraction?",
+          "explanation": "One of the standard ray rules for a convex lens is that a ray passing through the object-side principal focus F1 emerges parallel to the principal axis after refraction; this is the reverse of a parallel ray focusing at F2.",
+          "options": [
+            "It emerges parallel to the principal axis",
+            "It passes through the principal focus F2 on the other side",
+            "It goes straight through the optical centre without bending",
+            "It retraces its original path"
+          ],
+          "misconception": "Mixing up the ray through F1 with a ray parallel to the principal axis, which refracts through F2."
+        },
+        "hi": {
+          "prompt": "प्रकाश की एक किरण पतले उत्तल लेंस के वस्तु-पक्ष के मुख्य फोकस F1 से होकर उसकी ओर जाती है। अपवर्तन के बाद किरण का क्या होगा?",
+          "explanation": "उत्तल लेंस की मानक किरण नियमों में से एक है: वस्तु-पक्ष के मुख्य फोकस F1 से गुजरने वाली किरण अपवर्तन के पश्चात् मुख्य अक्ष के समानांतर निकलती है; यह समानांतर किरण के F2 पर अभिसरित होने की व्युत्क्रम प्रक्रिया है।",
+          "options": [
+            "यह मुख्य अक्ष के समानांतर निकलती है",
+            "यह दूसरी ओर के मुख्य फोकस F2 से होकर जाती है",
+            "यह प्रकाशीय केंद्र से बिना मुड़े सीधी जाती है",
+            "यह उसी पथ पर लौट जाती है"
+          ],
+          "misconception": "F1 से होकर जाने वाली किरण को समानांतर आपतित किरण से भ्रमित करना, जो अपवर्तन के बाद F2 से गुजरती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Prakash ki ek kiran patle convex lens ke object-side principal focus F1 se hokar uski taraf jaati hai. Refraction ke baad kiran ka kya hoga?",
+          "explanation": "Convex lens ke standard ray rules mein se ek hai: object-side ke principal focus F1 se guzarne wali kiran refraction ke baad principal axis ke parallel nikalegi; yeh parallel kiran ke F2 par focus hone ka ulta hai.",
+          "options": [
+            "Yeh principal axis ke parallel nikalegi",
+            "Yeh doosri taraf ke principal focus F2 se hokar jayegi",
+            "Yeh optical centre se bina mudhe seedhi jayegi",
+            "Yeh usi path par wapas aa jayegi"
+          ],
+          "misconception": "F1 se guzarne wali kiran ko parallel incident kiran se confuse karna, jo refraction ke baad F2 se guzarti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-hard-light-lens-across-focus",
+      "concept_id": "class-10-light-reflection-and-refraction-lens-formula-and-magnification",
+      "type": "long",
+      "difficulty": "hard",
+      "marks": 5,
+      "computation_steps": 8,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.7"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An object 5.0 cm tall is placed 40 cm in front of a convex lens of focal length +15 cm. (a) Using the New Cartesian sign convention, find the image distance, magnification and image height in this position, and state the nature of the image. (b) The object is now moved to 10 cm in front of the same lens. Recalculate the image distance, magnification and image height, and explain with ray rules why the nature of the image changes.",
+          "explanation": "Use 1/f = 1/v - 1/u with u negative for a real object and f positive for a convex lens, then m = v/u and h' = m h. At u = -40 cm the object is beyond 2F1, so refracted rays meet on the far side and give a real inverted image. At u = -10 cm the object is between the optical centre and F1, so the refracted rays diverge and their backward extensions meet on the object side, giving a virtual erect magnified image.",
+          "model_answer": "(a) u = -40 cm, f = +15 cm, h = +5.0 cm. From 1/v = 1/f + 1/u = 1/15 - 1/40 = 5/120 = 1/24, so v = +24 cm. Magnification m = v/u = 24/(-40) = -0.6, hence h' = m h = -3.0 cm. The image forms 24 cm behind the lens and is real, inverted and diminished (3.0 cm tall), lying between F2 and 2F2 because the object is beyond 2F1 (30 cm). (b) With u = -10 cm, 1/v = 1/15 - 1/10 = -1/30, so v = -30 cm; m = (-30)/(-10) = +3 and h' = +15 cm. The image is 30 cm on the object side of the lens and is virtual, erect and magnified (15 cm tall). Ray rules: a ray parallel to the principal axis passes through the focus after refraction and a ray through the optical centre goes undeviated. At 40 cm these refracted rays actually meet on the other side, forming a real inverted image; at 10 cm (inside the focus) they diverge, and extending them backwards locates the virtual erect image on the same side as the object."
+        },
+        "hi": {
+          "prompt": "एक उत्तल लेंस जिसकी फोकस दूरी +15 cm है, के सामने 5.0 cm ऊँची वस्तु 40 cm की दूरी पर रखी है। (a) न्यू कार्टेशियन चिह्न परिपाटी का प्रयोग करके इस स्थिति में प्रतिबिंब दूरी, आवर्धन और प्रतिबिंब की ऊँचाई ज्ञात कीजिए तथा प्रतिबिंब की प्रकृति बताइए। (b) अब वस्तु को इसी लेंस के सामने 10 cm की दूरी पर ले जाया जाता है। पुनः प्रतिबिंब दूरी, आवर्धन और ऊँचाई की गणना कीजिए और किरण नियमों से समझाइए कि प्रतिबिंब की प्रकृति क्यों बदल जाती है।",
+          "explanation": "वास्तविक वस्तु के लिए u ऋणात्मक और उत्तल लेंस के लिए f धनात्मक लेकर 1/f = 1/v - 1/u तथा m = v/u, h' = m h लगाइए। u = -40 cm पर वस्तु 2F1 से परे होती है और अपवर्तित किरणें दूसरी ओर मिलकर वास्तविक प्रतिबिंब बनाती हैं; u = -10 cm पर वस्तु फोकस के भीतर होती है, अतः किरणें फैलती हैं और उनके पीछे की ओर बढ़ाए गए भाग वस्तु की ओर आभासी प्रतिबिंब देते हैं।",
+          "model_answer": "(a) u = -40 cm, f = +15 cm, h = +5.0 cm। लेंस सूत्र से 1/v = 1/f + 1/u = 1/15 - 1/40 = 5/120 = 1/24, अतः v = +24 cm। आवर्धन m = v/u = 24/(-40) = -0.6 और प्रतिबिंब ऊँचाई h' = m h = -3.0 cm। प्रतिबिंब लेंस के पीछे 24 cm पर बनता है तथा वास्तविक, उल्टा और छोटा (3.0 cm ऊँचा) है; चूँकि वस्तु 2F1 (30 cm) से परे है, प्रतिबिंब F2 और 2F2 के बीच है। (b) u = -10 cm रखने पर 1/v = 1/15 - 1/10 = -1/30, अतः v = -30 cm; m = (-30)/(-10) = +3 और h' = +15 cm। प्रतिबिंब लेंस के वस्तु की ओर 30 cm पर है तथा आभासी, सीधा और बड़ा (15 cm ऊँचा) है। किरण नियम: मुख्य अक्ष के समानांतर किरण अपवर्तन के बाद फोकस से होकर जाती है तथा प्रकाशीय केंद्र से होकर जाने वाली किरण बिना विचलित हुए जाती है। 40 cm पर ये अपवर्तित किरणें दूसरी ओर वास्तविक रूप से मिलती हैं; 10 cm पर (फोकस के भीतर) वे फैलती हैं और उन्हें पीछे की ओर बढ़ाने पर वस्तु की ओर आभासी, सीधा प्रतिबिंब प्राप्त होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek convex lens jiski focal length +15 cm hai, ke samne 5.0 cm unchi vastu 40 cm ki doori par rakhi hai. (a) New Cartesian sign convention use karke is sthiti mein image distance, magnification aur image ki unchai nikaliye aur image ki prakriti bataiye. (b) Ab vastu ko isi lens ke samne 10 cm ki doori par le jaya jata hai. Dobara image distance, magnification aur unchai calculate kijiye aur kiran niyamon se samjhaiye ki image ki prakriti kyun badal jati hai.",
+          "explanation": "Vastavik vastu ke liye u negative aur convex lens ke liye f positive lekar 1/f = 1/v - 1/u tatha m = v/u, h' = m h lagaiye. u = -40 cm par vastu 2F1 se pare hoti hai aur refracted kiranen doosri taraf mil kar real image banati hain; u = -10 cm par vastu focus ke andar hoti hai, isliye kiranen failti hain aur unhen peeche ki taraf badhane par vastu ki taraf virtual image milti hai.",
+          "model_answer": "(a) u = -40 cm, f = +15 cm, h = +5.0 cm. Lens formula se 1/v = 1/f + 1/u = 1/15 - 1/40 = 5/120 = 1/24, isliye v = +24 cm. Magnification m = v/u = 24/(-40) = -0.6 aur image unchai h' = m h = -3.0 cm. Image lens ke peeche 24 cm par banta hai aur real, ulta aur chhota (3.0 cm uncha) hai; vastu 2F1 (30 cm) se pare hone ke karan image F2 aur 2F2 ke beech hai. (b) u = -10 cm rakhne par 1/v = 1/15 - 1/10 = -1/30, isliye v = -30 cm; m = (-30)/(-10) = +3 aur h' = +15 cm. Image lens ke vastu wali taraf 30 cm par hai aur virtual, seedha aur bada (15 cm uncha) hai. Kiran niyam: principal axis ke samanantar kiran refraction ke baad focus se hokar jati hai aur optical centre se hokar jane wali kiran bina vichalit hue jati hai. 40 cm par ye refracted kiranen doosri taraf vastavik mil kar real image deti hain; 10 cm par (focus ke andar) ye failti hain aur unhen peeche badhane par vastu ki taraf virtual, seedha image milta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-light-sun-focus-mcq",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-mirrors",
+      "type": "mcq",
+      "difficulty": "easy",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.1"
+      },
+      "answer": {
+        "index": 0
+      },
+      "locales": {
+        "en": {
+          "prompt": "A student holds a concave mirror facing the Sun and moves a small sheet of paper in front of it until a bright, sharp spot of light appears on the paper. What is the approximate distance of the paper from the mirror?",
+          "explanation": "The Sun is so far away that its rays reaching the mirror are nearly parallel. A concave mirror converges rays parallel to its principal axis at its principal focus, so the sharp bright spot (a tiny image of the Sun) forms at the focal plane, about one focal length from the mirror.",
+          "options": [
+            "Equal to the focal length of the mirror",
+            "Equal to twice the focal length of the mirror",
+            "Equal to the radius of curvature of the mirror",
+            "Equal to half the focal length of the mirror"
+          ],
+          "misconception": "Confusing the principal focus with the centre of curvature; parallel rays meet at F, which lies halfway between the pole P and C."
+        },
+        "hi": {
+          "prompt": "एक विद्यार्थी अवतल दर्पण को सूर्य की ओर रखता है और उसके सामने कागज़ की एक छोटी शीट तब तक हिलाता है जब तक कागज़ पर प्रकाश का एक तेज़, स्पष्ट बिंदु न दिखे। दर्पण से कागज़ की दूरी लगभग कितनी होगी?",
+          "explanation": "सूर्य बहुत दूर होने के कारण दर्पण तक पहुँचने वाली उसकी किरणें लगभग समानांतर होती हैं। अवतल दर्पण मुख्य अक्ष के समानांतर किरणों को मुख्य फोकस पर एकत्रित करता है, इसलिए तेज़ चमकता बिंदु (सूर्य का छोटा प्रतिबिंब) फोकस तल में, दर्पण से लगभग एक फोकस दूरी पर बनता है।",
+          "options": [
+            "दर्पण की फोकस दूरी के बराबर",
+            "दर्पण की फोकस दूरी के दोगुने के बराबर",
+            "वक्रता त्रिज्या के बराबर",
+            "फोकस दूरी के आधे के बराबर"
+          ],
+          "misconception": "मुख्य फोकस को वक्रता केंद्र समझ लेना; समानांतर किरणें F पर मिलती हैं, जो ध्रुव P और C के बीच में स्थित होता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek vidyarthi concave mirror ko Sooraj ki taraf rakhta hai aur uske saamne kagaz ki ek chhoti sheet tab tak hilata hai jab tak kagaz par roshni ka ek tej, clear bindu na dikhe. Mirror se kagaz ki doori lagbhag kitni hogi?",
+          "explanation": "Sooraj bahut door hone ki wajah se mirror tak pahunchne wali uski kiranen lagbhag samanantar hoti hain. Concave mirror main axis ke samanantar kiron ko main focus par ikattha karta hai, isliye tej chamakta bindu (Sooraj ka chhota pratibimb) focus tal mein, mirror se lagbhag ek focal length par banta hai.",
+          "options": [
+            "Mirror ki focal length ke barabar",
+            "Mirror ki focal length ke dogune ke barabar",
+            "Vakrata trijya (radius of curvature) ke barabar",
+            "Focal length ke aadhe ke barabar"
+          ],
+          "misconception": "Focus ko centre of curvature samajh lena; samanantar kiranen F par milti hain, jo pole P aur C ke beech mein hota hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-light-lens-power-numeric",
+      "concept_id": "class-10-light-reflection-and-refraction-power-of-a-lens",
+      "type": "numeric",
+      "difficulty": "easy",
+      "marks": 2,
+      "computation_steps": 1,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.8"
+      },
+      "answer": {
+        "value": 5,
+        "tolerance": 0,
+        "unit": "D"
+      },
+      "locales": {
+        "en": {
+          "prompt": "A convex lens has a focal length of +20 cm. Calculate the power of the lens in dioptres.",
+          "explanation": "Power is P = 1/f with f in metres. Converting +20 cm = +0.20 m gives P = 1/0.20 = +5.0 D, positive because a convex lens is converging."
+        },
+        "hi": {
+          "prompt": "एक उत्तल लेंस की फोकस दूरी +20 सेमी है। लेंस की शक्ति डायोप्टर में परिकलित कीजिए।",
+          "explanation": "शक्ति P = 1/f है, जहाँ f मीटर में लिया जाता है। +20 सेमी = +0.20 मीटर, अतः P = 1/0.20 = +5.0 D; उत्तल लेंस अभिसारी होने के कारण शक्ति धनात्मक है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek convex lens ki focal length +20 cm hai. Lens ki power dioptre mein calculate kijiye.",
+          "explanation": "Power P = 1/f hota hai, jahan f metre mein liya jata hai. +20 cm = +0.20 m, isliye P = 1/0.20 = +5.0 D; convex lens converging hone ki wajah se power positive hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-light-convex-lens-focus-short",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-lenses",
+      "type": "short",
+      "difficulty": "easy",
+      "marks": 3,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.3"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "Define the principal focus and focal length of a convex lens, and describe what happens to a beam of light parallel to its principal axis after passing through it.",
+          "explanation": "A convex lens is thicker in the middle and converges parallel rays; the point where they meet on the other side is the principal focus F2, and its distance from the optical centre is the focal length.",
+          "model_answer": "The principal focus (F2) of a convex lens is the point on its principal axis where rays of light incident parallel to the principal axis actually meet after refraction through the lens. Because a convex lens is thicker at the middle than at the edges, every parallel ray is bent towards the principal axis; rays close to the axis (paraxial rays) converge at one common point F2 on the far side. The distance from the optical centre O of the lens to the principal focus F2 is called the focal length (f) of the lens. A convex lens has two principal foci, F1 and F2, at equal distances on either side of O, and its focal length is taken as positive under the New Cartesian sign convention. A parallel beam such as sunlight therefore converges to a small, intense spot at F2, which is why a convex lens can act as a burning glass.",
+          "misconception": "Measuring focal length from the lens surface or edge instead of the optical centre, or claiming that a convex lens makes parallel rays diverge."
+        },
+        "hi": {
+          "prompt": "उत्तल लेंस के मुख्य फोकस और फोकस दूरी को परिभाषित कीजिए, तथा मुख्य अक्ष के समानांतर प्रकाश की किरणों के पुंज का लेंस से गुजरने के बाद क्या होता है, बताइए।",
+          "explanation": "उत्तल लेंस के बीच में मोटाई अधिक होने के कारण वह समानांतर किरणों को मुख्य अक्ष की ओर अभिसारित करता है; दूसरी ओर जहाँ वे मिलती हैं वह मुख्य फोकस F2 है और प्रकाश केंद्र से उसकी दूरी फोकस दूरी कहलाती है।",
+          "model_answer": "उत्तल लेंस का मुख्य फोकस (F2) मुख्य अक्ष पर वह बिंदु है जहाँ मुख्य अक्ष के समानांतर आपतित किरणें लेंस से अपवर्तित होकर वास्तव में मिलती हैं। उत्तल लेंस बीच में मोटा और किनारों पर पतला होता है, इसलिए प्रत्येक समानांतर किरण मुख्य अक्ष की ओर झुकती है और अक्ष के पास की किरणें दूसरी ओर एक ही बिंदु F2 पर एकत्रित होती हैं। लेंस के प्रकाश केंद्र O से मुख्य फोकस F2 तक की दूरी को लेंस की फोकस दूरी (f) कहते हैं। उत्तल लेंस के दो मुख्य फोकस F1 और F2 होते हैं जो O के दोनों ओर समान दूरी पर स्थित हैं, तथा न्यू कार्टीज़ियन चिह्न परिपाटी में इसकी फोकस दूरी धनात्मक ली जाती है। इसलिए सूर्य की समानांतर किरणें F2 पर एक छोटे तेज़ बिंदु पर केंद्रित होती हैं, जिससे उत्तल लेंस जलाने वाले लेंस का काम करता है।",
+          "misconception": "फोकस दूरी को लेंस की सतह या किनारे से मापना, या यह मानना कि उत्तल लेंस समानांतर किरणों को फैलाता है।"
+        },
+        "hi-Latn": {
+          "prompt": "Convex lens ka main focus aur focal length define kijiye, aur main axis ke samanantar roshni ki kiron ka lens se guzarne ke baad kya hota hai, bataiye.",
+          "explanation": "Convex lens beech mein mota hone ki wajah se samanantar kiron ko main axis ki taraf converge karta hai; doosri taraf jahan woh milti hain woh main focus F2 hai aur optical centre se uski doori focal length kehlati hai.",
+          "model_answer": "Convex lens ka main focus (F2) main axis par woh bindu hai jahan main axis ke samanantar aapatit kiranen lens se refract hokar vaastav mein milti hain. Convex lens beech mein mota aur kinaron par patla hota hai, isliye har samanantar kiran main axis ki taraf jhukti hai aur axis ke paas ki kiranen doosri taraf ek hi bindu F2 par ikattha hoti hain. Lens ke optical centre O se main focus F2 tak ki doori lens ki focal length (f) kehlati hai. Convex lens ke do main foci F1 aur F2 hote hain jo O ke dono taraf barabar doori par hain, aur New Cartesian sign convention mein iski focal length positive li jati hai. Isliye Sooraj ki samanantar kiranen F2 par ek chhote tej bindu par centerit hoti hain, jisse convex lens burning glass ki tarah kaam karta hai.",
+          "misconception": "Focal length ko lens ki surface ya kinaare se maapna, ya yeh maan lena ki convex lens samanantar kiron ko phailata hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-light-glass-to-water-mcq",
+      "concept_id": "class-10-light-reflection-and-refraction-refraction-of-light",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.2"
+      },
+      "answer": {
+        "index": 1
+      },
+      "locales": {
+        "en": {
+          "prompt": "A ray of light travels from glass (refractive index 1.50) into water (refractive index 1.33) at an angle of incidence of 30°. Which statement correctly describes the refracted ray?",
+          "explanation": "Glass has the higher refractive index, so it is optically denser than water. A ray going from a denser to a rarer medium speeds up and bends away from the normal; at 30° the incidence angle is well below the critical angle, so refraction occurs rather than total internal reflection.",
+          "options": [
+            "It bends towards the normal because water is denser",
+            "It bends away from the normal because it enters a rarer medium",
+            "It continues along the same straight line without bending",
+            "It is totally internally reflected at 30°"
+          ],
+          "misconception": "Assuming a ray always bends towards the normal on entering any transparent medium; the direction of bending depends on which medium has the larger refractive index."
+        },
+        "hi": {
+          "prompt": "प्रकाश की एक किरण काँच (अपवर्तनांक 1.50) से पानी (अपवर्तनांक 1.33) में 30° के आपतन कोण से जाती है। अपवर्तित किरण के बारे में कौन-सा कथन सही है?",
+          "explanation": "काँच का अपवर्तनांक अधिक है, अतः वह पानी से प्रकाशीय रूप से सघन है। सघन से विरल माध्यम में जाने पर किरण की चाल बढ़ती है और वह अभिलंब से दूर झुकती है; 30° का कोण क्रांतिक कोण से काफ़ी छोटा है, इसलिए पूर्ण आंतरिक परावर्तन नहीं होता।",
+          "options": [
+            "यह अभिलंब की ओर झुकती है क्योंकि पानी सघन है",
+            "यह अभिलंब से दूर झुकती है क्योंकि यह विरल माध्यम में प्रवेश करती है",
+            "यह बिना झुके उसी सरल रेखा में चलती रहती है",
+            "30° पर इसका पूर्ण आंतरिक परावर्तन होता है"
+          ],
+          "misconception": "यह मान लेना कि किसी भी पारदर्शी माध्यम में प्रवेश करने पर किरण हमेशा अभिलंब की ओर झुकती है; झुकाव की दिशा दोनों माध्यमों के अपवर्तनांकों पर निर्भर करती है।"
+        },
+        "hi-Latn": {
+          "prompt": "Light ki ek kiran kanch (refractive index 1.50) se paani (refractive index 1.33) mein 30° ke angle of incidence se jaati hai. Refracted ray ke baare mein kaunsa kathan sahi hai?",
+          "explanation": "Kanch ka refractive index zyada hai, isliye woh paani se optically denser hai. Denser se rarer medium mein jaane par kiran ki speed badhti hai aur woh normal se door jhukti hai; 30° ka angle critical angle se kaafi chhota hai, isliye total internal reflection nahi hota.",
+          "options": [
+            "Yah normal ki taraf jhukti hai kyunki paani dense hai",
+            "Yah normal se door jhukti hai kyunki yah rarer medium mein pravesh karti hai",
+            "Yah bina jhuke usi seedhi line mein chalti rehti hai",
+            "30° par iska total internal reflection hota hai"
+          ],
+          "misconception": "Yeh maan lena ki kisi bhi transparent medium mein jaane par kiran hamesha normal ki taraf jhukti hai; jhukav ki disha dono media ke refractive index par depend karti hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-light-convex-mirror-v-numeric",
+      "concept_id": "class-10-light-reflection-and-refraction-mirror-formula-and-magnification",
+      "type": "numeric",
+      "difficulty": "medium",
+      "marks": 2,
+      "computation_steps": 3,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.2.3"
+      },
+      "answer": {
+        "value": 10,
+        "tolerance": 0,
+        "unit": "cm"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An object is placed 30 cm in front of a convex mirror of focal length +15 cm. Using the New Cartesian sign convention, find the image distance v in cm (include its sign).",
+          "explanation": "Here u = -30 cm and f = +15 cm. From 1/v = 1/f - 1/u = 1/15 + 1/30 = 3/30 = 1/10, so v = +10 cm: the virtual image forms 10 cm behind the mirror."
+        },
+        "hi": {
+          "prompt": "+15 सेमी फोकस दूरी वाले उत्तल दर्पण के सामने 30 सेमी पर कोई वस्तु रखी है। न्यू कार्टीज़ियन चिह्न परिपाटी का उपयोग करके प्रतिबिंब दूरी v सेमी में ज्ञात कीजिए (चिह्न सहित लिखिए)।",
+          "explanation": "यहाँ u = -30 सेमी तथा f = +15 सेमी है। 1/v = 1/f - 1/u = 1/15 + 1/30 = 3/30 = 1/10, अतः v = +10 सेमी; आभासी प्रतिबिंब दर्पण के पीछे 10 सेमी पर बनता है।"
+        },
+        "hi-Latn": {
+          "prompt": "+15 cm focal length wale convex mirror ke saamne 30 cm par koi vastu rakhi hai. New Cartesian sign convention use karke pratibimb doori v cm mein jijiye (sign sahit likhiye).",
+          "explanation": "Yahan u = -30 cm aur f = +15 cm hai. 1/v = 1/f - 1/u = 1/15 + 1/30 = 3/30 = 1/10, isliye v = +10 cm; aabhaasi pratibimb mirror ke peeche 10 cm par banta hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-light-optical-centre-mcq",
+      "concept_id": "class-10-light-reflection-and-refraction-spherical-lenses",
+      "type": "mcq",
+      "difficulty": "medium",
+      "marks": 1,
+      "computation_steps": 0,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.3"
+      },
+      "answer": {
+        "index": 2
+      },
+      "locales": {
+        "en": {
+          "prompt": "A thin ray of light passes through the optical centre of a thin convex lens without travelling along the principal axis. What happens to its path after refraction?",
+          "explanation": "At the optical centre of a thin lens the two surfaces are effectively parallel and very close together, so the small deviation at the first surface is cancelled at the second; a ray through O therefore passes practically undeviated.",
+          "options": [
+            "It bends towards the principal axis",
+            "It bends away from the principal axis",
+            "It emerges undeviated along the same straight line",
+            "It comes back along the incident path"
+          ],
+          "misconception": "Thinking every ray through a convex lens bends towards the principal axis; the undeviated ray through O is one of the three standard ray-diagram rules."
+        },
+        "hi": {
+          "prompt": "एक पतली प्रकाश किरण पतले उत्तल लेंस के प्रकाश केंद्र से होकर जाती है, परंतु मुख्य अक्ष पर नहीं चलती। अपवर्तन के बाद उसका मार्ग क्या होगा?",
+          "explanation": "पतले लेंस के प्रकाश केंद्र पर दोनों सतहें लगभग समानांतर तथा बहुत पास होती हैं, इसलिए पहली सतह पर हुआ छोटा विचलन दूसरी सतह पर रद हो जाता है; अतः O से गुजरने वाली किरण लगभग बिना विचलित हुए आगे जाती है।",
+          "options": [
+            "यह मुख्य अक्ष की ओर झुकती है",
+            "यह मुख्य अक्ष से दूर झुकती है",
+            "यह बिना विचलित हुए उसी सरल रेखा में निकलती है",
+            "यह आपतित मार्ग के अनुदिश वापस लौटती है"
+          ],
+          "misconception": "यह सोचना कि उत्तल लेंस से गुजरने वाली हर किरण मुख्य अक्ष की ओर झुकती है; प्रकाश केंद्र से जाने वाली किरण का न बँकना रेखा-आरेख के तीन मानक नियमों में से एक है।"
+        },
+        "hi-Latn": {
+          "prompt": "Ek patli roshni kiran patle convex lens ke optical centre se hokar jaati hai, lekin main axis par nahi chalti. Refraction ke baad uska marg kya hoga?",
+          "explanation": "Patle lens ke optical centre par dono surface lagbhag samanantar aur bahut paas hoti hain, isliye pehli surface par hua chhota viclan doosri surface par cancel ho jata hai; isliye O se guzarne wali kiran lagbhag bina viclit hue aage jaati hai.",
+          "options": [
+            "Yah main axis ki taraf jhukti hai",
+            "Yah main axis se door jhukti hai",
+            "Yah bina viclit hue usi seedhi line mein nikaltti hai",
+            "Yah aapatit marg ke anudish vaapas lautti hai"
+          ],
+          "misconception": "Yeh sochna ki convex lens se guzarne wali har kiran main axis ki taraf jhukti hai; optical centre se jaane wali kiran ka na jhukna ray-diagram ke teen standard niyam mein se ek hai."
+        }
+      }
+    },
+    {
+      "item_id": "q-bal2-light-convex-lens-object-30-long",
+      "concept_id": "class-10-light-reflection-and-refraction-lens-formula-and-magnification",
+      "type": "long",
+      "difficulty": "medium",
+      "marks": 5,
+      "computation_steps": 4,
+      "source_ref": {
+        "book_id": "ncert-science-10",
+        "example": null,
+        "section": "9.3.7"
+      },
+      "answer": {
+        "kind": "open"
+      },
+      "locales": {
+        "en": {
+          "prompt": "An object 4.0 cm tall is placed 30 cm in front of a convex lens of focal length +20 cm. (a) Write u and f with the New Cartesian sign convention. (b) Find the image distance and the magnification using the lens formula. (c) State the position, nature and height of the image, and justify the nature using one standard ray rule.",
+          "explanation": "Using 1/f = 1/v - 1/u with u = -30 cm and f = +20 cm gives 1/v = 1/20 - 1/30 = 1/60, so v = +60 cm. Magnification m = v/u = 60/(-30) = -2 and h' = m h = -8.0 cm: the negative magnification means a real, inverted, enlarged image on the far side of the lens.",
+          "model_answer": "(a) With the New Cartesian sign convention, distances measured in the direction of incident light are positive and against it are negative. The object is on the incident-light side, so u = -30 cm, and a convex lens has f = +20 cm; the object height h = +4.0 cm. (b) From the lens formula 1/f = 1/v - 1/u, we get 1/v = 1/f + 1/u = 1/20 + (-1/30) = (3 - 2)/60 = 1/60, hence v = +60 cm. Magnification m = v/u = (+60)/(-30) = -2, so the image height h' = m h = (-2)(4.0 cm) = -8.0 cm. (c) The positive v shows that the image forms 60 cm behind the lens (beyond 2F2 = 40 cm), on the opposite side to the object. The negative signs of m and h' show that the image is real and inverted, and |m| = 2 means it is twice as tall as the object (8.0 cm). Ray rule justification: the object lies between F1 (20 cm) and 2F1 (40 cm); a ray from the top of the object parallel to the principal axis passes through F2 after refraction, while a ray through the optical centre goes undeviated, and these two rays meet on the far side beyond 2F2 to give a real, inverted, magnified image.",
+          "misconception": "Writing 1/f = 1/v + 1/u for a lens instead of 1/f = 1/v - 1/u, or forgetting that a negative magnification indicates an inverted real image."
+        },
+        "hi": {
+          "prompt": "30 सेमी की दूरी पर रखी 4.0 सेमी ऊँची वस्तु के लिए +20 सेमी फोकस दूरी वाले उत्तल लेंस से संबंधित प्रश्न: (क) न्यू कार्टीज़ियन चिह्न परिपाटी से u और f लिखिए। (ख) लेंस सूत्र से प्रतिबिंब दूरी तथा आवर्धन ज्ञात कीजिए। (ग) प्रतिबिंब की स्थिति, प्रकृति और ऊँचाई बताइए तथा प्रकृति को किसी एक मानक किरण-नियम से पुष्ट कीजिए।",
+          "explanation": "u = -30 सेमी, f = +20 सेमी लेने पर 1/v = 1/f + 1/u = 1/20 - 1/30 = 1/60, अतः v = +60 सेमी। आवर्धन m = v/u = 60/(-30) = -2 तथा h' = m h = -8.0 सेमी; ऋणात्मक चिह्न वास्तविक और उल्टे प्रतिबिंब को दर्शाता है।",
+          "model_answer": "(क) न्यू कार्टीज़ियन चिह्न परिपाटी में आपतित प्रकाश की दिशा में मापी दूरी धनात्मक और विपरीत दिशा में ऋणात्मक होती है। वस्तु आपतित ओर होने से u = -30 सेमी, उत्तल लेंस के लिए f = +20 सेमी तथा वस्तु की ऊँचाई h = +4.0 सेमी है। (ख) लेंस सूत्र 1/f = 1/v - 1/u से 1/v = 1/f + 1/u = 1/20 - 1/30 = (3 - 2)/60 = 1/60, अतः v = +60 सेमी। आवर्धन m = v/u = (+60)/(-30) = -2, इसलिए प्रतिबिंब की ऊँचाई h' = m h = (-2)(4.0 सेमी) = -8.0 सेमी। (ग) v धनात्मक होने से प्रतिबिंब लेंस के पीछे 60 सेमी पर (2F2 = 40 सेमी से आगे), वस्तु के विपरीत ओर बनता है। m और h' के ऋणात्मक चिह्न बताते हैं कि प्रतिबिंब वास्तविक और उल्टा है, तथा |m| = 2 से यह वस्तु से दोगुना बड़ा (8.0 सेमी) है। किरण-नियम से पुष्टि: वस्तु F1 (20 सेमी) और 2F1 (40 सेमी) के बीच है; वस्तु के शीर्ष से मुख्य अक्ष के समानांतर जाने वाली किरण अपवर्तन के बाद F2 से गुजरती है और प्रकाश केंद्र से जाने वाली किरण बिना झुके जाती है, ये दोनों किरणें दूसरी ओर 2F2 से आगे मिलकर वास्तविक, उल्टा और आवर्धित प्रतिबिंब बनाती हैं।",
+          "misconception": "लेंस के लिए 1/f = 1/v + 1/u लिखना (सही संबंध 1/f = 1/v - 1/u है), या यह भूलना कि ऋणात्मक आवर्धन उल्टे वास्तविक प्रतिबिंब का संकेत है।"
+        },
+        "hi-Latn": {
+          "prompt": "30 cm ki doori par rakhi 4.0 cm unchai wali vastu ke liye +20 cm focal length wale convex lens se sambandhit prashn: (a) New Cartesian sign convention se u aur f likhiye. (b) Lens formula se pratibimb doori aur magnification jijiye. (c) Pratibimb ki sthiti, prakriti aur unchai bataiye aur prakriti ko kisi ek standard kiran-niyam se pushti kijiye.",
+          "explanation": "u = -30 cm, f = +20 cm lene par 1/v = 1/f + 1/u = 1/20 - 1/30 = 1/60, isliye v = +60 cm. Magnification m = v/u = 60/(-30) = -2 aur h' = m h = -8.0 cm; negative sign vaastavik aur ulta pratibimb dikhata hai.",
+          "model_answer": "(a) New Cartesian sign convention mein aapatit roshni ki disha mein maapi doori positive aur viprit disha mein negative hoti hai. Vastu aapatit taraf hone se u = -30 cm, convex lens ke liye f = +20 cm aur vastu ki unchai h = +4.0 cm hai. (b) Lens formula 1/f = 1/v - 1/u se 1/v = 1/f + 1/u = 1/20 - 1/30 = (3 - 2)/60 = 1/60, isliye v = +60 cm. Magnification m = v/u = (+60)/(-30) = -2, isliye pratibimb ki unchai h' = m h = (-2)(4.0 cm) = -8.0 cm. (c) v positive hone se pratibimb lens ke peeche 60 cm par (2F2 = 40 cm se aage), vastu ke viprit taraf banta hai. m aur h' ke negative sign batate hain ki pratibimb vaastavik aur ulta hai, aur |m| = 2 se yah vastu se doguna bada (8.0 cm) hai. Kiran-niyam se pushti: vastu F1 (20 cm) aur 2F1 (40 cm) ke beech hai; vastu ke shirsh se main axis ke samanantar jaane wali kiran refraction ke baad F2 se guzarti hai aur optical centre se jaane wali kiran bina jhuke jaati hai, ye dono kiranen doosri taraf 2F2 se aage milkar vaastavik, ulta aur magnified pratibimb banati hain.",
+          "misconception": "Lens ke liye 1/f = 1/v + 1/u likhna (sahi sambandh 1/f = 1/v - 1/u hai), ya yeh bhoolna ki negative magnification ulta vaastavik pratibimb ka sanket hai."
+        }
+      }
     }
   ]
 }

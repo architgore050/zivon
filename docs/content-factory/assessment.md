@@ -1,7 +1,7 @@
 # Assessment content pipeline (`factory.assessment`)
 
 Status: **landed 2026-11-17 (W3 P2), first dry-run pack for two chapters;
-extended 2027-01-01 with written-response item types and a 15–30 per-chapter
+extended 2027-01-01 with written-response item types and a 15–85 per-chapter
 bank cap for the Class 10 exam/series blueprint.**
 Entrypoint: `python -m factory.assessment`. Owner workstream: assessment
 content (practice, speaking rubrics, concept tagging, time priors).
@@ -108,7 +108,7 @@ founder/infra-triggered); the seed pack is the dry-run deliverable.
 |---|---|---|---|
 | `A1-syllabus` | `sources/syllabus/syllabus.json` + `sources/catalog.json` | validated syllabus + SHA-256 | unique chapter/concept ids, contiguous order, resolving prerequisites, catalog books, section refs inside the chapter, honest `exam_weight` status |
 | `A2-concept-tag` | syllabus chapter + `sources/syllabus/chapters/<chapter>.concept-map.json` + the P1 lesson manifest | concept graph, edges, block tags | every section mapped, every block tagged, no orphan concept, manifest chapter/class agreement |
-| `A3-practice-items` | source pack concepts + seed bank (or live generator) | 15–30 base items, tri-lingual | schema, one correct answer, explanation, source book + chapter + the item's own concept sections, known concept, 3 languages + script, no duplicate, count/type/difficulty mix, concept coverage |
+| `A3-practice-items` | source pack concepts + seed bank (or live generator) | 15–85 base items, tri-lingual | schema, one correct answer, explanation, source book + chapter + the item's own concept sections, known concept, 3 languages + script, no duplicate, count/type/difficulty mix, concept coverage |
 | `A4-speaking-rubrics` | concepts + seed bank (or live generator) | 3+ prompts, tri-lingual | 3–5 key ideas per language, key-idea counts agree across languages, model answer present, thresholds ordered, source + concept known, the cited section belongs to at least one of the prompt's concepts |
 | `A5-time-priors` | A3 items | per-question + per-topic priors | every row has a prior inside the policy bounds; no prior points at a question outside the bank; topic priors exist for the chapter and every concept |
 | `A6-publish-export` | A1–A5 | versioned pack + manifest | refuses to write a pack when any upstream gate failed; per-file hashes; deterministic `content_hash` |
@@ -229,7 +229,7 @@ of at least 15 characters) in **every** locale, e.g.:
 ```
 
 Every source section must start with the chapter number; the book must be in
-`sources/catalog.json`. The A3 bank gate allows 15–30 items per chapter and
+`sources/catalog.json`. The A3 bank gate allows 15–85 items per chapter and
 warns (minor) when a curated concept carries more than 10 items.
 
 Tracked seed banks now exist for Motion, Light, The Human Eye, Electricity, and
@@ -385,8 +385,8 @@ python -m evals run --suite smoke --fail-on-regression
 | `export_dir` | `""` (run dir only) | optional mirror root; each chapter lands in `<export_dir>/<chapter_id>/` |
 | `generator` | `seed` | `seed` (key-free) or `llm` (Q-10 endpoint) |
 | `languages` | `["en","hi","hi-Latn"]` | fixed; validated |
-| `min_items_per_chapter` / `max_items_per_chapter` | `15` / `30` | practice-bank bounds |
-| `max_items_per_concept` | `10` | density warning |
+| `min_items_per_chapter` / `max_items_per_chapter` | `15` / `85` | practice-bank bounds |
+| `max_items_per_concept` | `35` | density warning |
 | `speaking_prompts_min` | `3` | per chapter |
 | `item_repair_rounds` | `2` | bounded live-generation repair |
 | `time_prior_min_ms` / `time_prior_max_ms` | `15000` / `300000` | prior bounds |
