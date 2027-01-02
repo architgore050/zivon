@@ -4,7 +4,9 @@
 
    Constraints (docs/specs/frontend/spec.md G1/G2):
    - vanilla JS, no framework, no build step;
-   - no network, no storage, no microphone, no analytics;
+   - no network, no microphone, no analytics; the catalogue reads two
+     device-local records (reading progress and reader position) only to show
+     honest metadata on a card - it never writes them and never sends them;
    - the page argument must survive with this file absent; every renderer
      has a static fallback or an honest no-JS note in the HTML. */
 (function () {
@@ -196,6 +198,8 @@
       }
       entries.push({
         href: text(item.href),
+        courseId: courseIdOf(item.href),
+        topicSlug: topicSlugOf(item.href),
         title: text(item.title),
         lessonTitle: text(item.lesson_title || item.title),
         class: klass,
@@ -219,6 +223,76 @@
 
   function lessonHref(entry) {
     return "/" + entry.href.replace(/^\/+/, "");
+  }
+
+  /* ---- device-local reading metadata (read-only; see header constraints) ---- */
+  function courseIdOf(href) {
+    var m = /^courses\/([^/]+)\//.exec(text(href));
+    return m ? m[1] : "";
+  }
+
+  function topicSlugOf(href) {
+    var m = /^courses\/[^/]+\/([^/]+)\//.exec(text(href));
+    return m ? m[1] : "";
+  }
+
+  function safeLocalGet(key) {
+    try {
+      return window.localStorage ? window.localStorage.getItem(key) : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function parseLocalJson(key) {
+    var raw = safeLocalGet(key);
+    if (!raw) return null;
+    try {
+      var parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" ? parsed : null;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  /* Reading time is an estimate from the published counts, never a promise:
+     ~200 words a minute of prose plus a little time per check and simulation. */
+  function estimateReadingMinutes(counts) {
+    var c = counts || {};
+    var words =
+      (Number(c.lesson_blocks) || 0) * 65 +
+      (Number(c.checks) || 0) * 30 +
+      (Number(c.worked_examples) || 0) * 55 +
+      (Number(c.diagrams) || 0) * 20;
+    var minutes =
+      words / 200 +
+      (Number(c.checks) || 0) * 0.3 +
+      (Number(c.simulations) || 0) * 1;
+    return Math.max(2, Math.round(minutes));
+  }
+
+  function savedProgressLine(entry) {
+    if (!entry.courseId || !entry.topicSlug) return "";
+    var store = parseLocalJson("zivon.progress");
+    var rec = store && store.chapters ? store.chapters[entry.courseId + "/" + entry.topicSlug] : null;
+    if (!rec) return "";
+    var total = entry.concepts.length;
+    var seen = rec.sections && typeof rec.sections === "object" ? Object.keys(rec.sections).length : 0;
+    var pct = Math.max(Number(rec.max_scroll_pct) || 0, total ? Math.round((seen / total) * 100) : 0);
+    if (!seen && !pct) return "";
+    if (rec.completed) return "Completed on this device · " + pct + "%";
+    var line = "Saved on this device: ";
+    if (total) line += seen + " of " + total + " sections";
+    else line += seen + " sections";
+    if (pct) line += " · " + pct + "%";
+    var pos = parseLocalJson("zivon.reader.position");
+    var here = pos && pos.chapters ? pos.chapters[entry.courseId + "/" + entry.topicSlug] : null;
+    if (here && here.title) {
+      var title = String(here.title);
+      if (title.length > 42) title = title.slice(0, 39) + "…";
+      line += " · Last: " + title;
+    }
+    return line;
   }
 
   function languageLabel(code) {
@@ -291,7 +365,10 @@
 
     var languages = document.createElement("ul");
     languages.className = "lang-list";
-    languages.setAttribute("aria-label", "Languages available");
+    languages.setAttribute(
+      "aria-label",
+      "Languages available: " + entry.languages.map(languageLabel).join(", ")
+    );
     entry.languages.forEach(function (code) {
       languages.appendChild(languageNode(code));
     });
@@ -303,6 +380,10 @@
       countSpan.textContent = counts;
       meta.appendChild(countSpan);
     }
+    var readTime = document.createElement("span");
+    readTime.className = "chapter-readtime";
+    readTime.textContent = "~" + estimateReadingMinutes(entry.counts) + " min read";
+    meta.appendChild(readTime);
     body.appendChild(meta);
 
     var availability = document.createElement("p");
@@ -310,6 +391,14 @@
     availability.appendChild(statusNode("none", "Practice not yet"));
     availability.appendChild(statusNode("none", "Chapter test not yet"));
     body.appendChild(availability);
+
+    var savedLine = savedProgressLine(entry);
+    if (savedLine) {
+      var saved = document.createElement("p");
+      saved.className = "chapter-meta chapter-saved";
+      saved.textContent = savedLine;
+      body.appendChild(saved);
+    }
 
     li.appendChild(body);
 
