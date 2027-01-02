@@ -4,4 +4,4 @@
 # image stays slim. Final pins land with the core-backend agent's lockfile.
 google-genai>=3.6.1,<4
 websockets>=12,<16
-httpx>=0.28.1
+httpx>=0.29.0
