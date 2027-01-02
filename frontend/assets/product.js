@@ -630,12 +630,128 @@
     show(root, true);
   }
 
+  /* ---- Sahayak thumb-zone bar (catalogue, mobile) --------------------
+     Three one-thumb actions that keep the existing header/nav untouched:
+     Courses, Language (links to the generated locale hubs) and the shared
+     low-data switch. The switch writes the same localStorage key zivon.js
+     reads on lesson pages, so the choice follows the learner. */
+  var LITE_KEY = "zivon.sahayak.prefs";
+
+  function autoLite() {
+    try {
+      var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if (conn) {
+        if (conn.saveData) return true;
+        var et = String(conn.effectiveType || "");
+        if (et === "2g" || et === "slow-2g") return true;
+      }
+      if (typeof navigator.deviceMemory === "number" && navigator.deviceMemory > 0 && navigator.deviceMemory <= 2) {
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function readLitePref() {
+    try {
+      var raw = window.localStorage && window.localStorage.getItem(LITE_KEY);
+      var prefs = raw ? JSON.parse(raw) : null;
+      if (prefs && typeof prefs.lite === "boolean") return prefs.lite;
+      return autoLite();
+    } catch (e) {
+      return autoLite();
+    }
+  }
+
+  function writeLitePref(on) {
+    try {
+      if (!window.localStorage) return;
+      var raw = window.localStorage.getItem(LITE_KEY);
+      var prefs = raw ? JSON.parse(raw) : {};
+      if (!prefs || typeof prefs !== "object") prefs = {};
+      prefs.lite = Boolean(on);
+      window.localStorage.setItem(LITE_KEY, JSON.stringify(prefs));
+    } catch (e) {}
+  }
+
+  function applyLite(on) {
+    document.documentElement.classList.toggle("zn-lite", Boolean(on));
+    document.documentElement.setAttribute("data-zn-lite", on ? "on" : "off");
+  }
+
+  function initThumbBar() {
+    var root = $("[data-catalogue]");
+    if (!root || $(".thumb-bar")) return;
+
+    var nav = document.createElement("nav");
+    nav.className = "thumb-bar";
+    nav.setAttribute("aria-label", "Quick actions");
+
+    var courses = document.createElement("a");
+    courses.className = "thumb-btn";
+    courses.href = "/courses";
+    courses.textContent = "Courses";
+
+    var langWrap = document.createElement("details");
+    langWrap.className = "thumb-lang";
+    var langSum = document.createElement("summary");
+    langSum.className = "thumb-btn";
+    langSum.textContent = "Language";
+    var langPanel = document.createElement("div");
+    langPanel.className = "thumb-lang-panel";
+    [
+      ["English", "/courses", "en"],
+      ["हिन्दी", "/hi/", "hi"],
+      ["Hinglish", "/hi-Latn/", "hi-Latn"]
+    ].forEach(function (item) {
+      var a = document.createElement("a");
+      a.href = item[1];
+      a.textContent = item[0];
+      a.lang = item[2];
+      langPanel.appendChild(a);
+    });
+    langWrap.appendChild(langSum);
+    langWrap.appendChild(langPanel);
+
+    var lite = document.createElement("button");
+    lite.type = "button";
+    lite.className = "thumb-btn thumb-lite";
+    var on = readLitePref();
+    applyLite(on);
+    lite.setAttribute("aria-pressed", on ? "true" : "false");
+    lite.textContent = on ? "Low data: on" : "Low data";
+    lite.addEventListener("click", function () {
+      on = !on;
+      applyLite(on);
+      writeLitePref(on);
+      lite.setAttribute("aria-pressed", on ? "true" : "false");
+      lite.textContent = on ? "Low data: on" : "Low data";
+    });
+
+    nav.appendChild(courses);
+    nav.appendChild(langWrap);
+    nav.appendChild(lite);
+    document.body.appendChild(nav);
+    document.body.classList.add("has-thumb-bar");
+
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest(".thumb-lang")) langWrap.open = false;
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || !langWrap.open) return;
+      langWrap.open = false;
+      langSum.focus();
+    });
+  }
+
   function boot() {
     initMenus();
     initPen();
     initCatalogue();
     initClassPage();
     initCoverage();
+    applyLite(readLitePref());
+    initThumbBar();
   }
 
   if (document.readyState === "loading") {

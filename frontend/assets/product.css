@@ -1733,3 +1733,91 @@ code {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ==========================================================================
+   SAHAYAK shell additions (concept C)
+   - thumb-zone action bar on the catalogue (mobile only)
+   - low-data mode shared with lesson pages via html.zn-lite
+   No existing selector is modified.
+   ========================================================================== */
+
+html.zn-lite body { background-image: none; }
+html.zn-lite *,
+html.zn-lite *::before,
+html.zn-lite *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+.thumb-bar { display: none; }
+@media (max-width: 760px) {
+  body.has-thumb-bar { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)); }
+  .thumb-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    display: flex;
+    align-items: stretch;
+    gap: 1px;
+    padding: 0.375rem 0.5rem calc(0.375rem + env(safe-area-inset-bottom, 0px));
+    background: var(--paper, #efe6b8);
+    border-top: 1px solid var(--ink, #1c1b18);
+  }
+  .thumb-btn {
+    flex: 1 1 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0 0.5rem;
+    border: 1px solid var(--ink, #1c1b18);
+    border-radius: 2px;
+    background: var(--paper-light, #f6f0cf);
+    color: var(--ink, #1c1b18);
+    font: 700 0.8125rem/1.1 "Bricolage Grotesque", Arial, sans-serif;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .thumb-btn[aria-pressed="true"] {
+    background: var(--ink, #1c1b18);
+    color: var(--paper, #efe6b8);
+  }
+  .thumb-lang { position: relative; flex: 1 1 0; display: flex; }
+  .thumb-lang > summary { flex: 1 1 auto; list-style: none; }
+  .thumb-lang > summary::-webkit-details-marker { display: none; }
+  .thumb-lang-panel {
+    /* Fixed + centred: the Language trigger sits in the middle third of the
+       bar, so anchoring the panel to it pushed the panel past the right edge
+       on a 360 px phone. */
+    position: fixed;
+    left: 50%;
+    bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%);
+    width: min(16rem, calc(100vw - 1rem));
+    padding: 0.25rem;
+    background: var(--paper-light, #f6f0cf);
+    border: 1px solid var(--ink, #1c1b18);
+    border-radius: 2px;
+    box-sizing: border-box;
+  }
+  .thumb-lang-panel a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.75rem;
+    color: var(--ink, #1c1b18);
+    font: 500 0.9375rem "Bricolage Grotesque", Arial, sans-serif;
+    text-decoration: none;
+  }
+  .thumb-lang-panel a:hover { background: var(--paper, #efe6b8); }
+  .thumb-lang-panel p {
+    margin: 0.25rem 0.75rem 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: var(--graphite, #5a5748);
+  }
+}
