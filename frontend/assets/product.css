@@ -1733,3 +1733,53 @@ code {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* ---- Checkpoint Loop: reviews due (catalogue strip; device-local) ------- */
+.review-strip {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--ink, #1C1B18);
+  border-left: 4px solid var(--pen-blue, #1F3A9E);
+  border-radius: 2px;
+  background: var(--paper-light, #F6F0CF);
+}
+.review-strip[hidden] { display: none; }
+.review-strip h2 {
+  margin: 0.1rem 0 0.35rem;
+  font-size: 1.125rem;
+}
+.review-strip-count {
+  margin: 0 0 0.5rem;
+  font-family: var(--notes, "Courier Prime", monospace);
+  font-size: 0.9375rem;
+  color: var(--graphite, #5A5748);
+}
+.review-strip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.review-strip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--ink, #1C1B18);
+  border-radius: 999px;
+  background: var(--paper, #EFE6B8);
+  color: var(--ink, #1C1B18);
+  font-weight: 700;
+  text-decoration: none;
+}
+.review-strip-link:hover { background: #fff; }
+.review-strip-n {
+  font-family: var(--notes, "Courier Prime", monospace);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  color: var(--graphite, #5A5748);
+}
+.review-strip-note { margin: 0.5rem 0 0; }

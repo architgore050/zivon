@@ -1953,3 +1953,284 @@ body[data-dock-containment="expanded"] .zn-page:not(.zn-home) {
   cursor: pointer;
 }
 .zn-next-contents:hover { background: var(--paper-light); }
+
+/* ==========================================================================
+   §10 Checkpoint Loop (zivon.js "Checkpoint Loop")
+   --------------------------------------------------------------------------
+   Runtime-added recall UI: confidence before a check, calibration line,
+   explain-it-back, the due card, review clones, interleaved review and the
+   end-of-lesson mastery summary. Every card carries [data-ruled-skip] or is
+   inside .zn-check (already skipped), so LessonKit's measured rules never
+   draw under it. Calm Field Notes surfaces: paper-light cards with a 1px ink
+   border and a pen-blue spine; no streaks, points or loss framing.
+   ========================================================================== */
+.zn-cp-card {
+  position: relative;
+  margin: var(--row) 0;
+  padding: calc(var(--row) / 2) 1.125rem;
+  border: 1px solid var(--ink);
+  border-left: 4px solid var(--pen-blue);
+  border-radius: 2px;
+  background: var(--paper-light);
+  box-sizing: border-box;
+  font-family: var(--display);
+  color: var(--ink);
+}
+.zn-cp-card[hidden] { display: none; }
+.zn-cp-top { margin-top: var(--row); }
+.zn-cp-kicker {
+  margin: 0 0 0.25rem;
+  font-family: var(--notes);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.zn-cp-title {
+  margin: 0 0 0.35rem;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.zn-cp-lead,
+.zn-cp-count,
+.zn-cp-elsewhere,
+.zn-cp-next,
+.zn-cp-mini-lead {
+  margin: 0.25rem 0;
+  font-family: var(--notes);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--graphite);
+}
+.zn-cp-elsewhere[hidden] { display: none; }
+.zn-cp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.6rem;
+}
+.zn-cp-btn,
+.zn-cp-conf-btn,
+.zn-cp-explain-save,
+.zn-cp-settings-summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 700 0.9375rem var(--display);
+  cursor: pointer;
+}
+.zn-cp-btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.zn-cp-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.zn-cp-btn-quiet { border-color: var(--graphite); color: var(--graphite); }
+.zn-cp-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pen-blue);
+  font: 700 0.9375rem var(--display);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.zn-cp-status {
+  margin: 0.35rem 0 0;
+  font-family: var(--notes);
+  font-size: 0.8125rem;
+  color: var(--graphite);
+}
+.zn-cp-status:empty { margin: 0; }
+
+/* ---- confidence before answering (inside .zn-check) ---- */
+.zn-cp-confidence {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: var(--row);
+}
+.zn-cp-confidence-label {
+  font-family: var(--notes);
+  font-size: 0.875rem;
+  color: var(--graphite);
+}
+.zn-cp-conf-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.zn-cp-conf-btn {
+  min-width: 6rem;
+}
+
+/* ---- calibration + explain-it-back ---- */
+.zn-cp-calibration {
+  margin: 0.25rem 0 0;
+  font-family: var(--notes);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.zn-cp-explain {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.35rem 0.5rem;
+  align-items: center;
+  margin-top: var(--row);
+}
+.zn-cp-explain-label {
+  grid-column: 1 / -1;
+  font-family: var(--notes);
+  font-size: 0.875rem;
+  color: var(--graphite);
+}
+.zn-cp-explain-input {
+  min-height: 44px;
+  padding: 0 0.6rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem var(--display);
+}
+.zn-cp-explain-status {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--notes);
+  font-size: 0.8125rem;
+  color: var(--graphite);
+}
+.zn-cp-explain-status:empty { display: none; }
+
+/* ---- review panel + interleaved cards ---- */
+.zn-cp-review { border-left-color: var(--ink); }
+.zn-cp-review-item { margin-top: var(--row); }
+.zn-cp-review-tag {
+  margin: 0;
+  font-family: var(--notes);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--graphite);
+}
+.zn-cp-review-list .zn-check { margin-top: 0.35rem; }
+.zn-cp-interleave {
+  background: var(--paper);
+  border-style: dashed;
+  border-left-style: solid;
+}
+.zn-cp-mini-title {
+  margin: 0 0 0.2rem;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.zn-cp-interleave .zn-cp-link { margin-top: 0.35rem; }
+
+/* ---- mastery summary ---- */
+.zn-cp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.6rem 0;
+  padding: 0;
+  list-style: none;
+}
+.zn-cp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: var(--notes);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+}
+.zn-cp-chip-dot {
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  border: 2px solid var(--graphite);
+  background: transparent;
+}
+.zn-cp-chip[data-status="secure"] .zn-cp-chip-dot { border-color: var(--tick-green); background: var(--tick-green); }
+.zn-cp-chip[data-status="shaky"] .zn-cp-chip-dot { border-color: var(--pencil-red); background: var(--pencil-red); }
+.zn-cp-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.zn-cp-chip-status { color: var(--graphite); white-space: nowrap; }
+.zn-cp-settings { margin-top: 0.75rem; }
+.zn-cp-settings-summary {
+  justify-content: flex-start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pen-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  list-style-position: inside;
+}
+.zn-cp-setting-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  font-family: var(--display);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.zn-cp-setting-check { width: 22px; height: 22px; accent-color: var(--pen-blue); }
+.zn-cp-setting-hint {
+  margin: 0 0 0.35rem;
+  font-family: var(--notes);
+  font-size: 0.8125rem;
+  color: var(--graphite);
+}
+.zn-cp-privacy {
+  margin: 0.6rem 0 0;
+  font-family: var(--notes);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--graphite);
+}
+.zn-cp-export-text {
+  width: 100%;
+  margin-top: 0.35rem;
+  font-family: var(--notes);
+  font-size: 0.8125rem;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+@media (max-width: 600px) {
+  .zn-cp-card { padding-inline: 0.85rem; }
+  .zn-cp-actions .zn-cp-btn { flex: 1 1 auto; }
+  .zn-cp-explain { grid-template-columns: 1fr; }
+  .zn-cp-explain-save { justify-self: start; }
+}
